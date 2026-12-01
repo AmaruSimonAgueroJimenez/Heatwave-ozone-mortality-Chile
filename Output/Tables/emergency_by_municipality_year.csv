@@ -1,0 +1,4561 @@
+com,municipality,year,cause,establishments,visits
+13101,Santiago,2009,total,4,110925
+13101,Santiago,2009,respiratory,4,17360
+13101,Santiago,2009,circulatory,4,5083
+13101,Santiago,2009,cardiopulmonary,4,22443
+13101,Santiago,2009,myocardial_infarction,4,377
+13101,Santiago,2009,stroke,4,879
+13101,Santiago,2009,hypertensive_crisis,4,1921
+13101,Santiago,2009,arrhythmia,4,305
+13101,Santiago,2009,trauma,4,28652
+13101,Santiago,2009,hospitalised,4,10201
+13101,Santiago,2009,hospitalised_respiratory,4,982
+13101,Santiago,2009,hospitalised_circulatory,4,1376
+13101,Santiago,2010,total,4,107534
+13101,Santiago,2010,respiratory,4,18206
+13101,Santiago,2010,circulatory,4,5230
+13101,Santiago,2010,cardiopulmonary,4,23436
+13101,Santiago,2010,myocardial_infarction,4,336
+13101,Santiago,2010,stroke,4,729
+13101,Santiago,2010,hypertensive_crisis,4,2367
+13101,Santiago,2010,arrhythmia,4,190
+13101,Santiago,2010,trauma,4,25112
+13101,Santiago,2010,hospitalised,4,9296
+13101,Santiago,2010,hospitalised_respiratory,4,992
+13101,Santiago,2010,hospitalised_circulatory,4,1385
+13101,Santiago,2011,total,4,110350
+13101,Santiago,2011,respiratory,4,18066
+13101,Santiago,2011,circulatory,4,4875
+13101,Santiago,2011,cardiopulmonary,4,22941
+13101,Santiago,2011,myocardial_infarction,4,210
+13101,Santiago,2011,stroke,4,549
+13101,Santiago,2011,hypertensive_crisis,4,2005
+13101,Santiago,2011,arrhythmia,4,232
+13101,Santiago,2011,trauma,4,23810
+13101,Santiago,2011,hospitalised,4,10437
+13101,Santiago,2011,hospitalised_respiratory,4,1150
+13101,Santiago,2011,hospitalised_circulatory,4,1678
+13101,Santiago,2012,total,4,112537
+13101,Santiago,2012,respiratory,4,17768
+13101,Santiago,2012,circulatory,4,4941
+13101,Santiago,2012,cardiopulmonary,4,22709
+13101,Santiago,2012,myocardial_infarction,4,160
+13101,Santiago,2012,stroke,4,483
+13101,Santiago,2012,hypertensive_crisis,4,1587
+13101,Santiago,2012,arrhythmia,4,205
+13101,Santiago,2012,trauma,4,23351
+13101,Santiago,2012,hospitalised,4,10607
+13101,Santiago,2012,hospitalised_respiratory,4,938
+13101,Santiago,2012,hospitalised_circulatory,4,1873
+13101,Santiago,2013,total,4,105772
+13101,Santiago,2013,respiratory,4,16254
+13101,Santiago,2013,circulatory,4,5140
+13101,Santiago,2013,cardiopulmonary,4,21394
+13101,Santiago,2013,myocardial_infarction,4,227
+13101,Santiago,2013,stroke,4,743
+13101,Santiago,2013,hypertensive_crisis,4,1351
+13101,Santiago,2013,arrhythmia,4,249
+13101,Santiago,2013,trauma,4,21382
+13101,Santiago,2013,hospitalised,4,10019
+13101,Santiago,2013,hospitalised_respiratory,4,1043
+13101,Santiago,2013,hospitalised_circulatory,4,1808
+13101,Santiago,2014,total,4,93926
+13101,Santiago,2014,respiratory,4,13265
+13101,Santiago,2014,circulatory,4,4757
+13101,Santiago,2014,cardiopulmonary,4,18022
+13101,Santiago,2014,myocardial_infarction,4,328
+13101,Santiago,2014,stroke,4,701
+13101,Santiago,2014,hypertensive_crisis,4,842
+13101,Santiago,2014,arrhythmia,4,251
+13101,Santiago,2014,trauma,4,19819
+13101,Santiago,2014,hospitalised,4,8889
+13101,Santiago,2014,hospitalised_respiratory,4,902
+13101,Santiago,2014,hospitalised_circulatory,4,1532
+13101,Santiago,2015,total,4,92044
+13101,Santiago,2015,respiratory,4,14053
+13101,Santiago,2015,circulatory,4,4755
+13101,Santiago,2015,cardiopulmonary,4,18808
+13101,Santiago,2015,myocardial_infarction,4,286
+13101,Santiago,2015,stroke,4,722
+13101,Santiago,2015,hypertensive_crisis,4,596
+13101,Santiago,2015,arrhythmia,4,407
+13101,Santiago,2015,trauma,4,19285
+13101,Santiago,2015,hospitalised,4,8808
+13101,Santiago,2015,hospitalised_respiratory,4,877
+13101,Santiago,2015,hospitalised_circulatory,4,1603
+13101,Santiago,2016,total,5,90567
+13101,Santiago,2016,respiratory,5,12851
+13101,Santiago,2016,circulatory,5,4794
+13101,Santiago,2016,cardiopulmonary,5,17645
+13101,Santiago,2016,myocardial_infarction,5,299
+13101,Santiago,2016,stroke,5,822
+13101,Santiago,2016,hypertensive_crisis,5,430
+13101,Santiago,2016,arrhythmia,5,644
+13101,Santiago,2016,trauma,5,18155
+13101,Santiago,2016,hospitalised,5,9144
+13101,Santiago,2016,hospitalised_respiratory,5,853
+13101,Santiago,2016,hospitalised_circulatory,5,1754
+13101,Santiago,2017,total,5,95403
+13101,Santiago,2017,respiratory,5,14063
+13101,Santiago,2017,circulatory,5,4383
+13101,Santiago,2017,cardiopulmonary,5,18446
+13101,Santiago,2017,myocardial_infarction,5,180
+13101,Santiago,2017,stroke,5,745
+13101,Santiago,2017,hypertensive_crisis,5,257
+13101,Santiago,2017,arrhythmia,5,661
+13101,Santiago,2017,trauma,5,18513
+13101,Santiago,2017,hospitalised,5,8580
+13101,Santiago,2017,hospitalised_respiratory,5,714
+13101,Santiago,2017,hospitalised_circulatory,5,1502
+13101,Santiago,2018,total,6,103332
+13101,Santiago,2018,respiratory,6,15589
+13101,Santiago,2018,circulatory,6,3958
+13101,Santiago,2018,cardiopulmonary,6,19547
+13101,Santiago,2018,myocardial_infarction,6,155
+13101,Santiago,2018,stroke,6,700
+13101,Santiago,2018,hypertensive_crisis,6,176
+13101,Santiago,2018,arrhythmia,6,491
+13101,Santiago,2018,trauma,6,20272
+13101,Santiago,2018,hospitalised,6,8395
+13101,Santiago,2018,hospitalised_respiratory,6,740
+13101,Santiago,2018,hospitalised_circulatory,6,1245
+13101,Santiago,2019,total,6,120228
+13101,Santiago,2019,respiratory,6,12475
+13101,Santiago,2019,circulatory,6,3973
+13101,Santiago,2019,cardiopulmonary,6,16448
+13101,Santiago,2019,myocardial_infarction,6,149
+13101,Santiago,2019,stroke,6,656
+13101,Santiago,2019,hypertensive_crisis,6,274
+13101,Santiago,2019,arrhythmia,6,311
+13101,Santiago,2019,trauma,6,36766
+13101,Santiago,2019,hospitalised,6,9659
+13101,Santiago,2019,hospitalised_respiratory,6,826
+13101,Santiago,2019,hospitalised_circulatory,6,1227
+13101,Santiago,2020,total,6,103546
+13101,Santiago,2020,respiratory,6,8841
+13101,Santiago,2020,circulatory,6,3715
+13101,Santiago,2020,cardiopulmonary,6,12556
+13101,Santiago,2020,myocardial_infarction,6,172
+13101,Santiago,2020,stroke,6,525
+13101,Santiago,2020,hypertensive_crisis,6,261
+13101,Santiago,2020,arrhythmia,6,324
+13101,Santiago,2020,trauma,6,28865
+13101,Santiago,2020,hospitalised,6,9561
+13101,Santiago,2020,hospitalised_respiratory,6,647
+13101,Santiago,2020,hospitalised_circulatory,6,1275
+13102,Cerrillos,2009,total,1,7464
+13102,Cerrillos,2009,respiratory,1,2330
+13102,Cerrillos,2009,circulatory,1,116
+13102,Cerrillos,2009,cardiopulmonary,1,2446
+13102,Cerrillos,2009,myocardial_infarction,1,3
+13102,Cerrillos,2009,stroke,1,6
+13102,Cerrillos,2009,hypertensive_crisis,1,99
+13102,Cerrillos,2009,arrhythmia,1,0
+13102,Cerrillos,2009,trauma,1,781
+13102,Cerrillos,2009,hospitalised,1,0
+13102,Cerrillos,2009,hospitalised_respiratory,1,0
+13102,Cerrillos,2009,hospitalised_circulatory,1,0
+13102,Cerrillos,2010,total,1,16712
+13102,Cerrillos,2010,respiratory,1,4553
+13102,Cerrillos,2010,circulatory,1,405
+13102,Cerrillos,2010,cardiopulmonary,1,4958
+13102,Cerrillos,2010,myocardial_infarction,1,12
+13102,Cerrillos,2010,stroke,1,13
+13102,Cerrillos,2010,hypertensive_crisis,1,363
+13102,Cerrillos,2010,arrhythmia,1,7
+13102,Cerrillos,2010,trauma,1,1782
+13102,Cerrillos,2010,hospitalised,1,0
+13102,Cerrillos,2010,hospitalised_respiratory,1,0
+13102,Cerrillos,2010,hospitalised_circulatory,1,0
+13102,Cerrillos,2011,total,1,18468
+13102,Cerrillos,2011,respiratory,1,5123
+13102,Cerrillos,2011,circulatory,1,505
+13102,Cerrillos,2011,cardiopulmonary,1,5628
+13102,Cerrillos,2011,myocardial_infarction,1,11
+13102,Cerrillos,2011,stroke,1,17
+13102,Cerrillos,2011,hypertensive_crisis,1,450
+13102,Cerrillos,2011,arrhythmia,1,3
+13102,Cerrillos,2011,trauma,1,1894
+13102,Cerrillos,2011,hospitalised,1,0
+13102,Cerrillos,2011,hospitalised_respiratory,1,0
+13102,Cerrillos,2011,hospitalised_circulatory,1,0
+13102,Cerrillos,2012,total,1,20117
+13102,Cerrillos,2012,respiratory,1,5867
+13102,Cerrillos,2012,circulatory,1,368
+13102,Cerrillos,2012,cardiopulmonary,1,6235
+13102,Cerrillos,2012,myocardial_infarction,1,6
+13102,Cerrillos,2012,stroke,1,13
+13102,Cerrillos,2012,hypertensive_crisis,1,320
+13102,Cerrillos,2012,arrhythmia,1,4
+13102,Cerrillos,2012,trauma,1,1695
+13102,Cerrillos,2012,hospitalised,1,0
+13102,Cerrillos,2012,hospitalised_respiratory,1,0
+13102,Cerrillos,2012,hospitalised_circulatory,1,0
+13102,Cerrillos,2013,total,1,19538
+13102,Cerrillos,2013,respiratory,1,5718
+13102,Cerrillos,2013,circulatory,1,307
+13102,Cerrillos,2013,cardiopulmonary,1,6025
+13102,Cerrillos,2013,myocardial_infarction,1,7
+13102,Cerrillos,2013,stroke,1,17
+13102,Cerrillos,2013,hypertensive_crisis,1,245
+13102,Cerrillos,2013,arrhythmia,1,1
+13102,Cerrillos,2013,trauma,1,1666
+13102,Cerrillos,2013,hospitalised,1,0
+13102,Cerrillos,2013,hospitalised_respiratory,1,0
+13102,Cerrillos,2013,hospitalised_circulatory,1,0
+13102,Cerrillos,2014,total,1,18846
+13102,Cerrillos,2014,respiratory,1,5517
+13102,Cerrillos,2014,circulatory,1,223
+13102,Cerrillos,2014,cardiopulmonary,1,5740
+13102,Cerrillos,2014,myocardial_infarction,1,13
+13102,Cerrillos,2014,stroke,1,12
+13102,Cerrillos,2014,hypertensive_crisis,1,158
+13102,Cerrillos,2014,arrhythmia,1,2
+13102,Cerrillos,2014,trauma,1,1598
+13102,Cerrillos,2014,hospitalised,1,0
+13102,Cerrillos,2014,hospitalised_respiratory,1,0
+13102,Cerrillos,2014,hospitalised_circulatory,1,0
+13102,Cerrillos,2015,total,1,20070
+13102,Cerrillos,2015,respiratory,1,6152
+13102,Cerrillos,2015,circulatory,1,283
+13102,Cerrillos,2015,cardiopulmonary,1,6435
+13102,Cerrillos,2015,myocardial_infarction,1,4
+13102,Cerrillos,2015,stroke,1,12
+13102,Cerrillos,2015,hypertensive_crisis,1,209
+13102,Cerrillos,2015,arrhythmia,1,2
+13102,Cerrillos,2015,trauma,1,1577
+13102,Cerrillos,2015,hospitalised,1,0
+13102,Cerrillos,2015,hospitalised_respiratory,1,0
+13102,Cerrillos,2015,hospitalised_circulatory,1,0
+13102,Cerrillos,2016,total,2,23499
+13102,Cerrillos,2016,respiratory,2,6860
+13102,Cerrillos,2016,circulatory,2,358
+13102,Cerrillos,2016,cardiopulmonary,2,7218
+13102,Cerrillos,2016,myocardial_infarction,2,6
+13102,Cerrillos,2016,stroke,2,14
+13102,Cerrillos,2016,hypertensive_crisis,2,249
+13102,Cerrillos,2016,arrhythmia,2,7
+13102,Cerrillos,2016,trauma,2,2182
+13102,Cerrillos,2016,hospitalised,2,0
+13102,Cerrillos,2016,hospitalised_respiratory,2,0
+13102,Cerrillos,2016,hospitalised_circulatory,2,0
+13102,Cerrillos,2017,total,2,30112
+13102,Cerrillos,2017,respiratory,2,8050
+13102,Cerrillos,2017,circulatory,2,419
+13102,Cerrillos,2017,cardiopulmonary,2,8469
+13102,Cerrillos,2017,myocardial_infarction,2,9
+13102,Cerrillos,2017,stroke,2,10
+13102,Cerrillos,2017,hypertensive_crisis,2,261
+13102,Cerrillos,2017,arrhythmia,2,6
+13102,Cerrillos,2017,trauma,2,3528
+13102,Cerrillos,2017,hospitalised,2,27
+13102,Cerrillos,2017,hospitalised_respiratory,2,0
+13102,Cerrillos,2017,hospitalised_circulatory,2,16
+13102,Cerrillos,2018,total,2,32448
+13102,Cerrillos,2018,respiratory,2,9170
+13102,Cerrillos,2018,circulatory,2,476
+13102,Cerrillos,2018,cardiopulmonary,2,9646
+13102,Cerrillos,2018,myocardial_infarction,2,7
+13102,Cerrillos,2018,stroke,2,14
+13102,Cerrillos,2018,hypertensive_crisis,2,267
+13102,Cerrillos,2018,arrhythmia,2,7
+13102,Cerrillos,2018,trauma,2,3923
+13102,Cerrillos,2018,hospitalised,2,0
+13102,Cerrillos,2018,hospitalised_respiratory,2,0
+13102,Cerrillos,2018,hospitalised_circulatory,2,0
+13102,Cerrillos,2019,total,2,30947
+13102,Cerrillos,2019,respiratory,2,7507
+13102,Cerrillos,2019,circulatory,2,679
+13102,Cerrillos,2019,cardiopulmonary,2,8186
+13102,Cerrillos,2019,myocardial_infarction,2,15
+13102,Cerrillos,2019,stroke,2,22
+13102,Cerrillos,2019,hypertensive_crisis,2,319
+13102,Cerrillos,2019,arrhythmia,2,30
+13102,Cerrillos,2019,trauma,2,4314
+13102,Cerrillos,2019,hospitalised,2,388
+13102,Cerrillos,2019,hospitalised_respiratory,2,23
+13102,Cerrillos,2019,hospitalised_circulatory,2,28
+13102,Cerrillos,2020,total,2,26778
+13102,Cerrillos,2020,respiratory,2,5013
+13102,Cerrillos,2020,circulatory,2,625
+13102,Cerrillos,2020,cardiopulmonary,2,5638
+13102,Cerrillos,2020,myocardial_infarction,2,7
+13102,Cerrillos,2020,stroke,2,36
+13102,Cerrillos,2020,hypertensive_crisis,2,286
+13102,Cerrillos,2020,arrhythmia,2,33
+13102,Cerrillos,2020,trauma,2,3901
+13102,Cerrillos,2020,hospitalised,2,257
+13102,Cerrillos,2020,hospitalised_respiratory,2,40
+13102,Cerrillos,2020,hospitalised_circulatory,2,21
+13103,Cerro Navia,2009,total,4,65403
+13103,Cerro Navia,2009,respiratory,4,19794
+13103,Cerro Navia,2009,circulatory,4,1159
+13103,Cerro Navia,2009,cardiopulmonary,4,20953
+13103,Cerro Navia,2009,myocardial_infarction,4,30
+13103,Cerro Navia,2009,stroke,4,9
+13103,Cerro Navia,2009,hypertensive_crisis,4,932
+13103,Cerro Navia,2009,arrhythmia,4,45
+13103,Cerro Navia,2009,trauma,4,7280
+13103,Cerro Navia,2009,hospitalised,4,2290
+13103,Cerro Navia,2009,hospitalised_respiratory,4,623
+13103,Cerro Navia,2009,hospitalised_circulatory,4,40
+13103,Cerro Navia,2010,total,4,90719
+13103,Cerro Navia,2010,respiratory,4,26505
+13103,Cerro Navia,2010,circulatory,4,2114
+13103,Cerro Navia,2010,cardiopulmonary,4,28619
+13103,Cerro Navia,2010,myocardial_infarction,4,23
+13103,Cerro Navia,2010,stroke,4,25
+13103,Cerro Navia,2010,hypertensive_crisis,4,1882
+13103,Cerro Navia,2010,arrhythmia,4,26
+13103,Cerro Navia,2010,trauma,4,8353
+13103,Cerro Navia,2010,hospitalised,4,1413
+13103,Cerro Navia,2010,hospitalised_respiratory,4,495
+13103,Cerro Navia,2010,hospitalised_circulatory,4,7
+13103,Cerro Navia,2011,total,4,93994
+13103,Cerro Navia,2011,respiratory,4,25506
+13103,Cerro Navia,2011,circulatory,4,1885
+13103,Cerro Navia,2011,cardiopulmonary,4,27391
+13103,Cerro Navia,2011,myocardial_infarction,4,33
+13103,Cerro Navia,2011,stroke,4,15
+13103,Cerro Navia,2011,hypertensive_crisis,4,1782
+13103,Cerro Navia,2011,arrhythmia,4,16
+13103,Cerro Navia,2011,trauma,4,9715
+13103,Cerro Navia,2011,hospitalised,4,567
+13103,Cerro Navia,2011,hospitalised_respiratory,4,179
+13103,Cerro Navia,2011,hospitalised_circulatory,4,13
+13103,Cerro Navia,2012,total,4,94283
+13103,Cerro Navia,2012,respiratory,4,22830
+13103,Cerro Navia,2012,circulatory,4,1774
+13103,Cerro Navia,2012,cardiopulmonary,4,24604
+13103,Cerro Navia,2012,myocardial_infarction,4,40
+13103,Cerro Navia,2012,stroke,4,18
+13103,Cerro Navia,2012,hypertensive_crisis,4,1639
+13103,Cerro Navia,2012,arrhythmia,4,4
+13103,Cerro Navia,2012,trauma,4,11410
+13103,Cerro Navia,2012,hospitalised,4,668
+13103,Cerro Navia,2012,hospitalised_respiratory,4,181
+13103,Cerro Navia,2012,hospitalised_circulatory,4,18
+13103,Cerro Navia,2013,total,4,90895
+13103,Cerro Navia,2013,respiratory,4,23097
+13103,Cerro Navia,2013,circulatory,4,1609
+13103,Cerro Navia,2013,cardiopulmonary,4,24706
+13103,Cerro Navia,2013,myocardial_infarction,4,31
+13103,Cerro Navia,2013,stroke,4,21
+13103,Cerro Navia,2013,hypertensive_crisis,4,1487
+13103,Cerro Navia,2013,arrhythmia,4,4
+13103,Cerro Navia,2013,trauma,4,11449
+13103,Cerro Navia,2013,hospitalised,4,774
+13103,Cerro Navia,2013,hospitalised_respiratory,4,270
+13103,Cerro Navia,2013,hospitalised_circulatory,4,19
+13103,Cerro Navia,2014,total,4,83739
+13103,Cerro Navia,2014,respiratory,4,20471
+13103,Cerro Navia,2014,circulatory,4,1350
+13103,Cerro Navia,2014,cardiopulmonary,4,21821
+13103,Cerro Navia,2014,myocardial_infarction,4,27
+13103,Cerro Navia,2014,stroke,4,24
+13103,Cerro Navia,2014,hypertensive_crisis,4,1174
+13103,Cerro Navia,2014,arrhythmia,4,9
+13103,Cerro Navia,2014,trauma,4,11317
+13103,Cerro Navia,2014,hospitalised,4,887
+13103,Cerro Navia,2014,hospitalised_respiratory,4,310
+13103,Cerro Navia,2014,hospitalised_circulatory,4,11
+13103,Cerro Navia,2015,total,4,81206
+13103,Cerro Navia,2015,respiratory,4,20157
+13103,Cerro Navia,2015,circulatory,4,1177
+13103,Cerro Navia,2015,cardiopulmonary,4,21334
+13103,Cerro Navia,2015,myocardial_infarction,4,22
+13103,Cerro Navia,2015,stroke,4,24
+13103,Cerro Navia,2015,hypertensive_crisis,4,988
+13103,Cerro Navia,2015,arrhythmia,4,9
+13103,Cerro Navia,2015,trauma,4,11099
+13103,Cerro Navia,2015,hospitalised,4,881
+13103,Cerro Navia,2015,hospitalised_respiratory,4,303
+13103,Cerro Navia,2015,hospitalised_circulatory,4,8
+13103,Cerro Navia,2016,total,4,81427
+13103,Cerro Navia,2016,respiratory,4,17889
+13103,Cerro Navia,2016,circulatory,4,910
+13103,Cerro Navia,2016,cardiopulmonary,4,18799
+13103,Cerro Navia,2016,myocardial_infarction,4,14
+13103,Cerro Navia,2016,stroke,4,26
+13103,Cerro Navia,2016,hypertensive_crisis,4,726
+13103,Cerro Navia,2016,arrhythmia,4,15
+13103,Cerro Navia,2016,trauma,4,11375
+13103,Cerro Navia,2016,hospitalised,4,775
+13103,Cerro Navia,2016,hospitalised_respiratory,4,202
+13103,Cerro Navia,2016,hospitalised_circulatory,4,0
+13103,Cerro Navia,2017,total,4,80350
+13103,Cerro Navia,2017,respiratory,4,16532
+13103,Cerro Navia,2017,circulatory,4,956
+13103,Cerro Navia,2017,cardiopulmonary,4,17488
+13103,Cerro Navia,2017,myocardial_infarction,4,40
+13103,Cerro Navia,2017,stroke,4,26
+13103,Cerro Navia,2017,hypertensive_crisis,4,730
+13103,Cerro Navia,2017,arrhythmia,4,24
+13103,Cerro Navia,2017,trauma,4,12099
+13103,Cerro Navia,2017,hospitalised,4,792
+13103,Cerro Navia,2017,hospitalised_respiratory,4,170
+13103,Cerro Navia,2017,hospitalised_circulatory,4,8
+13103,Cerro Navia,2018,total,4,78457
+13103,Cerro Navia,2018,respiratory,4,17119
+13103,Cerro Navia,2018,circulatory,4,1022
+13103,Cerro Navia,2018,cardiopulmonary,4,18141
+13103,Cerro Navia,2018,myocardial_infarction,4,24
+13103,Cerro Navia,2018,stroke,4,24
+13103,Cerro Navia,2018,hypertensive_crisis,4,731
+13103,Cerro Navia,2018,arrhythmia,4,19
+13103,Cerro Navia,2018,trauma,4,10925
+13103,Cerro Navia,2018,hospitalised,4,799
+13103,Cerro Navia,2018,hospitalised_respiratory,4,161
+13103,Cerro Navia,2018,hospitalised_circulatory,4,0
+13103,Cerro Navia,2019,total,4,74296
+13103,Cerro Navia,2019,respiratory,4,15124
+13103,Cerro Navia,2019,circulatory,4,881
+13103,Cerro Navia,2019,cardiopulmonary,4,16005
+13103,Cerro Navia,2019,myocardial_infarction,4,17
+13103,Cerro Navia,2019,stroke,4,38
+13103,Cerro Navia,2019,hypertensive_crisis,4,619
+13103,Cerro Navia,2019,arrhythmia,4,24
+13103,Cerro Navia,2019,trauma,4,10635
+13103,Cerro Navia,2019,hospitalised,4,941
+13103,Cerro Navia,2019,hospitalised_respiratory,4,293
+13103,Cerro Navia,2019,hospitalised_circulatory,4,0
+13103,Cerro Navia,2020,total,4,65236
+13103,Cerro Navia,2020,respiratory,4,9303
+13103,Cerro Navia,2020,circulatory,4,1875
+13103,Cerro Navia,2020,cardiopulmonary,4,11178
+13103,Cerro Navia,2020,myocardial_infarction,4,101
+13103,Cerro Navia,2020,stroke,4,203
+13103,Cerro Navia,2020,hypertensive_crisis,4,555
+13103,Cerro Navia,2020,arrhythmia,4,161
+13103,Cerro Navia,2020,trauma,4,8598
+13103,Cerro Navia,2020,hospitalised,4,898
+13103,Cerro Navia,2020,hospitalised_respiratory,4,125
+13103,Cerro Navia,2020,hospitalised_circulatory,4,7
+13104,Conchalí,2009,total,1,11093
+13104,Conchalí,2009,respiratory,1,3506
+13104,Conchalí,2009,circulatory,1,253
+13104,Conchalí,2009,cardiopulmonary,1,3759
+13104,Conchalí,2009,myocardial_infarction,1,1
+13104,Conchalí,2009,stroke,1,7
+13104,Conchalí,2009,hypertensive_crisis,1,180
+13104,Conchalí,2009,arrhythmia,1,18
+13104,Conchalí,2009,trauma,1,239
+13104,Conchalí,2009,hospitalised,1,0
+13104,Conchalí,2009,hospitalised_respiratory,1,0
+13104,Conchalí,2009,hospitalised_circulatory,1,0
+13104,Conchalí,2010,total,3,32266
+13104,Conchalí,2010,respiratory,3,9302
+13104,Conchalí,2010,circulatory,3,1110
+13104,Conchalí,2010,cardiopulmonary,3,10412
+13104,Conchalí,2010,myocardial_infarction,3,15
+13104,Conchalí,2010,stroke,3,12
+13104,Conchalí,2010,hypertensive_crisis,3,695
+13104,Conchalí,2010,arrhythmia,3,9
+13104,Conchalí,2010,trauma,3,1231
+13104,Conchalí,2010,hospitalised,3,0
+13104,Conchalí,2010,hospitalised_respiratory,3,0
+13104,Conchalí,2010,hospitalised_circulatory,3,0
+13104,Conchalí,2011,total,3,48654
+13104,Conchalí,2011,respiratory,3,14219
+13104,Conchalí,2011,circulatory,3,1274
+13104,Conchalí,2011,cardiopulmonary,3,15493
+13104,Conchalí,2011,myocardial_infarction,3,5
+13104,Conchalí,2011,stroke,3,22
+13104,Conchalí,2011,hypertensive_crisis,3,859
+13104,Conchalí,2011,arrhythmia,3,15
+13104,Conchalí,2011,trauma,3,3024
+13104,Conchalí,2011,hospitalised,3,0
+13104,Conchalí,2011,hospitalised_respiratory,3,0
+13104,Conchalí,2011,hospitalised_circulatory,3,0
+13104,Conchalí,2012,total,3,71338
+13104,Conchalí,2012,respiratory,3,20478
+13104,Conchalí,2012,circulatory,3,1322
+13104,Conchalí,2012,cardiopulmonary,3,21800
+13104,Conchalí,2012,myocardial_infarction,3,23
+13104,Conchalí,2012,stroke,3,42
+13104,Conchalí,2012,hypertensive_crisis,3,1068
+13104,Conchalí,2012,arrhythmia,3,11
+13104,Conchalí,2012,trauma,3,7217
+13104,Conchalí,2012,hospitalised,3,0
+13104,Conchalí,2012,hospitalised_respiratory,3,0
+13104,Conchalí,2012,hospitalised_circulatory,3,0
+13104,Conchalí,2013,total,3,78459
+13104,Conchalí,2013,respiratory,3,21857
+13104,Conchalí,2013,circulatory,3,1282
+13104,Conchalí,2013,cardiopulmonary,3,23139
+13104,Conchalí,2013,myocardial_infarction,3,21
+13104,Conchalí,2013,stroke,3,41
+13104,Conchalí,2013,hypertensive_crisis,3,1041
+13104,Conchalí,2013,arrhythmia,3,27
+13104,Conchalí,2013,trauma,3,8711
+13104,Conchalí,2013,hospitalised,3,0
+13104,Conchalí,2013,hospitalised_respiratory,3,0
+13104,Conchalí,2013,hospitalised_circulatory,3,0
+13104,Conchalí,2014,total,3,73689
+13104,Conchalí,2014,respiratory,3,19009
+13104,Conchalí,2014,circulatory,3,1368
+13104,Conchalí,2014,cardiopulmonary,3,20377
+13104,Conchalí,2014,myocardial_infarction,3,15
+13104,Conchalí,2014,stroke,3,78
+13104,Conchalí,2014,hypertensive_crisis,3,1043
+13104,Conchalí,2014,arrhythmia,3,61
+13104,Conchalí,2014,trauma,3,9429
+13104,Conchalí,2014,hospitalised,3,0
+13104,Conchalí,2014,hospitalised_respiratory,3,0
+13104,Conchalí,2014,hospitalised_circulatory,3,0
+13104,Conchalí,2015,total,3,71462
+13104,Conchalí,2015,respiratory,3,18765
+13104,Conchalí,2015,circulatory,3,1749
+13104,Conchalí,2015,cardiopulmonary,3,20514
+13104,Conchalí,2015,myocardial_infarction,3,25
+13104,Conchalí,2015,stroke,3,116
+13104,Conchalí,2015,hypertensive_crisis,3,1384
+13104,Conchalí,2015,arrhythmia,3,57
+13104,Conchalí,2015,trauma,3,9138
+13104,Conchalí,2015,hospitalised,3,0
+13104,Conchalí,2015,hospitalised_respiratory,3,0
+13104,Conchalí,2015,hospitalised_circulatory,3,0
+13104,Conchalí,2016,total,3,67419
+13104,Conchalí,2016,respiratory,3,16346
+13104,Conchalí,2016,circulatory,3,1898
+13104,Conchalí,2016,cardiopulmonary,3,18244
+13104,Conchalí,2016,myocardial_infarction,3,8
+13104,Conchalí,2016,stroke,3,92
+13104,Conchalí,2016,hypertensive_crisis,3,1458
+13104,Conchalí,2016,arrhythmia,3,84
+13104,Conchalí,2016,trauma,3,8201
+13104,Conchalí,2016,hospitalised,3,0
+13104,Conchalí,2016,hospitalised_respiratory,3,0
+13104,Conchalí,2016,hospitalised_circulatory,3,0
+13104,Conchalí,2017,total,3,64551
+13104,Conchalí,2017,respiratory,3,14764
+13104,Conchalí,2017,circulatory,3,1357
+13104,Conchalí,2017,cardiopulmonary,3,16121
+13104,Conchalí,2017,myocardial_infarction,3,14
+13104,Conchalí,2017,stroke,3,60
+13104,Conchalí,2017,hypertensive_crisis,3,928
+13104,Conchalí,2017,arrhythmia,3,69
+13104,Conchalí,2017,trauma,3,6235
+13104,Conchalí,2017,hospitalised,3,0
+13104,Conchalí,2017,hospitalised_respiratory,3,0
+13104,Conchalí,2017,hospitalised_circulatory,3,0
+13104,Conchalí,2018,total,3,63836
+13104,Conchalí,2018,respiratory,3,12937
+13104,Conchalí,2018,circulatory,3,1479
+13104,Conchalí,2018,cardiopulmonary,3,14416
+13104,Conchalí,2018,myocardial_infarction,3,19
+13104,Conchalí,2018,stroke,3,81
+13104,Conchalí,2018,hypertensive_crisis,3,1057
+13104,Conchalí,2018,arrhythmia,3,13
+13104,Conchalí,2018,trauma,3,2515
+13104,Conchalí,2018,hospitalised,3,0
+13104,Conchalí,2018,hospitalised_respiratory,3,0
+13104,Conchalí,2018,hospitalised_circulatory,3,0
+13104,Conchalí,2019,total,3,57754
+13104,Conchalí,2019,respiratory,3,10218
+13104,Conchalí,2019,circulatory,3,1766
+13104,Conchalí,2019,cardiopulmonary,3,11984
+13104,Conchalí,2019,myocardial_infarction,3,35
+13104,Conchalí,2019,stroke,3,67
+13104,Conchalí,2019,hypertensive_crisis,3,905
+13104,Conchalí,2019,arrhythmia,3,58
+13104,Conchalí,2019,trauma,3,2170
+13104,Conchalí,2019,hospitalised,3,1
+13104,Conchalí,2019,hospitalised_respiratory,3,0
+13104,Conchalí,2019,hospitalised_circulatory,3,0
+13104,Conchalí,2020,total,3,46474
+13104,Conchalí,2020,respiratory,3,6620
+13104,Conchalí,2020,circulatory,3,1644
+13104,Conchalí,2020,cardiopulmonary,3,8264
+13104,Conchalí,2020,myocardial_infarction,3,21
+13104,Conchalí,2020,stroke,3,29
+13104,Conchalí,2020,hypertensive_crisis,3,779
+13104,Conchalí,2020,arrhythmia,3,104
+13104,Conchalí,2020,trauma,3,2720
+13104,Conchalí,2020,hospitalised,3,71
+13104,Conchalí,2020,hospitalised_respiratory,3,31
+13104,Conchalí,2020,hospitalised_circulatory,3,6
+13105,El Bosque,2009,total,3,22307
+13105,El Bosque,2009,respiratory,3,9354
+13105,El Bosque,2009,circulatory,3,625
+13105,El Bosque,2009,cardiopulmonary,3,9979
+13105,El Bosque,2009,myocardial_infarction,3,18
+13105,El Bosque,2009,stroke,3,5
+13105,El Bosque,2009,hypertensive_crisis,3,456
+13105,El Bosque,2009,arrhythmia,3,8
+13105,El Bosque,2009,trauma,3,1069
+13105,El Bosque,2009,hospitalised,3,0
+13105,El Bosque,2009,hospitalised_respiratory,3,0
+13105,El Bosque,2009,hospitalised_circulatory,3,0
+13105,El Bosque,2010,total,3,51001
+13105,El Bosque,2010,respiratory,3,18823
+13105,El Bosque,2010,circulatory,3,1205
+13105,El Bosque,2010,cardiopulmonary,3,20028
+13105,El Bosque,2010,myocardial_infarction,3,7
+13105,El Bosque,2010,stroke,3,19
+13105,El Bosque,2010,hypertensive_crisis,3,923
+13105,El Bosque,2010,arrhythmia,3,31
+13105,El Bosque,2010,trauma,3,2724
+13105,El Bosque,2010,hospitalised,3,0
+13105,El Bosque,2010,hospitalised_respiratory,3,0
+13105,El Bosque,2010,hospitalised_circulatory,3,0
+13105,El Bosque,2011,total,3,54747
+13105,El Bosque,2011,respiratory,3,19421
+13105,El Bosque,2011,circulatory,3,1317
+13105,El Bosque,2011,cardiopulmonary,3,20738
+13105,El Bosque,2011,myocardial_infarction,3,4
+13105,El Bosque,2011,stroke,3,19
+13105,El Bosque,2011,hypertensive_crisis,3,944
+13105,El Bosque,2011,arrhythmia,3,37
+13105,El Bosque,2011,trauma,3,2706
+13105,El Bosque,2011,hospitalised,3,0
+13105,El Bosque,2011,hospitalised_respiratory,3,0
+13105,El Bosque,2011,hospitalised_circulatory,3,0
+13105,El Bosque,2012,total,4,57790
+13105,El Bosque,2012,respiratory,4,18753
+13105,El Bosque,2012,circulatory,4,963
+13105,El Bosque,2012,cardiopulmonary,4,19716
+13105,El Bosque,2012,myocardial_infarction,4,9
+13105,El Bosque,2012,stroke,4,10
+13105,El Bosque,2012,hypertensive_crisis,4,685
+13105,El Bosque,2012,arrhythmia,4,11
+13105,El Bosque,2012,trauma,4,3813
+13105,El Bosque,2012,hospitalised,4,0
+13105,El Bosque,2012,hospitalised_respiratory,4,0
+13105,El Bosque,2012,hospitalised_circulatory,4,0
+13105,El Bosque,2013,total,4,62984
+13105,El Bosque,2013,respiratory,4,20553
+13105,El Bosque,2013,circulatory,4,951
+13105,El Bosque,2013,cardiopulmonary,4,21504
+13105,El Bosque,2013,myocardial_infarction,4,19
+13105,El Bosque,2013,stroke,4,22
+13105,El Bosque,2013,hypertensive_crisis,4,669
+13105,El Bosque,2013,arrhythmia,4,9
+13105,El Bosque,2013,trauma,4,4114
+13105,El Bosque,2013,hospitalised,4,0
+13105,El Bosque,2013,hospitalised_respiratory,4,0
+13105,El Bosque,2013,hospitalised_circulatory,4,0
+13105,El Bosque,2014,total,4,65365
+13105,El Bosque,2014,respiratory,4,19465
+13105,El Bosque,2014,circulatory,4,1136
+13105,El Bosque,2014,cardiopulmonary,4,20601
+13105,El Bosque,2014,myocardial_infarction,4,23
+13105,El Bosque,2014,stroke,4,19
+13105,El Bosque,2014,hypertensive_crisis,4,807
+13105,El Bosque,2014,arrhythmia,4,8
+13105,El Bosque,2014,trauma,4,3583
+13105,El Bosque,2014,hospitalised,4,0
+13105,El Bosque,2014,hospitalised_respiratory,4,0
+13105,El Bosque,2014,hospitalised_circulatory,4,0
+13105,El Bosque,2015,total,4,67615
+13105,El Bosque,2015,respiratory,4,19759
+13105,El Bosque,2015,circulatory,4,1222
+13105,El Bosque,2015,cardiopulmonary,4,20981
+13105,El Bosque,2015,myocardial_infarction,4,26
+13105,El Bosque,2015,stroke,4,14
+13105,El Bosque,2015,hypertensive_crisis,4,734
+13105,El Bosque,2015,arrhythmia,4,6
+13105,El Bosque,2015,trauma,4,4372
+13105,El Bosque,2015,hospitalised,4,0
+13105,El Bosque,2015,hospitalised_respiratory,4,0
+13105,El Bosque,2015,hospitalised_circulatory,4,0
+13105,El Bosque,2016,total,4,70446
+13105,El Bosque,2016,respiratory,4,18274
+13105,El Bosque,2016,circulatory,4,1470
+13105,El Bosque,2016,cardiopulmonary,4,19744
+13105,El Bosque,2016,myocardial_infarction,4,11
+13105,El Bosque,2016,stroke,4,7
+13105,El Bosque,2016,hypertensive_crisis,4,777
+13105,El Bosque,2016,arrhythmia,4,2
+13105,El Bosque,2016,trauma,4,4461
+13105,El Bosque,2016,hospitalised,4,0
+13105,El Bosque,2016,hospitalised_respiratory,4,0
+13105,El Bosque,2016,hospitalised_circulatory,4,0
+13105,El Bosque,2017,total,4,68948
+13105,El Bosque,2017,respiratory,4,17317
+13105,El Bosque,2017,circulatory,4,1053
+13105,El Bosque,2017,cardiopulmonary,4,18370
+13105,El Bosque,2017,myocardial_infarction,4,28
+13105,El Bosque,2017,stroke,4,13
+13105,El Bosque,2017,hypertensive_crisis,4,508
+13105,El Bosque,2017,arrhythmia,4,3
+13105,El Bosque,2017,trauma,4,2472
+13105,El Bosque,2017,hospitalised,4,0
+13105,El Bosque,2017,hospitalised_respiratory,4,0
+13105,El Bosque,2017,hospitalised_circulatory,4,0
+13105,El Bosque,2018,total,4,69771
+13105,El Bosque,2018,respiratory,4,17715
+13105,El Bosque,2018,circulatory,4,1170
+13105,El Bosque,2018,cardiopulmonary,4,18885
+13105,El Bosque,2018,myocardial_infarction,4,21
+13105,El Bosque,2018,stroke,4,17
+13105,El Bosque,2018,hypertensive_crisis,4,507
+13105,El Bosque,2018,arrhythmia,4,13
+13105,El Bosque,2018,trauma,4,1559
+13105,El Bosque,2018,hospitalised,4,0
+13105,El Bosque,2018,hospitalised_respiratory,4,0
+13105,El Bosque,2018,hospitalised_circulatory,4,0
+13105,El Bosque,2019,total,4,64863
+13105,El Bosque,2019,respiratory,4,15240
+13105,El Bosque,2019,circulatory,4,791
+13105,El Bosque,2019,cardiopulmonary,4,16031
+13105,El Bosque,2019,myocardial_infarction,4,33
+13105,El Bosque,2019,stroke,4,21
+13105,El Bosque,2019,hypertensive_crisis,4,314
+13105,El Bosque,2019,arrhythmia,4,20
+13105,El Bosque,2019,trauma,4,3280
+13105,El Bosque,2019,hospitalised,4,0
+13105,El Bosque,2019,hospitalised_respiratory,4,0
+13105,El Bosque,2019,hospitalised_circulatory,4,0
+13105,El Bosque,2020,total,4,49954
+13105,El Bosque,2020,respiratory,4,9118
+13105,El Bosque,2020,circulatory,4,901
+13105,El Bosque,2020,cardiopulmonary,4,10019
+13105,El Bosque,2020,myocardial_infarction,4,48
+13105,El Bosque,2020,stroke,4,21
+13105,El Bosque,2020,hypertensive_crisis,4,427
+13105,El Bosque,2020,arrhythmia,4,46
+13105,El Bosque,2020,trauma,4,4565
+13105,El Bosque,2020,hospitalised,4,13
+13105,El Bosque,2020,hospitalised_respiratory,4,5
+13105,El Bosque,2020,hospitalised_circulatory,4,1
+13106,Estación Central,2009,total,1,9862
+13106,Estación Central,2009,respiratory,1,3194
+13106,Estación Central,2009,circulatory,1,486
+13106,Estación Central,2009,cardiopulmonary,1,3680
+13106,Estación Central,2009,myocardial_infarction,1,2
+13106,Estación Central,2009,stroke,1,6
+13106,Estación Central,2009,hypertensive_crisis,1,272
+13106,Estación Central,2009,arrhythmia,1,15
+13106,Estación Central,2009,trauma,1,1259
+13106,Estación Central,2009,hospitalised,1,0
+13106,Estación Central,2009,hospitalised_respiratory,1,0
+13106,Estación Central,2009,hospitalised_circulatory,1,0
+13106,Estación Central,2010,total,1,22624
+13106,Estación Central,2010,respiratory,1,6461
+13106,Estación Central,2010,circulatory,1,510
+13106,Estación Central,2010,cardiopulmonary,1,6971
+13106,Estación Central,2010,myocardial_infarction,1,3
+13106,Estación Central,2010,stroke,1,7
+13106,Estación Central,2010,hypertensive_crisis,1,493
+13106,Estación Central,2010,arrhythmia,1,4
+13106,Estación Central,2010,trauma,1,3464
+13106,Estación Central,2010,hospitalised,1,0
+13106,Estación Central,2010,hospitalised_respiratory,1,0
+13106,Estación Central,2010,hospitalised_circulatory,1,0
+13106,Estación Central,2011,total,1,22690
+13106,Estación Central,2011,respiratory,1,6522
+13106,Estación Central,2011,circulatory,1,517
+13106,Estación Central,2011,cardiopulmonary,1,7039
+13106,Estación Central,2011,myocardial_infarction,1,9
+13106,Estación Central,2011,stroke,1,6
+13106,Estación Central,2011,hypertensive_crisis,1,497
+13106,Estación Central,2011,arrhythmia,1,0
+13106,Estación Central,2011,trauma,1,4190
+13106,Estación Central,2011,hospitalised,1,0
+13106,Estación Central,2011,hospitalised_respiratory,1,0
+13106,Estación Central,2011,hospitalised_circulatory,1,0
+13106,Estación Central,2012,total,2,27321
+13106,Estación Central,2012,respiratory,2,8264
+13106,Estación Central,2012,circulatory,2,434
+13106,Estación Central,2012,cardiopulmonary,2,8698
+13106,Estación Central,2012,myocardial_infarction,2,5
+13106,Estación Central,2012,stroke,2,7
+13106,Estación Central,2012,hypertensive_crisis,2,404
+13106,Estación Central,2012,arrhythmia,2,4
+13106,Estación Central,2012,trauma,2,3582
+13106,Estación Central,2012,hospitalised,2,0
+13106,Estación Central,2012,hospitalised_respiratory,2,0
+13106,Estación Central,2012,hospitalised_circulatory,2,0
+13106,Estación Central,2013,total,2,32927
+13106,Estación Central,2013,respiratory,2,10214
+13106,Estación Central,2013,circulatory,2,484
+13106,Estación Central,2013,cardiopulmonary,2,10698
+13106,Estación Central,2013,myocardial_infarction,2,3
+13106,Estación Central,2013,stroke,2,14
+13106,Estación Central,2013,hypertensive_crisis,2,406
+13106,Estación Central,2013,arrhythmia,2,0
+13106,Estación Central,2013,trauma,2,3294
+13106,Estación Central,2013,hospitalised,2,0
+13106,Estación Central,2013,hospitalised_respiratory,2,0
+13106,Estación Central,2013,hospitalised_circulatory,2,0
+13106,Estación Central,2014,total,2,30214
+13106,Estación Central,2014,respiratory,2,9027
+13106,Estación Central,2014,circulatory,2,450
+13106,Estación Central,2014,cardiopulmonary,2,9477
+13106,Estación Central,2014,myocardial_infarction,2,6
+13106,Estación Central,2014,stroke,2,12
+13106,Estación Central,2014,hypertensive_crisis,2,312
+13106,Estación Central,2014,arrhythmia,2,5
+13106,Estación Central,2014,trauma,2,3993
+13106,Estación Central,2014,hospitalised,2,0
+13106,Estación Central,2014,hospitalised_respiratory,2,0
+13106,Estación Central,2014,hospitalised_circulatory,2,0
+13106,Estación Central,2015,total,2,31973
+13106,Estación Central,2015,respiratory,2,9491
+13106,Estación Central,2015,circulatory,2,447
+13106,Estación Central,2015,cardiopulmonary,2,9938
+13106,Estación Central,2015,myocardial_infarction,2,14
+13106,Estación Central,2015,stroke,2,27
+13106,Estación Central,2015,hypertensive_crisis,2,285
+13106,Estación Central,2015,arrhythmia,2,15
+13106,Estación Central,2015,trauma,2,4332
+13106,Estación Central,2015,hospitalised,2,0
+13106,Estación Central,2015,hospitalised_respiratory,2,0
+13106,Estación Central,2015,hospitalised_circulatory,2,0
+13106,Estación Central,2016,total,2,31128
+13106,Estación Central,2016,respiratory,2,8498
+13106,Estación Central,2016,circulatory,2,464
+13106,Estación Central,2016,cardiopulmonary,2,8962
+13106,Estación Central,2016,myocardial_infarction,2,9
+13106,Estación Central,2016,stroke,2,14
+13106,Estación Central,2016,hypertensive_crisis,2,279
+13106,Estación Central,2016,arrhythmia,2,18
+13106,Estación Central,2016,trauma,2,3835
+13106,Estación Central,2016,hospitalised,2,0
+13106,Estación Central,2016,hospitalised_respiratory,2,0
+13106,Estación Central,2016,hospitalised_circulatory,2,0
+13106,Estación Central,2017,total,2,32573
+13106,Estación Central,2017,respiratory,2,8613
+13106,Estación Central,2017,circulatory,2,368
+13106,Estación Central,2017,cardiopulmonary,2,8981
+13106,Estación Central,2017,myocardial_infarction,2,3
+13106,Estación Central,2017,stroke,2,9
+13106,Estación Central,2017,hypertensive_crisis,2,250
+13106,Estación Central,2017,arrhythmia,2,7
+13106,Estación Central,2017,trauma,2,4008
+13106,Estación Central,2017,hospitalised,2,0
+13106,Estación Central,2017,hospitalised_respiratory,2,0
+13106,Estación Central,2017,hospitalised_circulatory,2,0
+13106,Estación Central,2018,total,2,34511
+13106,Estación Central,2018,respiratory,2,9428
+13106,Estación Central,2018,circulatory,2,395
+13106,Estación Central,2018,cardiopulmonary,2,9823
+13106,Estación Central,2018,myocardial_infarction,2,0
+13106,Estación Central,2018,stroke,2,10
+13106,Estación Central,2018,hypertensive_crisis,2,300
+13106,Estación Central,2018,arrhythmia,2,6
+13106,Estación Central,2018,trauma,2,3711
+13106,Estación Central,2018,hospitalised,2,0
+13106,Estación Central,2018,hospitalised_respiratory,2,0
+13106,Estación Central,2018,hospitalised_circulatory,2,0
+13106,Estación Central,2019,total,2,31424
+13106,Estación Central,2019,respiratory,2,7428
+13106,Estación Central,2019,circulatory,2,524
+13106,Estación Central,2019,cardiopulmonary,2,7952
+13106,Estación Central,2019,myocardial_infarction,2,13
+13106,Estación Central,2019,stroke,2,29
+13106,Estación Central,2019,hypertensive_crisis,2,282
+13106,Estación Central,2019,arrhythmia,2,21
+13106,Estación Central,2019,trauma,2,3502
+13106,Estación Central,2019,hospitalised,2,0
+13106,Estación Central,2019,hospitalised_respiratory,2,0
+13106,Estación Central,2019,hospitalised_circulatory,2,0
+13106,Estación Central,2020,total,2,24684
+13106,Estación Central,2020,respiratory,2,4795
+13106,Estación Central,2020,circulatory,2,645
+13106,Estación Central,2020,cardiopulmonary,2,5440
+13106,Estación Central,2020,myocardial_infarction,2,18
+13106,Estación Central,2020,stroke,2,29
+13106,Estación Central,2020,hypertensive_crisis,2,273
+13106,Estación Central,2020,arrhythmia,2,35
+13106,Estación Central,2020,trauma,2,2994
+13106,Estación Central,2020,hospitalised,2,0
+13106,Estación Central,2020,hospitalised_respiratory,2,0
+13106,Estación Central,2020,hospitalised_circulatory,2,0
+13107,Huechuraba,2009,total,1,9990
+13107,Huechuraba,2009,respiratory,1,3194
+13107,Huechuraba,2009,circulatory,1,121
+13107,Huechuraba,2009,cardiopulmonary,1,3315
+13107,Huechuraba,2009,myocardial_infarction,1,0
+13107,Huechuraba,2009,stroke,1,5
+13107,Huechuraba,2009,hypertensive_crisis,1,110
+13107,Huechuraba,2009,arrhythmia,1,1
+13107,Huechuraba,2009,trauma,1,1099
+13107,Huechuraba,2009,hospitalised,1,0
+13107,Huechuraba,2009,hospitalised_respiratory,1,0
+13107,Huechuraba,2009,hospitalised_circulatory,1,0
+13107,Huechuraba,2010,total,1,21732
+13107,Huechuraba,2010,respiratory,1,6028
+13107,Huechuraba,2010,circulatory,1,243
+13107,Huechuraba,2010,cardiopulmonary,1,6271
+13107,Huechuraba,2010,myocardial_infarction,1,8
+13107,Huechuraba,2010,stroke,1,11
+13107,Huechuraba,2010,hypertensive_crisis,1,215
+13107,Huechuraba,2010,arrhythmia,1,1
+13107,Huechuraba,2010,trauma,1,2321
+13107,Huechuraba,2010,hospitalised,1,0
+13107,Huechuraba,2010,hospitalised_respiratory,1,0
+13107,Huechuraba,2010,hospitalised_circulatory,1,0
+13107,Huechuraba,2011,total,1,22083
+13107,Huechuraba,2011,respiratory,1,5913
+13107,Huechuraba,2011,circulatory,1,260
+13107,Huechuraba,2011,cardiopulmonary,1,6173
+13107,Huechuraba,2011,myocardial_infarction,1,23
+13107,Huechuraba,2011,stroke,1,10
+13107,Huechuraba,2011,hypertensive_crisis,1,210
+13107,Huechuraba,2011,arrhythmia,1,8
+13107,Huechuraba,2011,trauma,1,2461
+13107,Huechuraba,2011,hospitalised,1,0
+13107,Huechuraba,2011,hospitalised_respiratory,1,0
+13107,Huechuraba,2011,hospitalised_circulatory,1,0
+13107,Huechuraba,2012,total,1,20352
+13107,Huechuraba,2012,respiratory,1,5065
+13107,Huechuraba,2012,circulatory,1,320
+13107,Huechuraba,2012,cardiopulmonary,1,5385
+13107,Huechuraba,2012,myocardial_infarction,1,12
+13107,Huechuraba,2012,stroke,1,10
+13107,Huechuraba,2012,hypertensive_crisis,1,232
+13107,Huechuraba,2012,arrhythmia,1,4
+13107,Huechuraba,2012,trauma,1,1814
+13107,Huechuraba,2012,hospitalised,1,0
+13107,Huechuraba,2012,hospitalised_respiratory,1,0
+13107,Huechuraba,2012,hospitalised_circulatory,1,0
+13107,Huechuraba,2013,total,1,21040
+13107,Huechuraba,2013,respiratory,1,5499
+13107,Huechuraba,2013,circulatory,1,303
+13107,Huechuraba,2013,cardiopulmonary,1,5802
+13107,Huechuraba,2013,myocardial_infarction,1,15
+13107,Huechuraba,2013,stroke,1,10
+13107,Huechuraba,2013,hypertensive_crisis,1,253
+13107,Huechuraba,2013,arrhythmia,1,8
+13107,Huechuraba,2013,trauma,1,2342
+13107,Huechuraba,2013,hospitalised,1,0
+13107,Huechuraba,2013,hospitalised_respiratory,1,0
+13107,Huechuraba,2013,hospitalised_circulatory,1,0
+13107,Huechuraba,2014,total,2,21914
+13107,Huechuraba,2014,respiratory,2,5507
+13107,Huechuraba,2014,circulatory,2,356
+13107,Huechuraba,2014,cardiopulmonary,2,5863
+13107,Huechuraba,2014,myocardial_infarction,2,8
+13107,Huechuraba,2014,stroke,2,11
+13107,Huechuraba,2014,hypertensive_crisis,2,304
+13107,Huechuraba,2014,arrhythmia,2,12
+13107,Huechuraba,2014,trauma,2,2457
+13107,Huechuraba,2014,hospitalised,2,0
+13107,Huechuraba,2014,hospitalised_respiratory,2,0
+13107,Huechuraba,2014,hospitalised_circulatory,2,0
+13107,Huechuraba,2015,total,2,26105
+13107,Huechuraba,2015,respiratory,2,7675
+13107,Huechuraba,2015,circulatory,2,330
+13107,Huechuraba,2015,cardiopulmonary,2,8005
+13107,Huechuraba,2015,myocardial_infarction,2,6
+13107,Huechuraba,2015,stroke,2,8
+13107,Huechuraba,2015,hypertensive_crisis,2,228
+13107,Huechuraba,2015,arrhythmia,2,15
+13107,Huechuraba,2015,trauma,2,3719
+13107,Huechuraba,2015,hospitalised,2,0
+13107,Huechuraba,2015,hospitalised_respiratory,2,0
+13107,Huechuraba,2015,hospitalised_circulatory,2,0
+13107,Huechuraba,2016,total,2,26990
+13107,Huechuraba,2016,respiratory,2,6870
+13107,Huechuraba,2016,circulatory,2,291
+13107,Huechuraba,2016,cardiopulmonary,2,7161
+13107,Huechuraba,2016,myocardial_infarction,2,41
+13107,Huechuraba,2016,stroke,2,9
+13107,Huechuraba,2016,hypertensive_crisis,2,148
+13107,Huechuraba,2016,arrhythmia,2,21
+13107,Huechuraba,2016,trauma,2,2327
+13107,Huechuraba,2016,hospitalised,2,0
+13107,Huechuraba,2016,hospitalised_respiratory,2,0
+13107,Huechuraba,2016,hospitalised_circulatory,2,0
+13107,Huechuraba,2017,total,2,31150
+13107,Huechuraba,2017,respiratory,2,6901
+13107,Huechuraba,2017,circulatory,2,650
+13107,Huechuraba,2017,cardiopulmonary,2,7551
+13107,Huechuraba,2017,myocardial_infarction,2,38
+13107,Huechuraba,2017,stroke,2,21
+13107,Huechuraba,2017,hypertensive_crisis,2,220
+13107,Huechuraba,2017,arrhythmia,2,18
+13107,Huechuraba,2017,trauma,2,3276
+13107,Huechuraba,2017,hospitalised,2,0
+13107,Huechuraba,2017,hospitalised_respiratory,2,0
+13107,Huechuraba,2017,hospitalised_circulatory,2,0
+13107,Huechuraba,2018,total,2,30367
+13107,Huechuraba,2018,respiratory,2,6800
+13107,Huechuraba,2018,circulatory,2,421
+13107,Huechuraba,2018,cardiopulmonary,2,7221
+13107,Huechuraba,2018,myocardial_infarction,2,21
+13107,Huechuraba,2018,stroke,2,30
+13107,Huechuraba,2018,hypertensive_crisis,2,218
+13107,Huechuraba,2018,arrhythmia,2,13
+13107,Huechuraba,2018,trauma,2,3366
+13107,Huechuraba,2018,hospitalised,2,0
+13107,Huechuraba,2018,hospitalised_respiratory,2,0
+13107,Huechuraba,2018,hospitalised_circulatory,2,0
+13107,Huechuraba,2019,total,2,27026
+13107,Huechuraba,2019,respiratory,2,5038
+13107,Huechuraba,2019,circulatory,2,578
+13107,Huechuraba,2019,cardiopulmonary,2,5616
+13107,Huechuraba,2019,myocardial_infarction,2,18
+13107,Huechuraba,2019,stroke,2,28
+13107,Huechuraba,2019,hypertensive_crisis,2,257
+13107,Huechuraba,2019,arrhythmia,2,20
+13107,Huechuraba,2019,trauma,2,2946
+13107,Huechuraba,2019,hospitalised,2,663
+13107,Huechuraba,2019,hospitalised_respiratory,2,0
+13107,Huechuraba,2019,hospitalised_circulatory,2,7
+13107,Huechuraba,2020,total,2,21968
+13107,Huechuraba,2020,respiratory,2,2827
+13107,Huechuraba,2020,circulatory,2,499
+13107,Huechuraba,2020,cardiopulmonary,2,3326
+13107,Huechuraba,2020,myocardial_infarction,2,14
+13107,Huechuraba,2020,stroke,2,33
+13107,Huechuraba,2020,hypertensive_crisis,2,229
+13107,Huechuraba,2020,arrhythmia,2,21
+13107,Huechuraba,2020,trauma,2,2725
+13107,Huechuraba,2020,hospitalised,2,397
+13107,Huechuraba,2020,hospitalised_respiratory,2,18
+13107,Huechuraba,2020,hospitalised_circulatory,2,0
+13108,Independencia,2009,total,2,90632
+13108,Independencia,2009,respiratory,2,12515
+13108,Independencia,2009,circulatory,2,3111
+13108,Independencia,2009,cardiopulmonary,2,15626
+13108,Independencia,2009,myocardial_infarction,2,39
+13108,Independencia,2009,stroke,2,543
+13108,Independencia,2009,hypertensive_crisis,2,653
+13108,Independencia,2009,arrhythmia,2,1432
+13108,Independencia,2009,trauma,2,22371
+13108,Independencia,2009,hospitalised,2,7853
+13108,Independencia,2009,hospitalised_respiratory,2,1180
+13108,Independencia,2009,hospitalised_circulatory,2,950
+13108,Independencia,2010,total,3,88068
+13108,Independencia,2010,respiratory,3,12196
+13108,Independencia,2010,circulatory,3,3314
+13108,Independencia,2010,cardiopulmonary,3,15510
+13108,Independencia,2010,myocardial_infarction,3,48
+13108,Independencia,2010,stroke,3,566
+13108,Independencia,2010,hypertensive_crisis,3,674
+13108,Independencia,2010,arrhythmia,3,1577
+13108,Independencia,2010,trauma,3,22003
+13108,Independencia,2010,hospitalised,3,6254
+13108,Independencia,2010,hospitalised_respiratory,3,1075
+13108,Independencia,2010,hospitalised_circulatory,3,846
+13108,Independencia,2011,total,3,93701
+13108,Independencia,2011,respiratory,3,12871
+13108,Independencia,2011,circulatory,3,3573
+13108,Independencia,2011,cardiopulmonary,3,16444
+13108,Independencia,2011,myocardial_infarction,3,42
+13108,Independencia,2011,stroke,3,595
+13108,Independencia,2011,hypertensive_crisis,3,548
+13108,Independencia,2011,arrhythmia,3,1884
+13108,Independencia,2011,trauma,3,21773
+13108,Independencia,2011,hospitalised,3,6555
+13108,Independencia,2011,hospitalised_respiratory,3,1054
+13108,Independencia,2011,hospitalised_circulatory,3,989
+13108,Independencia,2012,total,3,98648
+13108,Independencia,2012,respiratory,3,13610
+13108,Independencia,2012,circulatory,3,3294
+13108,Independencia,2012,cardiopulmonary,3,16904
+13108,Independencia,2012,myocardial_infarction,3,25
+13108,Independencia,2012,stroke,3,587
+13108,Independencia,2012,hypertensive_crisis,3,457
+13108,Independencia,2012,arrhythmia,3,1743
+13108,Independencia,2012,trauma,3,23717
+13108,Independencia,2012,hospitalised,3,6280
+13108,Independencia,2012,hospitalised_respiratory,3,996
+13108,Independencia,2012,hospitalised_circulatory,3,873
+13108,Independencia,2013,total,3,99458
+13108,Independencia,2013,respiratory,3,13676
+13108,Independencia,2013,circulatory,3,3480
+13108,Independencia,2013,cardiopulmonary,3,17156
+13108,Independencia,2013,myocardial_infarction,3,40
+13108,Independencia,2013,stroke,3,616
+13108,Independencia,2013,hypertensive_crisis,3,571
+13108,Independencia,2013,arrhythmia,3,1622
+13108,Independencia,2013,trauma,3,27380
+13108,Independencia,2013,hospitalised,3,6026
+13108,Independencia,2013,hospitalised_respiratory,3,1011
+13108,Independencia,2013,hospitalised_circulatory,3,929
+13108,Independencia,2014,total,3,95432
+13108,Independencia,2014,respiratory,3,11255
+13108,Independencia,2014,circulatory,3,3619
+13108,Independencia,2014,cardiopulmonary,3,14874
+13108,Independencia,2014,myocardial_infarction,3,99
+13108,Independencia,2014,stroke,3,598
+13108,Independencia,2014,hypertensive_crisis,3,511
+13108,Independencia,2014,arrhythmia,3,1573
+13108,Independencia,2014,trauma,3,27400
+13108,Independencia,2014,hospitalised,3,5989
+13108,Independencia,2014,hospitalised_respiratory,3,818
+13108,Independencia,2014,hospitalised_circulatory,3,908
+13108,Independencia,2015,total,3,97683
+13108,Independencia,2015,respiratory,3,11794
+13108,Independencia,2015,circulatory,3,3230
+13108,Independencia,2015,cardiopulmonary,3,15024
+13108,Independencia,2015,myocardial_infarction,3,55
+13108,Independencia,2015,stroke,3,528
+13108,Independencia,2015,hypertensive_crisis,3,669
+13108,Independencia,2015,arrhythmia,3,1113
+13108,Independencia,2015,trauma,3,26623
+13108,Independencia,2015,hospitalised,3,5802
+13108,Independencia,2015,hospitalised_respiratory,3,817
+13108,Independencia,2015,hospitalised_circulatory,3,616
+13108,Independencia,2016,total,3,91325
+13108,Independencia,2016,respiratory,3,8903
+13108,Independencia,2016,circulatory,3,1677
+13108,Independencia,2016,cardiopulmonary,3,10580
+13108,Independencia,2016,myocardial_infarction,3,4
+13108,Independencia,2016,stroke,3,376
+13108,Independencia,2016,hypertensive_crisis,3,547
+13108,Independencia,2016,arrhythmia,3,222
+13108,Independencia,2016,trauma,3,24952
+13108,Independencia,2016,hospitalised,3,4955
+13108,Independencia,2016,hospitalised_respiratory,3,541
+13108,Independencia,2016,hospitalised_circulatory,3,387
+13108,Independencia,2017,total,3,89675
+13108,Independencia,2017,respiratory,3,10369
+13108,Independencia,2017,circulatory,3,1710
+13108,Independencia,2017,cardiopulmonary,3,12079
+13108,Independencia,2017,myocardial_infarction,3,13
+13108,Independencia,2017,stroke,3,165
+13108,Independencia,2017,hypertensive_crisis,3,650
+13108,Independencia,2017,arrhythmia,3,37
+13108,Independencia,2017,trauma,3,27584
+13108,Independencia,2017,hospitalised,3,5545
+13108,Independencia,2017,hospitalised_respiratory,3,582
+13108,Independencia,2017,hospitalised_circulatory,3,266
+13108,Independencia,2018,total,3,89381
+13108,Independencia,2018,respiratory,3,11255
+13108,Independencia,2018,circulatory,3,1474
+13108,Independencia,2018,cardiopulmonary,3,12729
+13108,Independencia,2018,myocardial_infarction,3,15
+13108,Independencia,2018,stroke,3,38
+13108,Independencia,2018,hypertensive_crisis,3,532
+13108,Independencia,2018,arrhythmia,3,27
+13108,Independencia,2018,trauma,3,16764
+13108,Independencia,2018,hospitalised,3,6406
+13108,Independencia,2018,hospitalised_respiratory,3,689
+13108,Independencia,2018,hospitalised_circulatory,3,114
+13108,Independencia,2019,total,3,84744
+13108,Independencia,2019,respiratory,3,9414
+13108,Independencia,2019,circulatory,3,2573
+13108,Independencia,2019,cardiopulmonary,3,11987
+13108,Independencia,2019,myocardial_infarction,3,20
+13108,Independencia,2019,stroke,3,210
+13108,Independencia,2019,hypertensive_crisis,3,656
+13108,Independencia,2019,arrhythmia,3,315
+13108,Independencia,2019,trauma,3,19374
+13108,Independencia,2019,hospitalised,3,5750
+13108,Independencia,2019,hospitalised_respiratory,3,615
+13108,Independencia,2019,hospitalised_circulatory,3,394
+13108,Independencia,2020,total,3,62418
+13108,Independencia,2020,respiratory,3,4736
+13108,Independencia,2020,circulatory,3,1571
+13108,Independencia,2020,cardiopulmonary,3,6307
+13108,Independencia,2020,myocardial_infarction,3,13
+13108,Independencia,2020,stroke,3,271
+13108,Independencia,2020,hypertensive_crisis,3,323
+13108,Independencia,2020,arrhythmia,3,388
+13108,Independencia,2020,trauma,3,14611
+13108,Independencia,2020,hospitalised,3,5081
+13108,Independencia,2020,hospitalised_respiratory,3,408
+13108,Independencia,2020,hospitalised_circulatory,3,648
+13109,La Cisterna,2009,total,1,6068
+13109,La Cisterna,2009,respiratory,1,2130
+13109,La Cisterna,2009,circulatory,1,111
+13109,La Cisterna,2009,cardiopulmonary,1,2241
+13109,La Cisterna,2009,myocardial_infarction,1,0
+13109,La Cisterna,2009,stroke,1,0
+13109,La Cisterna,2009,hypertensive_crisis,1,111
+13109,La Cisterna,2009,arrhythmia,1,0
+13109,La Cisterna,2009,trauma,1,829
+13109,La Cisterna,2009,hospitalised,1,0
+13109,La Cisterna,2009,hospitalised_respiratory,1,0
+13109,La Cisterna,2009,hospitalised_circulatory,1,0
+13109,La Cisterna,2010,total,1,13867
+13109,La Cisterna,2010,respiratory,1,4228
+13109,La Cisterna,2010,circulatory,1,368
+13109,La Cisterna,2010,cardiopulmonary,1,4596
+13109,La Cisterna,2010,myocardial_infarction,1,0
+13109,La Cisterna,2010,stroke,1,6
+13109,La Cisterna,2010,hypertensive_crisis,1,343
+13109,La Cisterna,2010,arrhythmia,1,1
+13109,La Cisterna,2010,trauma,1,2170
+13109,La Cisterna,2010,hospitalised,1,0
+13109,La Cisterna,2010,hospitalised_respiratory,1,0
+13109,La Cisterna,2010,hospitalised_circulatory,1,0
+13109,La Cisterna,2011,total,1,12670
+13109,La Cisterna,2011,respiratory,1,3612
+13109,La Cisterna,2011,circulatory,1,278
+13109,La Cisterna,2011,cardiopulmonary,1,3890
+13109,La Cisterna,2011,myocardial_infarction,1,2
+13109,La Cisterna,2011,stroke,1,7
+13109,La Cisterna,2011,hypertensive_crisis,1,239
+13109,La Cisterna,2011,arrhythmia,1,1
+13109,La Cisterna,2011,trauma,1,1971
+13109,La Cisterna,2011,hospitalised,1,0
+13109,La Cisterna,2011,hospitalised_respiratory,1,0
+13109,La Cisterna,2011,hospitalised_circulatory,1,0
+13109,La Cisterna,2012,total,1,14827
+13109,La Cisterna,2012,respiratory,1,3765
+13109,La Cisterna,2012,circulatory,1,305
+13109,La Cisterna,2012,cardiopulmonary,1,4070
+13109,La Cisterna,2012,myocardial_infarction,1,2
+13109,La Cisterna,2012,stroke,1,13
+13109,La Cisterna,2012,hypertensive_crisis,1,201
+13109,La Cisterna,2012,arrhythmia,1,10
+13109,La Cisterna,2012,trauma,1,742
+13109,La Cisterna,2012,hospitalised,1,0
+13109,La Cisterna,2012,hospitalised_respiratory,1,0
+13109,La Cisterna,2012,hospitalised_circulatory,1,0
+13109,La Cisterna,2013,total,1,12867
+13109,La Cisterna,2013,respiratory,1,2592
+13109,La Cisterna,2013,circulatory,1,539
+13109,La Cisterna,2013,cardiopulmonary,1,3131
+13109,La Cisterna,2013,myocardial_infarction,1,6
+13109,La Cisterna,2013,stroke,1,11
+13109,La Cisterna,2013,hypertensive_crisis,1,224
+13109,La Cisterna,2013,arrhythmia,1,10
+13109,La Cisterna,2013,trauma,1,937
+13109,La Cisterna,2013,hospitalised,1,0
+13109,La Cisterna,2013,hospitalised_respiratory,1,0
+13109,La Cisterna,2013,hospitalised_circulatory,1,0
+13109,La Cisterna,2014,total,1,11671
+13109,La Cisterna,2014,respiratory,1,1889
+13109,La Cisterna,2014,circulatory,1,109
+13109,La Cisterna,2014,cardiopulmonary,1,1998
+13109,La Cisterna,2014,myocardial_infarction,1,0
+13109,La Cisterna,2014,stroke,1,2
+13109,La Cisterna,2014,hypertensive_crisis,1,98
+13109,La Cisterna,2014,arrhythmia,1,0
+13109,La Cisterna,2014,trauma,1,55
+13109,La Cisterna,2014,hospitalised,1,0
+13109,La Cisterna,2014,hospitalised_respiratory,1,0
+13109,La Cisterna,2014,hospitalised_circulatory,1,0
+13109,La Cisterna,2015,total,1,12431
+13109,La Cisterna,2015,respiratory,1,2506
+13109,La Cisterna,2015,circulatory,1,77
+13109,La Cisterna,2015,cardiopulmonary,1,2583
+13109,La Cisterna,2015,myocardial_infarction,1,0
+13109,La Cisterna,2015,stroke,1,1
+13109,La Cisterna,2015,hypertensive_crisis,1,74
+13109,La Cisterna,2015,arrhythmia,1,1
+13109,La Cisterna,2015,trauma,1,2
+13109,La Cisterna,2015,hospitalised,1,0
+13109,La Cisterna,2015,hospitalised_respiratory,1,0
+13109,La Cisterna,2015,hospitalised_circulatory,1,0
+13109,La Cisterna,2016,total,1,12911
+13109,La Cisterna,2016,respiratory,1,2616
+13109,La Cisterna,2016,circulatory,1,73
+13109,La Cisterna,2016,cardiopulmonary,1,2689
+13109,La Cisterna,2016,myocardial_infarction,1,0
+13109,La Cisterna,2016,stroke,1,0
+13109,La Cisterna,2016,hypertensive_crisis,1,72
+13109,La Cisterna,2016,arrhythmia,1,1
+13109,La Cisterna,2016,trauma,1,0
+13109,La Cisterna,2016,hospitalised,1,0
+13109,La Cisterna,2016,hospitalised_respiratory,1,0
+13109,La Cisterna,2016,hospitalised_circulatory,1,0
+13109,La Cisterna,2017,total,1,12527
+13109,La Cisterna,2017,respiratory,1,2298
+13109,La Cisterna,2017,circulatory,1,81
+13109,La Cisterna,2017,cardiopulmonary,1,2379
+13109,La Cisterna,2017,myocardial_infarction,1,0
+13109,La Cisterna,2017,stroke,1,0
+13109,La Cisterna,2017,hypertensive_crisis,1,80
+13109,La Cisterna,2017,arrhythmia,1,0
+13109,La Cisterna,2017,trauma,1,13
+13109,La Cisterna,2017,hospitalised,1,0
+13109,La Cisterna,2017,hospitalised_respiratory,1,0
+13109,La Cisterna,2017,hospitalised_circulatory,1,0
+13109,La Cisterna,2018,total,1,13230
+13109,La Cisterna,2018,respiratory,1,2842
+13109,La Cisterna,2018,circulatory,1,53
+13109,La Cisterna,2018,cardiopulmonary,1,2895
+13109,La Cisterna,2018,myocardial_infarction,1,0
+13109,La Cisterna,2018,stroke,1,0
+13109,La Cisterna,2018,hypertensive_crisis,1,42
+13109,La Cisterna,2018,arrhythmia,1,0
+13109,La Cisterna,2018,trauma,1,2015
+13109,La Cisterna,2018,hospitalised,1,0
+13109,La Cisterna,2018,hospitalised_respiratory,1,0
+13109,La Cisterna,2018,hospitalised_circulatory,1,0
+13109,La Cisterna,2019,total,1,11111
+13109,La Cisterna,2019,respiratory,1,2497
+13109,La Cisterna,2019,circulatory,1,759
+13109,La Cisterna,2019,cardiopulmonary,1,3256
+13109,La Cisterna,2019,myocardial_infarction,1,4
+13109,La Cisterna,2019,stroke,1,4
+13109,La Cisterna,2019,hypertensive_crisis,1,59
+13109,La Cisterna,2019,arrhythmia,1,4
+13109,La Cisterna,2019,trauma,1,1497
+13109,La Cisterna,2019,hospitalised,1,0
+13109,La Cisterna,2019,hospitalised_respiratory,1,0
+13109,La Cisterna,2019,hospitalised_circulatory,1,0
+13109,La Cisterna,2020,total,1,10847
+13109,La Cisterna,2020,respiratory,1,1451
+13109,La Cisterna,2020,circulatory,1,322
+13109,La Cisterna,2020,cardiopulmonary,1,1773
+13109,La Cisterna,2020,myocardial_infarction,1,16
+13109,La Cisterna,2020,stroke,1,17
+13109,La Cisterna,2020,hypertensive_crisis,1,91
+13109,La Cisterna,2020,arrhythmia,1,31
+13109,La Cisterna,2020,trauma,1,1570
+13109,La Cisterna,2020,hospitalised,1,0
+13109,La Cisterna,2020,hospitalised_respiratory,1,0
+13109,La Cisterna,2020,hospitalised_circulatory,1,0
+13110,La Florida,2009,total,6,46930
+13110,La Florida,2009,respiratory,6,12646
+13110,La Florida,2009,circulatory,6,779
+13110,La Florida,2009,cardiopulmonary,6,13425
+13110,La Florida,2009,myocardial_infarction,6,14
+13110,La Florida,2009,stroke,6,26
+13110,La Florida,2009,hypertensive_crisis,6,474
+13110,La Florida,2009,arrhythmia,6,43
+13110,La Florida,2009,trauma,6,4814
+13110,La Florida,2009,hospitalised,6,141
+13110,La Florida,2009,hospitalised_respiratory,6,17
+13110,La Florida,2009,hospitalised_circulatory,6,6
+13110,La Florida,2010,total,7,103628
+13110,La Florida,2010,respiratory,7,25712
+13110,La Florida,2010,circulatory,7,2010
+13110,La Florida,2010,cardiopulmonary,7,27722
+13110,La Florida,2010,myocardial_infarction,7,49
+13110,La Florida,2010,stroke,7,85
+13110,La Florida,2010,hypertensive_crisis,7,1287
+13110,La Florida,2010,arrhythmia,7,59
+13110,La Florida,2010,trauma,7,12763
+13110,La Florida,2010,hospitalised,7,165
+13110,La Florida,2010,hospitalised_respiratory,7,10
+13110,La Florida,2010,hospitalised_circulatory,7,21
+13110,La Florida,2011,total,7,109535
+13110,La Florida,2011,respiratory,7,28677
+13110,La Florida,2011,circulatory,7,2188
+13110,La Florida,2011,cardiopulmonary,7,30865
+13110,La Florida,2011,myocardial_infarction,7,44
+13110,La Florida,2011,stroke,7,58
+13110,La Florida,2011,hypertensive_crisis,7,1561
+13110,La Florida,2011,arrhythmia,7,42
+13110,La Florida,2011,trauma,7,13748
+13110,La Florida,2011,hospitalised,7,86
+13110,La Florida,2011,hospitalised_respiratory,7,86
+13110,La Florida,2011,hospitalised_circulatory,7,0
+13110,La Florida,2012,total,8,108811
+13110,La Florida,2012,respiratory,8,28626
+13110,La Florida,2012,circulatory,8,2375
+13110,La Florida,2012,cardiopulmonary,8,31001
+13110,La Florida,2012,myocardial_infarction,8,22
+13110,La Florida,2012,stroke,8,55
+13110,La Florida,2012,hypertensive_crisis,8,1715
+13110,La Florida,2012,arrhythmia,8,85
+13110,La Florida,2012,trauma,8,11676
+13110,La Florida,2012,hospitalised,8,0
+13110,La Florida,2012,hospitalised_respiratory,8,0
+13110,La Florida,2012,hospitalised_circulatory,8,0
+13110,La Florida,2013,total,8,119653
+13110,La Florida,2013,respiratory,8,33170
+13110,La Florida,2013,circulatory,8,2818
+13110,La Florida,2013,cardiopulmonary,8,35988
+13110,La Florida,2013,myocardial_infarction,8,18
+13110,La Florida,2013,stroke,8,44
+13110,La Florida,2013,hypertensive_crisis,8,2125
+13110,La Florida,2013,arrhythmia,8,29
+13110,La Florida,2013,trauma,8,11396
+13110,La Florida,2013,hospitalised,8,129
+13110,La Florida,2013,hospitalised_respiratory,8,0
+13110,La Florida,2013,hospitalised_circulatory,8,0
+13110,La Florida,2014,total,9,117325
+13110,La Florida,2014,respiratory,9,28731
+13110,La Florida,2014,circulatory,9,2800
+13110,La Florida,2014,cardiopulmonary,9,31531
+13110,La Florida,2014,myocardial_infarction,9,46
+13110,La Florida,2014,stroke,9,117
+13110,La Florida,2014,hypertensive_crisis,9,1534
+13110,La Florida,2014,arrhythmia,9,53
+13110,La Florida,2014,trauma,9,11004
+13110,La Florida,2014,hospitalised,9,759
+13110,La Florida,2014,hospitalised_respiratory,9,80
+13110,La Florida,2014,hospitalised_circulatory,9,79
+13110,La Florida,2015,total,9,133202
+13110,La Florida,2015,respiratory,9,31728
+13110,La Florida,2015,circulatory,9,1771
+13110,La Florida,2015,cardiopulmonary,9,33499
+13110,La Florida,2015,myocardial_infarction,9,55
+13110,La Florida,2015,stroke,9,113
+13110,La Florida,2015,hypertensive_crisis,9,902
+13110,La Florida,2015,arrhythmia,9,67
+13110,La Florida,2015,trauma,9,9264
+13110,La Florida,2015,hospitalised,9,3864
+13110,La Florida,2015,hospitalised_respiratory,9,215
+13110,La Florida,2015,hospitalised_circulatory,9,108
+13110,La Florida,2016,total,9,134493
+13110,La Florida,2016,respiratory,9,28429
+13110,La Florida,2016,circulatory,9,1570
+13110,La Florida,2016,cardiopulmonary,9,29999
+13110,La Florida,2016,myocardial_infarction,9,80
+13110,La Florida,2016,stroke,9,101
+13110,La Florida,2016,hypertensive_crisis,9,696
+13110,La Florida,2016,arrhythmia,9,77
+13110,La Florida,2016,trauma,9,9731
+13110,La Florida,2016,hospitalised,9,5378
+13110,La Florida,2016,hospitalised_respiratory,9,104
+13110,La Florida,2016,hospitalised_circulatory,9,96
+13110,La Florida,2017,total,9,127948
+13110,La Florida,2017,respiratory,9,26101
+13110,La Florida,2017,circulatory,9,1448
+13110,La Florida,2017,cardiopulmonary,9,27549
+13110,La Florida,2017,myocardial_infarction,9,80
+13110,La Florida,2017,stroke,9,105
+13110,La Florida,2017,hypertensive_crisis,9,463
+13110,La Florida,2017,arrhythmia,9,97
+13110,La Florida,2017,trauma,9,10118
+13110,La Florida,2017,hospitalised,9,6935
+13110,La Florida,2017,hospitalised_respiratory,9,63
+13110,La Florida,2017,hospitalised_circulatory,9,60
+13110,La Florida,2018,total,9,131195
+13110,La Florida,2018,respiratory,9,26117
+13110,La Florida,2018,circulatory,9,1638
+13110,La Florida,2018,cardiopulmonary,9,27755
+13110,La Florida,2018,myocardial_infarction,9,88
+13110,La Florida,2018,stroke,9,109
+13110,La Florida,2018,hypertensive_crisis,9,562
+13110,La Florida,2018,arrhythmia,9,100
+13110,La Florida,2018,trauma,9,10062
+13110,La Florida,2018,hospitalised,9,9103
+13110,La Florida,2018,hospitalised_respiratory,9,74
+13110,La Florida,2018,hospitalised_circulatory,9,77
+13110,La Florida,2019,total,9,124164
+13110,La Florida,2019,respiratory,9,20599
+13110,La Florida,2019,circulatory,9,1479
+13110,La Florida,2019,cardiopulmonary,9,22078
+13110,La Florida,2019,myocardial_infarction,9,93
+13110,La Florida,2019,stroke,9,112
+13110,La Florida,2019,hypertensive_crisis,9,515
+13110,La Florida,2019,arrhythmia,9,80
+13110,La Florida,2019,trauma,9,9894
+13110,La Florida,2019,hospitalised,9,8489
+13110,La Florida,2019,hospitalised_respiratory,9,78
+13110,La Florida,2019,hospitalised_circulatory,9,81
+13110,La Florida,2020,total,9,115956
+13110,La Florida,2020,respiratory,9,14286
+13110,La Florida,2020,circulatory,9,1922
+13110,La Florida,2020,cardiopulmonary,9,16208
+13110,La Florida,2020,myocardial_infarction,9,108
+13110,La Florida,2020,stroke,9,147
+13110,La Florida,2020,hypertensive_crisis,9,763
+13110,La Florida,2020,arrhythmia,9,102
+13110,La Florida,2020,trauma,9,10158
+13110,La Florida,2020,hospitalised,9,9067
+13110,La Florida,2020,hospitalised_respiratory,9,65
+13110,La Florida,2020,hospitalised_circulatory,9,133
+13111,La Granja,2009,total,3,24676
+13111,La Granja,2009,respiratory,3,9096
+13111,La Granja,2009,circulatory,3,195
+13111,La Granja,2009,cardiopulmonary,3,9291
+13111,La Granja,2009,myocardial_infarction,3,1
+13111,La Granja,2009,stroke,3,0
+13111,La Granja,2009,hypertensive_crisis,3,194
+13111,La Granja,2009,arrhythmia,3,0
+13111,La Granja,2009,trauma,3,67
+13111,La Granja,2009,hospitalised,3,0
+13111,La Granja,2009,hospitalised_respiratory,3,0
+13111,La Granja,2009,hospitalised_circulatory,3,0
+13111,La Granja,2010,total,3,62533
+13111,La Granja,2010,respiratory,3,19123
+13111,La Granja,2010,circulatory,3,658
+13111,La Granja,2010,cardiopulmonary,3,19781
+13111,La Granja,2010,myocardial_infarction,3,4
+13111,La Granja,2010,stroke,3,2
+13111,La Granja,2010,hypertensive_crisis,3,632
+13111,La Granja,2010,arrhythmia,3,10
+13111,La Granja,2010,trauma,3,1311
+13111,La Granja,2010,hospitalised,3,0
+13111,La Granja,2010,hospitalised_respiratory,3,0
+13111,La Granja,2010,hospitalised_circulatory,3,0
+13111,La Granja,2011,total,3,59596
+13111,La Granja,2011,respiratory,3,17493
+13111,La Granja,2011,circulatory,3,1125
+13111,La Granja,2011,cardiopulmonary,3,18618
+13111,La Granja,2011,myocardial_infarction,3,7
+13111,La Granja,2011,stroke,3,29
+13111,La Granja,2011,hypertensive_crisis,3,1026
+13111,La Granja,2011,arrhythmia,3,8
+13111,La Granja,2011,trauma,3,118
+13111,La Granja,2011,hospitalised,3,0
+13111,La Granja,2011,hospitalised_respiratory,3,0
+13111,La Granja,2011,hospitalised_circulatory,3,0
+13111,La Granja,2012,total,3,53978
+13111,La Granja,2012,respiratory,3,15804
+13111,La Granja,2012,circulatory,3,1103
+13111,La Granja,2012,cardiopulmonary,3,16907
+13111,La Granja,2012,myocardial_infarction,3,9
+13111,La Granja,2012,stroke,3,30
+13111,La Granja,2012,hypertensive_crisis,3,840
+13111,La Granja,2012,arrhythmia,3,24
+13111,La Granja,2012,trauma,3,1535
+13111,La Granja,2012,hospitalised,3,0
+13111,La Granja,2012,hospitalised_respiratory,3,0
+13111,La Granja,2012,hospitalised_circulatory,3,0
+13111,La Granja,2013,total,3,55916
+13111,La Granja,2013,respiratory,3,16167
+13111,La Granja,2013,circulatory,3,872
+13111,La Granja,2013,cardiopulmonary,3,17039
+13111,La Granja,2013,myocardial_infarction,3,9
+13111,La Granja,2013,stroke,3,18
+13111,La Granja,2013,hypertensive_crisis,3,591
+13111,La Granja,2013,arrhythmia,3,38
+13111,La Granja,2013,trauma,3,3593
+13111,La Granja,2013,hospitalised,3,0
+13111,La Granja,2013,hospitalised_respiratory,3,0
+13111,La Granja,2013,hospitalised_circulatory,3,0
+13111,La Granja,2014,total,3,69615
+13111,La Granja,2014,respiratory,3,17485
+13111,La Granja,2014,circulatory,3,1196
+13111,La Granja,2014,cardiopulmonary,3,18681
+13111,La Granja,2014,myocardial_infarction,3,2
+13111,La Granja,2014,stroke,3,26
+13111,La Granja,2014,hypertensive_crisis,3,658
+13111,La Granja,2014,arrhythmia,3,59
+13111,La Granja,2014,trauma,3,5165
+13111,La Granja,2014,hospitalised,3,0
+13111,La Granja,2014,hospitalised_respiratory,3,0
+13111,La Granja,2014,hospitalised_circulatory,3,0
+13111,La Granja,2015,total,3,75350
+13111,La Granja,2015,respiratory,3,20906
+13111,La Granja,2015,circulatory,3,1404
+13111,La Granja,2015,cardiopulmonary,3,22310
+13111,La Granja,2015,myocardial_infarction,3,23
+13111,La Granja,2015,stroke,3,41
+13111,La Granja,2015,hypertensive_crisis,3,732
+13111,La Granja,2015,arrhythmia,3,62
+13111,La Granja,2015,trauma,3,1107
+13111,La Granja,2015,hospitalised,3,0
+13111,La Granja,2015,hospitalised_respiratory,3,0
+13111,La Granja,2015,hospitalised_circulatory,3,0
+13111,La Granja,2016,total,3,73501
+13111,La Granja,2016,respiratory,3,17606
+13111,La Granja,2016,circulatory,3,1113
+13111,La Granja,2016,cardiopulmonary,3,18719
+13111,La Granja,2016,myocardial_infarction,3,42
+13111,La Granja,2016,stroke,3,37
+13111,La Granja,2016,hypertensive_crisis,3,604
+13111,La Granja,2016,arrhythmia,3,60
+13111,La Granja,2016,trauma,3,10
+13111,La Granja,2016,hospitalised,3,0
+13111,La Granja,2016,hospitalised_respiratory,3,0
+13111,La Granja,2016,hospitalised_circulatory,3,0
+13111,La Granja,2017,total,3,72244
+13111,La Granja,2017,respiratory,3,17513
+13111,La Granja,2017,circulatory,3,1125
+13111,La Granja,2017,cardiopulmonary,3,18638
+13111,La Granja,2017,myocardial_infarction,3,29
+13111,La Granja,2017,stroke,3,55
+13111,La Granja,2017,hypertensive_crisis,3,460
+13111,La Granja,2017,arrhythmia,3,65
+13111,La Granja,2017,trauma,3,546
+13111,La Granja,2017,hospitalised,3,0
+13111,La Granja,2017,hospitalised_respiratory,3,0
+13111,La Granja,2017,hospitalised_circulatory,3,0
+13111,La Granja,2018,total,3,71450
+13111,La Granja,2018,respiratory,3,17311
+13111,La Granja,2018,circulatory,3,950
+13111,La Granja,2018,cardiopulmonary,3,18261
+13111,La Granja,2018,myocardial_infarction,3,25
+13111,La Granja,2018,stroke,3,49
+13111,La Granja,2018,hypertensive_crisis,3,359
+13111,La Granja,2018,arrhythmia,3,78
+13111,La Granja,2018,trauma,3,1557
+13111,La Granja,2018,hospitalised,3,0
+13111,La Granja,2018,hospitalised_respiratory,3,0
+13111,La Granja,2018,hospitalised_circulatory,3,0
+13111,La Granja,2019,total,3,64665
+13111,La Granja,2019,respiratory,3,13667
+13111,La Granja,2019,circulatory,3,1020
+13111,La Granja,2019,cardiopulmonary,3,14687
+13111,La Granja,2019,myocardial_infarction,3,16
+13111,La Granja,2019,stroke,3,41
+13111,La Granja,2019,hypertensive_crisis,3,464
+13111,La Granja,2019,arrhythmia,3,72
+13111,La Granja,2019,trauma,3,1459
+13111,La Granja,2019,hospitalised,3,0
+13111,La Granja,2019,hospitalised_respiratory,3,0
+13111,La Granja,2019,hospitalised_circulatory,3,0
+13111,La Granja,2020,total,3,52448
+13111,La Granja,2020,respiratory,3,8647
+13111,La Granja,2020,circulatory,3,1022
+13111,La Granja,2020,cardiopulmonary,3,9669
+13111,La Granja,2020,myocardial_infarction,3,36
+13111,La Granja,2020,stroke,3,47
+13111,La Granja,2020,hypertensive_crisis,3,508
+13111,La Granja,2020,arrhythmia,3,76
+13111,La Granja,2020,trauma,3,1388
+13111,La Granja,2020,hospitalised,3,0
+13111,La Granja,2020,hospitalised_respiratory,3,0
+13111,La Granja,2020,hospitalised_circulatory,3,0
+13112,La Pintana,2009,total,5,33159
+13112,La Pintana,2009,respiratory,5,13705
+13112,La Pintana,2009,circulatory,5,730
+13112,La Pintana,2009,cardiopulmonary,5,14435
+13112,La Pintana,2009,myocardial_infarction,5,3
+13112,La Pintana,2009,stroke,5,25
+13112,La Pintana,2009,hypertensive_crisis,5,375
+13112,La Pintana,2009,arrhythmia,5,2
+13112,La Pintana,2009,trauma,5,880
+13112,La Pintana,2009,hospitalised,5,0
+13112,La Pintana,2009,hospitalised_respiratory,5,0
+13112,La Pintana,2009,hospitalised_circulatory,5,0
+13112,La Pintana,2010,total,5,78056
+13112,La Pintana,2010,respiratory,5,27627
+13112,La Pintana,2010,circulatory,5,1662
+13112,La Pintana,2010,cardiopulmonary,5,29289
+13112,La Pintana,2010,myocardial_infarction,5,18
+13112,La Pintana,2010,stroke,5,59
+13112,La Pintana,2010,hypertensive_crisis,5,1160
+13112,La Pintana,2010,arrhythmia,5,9
+13112,La Pintana,2010,trauma,5,7048
+13112,La Pintana,2010,hospitalised,5,0
+13112,La Pintana,2010,hospitalised_respiratory,5,0
+13112,La Pintana,2010,hospitalised_circulatory,5,0
+13112,La Pintana,2011,total,5,79738
+13112,La Pintana,2011,respiratory,5,27422
+13112,La Pintana,2011,circulatory,5,1348
+13112,La Pintana,2011,cardiopulmonary,5,28770
+13112,La Pintana,2011,myocardial_infarction,5,5
+13112,La Pintana,2011,stroke,5,65
+13112,La Pintana,2011,hypertensive_crisis,5,978
+13112,La Pintana,2011,arrhythmia,5,6
+13112,La Pintana,2011,trauma,5,16968
+13112,La Pintana,2011,hospitalised,5,0
+13112,La Pintana,2011,hospitalised_respiratory,5,0
+13112,La Pintana,2011,hospitalised_circulatory,5,0
+13112,La Pintana,2012,total,5,63366
+13112,La Pintana,2012,respiratory,5,22999
+13112,La Pintana,2012,circulatory,5,751
+13112,La Pintana,2012,cardiopulmonary,5,23750
+13112,La Pintana,2012,myocardial_infarction,5,1
+13112,La Pintana,2012,stroke,5,23
+13112,La Pintana,2012,hypertensive_crisis,5,585
+13112,La Pintana,2012,arrhythmia,5,3
+13112,La Pintana,2012,trauma,5,4841
+13112,La Pintana,2012,hospitalised,5,0
+13112,La Pintana,2012,hospitalised_respiratory,5,0
+13112,La Pintana,2012,hospitalised_circulatory,5,0
+13112,La Pintana,2013,total,5,75896
+13112,La Pintana,2013,respiratory,5,26107
+13112,La Pintana,2013,circulatory,5,1185
+13112,La Pintana,2013,cardiopulmonary,5,27292
+13112,La Pintana,2013,myocardial_infarction,5,10
+13112,La Pintana,2013,stroke,5,109
+13112,La Pintana,2013,hypertensive_crisis,5,713
+13112,La Pintana,2013,arrhythmia,5,13
+13112,La Pintana,2013,trauma,5,4198
+13112,La Pintana,2013,hospitalised,5,0
+13112,La Pintana,2013,hospitalised_respiratory,5,0
+13112,La Pintana,2013,hospitalised_circulatory,5,0
+13112,La Pintana,2014,total,5,76830
+13112,La Pintana,2014,respiratory,5,25436
+13112,La Pintana,2014,circulatory,5,1245
+13112,La Pintana,2014,cardiopulmonary,5,26681
+13112,La Pintana,2014,myocardial_infarction,5,6
+13112,La Pintana,2014,stroke,5,59
+13112,La Pintana,2014,hypertensive_crisis,5,874
+13112,La Pintana,2014,arrhythmia,5,9
+13112,La Pintana,2014,trauma,5,4525
+13112,La Pintana,2014,hospitalised,5,0
+13112,La Pintana,2014,hospitalised_respiratory,5,0
+13112,La Pintana,2014,hospitalised_circulatory,5,0
+13112,La Pintana,2015,total,5,81873
+13112,La Pintana,2015,respiratory,5,27194
+13112,La Pintana,2015,circulatory,5,1113
+13112,La Pintana,2015,cardiopulmonary,5,28307
+13112,La Pintana,2015,myocardial_infarction,5,4
+13112,La Pintana,2015,stroke,5,43
+13112,La Pintana,2015,hypertensive_crisis,5,655
+13112,La Pintana,2015,arrhythmia,5,11
+13112,La Pintana,2015,trauma,5,4348
+13112,La Pintana,2015,hospitalised,5,0
+13112,La Pintana,2015,hospitalised_respiratory,5,0
+13112,La Pintana,2015,hospitalised_circulatory,5,0
+13112,La Pintana,2016,total,5,80932
+13112,La Pintana,2016,respiratory,5,24681
+13112,La Pintana,2016,circulatory,5,849
+13112,La Pintana,2016,cardiopulmonary,5,25530
+13112,La Pintana,2016,myocardial_infarction,5,8
+13112,La Pintana,2016,stroke,5,60
+13112,La Pintana,2016,hypertensive_crisis,5,327
+13112,La Pintana,2016,arrhythmia,5,31
+13112,La Pintana,2016,trauma,5,6255
+13112,La Pintana,2016,hospitalised,5,0
+13112,La Pintana,2016,hospitalised_respiratory,5,0
+13112,La Pintana,2016,hospitalised_circulatory,5,0
+13112,La Pintana,2017,total,5,81975
+13112,La Pintana,2017,respiratory,5,24148
+13112,La Pintana,2017,circulatory,5,1066
+13112,La Pintana,2017,cardiopulmonary,5,25214
+13112,La Pintana,2017,myocardial_infarction,5,16
+13112,La Pintana,2017,stroke,5,64
+13112,La Pintana,2017,hypertensive_crisis,5,414
+13112,La Pintana,2017,arrhythmia,5,40
+13112,La Pintana,2017,trauma,5,7799
+13112,La Pintana,2017,hospitalised,5,0
+13112,La Pintana,2017,hospitalised_respiratory,5,0
+13112,La Pintana,2017,hospitalised_circulatory,5,0
+13112,La Pintana,2018,total,5,79996
+13112,La Pintana,2018,respiratory,5,24702
+13112,La Pintana,2018,circulatory,5,1237
+13112,La Pintana,2018,cardiopulmonary,5,25939
+13112,La Pintana,2018,myocardial_infarction,5,21
+13112,La Pintana,2018,stroke,5,64
+13112,La Pintana,2018,hypertensive_crisis,5,514
+13112,La Pintana,2018,arrhythmia,5,39
+13112,La Pintana,2018,trauma,5,8083
+13112,La Pintana,2018,hospitalised,5,0
+13112,La Pintana,2018,hospitalised_respiratory,5,0
+13112,La Pintana,2018,hospitalised_circulatory,5,0
+13112,La Pintana,2019,total,5,77767
+13112,La Pintana,2019,respiratory,5,19916
+13112,La Pintana,2019,circulatory,5,1042
+13112,La Pintana,2019,cardiopulmonary,5,20958
+13112,La Pintana,2019,myocardial_infarction,5,22
+13112,La Pintana,2019,stroke,5,55
+13112,La Pintana,2019,hypertensive_crisis,5,370
+13112,La Pintana,2019,arrhythmia,5,28
+13112,La Pintana,2019,trauma,5,9628
+13112,La Pintana,2019,hospitalised,5,0
+13112,La Pintana,2019,hospitalised_respiratory,5,0
+13112,La Pintana,2019,hospitalised_circulatory,5,0
+13112,La Pintana,2020,total,5,67828
+13112,La Pintana,2020,respiratory,5,13967
+13112,La Pintana,2020,circulatory,5,1059
+13112,La Pintana,2020,cardiopulmonary,5,15026
+13112,La Pintana,2020,myocardial_infarction,5,28
+13112,La Pintana,2020,stroke,5,44
+13112,La Pintana,2020,hypertensive_crisis,5,351
+13112,La Pintana,2020,arrhythmia,5,63
+13112,La Pintana,2020,trauma,5,8813
+13112,La Pintana,2020,hospitalised,5,0
+13112,La Pintana,2020,hospitalised_respiratory,5,0
+13112,La Pintana,2020,hospitalised_circulatory,5,0
+13113,La Reina,2011,total,1,5370
+13113,La Reina,2011,respiratory,1,1328
+13113,La Reina,2011,circulatory,1,53
+13113,La Reina,2011,cardiopulmonary,1,1381
+13113,La Reina,2011,myocardial_infarction,1,4
+13113,La Reina,2011,stroke,1,5
+13113,La Reina,2011,hypertensive_crisis,1,34
+13113,La Reina,2011,arrhythmia,1,2
+13113,La Reina,2011,trauma,1,22
+13113,La Reina,2011,hospitalised,1,0
+13113,La Reina,2011,hospitalised_respiratory,1,0
+13113,La Reina,2011,hospitalised_circulatory,1,0
+13113,La Reina,2012,total,1,6484
+13113,La Reina,2012,respiratory,1,1544
+13113,La Reina,2012,circulatory,1,43
+13113,La Reina,2012,cardiopulmonary,1,1587
+13113,La Reina,2012,myocardial_infarction,1,1
+13113,La Reina,2012,stroke,1,1
+13113,La Reina,2012,hypertensive_crisis,1,27
+13113,La Reina,2012,arrhythmia,1,0
+13113,La Reina,2012,trauma,1,6
+13113,La Reina,2012,hospitalised,1,0
+13113,La Reina,2012,hospitalised_respiratory,1,0
+13113,La Reina,2012,hospitalised_circulatory,1,0
+13113,La Reina,2013,total,1,10792
+13113,La Reina,2013,respiratory,1,2250
+13113,La Reina,2013,circulatory,1,108
+13113,La Reina,2013,cardiopulmonary,1,2358
+13113,La Reina,2013,myocardial_infarction,1,4
+13113,La Reina,2013,stroke,1,5
+13113,La Reina,2013,hypertensive_crisis,1,72
+13113,La Reina,2013,arrhythmia,1,1
+13113,La Reina,2013,trauma,1,142
+13113,La Reina,2013,hospitalised,1,0
+13113,La Reina,2013,hospitalised_respiratory,1,0
+13113,La Reina,2013,hospitalised_circulatory,1,0
+13113,La Reina,2014,total,1,12123
+13113,La Reina,2014,respiratory,1,2217
+13113,La Reina,2014,circulatory,1,133
+13113,La Reina,2014,cardiopulmonary,1,2350
+13113,La Reina,2014,myocardial_infarction,1,5
+13113,La Reina,2014,stroke,1,7
+13113,La Reina,2014,hypertensive_crisis,1,34
+13113,La Reina,2014,arrhythmia,1,10
+13113,La Reina,2014,trauma,1,921
+13113,La Reina,2014,hospitalised,1,0
+13113,La Reina,2014,hospitalised_respiratory,1,0
+13113,La Reina,2014,hospitalised_circulatory,1,0
+13113,La Reina,2015,total,1,13019
+13113,La Reina,2015,respiratory,1,2723
+13113,La Reina,2015,circulatory,1,133
+13113,La Reina,2015,cardiopulmonary,1,2856
+13113,La Reina,2015,myocardial_infarction,1,6
+13113,La Reina,2015,stroke,1,12
+13113,La Reina,2015,hypertensive_crisis,1,3
+13113,La Reina,2015,arrhythmia,1,21
+13113,La Reina,2015,trauma,1,1771
+13113,La Reina,2015,hospitalised,1,0
+13113,La Reina,2015,hospitalised_respiratory,1,0
+13113,La Reina,2015,hospitalised_circulatory,1,0
+13113,La Reina,2016,total,1,12975
+13113,La Reina,2016,respiratory,1,2445
+13113,La Reina,2016,circulatory,1,151
+13113,La Reina,2016,cardiopulmonary,1,2596
+13113,La Reina,2016,myocardial_infarction,1,6
+13113,La Reina,2016,stroke,1,17
+13113,La Reina,2016,hypertensive_crisis,1,3
+13113,La Reina,2016,arrhythmia,1,25
+13113,La Reina,2016,trauma,1,1759
+13113,La Reina,2016,hospitalised,1,0
+13113,La Reina,2016,hospitalised_respiratory,1,0
+13113,La Reina,2016,hospitalised_circulatory,1,0
+13113,La Reina,2017,total,1,13666
+13113,La Reina,2017,respiratory,1,2548
+13113,La Reina,2017,circulatory,1,224
+13113,La Reina,2017,cardiopulmonary,1,2772
+13113,La Reina,2017,myocardial_infarction,1,5
+13113,La Reina,2017,stroke,1,13
+13113,La Reina,2017,hypertensive_crisis,1,74
+13113,La Reina,2017,arrhythmia,1,16
+13113,La Reina,2017,trauma,1,1900
+13113,La Reina,2017,hospitalised,1,0
+13113,La Reina,2017,hospitalised_respiratory,1,0
+13113,La Reina,2017,hospitalised_circulatory,1,0
+13113,La Reina,2018,total,1,14191
+13113,La Reina,2018,respiratory,1,2900
+13113,La Reina,2018,circulatory,1,327
+13113,La Reina,2018,cardiopulmonary,1,3227
+13113,La Reina,2018,myocardial_infarction,1,7
+13113,La Reina,2018,stroke,1,30
+13113,La Reina,2018,hypertensive_crisis,1,144
+13113,La Reina,2018,arrhythmia,1,29
+13113,La Reina,2018,trauma,1,2005
+13113,La Reina,2018,hospitalised,1,0
+13113,La Reina,2018,hospitalised_respiratory,1,0
+13113,La Reina,2018,hospitalised_circulatory,1,0
+13113,La Reina,2019,total,1,14048
+13113,La Reina,2019,respiratory,1,2496
+13113,La Reina,2019,circulatory,1,304
+13113,La Reina,2019,cardiopulmonary,1,2800
+13113,La Reina,2019,myocardial_infarction,1,11
+13113,La Reina,2019,stroke,1,15
+13113,La Reina,2019,hypertensive_crisis,1,137
+13113,La Reina,2019,arrhythmia,1,27
+13113,La Reina,2019,trauma,1,1838
+13113,La Reina,2019,hospitalised,1,0
+13113,La Reina,2019,hospitalised_respiratory,1,0
+13113,La Reina,2019,hospitalised_circulatory,1,0
+13113,La Reina,2020,total,2,11643
+13113,La Reina,2020,respiratory,2,1638
+13113,La Reina,2020,circulatory,2,242
+13113,La Reina,2020,cardiopulmonary,2,1880
+13113,La Reina,2020,myocardial_infarction,2,7
+13113,La Reina,2020,stroke,2,7
+13113,La Reina,2020,hypertensive_crisis,2,105
+13113,La Reina,2020,arrhythmia,2,18
+13113,La Reina,2020,trauma,2,1425
+13113,La Reina,2020,hospitalised,2,0
+13113,La Reina,2020,hospitalised_respiratory,2,0
+13113,La Reina,2020,hospitalised_circulatory,2,0
+13114,Las Condes,2009,total,1,902
+13114,Las Condes,2009,respiratory,1,845
+13114,Las Condes,2009,circulatory,1,50
+13114,Las Condes,2009,cardiopulmonary,1,895
+13114,Las Condes,2009,myocardial_infarction,1,2
+13114,Las Condes,2009,stroke,1,3
+13114,Las Condes,2009,hypertensive_crisis,1,37
+13114,Las Condes,2009,arrhythmia,1,1
+13114,Las Condes,2009,trauma,1,7
+13114,Las Condes,2009,hospitalised,1,0
+13114,Las Condes,2009,hospitalised_respiratory,1,0
+13114,Las Condes,2009,hospitalised_circulatory,1,0
+13114,Las Condes,2010,total,1,13869
+13114,Las Condes,2010,respiratory,1,4168
+13114,Las Condes,2010,circulatory,1,301
+13114,Las Condes,2010,cardiopulmonary,1,4469
+13114,Las Condes,2010,myocardial_infarction,1,7
+13114,Las Condes,2010,stroke,1,17
+13114,Las Condes,2010,hypertensive_crisis,1,232
+13114,Las Condes,2010,arrhythmia,1,12
+13114,Las Condes,2010,trauma,1,976
+13114,Las Condes,2010,hospitalised,1,0
+13114,Las Condes,2010,hospitalised_respiratory,1,0
+13114,Las Condes,2010,hospitalised_circulatory,1,0
+13114,Las Condes,2011,total,1,27614
+13114,Las Condes,2011,respiratory,1,4766
+13114,Las Condes,2011,circulatory,1,766
+13114,Las Condes,2011,cardiopulmonary,1,5532
+13114,Las Condes,2011,myocardial_infarction,1,30
+13114,Las Condes,2011,stroke,1,37
+13114,Las Condes,2011,hypertensive_crisis,1,391
+13114,Las Condes,2011,arrhythmia,1,6
+13114,Las Condes,2011,trauma,1,1149
+13114,Las Condes,2011,hospitalised,1,0
+13114,Las Condes,2011,hospitalised_respiratory,1,0
+13114,Las Condes,2011,hospitalised_circulatory,1,0
+13114,Las Condes,2012,total,1,26818
+13114,Las Condes,2012,respiratory,1,4448
+13114,Las Condes,2012,circulatory,1,539
+13114,Las Condes,2012,cardiopulmonary,1,4987
+13114,Las Condes,2012,myocardial_infarction,1,9
+13114,Las Condes,2012,stroke,1,45
+13114,Las Condes,2012,hypertensive_crisis,1,327
+13114,Las Condes,2012,arrhythmia,1,16
+13114,Las Condes,2012,trauma,1,813
+13114,Las Condes,2012,hospitalised,1,0
+13114,Las Condes,2012,hospitalised_respiratory,1,0
+13114,Las Condes,2012,hospitalised_circulatory,1,0
+13114,Las Condes,2013,total,1,23141
+13114,Las Condes,2013,respiratory,1,4015
+13114,Las Condes,2013,circulatory,1,446
+13114,Las Condes,2013,cardiopulmonary,1,4461
+13114,Las Condes,2013,myocardial_infarction,1,8
+13114,Las Condes,2013,stroke,1,36
+13114,Las Condes,2013,hypertensive_crisis,1,300
+13114,Las Condes,2013,arrhythmia,1,18
+13114,Las Condes,2013,trauma,1,2316
+13114,Las Condes,2013,hospitalised,1,0
+13114,Las Condes,2013,hospitalised_respiratory,1,0
+13114,Las Condes,2013,hospitalised_circulatory,1,0
+13114,Las Condes,2014,total,1,21872
+13114,Las Condes,2014,respiratory,1,3338
+13114,Las Condes,2014,circulatory,1,399
+13114,Las Condes,2014,cardiopulmonary,1,3737
+13114,Las Condes,2014,myocardial_infarction,1,12
+13114,Las Condes,2014,stroke,1,33
+13114,Las Condes,2014,hypertensive_crisis,1,291
+13114,Las Condes,2014,arrhythmia,1,11
+13114,Las Condes,2014,trauma,1,1285
+13114,Las Condes,2014,hospitalised,1,0
+13114,Las Condes,2014,hospitalised_respiratory,1,0
+13114,Las Condes,2014,hospitalised_circulatory,1,0
+13114,Las Condes,2015,total,1,22804
+13114,Las Condes,2015,respiratory,1,3930
+13114,Las Condes,2015,circulatory,1,342
+13114,Las Condes,2015,cardiopulmonary,1,4272
+13114,Las Condes,2015,myocardial_infarction,1,9
+13114,Las Condes,2015,stroke,1,26
+13114,Las Condes,2015,hypertensive_crisis,1,253
+13114,Las Condes,2015,arrhythmia,1,10
+13114,Las Condes,2015,trauma,1,804
+13114,Las Condes,2015,hospitalised,1,0
+13114,Las Condes,2015,hospitalised_respiratory,1,0
+13114,Las Condes,2015,hospitalised_circulatory,1,0
+13114,Las Condes,2016,total,1,23130
+13114,Las Condes,2016,respiratory,1,3240
+13114,Las Condes,2016,circulatory,1,256
+13114,Las Condes,2016,cardiopulmonary,1,3496
+13114,Las Condes,2016,myocardial_infarction,1,7
+13114,Las Condes,2016,stroke,1,26
+13114,Las Condes,2016,hypertensive_crisis,1,172
+13114,Las Condes,2016,arrhythmia,1,10
+13114,Las Condes,2016,trauma,1,106
+13114,Las Condes,2016,hospitalised,1,0
+13114,Las Condes,2016,hospitalised_respiratory,1,0
+13114,Las Condes,2016,hospitalised_circulatory,1,0
+13114,Las Condes,2017,total,1,23166
+13114,Las Condes,2017,respiratory,1,3489
+13114,Las Condes,2017,circulatory,1,221
+13114,Las Condes,2017,cardiopulmonary,1,3710
+13114,Las Condes,2017,myocardial_infarction,1,5
+13114,Las Condes,2017,stroke,1,18
+13114,Las Condes,2017,hypertensive_crisis,1,97
+13114,Las Condes,2017,arrhythmia,1,33
+13114,Las Condes,2017,trauma,1,267
+13114,Las Condes,2017,hospitalised,1,0
+13114,Las Condes,2017,hospitalised_respiratory,1,0
+13114,Las Condes,2017,hospitalised_circulatory,1,0
+13114,Las Condes,2018,total,1,24201
+13114,Las Condes,2018,respiratory,1,3429
+13114,Las Condes,2018,circulatory,1,300
+13114,Las Condes,2018,cardiopulmonary,1,3729
+13114,Las Condes,2018,myocardial_infarction,1,11
+13114,Las Condes,2018,stroke,1,31
+13114,Las Condes,2018,hypertensive_crisis,1,161
+13114,Las Condes,2018,arrhythmia,1,10
+13114,Las Condes,2018,trauma,1,400
+13114,Las Condes,2018,hospitalised,1,0
+13114,Las Condes,2018,hospitalised_respiratory,1,0
+13114,Las Condes,2018,hospitalised_circulatory,1,0
+13114,Las Condes,2019,total,1,24339
+13114,Las Condes,2019,respiratory,1,3455
+13114,Las Condes,2019,circulatory,1,327
+13114,Las Condes,2019,cardiopulmonary,1,3782
+13114,Las Condes,2019,myocardial_infarction,1,5
+13114,Las Condes,2019,stroke,1,36
+13114,Las Condes,2019,hypertensive_crisis,1,152
+13114,Las Condes,2019,arrhythmia,1,52
+13114,Las Condes,2019,trauma,1,567
+13114,Las Condes,2019,hospitalised,1,0
+13114,Las Condes,2019,hospitalised_respiratory,1,0
+13114,Las Condes,2019,hospitalised_circulatory,1,0
+13114,Las Condes,2020,total,1,19368
+13114,Las Condes,2020,respiratory,1,2209
+13114,Las Condes,2020,circulatory,1,277
+13114,Las Condes,2020,cardiopulmonary,1,2486
+13114,Las Condes,2020,myocardial_infarction,1,9
+13114,Las Condes,2020,stroke,1,17
+13114,Las Condes,2020,hypertensive_crisis,1,141
+13114,Las Condes,2020,arrhythmia,1,65
+13114,Las Condes,2020,trauma,1,499
+13114,Las Condes,2020,hospitalised,1,0
+13114,Las Condes,2020,hospitalised_respiratory,1,0
+13114,Las Condes,2020,hospitalised_circulatory,1,0
+13115,Lo Barnechea,2009,total,1,5665
+13115,Lo Barnechea,2009,respiratory,1,1368
+13115,Lo Barnechea,2009,circulatory,1,90
+13115,Lo Barnechea,2009,cardiopulmonary,1,1458
+13115,Lo Barnechea,2009,myocardial_infarction,1,5
+13115,Lo Barnechea,2009,stroke,1,4
+13115,Lo Barnechea,2009,hypertensive_crisis,1,39
+13115,Lo Barnechea,2009,arrhythmia,1,1
+13115,Lo Barnechea,2009,trauma,1,229
+13115,Lo Barnechea,2009,hospitalised,1,0
+13115,Lo Barnechea,2009,hospitalised_respiratory,1,0
+13115,Lo Barnechea,2009,hospitalised_circulatory,1,0
+13115,Lo Barnechea,2010,total,1,27776
+13115,Lo Barnechea,2010,respiratory,1,5886
+13115,Lo Barnechea,2010,circulatory,1,344
+13115,Lo Barnechea,2010,cardiopulmonary,1,6230
+13115,Lo Barnechea,2010,myocardial_infarction,1,15
+13115,Lo Barnechea,2010,stroke,1,7
+13115,Lo Barnechea,2010,hypertensive_crisis,1,185
+13115,Lo Barnechea,2010,arrhythmia,1,21
+13115,Lo Barnechea,2010,trauma,1,603
+13115,Lo Barnechea,2010,hospitalised,1,0
+13115,Lo Barnechea,2010,hospitalised_respiratory,1,0
+13115,Lo Barnechea,2010,hospitalised_circulatory,1,0
+13115,Lo Barnechea,2011,total,1,27126
+13115,Lo Barnechea,2011,respiratory,1,5158
+13115,Lo Barnechea,2011,circulatory,1,216
+13115,Lo Barnechea,2011,cardiopulmonary,1,5374
+13115,Lo Barnechea,2011,myocardial_infarction,1,8
+13115,Lo Barnechea,2011,stroke,1,9
+13115,Lo Barnechea,2011,hypertensive_crisis,1,137
+13115,Lo Barnechea,2011,arrhythmia,1,11
+13115,Lo Barnechea,2011,trauma,1,513
+13115,Lo Barnechea,2011,hospitalised,1,0
+13115,Lo Barnechea,2011,hospitalised_respiratory,1,0
+13115,Lo Barnechea,2011,hospitalised_circulatory,1,0
+13115,Lo Barnechea,2012,total,1,26402
+13115,Lo Barnechea,2012,respiratory,1,5261
+13115,Lo Barnechea,2012,circulatory,1,200
+13115,Lo Barnechea,2012,cardiopulmonary,1,5461
+13115,Lo Barnechea,2012,myocardial_infarction,1,2
+13115,Lo Barnechea,2012,stroke,1,3
+13115,Lo Barnechea,2012,hypertensive_crisis,1,107
+13115,Lo Barnechea,2012,arrhythmia,1,13
+13115,Lo Barnechea,2012,trauma,1,808
+13115,Lo Barnechea,2012,hospitalised,1,0
+13115,Lo Barnechea,2012,hospitalised_respiratory,1,0
+13115,Lo Barnechea,2012,hospitalised_circulatory,1,0
+13115,Lo Barnechea,2013,total,1,25431
+13115,Lo Barnechea,2013,respiratory,1,5590
+13115,Lo Barnechea,2013,circulatory,1,119
+13115,Lo Barnechea,2013,cardiopulmonary,1,5709
+13115,Lo Barnechea,2013,myocardial_infarction,1,5
+13115,Lo Barnechea,2013,stroke,1,4
+13115,Lo Barnechea,2013,hypertensive_crisis,1,57
+13115,Lo Barnechea,2013,arrhythmia,1,6
+13115,Lo Barnechea,2013,trauma,1,1414
+13115,Lo Barnechea,2013,hospitalised,1,0
+13115,Lo Barnechea,2013,hospitalised_respiratory,1,0
+13115,Lo Barnechea,2013,hospitalised_circulatory,1,0
+13115,Lo Barnechea,2014,total,1,23193
+13115,Lo Barnechea,2014,respiratory,1,4317
+13115,Lo Barnechea,2014,circulatory,1,161
+13115,Lo Barnechea,2014,cardiopulmonary,1,4478
+13115,Lo Barnechea,2014,myocardial_infarction,1,10
+13115,Lo Barnechea,2014,stroke,1,19
+13115,Lo Barnechea,2014,hypertensive_crisis,1,73
+13115,Lo Barnechea,2014,arrhythmia,1,10
+13115,Lo Barnechea,2014,trauma,1,1148
+13115,Lo Barnechea,2014,hospitalised,1,0
+13115,Lo Barnechea,2014,hospitalised_respiratory,1,0
+13115,Lo Barnechea,2014,hospitalised_circulatory,1,0
+13115,Lo Barnechea,2015,total,1,23267
+13115,Lo Barnechea,2015,respiratory,1,4634
+13115,Lo Barnechea,2015,circulatory,1,162
+13115,Lo Barnechea,2015,cardiopulmonary,1,4796
+13115,Lo Barnechea,2015,myocardial_infarction,1,7
+13115,Lo Barnechea,2015,stroke,1,12
+13115,Lo Barnechea,2015,hypertensive_crisis,1,128
+13115,Lo Barnechea,2015,arrhythmia,1,4
+13115,Lo Barnechea,2015,trauma,1,667
+13115,Lo Barnechea,2015,hospitalised,1,0
+13115,Lo Barnechea,2015,hospitalised_respiratory,1,0
+13115,Lo Barnechea,2015,hospitalised_circulatory,1,0
+13115,Lo Barnechea,2016,total,1,24024
+13115,Lo Barnechea,2016,respiratory,1,4745
+13115,Lo Barnechea,2016,circulatory,1,86
+13115,Lo Barnechea,2016,cardiopulmonary,1,4831
+13115,Lo Barnechea,2016,myocardial_infarction,1,11
+13115,Lo Barnechea,2016,stroke,1,9
+13115,Lo Barnechea,2016,hypertensive_crisis,1,56
+13115,Lo Barnechea,2016,arrhythmia,1,0
+13115,Lo Barnechea,2016,trauma,1,218
+13115,Lo Barnechea,2016,hospitalised,1,0
+13115,Lo Barnechea,2016,hospitalised_respiratory,1,0
+13115,Lo Barnechea,2016,hospitalised_circulatory,1,0
+13115,Lo Barnechea,2017,total,1,23753
+13115,Lo Barnechea,2017,respiratory,1,4289
+13115,Lo Barnechea,2017,circulatory,1,107
+13115,Lo Barnechea,2017,cardiopulmonary,1,4396
+13115,Lo Barnechea,2017,myocardial_infarction,1,23
+13115,Lo Barnechea,2017,stroke,1,8
+13115,Lo Barnechea,2017,hypertensive_crisis,1,42
+13115,Lo Barnechea,2017,arrhythmia,1,11
+13115,Lo Barnechea,2017,trauma,1,186
+13115,Lo Barnechea,2017,hospitalised,1,0
+13115,Lo Barnechea,2017,hospitalised_respiratory,1,0
+13115,Lo Barnechea,2017,hospitalised_circulatory,1,0
+13115,Lo Barnechea,2018,total,1,22216
+13115,Lo Barnechea,2018,respiratory,1,4357
+13115,Lo Barnechea,2018,circulatory,1,73
+13115,Lo Barnechea,2018,cardiopulmonary,1,4430
+13115,Lo Barnechea,2018,myocardial_infarction,1,5
+13115,Lo Barnechea,2018,stroke,1,9
+13115,Lo Barnechea,2018,hypertensive_crisis,1,46
+13115,Lo Barnechea,2018,arrhythmia,1,2
+13115,Lo Barnechea,2018,trauma,1,238
+13115,Lo Barnechea,2018,hospitalised,1,0
+13115,Lo Barnechea,2018,hospitalised_respiratory,1,0
+13115,Lo Barnechea,2018,hospitalised_circulatory,1,0
+13115,Lo Barnechea,2019,total,1,21614
+13115,Lo Barnechea,2019,respiratory,1,3582
+13115,Lo Barnechea,2019,circulatory,1,62
+13115,Lo Barnechea,2019,cardiopulmonary,1,3644
+13115,Lo Barnechea,2019,myocardial_infarction,1,2
+13115,Lo Barnechea,2019,stroke,1,4
+13115,Lo Barnechea,2019,hypertensive_crisis,1,34
+13115,Lo Barnechea,2019,arrhythmia,1,7
+13115,Lo Barnechea,2019,trauma,1,94
+13115,Lo Barnechea,2019,hospitalised,1,0
+13115,Lo Barnechea,2019,hospitalised_respiratory,1,0
+13115,Lo Barnechea,2019,hospitalised_circulatory,1,0
+13115,Lo Barnechea,2020,total,1,17559
+13115,Lo Barnechea,2020,respiratory,1,1966
+13115,Lo Barnechea,2020,circulatory,1,83
+13115,Lo Barnechea,2020,cardiopulmonary,1,2049
+13115,Lo Barnechea,2020,myocardial_infarction,1,5
+13115,Lo Barnechea,2020,stroke,1,12
+13115,Lo Barnechea,2020,hypertensive_crisis,1,43
+13115,Lo Barnechea,2020,arrhythmia,1,4
+13115,Lo Barnechea,2020,trauma,1,49
+13115,Lo Barnechea,2020,hospitalised,1,0
+13115,Lo Barnechea,2020,hospitalised_respiratory,1,0
+13115,Lo Barnechea,2020,hospitalised_circulatory,1,0
+13116,Lo Espejo,2009,total,3,21074
+13116,Lo Espejo,2009,respiratory,3,8409
+13116,Lo Espejo,2009,circulatory,3,634
+13116,Lo Espejo,2009,cardiopulmonary,3,9043
+13116,Lo Espejo,2009,myocardial_infarction,3,5
+13116,Lo Espejo,2009,stroke,3,3
+13116,Lo Espejo,2009,hypertensive_crisis,3,284
+13116,Lo Espejo,2009,arrhythmia,3,5
+13116,Lo Espejo,2009,trauma,3,2113
+13116,Lo Espejo,2009,hospitalised,3,0
+13116,Lo Espejo,2009,hospitalised_respiratory,3,0
+13116,Lo Espejo,2009,hospitalised_circulatory,3,0
+13116,Lo Espejo,2010,total,3,54969
+13116,Lo Espejo,2010,respiratory,3,19714
+13116,Lo Espejo,2010,circulatory,3,2101
+13116,Lo Espejo,2010,cardiopulmonary,3,21815
+13116,Lo Espejo,2010,myocardial_infarction,3,13
+13116,Lo Espejo,2010,stroke,3,29
+13116,Lo Espejo,2010,hypertensive_crisis,3,1170
+13116,Lo Espejo,2010,arrhythmia,3,26
+13116,Lo Espejo,2010,trauma,3,5023
+13116,Lo Espejo,2010,hospitalised,3,0
+13116,Lo Espejo,2010,hospitalised_respiratory,3,0
+13116,Lo Espejo,2010,hospitalised_circulatory,3,0
+13116,Lo Espejo,2011,total,3,57567
+13116,Lo Espejo,2011,respiratory,3,21294
+13116,Lo Espejo,2011,circulatory,3,1407
+13116,Lo Espejo,2011,cardiopulmonary,3,22701
+13116,Lo Espejo,2011,myocardial_infarction,3,5
+13116,Lo Espejo,2011,stroke,3,3
+13116,Lo Espejo,2011,hypertensive_crisis,3,818
+13116,Lo Espejo,2011,arrhythmia,3,25
+13116,Lo Espejo,2011,trauma,3,6629
+13116,Lo Espejo,2011,hospitalised,3,0
+13116,Lo Espejo,2011,hospitalised_respiratory,3,0
+13116,Lo Espejo,2011,hospitalised_circulatory,3,0
+13116,Lo Espejo,2012,total,3,57048
+13116,Lo Espejo,2012,respiratory,3,20636
+13116,Lo Espejo,2012,circulatory,3,1780
+13116,Lo Espejo,2012,cardiopulmonary,3,22416
+13116,Lo Espejo,2012,myocardial_infarction,3,8
+13116,Lo Espejo,2012,stroke,3,13
+13116,Lo Espejo,2012,hypertensive_crisis,3,662
+13116,Lo Espejo,2012,arrhythmia,3,27
+13116,Lo Espejo,2012,trauma,3,4990
+13116,Lo Espejo,2012,hospitalised,3,0
+13116,Lo Espejo,2012,hospitalised_respiratory,3,0
+13116,Lo Espejo,2012,hospitalised_circulatory,3,0
+13116,Lo Espejo,2013,total,3,55596
+13116,Lo Espejo,2013,respiratory,3,18174
+13116,Lo Espejo,2013,circulatory,3,1425
+13116,Lo Espejo,2013,cardiopulmonary,3,19599
+13116,Lo Espejo,2013,myocardial_infarction,3,14
+13116,Lo Espejo,2013,stroke,3,28
+13116,Lo Espejo,2013,hypertensive_crisis,3,557
+13116,Lo Espejo,2013,arrhythmia,3,32
+13116,Lo Espejo,2013,trauma,3,6158
+13116,Lo Espejo,2013,hospitalised,3,0
+13116,Lo Espejo,2013,hospitalised_respiratory,3,0
+13116,Lo Espejo,2013,hospitalised_circulatory,3,0
+13116,Lo Espejo,2014,total,3,53964
+13116,Lo Espejo,2014,respiratory,3,15578
+13116,Lo Espejo,2014,circulatory,3,1366
+13116,Lo Espejo,2014,cardiopulmonary,3,16944
+13116,Lo Espejo,2014,myocardial_infarction,3,21
+13116,Lo Espejo,2014,stroke,3,17
+13116,Lo Espejo,2014,hypertensive_crisis,3,422
+13116,Lo Espejo,2014,arrhythmia,3,24
+13116,Lo Espejo,2014,trauma,3,5009
+13116,Lo Espejo,2014,hospitalised,3,0
+13116,Lo Espejo,2014,hospitalised_respiratory,3,0
+13116,Lo Espejo,2014,hospitalised_circulatory,3,0
+13116,Lo Espejo,2015,total,3,56157
+13116,Lo Espejo,2015,respiratory,3,16964
+13116,Lo Espejo,2015,circulatory,3,1341
+13116,Lo Espejo,2015,cardiopulmonary,3,18305
+13116,Lo Espejo,2015,myocardial_infarction,3,19
+13116,Lo Espejo,2015,stroke,3,18
+13116,Lo Espejo,2015,hypertensive_crisis,3,394
+13116,Lo Espejo,2015,arrhythmia,3,18
+13116,Lo Espejo,2015,trauma,3,2137
+13116,Lo Espejo,2015,hospitalised,3,0
+13116,Lo Espejo,2015,hospitalised_respiratory,3,0
+13116,Lo Espejo,2015,hospitalised_circulatory,3,0
+13116,Lo Espejo,2016,total,3,53594
+13116,Lo Espejo,2016,respiratory,3,15112
+13116,Lo Espejo,2016,circulatory,3,1494
+13116,Lo Espejo,2016,cardiopulmonary,3,16606
+13116,Lo Espejo,2016,myocardial_infarction,3,9
+13116,Lo Espejo,2016,stroke,3,23
+13116,Lo Espejo,2016,hypertensive_crisis,3,500
+13116,Lo Espejo,2016,arrhythmia,3,1
+13116,Lo Espejo,2016,trauma,3,3053
+13116,Lo Espejo,2016,hospitalised,3,0
+13116,Lo Espejo,2016,hospitalised_respiratory,3,0
+13116,Lo Espejo,2016,hospitalised_circulatory,3,0
+13116,Lo Espejo,2017,total,3,47882
+13116,Lo Espejo,2017,respiratory,3,13396
+13116,Lo Espejo,2017,circulatory,3,1531
+13116,Lo Espejo,2017,cardiopulmonary,3,14927
+13116,Lo Espejo,2017,myocardial_infarction,3,11
+13116,Lo Espejo,2017,stroke,3,11
+13116,Lo Espejo,2017,hypertensive_crisis,3,365
+13116,Lo Espejo,2017,arrhythmia,3,8
+13116,Lo Espejo,2017,trauma,3,2519
+13116,Lo Espejo,2017,hospitalised,3,0
+13116,Lo Espejo,2017,hospitalised_respiratory,3,0
+13116,Lo Espejo,2017,hospitalised_circulatory,3,0
+13116,Lo Espejo,2018,total,3,47672
+13116,Lo Espejo,2018,respiratory,3,14095
+13116,Lo Espejo,2018,circulatory,3,1648
+13116,Lo Espejo,2018,cardiopulmonary,3,15743
+13116,Lo Espejo,2018,myocardial_infarction,3,6
+13116,Lo Espejo,2018,stroke,3,10
+13116,Lo Espejo,2018,hypertensive_crisis,3,385
+13116,Lo Espejo,2018,arrhythmia,3,37
+13116,Lo Espejo,2018,trauma,3,2266
+13116,Lo Espejo,2018,hospitalised,3,0
+13116,Lo Espejo,2018,hospitalised_respiratory,3,0
+13116,Lo Espejo,2018,hospitalised_circulatory,3,0
+13116,Lo Espejo,2019,total,3,45074
+13116,Lo Espejo,2019,respiratory,3,11632
+13116,Lo Espejo,2019,circulatory,3,1058
+13116,Lo Espejo,2019,cardiopulmonary,3,12690
+13116,Lo Espejo,2019,myocardial_infarction,3,15
+13116,Lo Espejo,2019,stroke,3,23
+13116,Lo Espejo,2019,hypertensive_crisis,3,396
+13116,Lo Espejo,2019,arrhythmia,3,20
+13116,Lo Espejo,2019,trauma,3,11766
+13116,Lo Espejo,2019,hospitalised,3,0
+13116,Lo Espejo,2019,hospitalised_respiratory,3,0
+13116,Lo Espejo,2019,hospitalised_circulatory,3,0
+13116,Lo Espejo,2020,total,3,40057
+13116,Lo Espejo,2020,respiratory,3,7160
+13116,Lo Espejo,2020,circulatory,3,899
+13116,Lo Espejo,2020,cardiopulmonary,3,8059
+13116,Lo Espejo,2020,myocardial_infarction,3,37
+13116,Lo Espejo,2020,stroke,3,26
+13116,Lo Espejo,2020,hypertensive_crisis,3,451
+13116,Lo Espejo,2020,arrhythmia,3,53
+13116,Lo Espejo,2020,trauma,3,4767
+13116,Lo Espejo,2020,hospitalised,3,0
+13116,Lo Espejo,2020,hospitalised_respiratory,3,0
+13116,Lo Espejo,2020,hospitalised_circulatory,3,0
+13117,Lo Prado,2009,total,3,19547
+13117,Lo Prado,2009,respiratory,3,5742
+13117,Lo Prado,2009,circulatory,3,276
+13117,Lo Prado,2009,cardiopulmonary,3,6018
+13117,Lo Prado,2009,myocardial_infarction,3,3
+13117,Lo Prado,2009,stroke,3,7
+13117,Lo Prado,2009,hypertensive_crisis,3,234
+13117,Lo Prado,2009,arrhythmia,3,8
+13117,Lo Prado,2009,trauma,3,586
+13117,Lo Prado,2009,hospitalised,3,0
+13117,Lo Prado,2009,hospitalised_respiratory,3,0
+13117,Lo Prado,2009,hospitalised_circulatory,3,0
+13117,Lo Prado,2010,total,3,45310
+13117,Lo Prado,2010,respiratory,3,12186
+13117,Lo Prado,2010,circulatory,3,768
+13117,Lo Prado,2010,cardiopulmonary,3,12954
+13117,Lo Prado,2010,myocardial_infarction,3,5
+13117,Lo Prado,2010,stroke,3,4
+13117,Lo Prado,2010,hypertensive_crisis,3,546
+13117,Lo Prado,2010,arrhythmia,3,14
+13117,Lo Prado,2010,trauma,3,1421
+13117,Lo Prado,2010,hospitalised,3,0
+13117,Lo Prado,2010,hospitalised_respiratory,3,0
+13117,Lo Prado,2010,hospitalised_circulatory,3,0
+13117,Lo Prado,2011,total,4,52484
+13117,Lo Prado,2011,respiratory,4,14152
+13117,Lo Prado,2011,circulatory,4,879
+13117,Lo Prado,2011,cardiopulmonary,4,15031
+13117,Lo Prado,2011,myocardial_infarction,4,4
+13117,Lo Prado,2011,stroke,4,23
+13117,Lo Prado,2011,hypertensive_crisis,4,682
+13117,Lo Prado,2011,arrhythmia,4,8
+13117,Lo Prado,2011,trauma,4,2523
+13117,Lo Prado,2011,hospitalised,4,0
+13117,Lo Prado,2011,hospitalised_respiratory,4,0
+13117,Lo Prado,2011,hospitalised_circulatory,4,0
+13117,Lo Prado,2012,total,4,58059
+13117,Lo Prado,2012,respiratory,4,15800
+13117,Lo Prado,2012,circulatory,4,1042
+13117,Lo Prado,2012,cardiopulmonary,4,16842
+13117,Lo Prado,2012,myocardial_infarction,4,14
+13117,Lo Prado,2012,stroke,4,32
+13117,Lo Prado,2012,hypertensive_crisis,4,859
+13117,Lo Prado,2012,arrhythmia,4,14
+13117,Lo Prado,2012,trauma,4,7854
+13117,Lo Prado,2012,hospitalised,4,0
+13117,Lo Prado,2012,hospitalised_respiratory,4,0
+13117,Lo Prado,2012,hospitalised_circulatory,4,0
+13117,Lo Prado,2013,total,4,53914
+13117,Lo Prado,2013,respiratory,4,15081
+13117,Lo Prado,2013,circulatory,4,984
+13117,Lo Prado,2013,cardiopulmonary,4,16065
+13117,Lo Prado,2013,myocardial_infarction,4,14
+13117,Lo Prado,2013,stroke,4,41
+13117,Lo Prado,2013,hypertensive_crisis,4,791
+13117,Lo Prado,2013,arrhythmia,4,8
+13117,Lo Prado,2013,trauma,4,9168
+13117,Lo Prado,2013,hospitalised,4,0
+13117,Lo Prado,2013,hospitalised_respiratory,4,0
+13117,Lo Prado,2013,hospitalised_circulatory,4,0
+13117,Lo Prado,2014,total,4,50337
+13117,Lo Prado,2014,respiratory,4,12905
+13117,Lo Prado,2014,circulatory,4,865
+13117,Lo Prado,2014,cardiopulmonary,4,13770
+13117,Lo Prado,2014,myocardial_infarction,4,24
+13117,Lo Prado,2014,stroke,4,45
+13117,Lo Prado,2014,hypertensive_crisis,4,564
+13117,Lo Prado,2014,arrhythmia,4,16
+13117,Lo Prado,2014,trauma,4,7427
+13117,Lo Prado,2014,hospitalised,4,0
+13117,Lo Prado,2014,hospitalised_respiratory,4,0
+13117,Lo Prado,2014,hospitalised_circulatory,4,0
+13117,Lo Prado,2015,total,4,53533
+13117,Lo Prado,2015,respiratory,4,14721
+13117,Lo Prado,2015,circulatory,4,1004
+13117,Lo Prado,2015,cardiopulmonary,4,15725
+13117,Lo Prado,2015,myocardial_infarction,4,4
+13117,Lo Prado,2015,stroke,4,24
+13117,Lo Prado,2015,hypertensive_crisis,4,816
+13117,Lo Prado,2015,arrhythmia,4,4
+13117,Lo Prado,2015,trauma,4,8316
+13117,Lo Prado,2015,hospitalised,4,0
+13117,Lo Prado,2015,hospitalised_respiratory,4,0
+13117,Lo Prado,2015,hospitalised_circulatory,4,0
+13117,Lo Prado,2016,total,4,53038
+13117,Lo Prado,2016,respiratory,4,12989
+13117,Lo Prado,2016,circulatory,4,935
+13117,Lo Prado,2016,cardiopulmonary,4,13924
+13117,Lo Prado,2016,myocardial_infarction,4,11
+13117,Lo Prado,2016,stroke,4,41
+13117,Lo Prado,2016,hypertensive_crisis,4,775
+13117,Lo Prado,2016,arrhythmia,4,0
+13117,Lo Prado,2016,trauma,4,8944
+13117,Lo Prado,2016,hospitalised,4,0
+13117,Lo Prado,2016,hospitalised_respiratory,4,0
+13117,Lo Prado,2016,hospitalised_circulatory,4,0
+13117,Lo Prado,2017,total,4,47456
+13117,Lo Prado,2017,respiratory,4,11434
+13117,Lo Prado,2017,circulatory,4,797
+13117,Lo Prado,2017,cardiopulmonary,4,12231
+13117,Lo Prado,2017,myocardial_infarction,4,23
+13117,Lo Prado,2017,stroke,4,28
+13117,Lo Prado,2017,hypertensive_crisis,4,603
+13117,Lo Prado,2017,arrhythmia,4,9
+13117,Lo Prado,2017,trauma,4,8348
+13117,Lo Prado,2017,hospitalised,4,0
+13117,Lo Prado,2017,hospitalised_respiratory,4,0
+13117,Lo Prado,2017,hospitalised_circulatory,4,0
+13117,Lo Prado,2018,total,4,46843
+13117,Lo Prado,2018,respiratory,4,11425
+13117,Lo Prado,2018,circulatory,4,924
+13117,Lo Prado,2018,cardiopulmonary,4,12349
+13117,Lo Prado,2018,myocardial_infarction,4,24
+13117,Lo Prado,2018,stroke,4,54
+13117,Lo Prado,2018,hypertensive_crisis,4,664
+13117,Lo Prado,2018,arrhythmia,4,22
+13117,Lo Prado,2018,trauma,4,8097
+13117,Lo Prado,2018,hospitalised,4,0
+13117,Lo Prado,2018,hospitalised_respiratory,4,0
+13117,Lo Prado,2018,hospitalised_circulatory,4,0
+13117,Lo Prado,2019,total,4,43965
+13117,Lo Prado,2019,respiratory,4,8681
+13117,Lo Prado,2019,circulatory,4,943
+13117,Lo Prado,2019,cardiopulmonary,4,9624
+13117,Lo Prado,2019,myocardial_infarction,4,31
+13117,Lo Prado,2019,stroke,4,47
+13117,Lo Prado,2019,hypertensive_crisis,4,640
+13117,Lo Prado,2019,arrhythmia,4,17
+13117,Lo Prado,2019,trauma,4,7679
+13117,Lo Prado,2019,hospitalised,4,7
+13117,Lo Prado,2019,hospitalised_respiratory,4,1
+13117,Lo Prado,2019,hospitalised_circulatory,4,5
+13117,Lo Prado,2020,total,4,37381
+13117,Lo Prado,2020,respiratory,4,6205
+13117,Lo Prado,2020,circulatory,4,1067
+13117,Lo Prado,2020,cardiopulmonary,4,7272
+13117,Lo Prado,2020,myocardial_infarction,4,35
+13117,Lo Prado,2020,stroke,4,53
+13117,Lo Prado,2020,hypertensive_crisis,4,708
+13117,Lo Prado,2020,arrhythmia,4,24
+13117,Lo Prado,2020,trauma,4,6125
+13117,Lo Prado,2020,hospitalised,4,0
+13117,Lo Prado,2020,hospitalised_respiratory,4,0
+13117,Lo Prado,2020,hospitalised_circulatory,4,0
+13118,Macul,2009,total,1,1121
+13118,Macul,2009,respiratory,1,885
+13118,Macul,2009,circulatory,1,30
+13118,Macul,2009,cardiopulmonary,1,915
+13118,Macul,2009,myocardial_infarction,1,1
+13118,Macul,2009,stroke,1,0
+13118,Macul,2009,hypertensive_crisis,1,21
+13118,Macul,2009,arrhythmia,1,4
+13118,Macul,2009,trauma,1,206
+13118,Macul,2009,hospitalised,1,0
+13118,Macul,2009,hospitalised_respiratory,1,0
+13118,Macul,2009,hospitalised_circulatory,1,0
+13118,Macul,2010,total,1,9081
+13118,Macul,2010,respiratory,1,3578
+13118,Macul,2010,circulatory,1,369
+13118,Macul,2010,cardiopulmonary,1,3947
+13118,Macul,2010,myocardial_infarction,1,0
+13118,Macul,2010,stroke,1,8
+13118,Macul,2010,hypertensive_crisis,1,223
+13118,Macul,2010,arrhythmia,1,3
+13118,Macul,2010,trauma,1,1409
+13118,Macul,2010,hospitalised,1,0
+13118,Macul,2010,hospitalised_respiratory,1,0
+13118,Macul,2010,hospitalised_circulatory,1,0
+13118,Macul,2011,total,1,12533
+13118,Macul,2011,respiratory,1,3691
+13118,Macul,2011,circulatory,1,721
+13118,Macul,2011,cardiopulmonary,1,4412
+13118,Macul,2011,myocardial_infarction,1,0
+13118,Macul,2011,stroke,1,2
+13118,Macul,2011,hypertensive_crisis,1,421
+13118,Macul,2011,arrhythmia,1,6
+13118,Macul,2011,trauma,1,1498
+13118,Macul,2011,hospitalised,1,0
+13118,Macul,2011,hospitalised_respiratory,1,0
+13118,Macul,2011,hospitalised_circulatory,1,0
+13118,Macul,2012,total,1,13817
+13118,Macul,2012,respiratory,1,3942
+13118,Macul,2012,circulatory,1,625
+13118,Macul,2012,cardiopulmonary,1,4567
+13118,Macul,2012,myocardial_infarction,1,2
+13118,Macul,2012,stroke,1,3
+13118,Macul,2012,hypertensive_crisis,1,248
+13118,Macul,2012,arrhythmia,1,4
+13118,Macul,2012,trauma,1,1656
+13118,Macul,2012,hospitalised,1,0
+13118,Macul,2012,hospitalised_respiratory,1,0
+13118,Macul,2012,hospitalised_circulatory,1,0
+13118,Macul,2013,total,1,13040
+13118,Macul,2013,respiratory,1,3904
+13118,Macul,2013,circulatory,1,493
+13118,Macul,2013,cardiopulmonary,1,4397
+13118,Macul,2013,myocardial_infarction,1,5
+13118,Macul,2013,stroke,1,7
+13118,Macul,2013,hypertensive_crisis,1,182
+13118,Macul,2013,arrhythmia,1,4
+13118,Macul,2013,trauma,1,1546
+13118,Macul,2013,hospitalised,1,0
+13118,Macul,2013,hospitalised_respiratory,1,0
+13118,Macul,2013,hospitalised_circulatory,1,0
+13118,Macul,2014,total,1,11893
+13118,Macul,2014,respiratory,1,3133
+13118,Macul,2014,circulatory,1,294
+13118,Macul,2014,cardiopulmonary,1,3427
+13118,Macul,2014,myocardial_infarction,1,4
+13118,Macul,2014,stroke,1,7
+13118,Macul,2014,hypertensive_crisis,1,89
+13118,Macul,2014,arrhythmia,1,4
+13118,Macul,2014,trauma,1,1440
+13118,Macul,2014,hospitalised,1,0
+13118,Macul,2014,hospitalised_respiratory,1,0
+13118,Macul,2014,hospitalised_circulatory,1,0
+13118,Macul,2015,total,1,11696
+13118,Macul,2015,respiratory,1,3297
+13118,Macul,2015,circulatory,1,336
+13118,Macul,2015,cardiopulmonary,1,3633
+13118,Macul,2015,myocardial_infarction,1,4
+13118,Macul,2015,stroke,1,11
+13118,Macul,2015,hypertensive_crisis,1,53
+13118,Macul,2015,arrhythmia,1,5
+13118,Macul,2015,trauma,1,1388
+13118,Macul,2015,hospitalised,1,0
+13118,Macul,2015,hospitalised_respiratory,1,0
+13118,Macul,2015,hospitalised_circulatory,1,0
+13118,Macul,2016,total,1,10827
+13118,Macul,2016,respiratory,1,2848
+13118,Macul,2016,circulatory,1,340
+13118,Macul,2016,cardiopulmonary,1,3188
+13118,Macul,2016,myocardial_infarction,1,1
+13118,Macul,2016,stroke,1,2
+13118,Macul,2016,hypertensive_crisis,1,10
+13118,Macul,2016,arrhythmia,1,0
+13118,Macul,2016,trauma,1,1319
+13118,Macul,2016,hospitalised,1,0
+13118,Macul,2016,hospitalised_respiratory,1,0
+13118,Macul,2016,hospitalised_circulatory,1,0
+13118,Macul,2017,total,1,10462
+13118,Macul,2017,respiratory,1,2592
+13118,Macul,2017,circulatory,1,301
+13118,Macul,2017,cardiopulmonary,1,2893
+13118,Macul,2017,myocardial_infarction,1,5
+13118,Macul,2017,stroke,1,2
+13118,Macul,2017,hypertensive_crisis,1,6
+13118,Macul,2017,arrhythmia,1,0
+13118,Macul,2017,trauma,1,1230
+13118,Macul,2017,hospitalised,1,0
+13118,Macul,2017,hospitalised_respiratory,1,0
+13118,Macul,2017,hospitalised_circulatory,1,0
+13118,Macul,2018,total,1,11239
+13118,Macul,2018,respiratory,1,2731
+13118,Macul,2018,circulatory,1,310
+13118,Macul,2018,cardiopulmonary,1,3041
+13118,Macul,2018,myocardial_infarction,1,2
+13118,Macul,2018,stroke,1,1
+13118,Macul,2018,hypertensive_crisis,1,0
+13118,Macul,2018,arrhythmia,1,0
+13118,Macul,2018,trauma,1,1283
+13118,Macul,2018,hospitalised,1,0
+13118,Macul,2018,hospitalised_respiratory,1,0
+13118,Macul,2018,hospitalised_circulatory,1,0
+13118,Macul,2019,total,1,10937
+13118,Macul,2019,respiratory,1,2306
+13118,Macul,2019,circulatory,1,351
+13118,Macul,2019,cardiopulmonary,1,2657
+13118,Macul,2019,myocardial_infarction,1,7
+13118,Macul,2019,stroke,1,6
+13118,Macul,2019,hypertensive_crisis,1,17
+13118,Macul,2019,arrhythmia,1,3
+13118,Macul,2019,trauma,1,1375
+13118,Macul,2019,hospitalised,1,0
+13118,Macul,2019,hospitalised_respiratory,1,0
+13118,Macul,2019,hospitalised_circulatory,1,0
+13118,Macul,2020,total,1,9862
+13118,Macul,2020,respiratory,1,1602
+13118,Macul,2020,circulatory,1,332
+13118,Macul,2020,cardiopulmonary,1,1934
+13118,Macul,2020,myocardial_infarction,1,6
+13118,Macul,2020,stroke,1,5
+13118,Macul,2020,hypertensive_crisis,1,12
+13118,Macul,2020,arrhythmia,1,1
+13118,Macul,2020,trauma,1,1402
+13118,Macul,2020,hospitalised,1,0
+13118,Macul,2020,hospitalised_respiratory,1,0
+13118,Macul,2020,hospitalised_circulatory,1,0
+13119,Maipú,2009,total,3,49185
+13119,Maipú,2009,respiratory,3,13572
+13119,Maipú,2009,circulatory,3,1388
+13119,Maipú,2009,cardiopulmonary,3,14960
+13119,Maipú,2009,myocardial_infarction,3,49
+13119,Maipú,2009,stroke,3,73
+13119,Maipú,2009,hypertensive_crisis,3,1025
+13119,Maipú,2009,arrhythmia,3,55
+13119,Maipú,2009,trauma,3,14530
+13119,Maipú,2009,hospitalised,3,215
+13119,Maipú,2009,hospitalised_respiratory,3,44
+13119,Maipú,2009,hospitalised_circulatory,3,30
+13119,Maipú,2010,total,3,112022
+13119,Maipú,2010,respiratory,3,26797
+13119,Maipú,2010,circulatory,3,3565
+13119,Maipú,2010,cardiopulmonary,3,30362
+13119,Maipú,2010,myocardial_infarction,3,148
+13119,Maipú,2010,stroke,3,169
+13119,Maipú,2010,hypertensive_crisis,3,2571
+13119,Maipú,2010,arrhythmia,3,152
+13119,Maipú,2010,trauma,3,31609
+13119,Maipú,2010,hospitalised,3,565
+13119,Maipú,2010,hospitalised_respiratory,3,159
+13119,Maipú,2010,hospitalised_circulatory,3,92
+13119,Maipú,2011,total,3,114419
+13119,Maipú,2011,respiratory,3,23928
+13119,Maipú,2011,circulatory,3,2983
+13119,Maipú,2011,cardiopulmonary,3,26911
+13119,Maipú,2011,myocardial_infarction,3,156
+13119,Maipú,2011,stroke,3,180
+13119,Maipú,2011,hypertensive_crisis,3,2000
+13119,Maipú,2011,arrhythmia,3,228
+13119,Maipú,2011,trauma,3,23803
+13119,Maipú,2011,hospitalised,3,576
+13119,Maipú,2011,hospitalised_respiratory,3,181
+13119,Maipú,2011,hospitalised_circulatory,3,58
+13119,Maipú,2012,total,4,118669
+13119,Maipú,2012,respiratory,4,25804
+13119,Maipú,2012,circulatory,4,2723
+13119,Maipú,2012,cardiopulmonary,4,28527
+13119,Maipú,2012,myocardial_infarction,4,128
+13119,Maipú,2012,stroke,4,184
+13119,Maipú,2012,hypertensive_crisis,4,1652
+13119,Maipú,2012,arrhythmia,4,238
+13119,Maipú,2012,trauma,4,20434
+13119,Maipú,2012,hospitalised,4,526
+13119,Maipú,2012,hospitalised_respiratory,4,199
+13119,Maipú,2012,hospitalised_circulatory,4,10
+13119,Maipú,2013,total,4,123570
+13119,Maipú,2013,respiratory,4,28409
+13119,Maipú,2013,circulatory,4,2579
+13119,Maipú,2013,cardiopulmonary,4,30988
+13119,Maipú,2013,myocardial_infarction,4,108
+13119,Maipú,2013,stroke,4,152
+13119,Maipú,2013,hypertensive_crisis,4,1627
+13119,Maipú,2013,arrhythmia,4,202
+13119,Maipú,2013,trauma,4,19784
+13119,Maipú,2013,hospitalised,4,426
+13119,Maipú,2013,hospitalised_respiratory,4,162
+13119,Maipú,2013,hospitalised_circulatory,4,11
+13119,Maipú,2014,total,5,114254
+13119,Maipú,2014,respiratory,5,24167
+13119,Maipú,2014,circulatory,5,2065
+13119,Maipú,2014,cardiopulmonary,5,26232
+13119,Maipú,2014,myocardial_infarction,5,53
+13119,Maipú,2014,stroke,5,173
+13119,Maipú,2014,hypertensive_crisis,5,605
+13119,Maipú,2014,arrhythmia,5,206
+13119,Maipú,2014,trauma,5,13785
+13119,Maipú,2014,hospitalised,5,1139
+13119,Maipú,2014,hospitalised_respiratory,5,209
+13119,Maipú,2014,hospitalised_circulatory,5,153
+13119,Maipú,2015,total,4,110224
+13119,Maipú,2015,respiratory,4,22727
+13119,Maipú,2015,circulatory,4,2179
+13119,Maipú,2015,cardiopulmonary,4,24906
+13119,Maipú,2015,myocardial_infarction,4,49
+13119,Maipú,2015,stroke,4,225
+13119,Maipú,2015,hypertensive_crisis,4,590
+13119,Maipú,2015,arrhythmia,4,199
+13119,Maipú,2015,trauma,4,13549
+13119,Maipú,2015,hospitalised,4,1546
+13119,Maipú,2015,hospitalised_respiratory,4,241
+13119,Maipú,2015,hospitalised_circulatory,4,148
+13119,Maipú,2016,total,4,97318
+13119,Maipú,2016,respiratory,4,18701
+13119,Maipú,2016,circulatory,4,2150
+13119,Maipú,2016,cardiopulmonary,4,20851
+13119,Maipú,2016,myocardial_infarction,4,52
+13119,Maipú,2016,stroke,4,194
+13119,Maipú,2016,hypertensive_crisis,4,564
+13119,Maipú,2016,arrhythmia,4,242
+13119,Maipú,2016,trauma,4,12531
+13119,Maipú,2016,hospitalised,4,2521
+13119,Maipú,2016,hospitalised_respiratory,4,298
+13119,Maipú,2016,hospitalised_circulatory,4,210
+13119,Maipú,2017,total,4,78508
+13119,Maipú,2017,respiratory,4,16764
+13119,Maipú,2017,circulatory,4,1640
+13119,Maipú,2017,cardiopulmonary,4,18404
+13119,Maipú,2017,myocardial_infarction,4,53
+13119,Maipú,2017,stroke,4,132
+13119,Maipú,2017,hypertensive_crisis,4,409
+13119,Maipú,2017,arrhythmia,4,202
+13119,Maipú,2017,trauma,4,8390
+13119,Maipú,2017,hospitalised,4,2776
+13119,Maipú,2017,hospitalised_respiratory,4,275
+13119,Maipú,2017,hospitalised_circulatory,4,386
+13119,Maipú,2018,total,4,80549
+13119,Maipú,2018,respiratory,4,16888
+13119,Maipú,2018,circulatory,4,814
+13119,Maipú,2018,cardiopulmonary,4,17702
+13119,Maipú,2018,myocardial_infarction,4,25
+13119,Maipú,2018,stroke,4,48
+13119,Maipú,2018,hypertensive_crisis,4,250
+13119,Maipú,2018,arrhythmia,4,132
+13119,Maipú,2018,trauma,4,3948
+13119,Maipú,2018,hospitalised,4,1815
+13119,Maipú,2018,hospitalised_respiratory,4,87
+13119,Maipú,2018,hospitalised_circulatory,4,75
+13119,Maipú,2019,total,4,93244
+13119,Maipú,2019,respiratory,4,15005
+13119,Maipú,2019,circulatory,4,1685
+13119,Maipú,2019,cardiopulmonary,4,16690
+13119,Maipú,2019,myocardial_infarction,4,53
+13119,Maipú,2019,stroke,4,195
+13119,Maipú,2019,hypertensive_crisis,4,429
+13119,Maipú,2019,arrhythmia,4,185
+13119,Maipú,2019,trauma,4,9771
+13119,Maipú,2019,hospitalised,4,1963
+13119,Maipú,2019,hospitalised_respiratory,4,120
+13119,Maipú,2019,hospitalised_circulatory,4,134
+13119,Maipú,2020,total,4,78963
+13119,Maipú,2020,respiratory,4,10103
+13119,Maipú,2020,circulatory,4,2575
+13119,Maipú,2020,cardiopulmonary,4,12678
+13119,Maipú,2020,myocardial_infarction,4,106
+13119,Maipú,2020,stroke,4,299
+13119,Maipú,2020,hypertensive_crisis,4,604
+13119,Maipú,2020,arrhythmia,4,294
+13119,Maipú,2020,trauma,4,12048
+13119,Maipú,2020,hospitalised,4,2025
+13119,Maipú,2020,hospitalised_respiratory,4,117
+13119,Maipú,2020,hospitalised_circulatory,4,218
+13120,Ñuñoa,2009,total,2,15596
+13120,Ñuñoa,2009,respiratory,2,3189
+13120,Ñuñoa,2009,circulatory,2,467
+13120,Ñuñoa,2009,cardiopulmonary,2,3656
+13120,Ñuñoa,2009,myocardial_infarction,2,12
+13120,Ñuñoa,2009,stroke,2,10
+13120,Ñuñoa,2009,hypertensive_crisis,2,373
+13120,Ñuñoa,2009,arrhythmia,2,15
+13120,Ñuñoa,2009,trauma,2,964
+13120,Ñuñoa,2009,hospitalised,2,0
+13120,Ñuñoa,2009,hospitalised_respiratory,2,0
+13120,Ñuñoa,2009,hospitalised_circulatory,2,0
+13120,Ñuñoa,2010,total,2,41245
+13120,Ñuñoa,2010,respiratory,2,7544
+13120,Ñuñoa,2010,circulatory,2,1417
+13120,Ñuñoa,2010,cardiopulmonary,2,8961
+13120,Ñuñoa,2010,myocardial_infarction,2,22
+13120,Ñuñoa,2010,stroke,2,28
+13120,Ñuñoa,2010,hypertensive_crisis,2,1130
+13120,Ñuñoa,2010,arrhythmia,2,84
+13120,Ñuñoa,2010,trauma,2,1731
+13120,Ñuñoa,2010,hospitalised,2,0
+13120,Ñuñoa,2010,hospitalised_respiratory,2,0
+13120,Ñuñoa,2010,hospitalised_circulatory,2,0
+13120,Ñuñoa,2011,total,2,42381
+13120,Ñuñoa,2011,respiratory,2,7364
+13120,Ñuñoa,2011,circulatory,2,1385
+13120,Ñuñoa,2011,cardiopulmonary,2,8749
+13120,Ñuñoa,2011,myocardial_infarction,2,22
+13120,Ñuñoa,2011,stroke,2,23
+13120,Ñuñoa,2011,hypertensive_crisis,2,1033
+13120,Ñuñoa,2011,arrhythmia,2,70
+13120,Ñuñoa,2011,trauma,2,6935
+13120,Ñuñoa,2011,hospitalised,2,0
+13120,Ñuñoa,2011,hospitalised_respiratory,2,0
+13120,Ñuñoa,2011,hospitalised_circulatory,2,0
+13120,Ñuñoa,2012,total,2,41551
+13120,Ñuñoa,2012,respiratory,2,7340
+13120,Ñuñoa,2012,circulatory,2,1240
+13120,Ñuñoa,2012,cardiopulmonary,2,8580
+13120,Ñuñoa,2012,myocardial_infarction,2,21
+13120,Ñuñoa,2012,stroke,2,21
+13120,Ñuñoa,2012,hypertensive_crisis,2,998
+13120,Ñuñoa,2012,arrhythmia,2,51
+13120,Ñuñoa,2012,trauma,2,6211
+13120,Ñuñoa,2012,hospitalised,2,0
+13120,Ñuñoa,2012,hospitalised_respiratory,2,0
+13120,Ñuñoa,2012,hospitalised_circulatory,2,0
+13120,Ñuñoa,2013,total,2,39900
+13120,Ñuñoa,2013,respiratory,2,7555
+13120,Ñuñoa,2013,circulatory,2,951
+13120,Ñuñoa,2013,cardiopulmonary,2,8506
+13120,Ñuñoa,2013,myocardial_infarction,2,22
+13120,Ñuñoa,2013,stroke,2,22
+13120,Ñuñoa,2013,hypertensive_crisis,2,715
+13120,Ñuñoa,2013,arrhythmia,2,44
+13120,Ñuñoa,2013,trauma,2,4698
+13120,Ñuñoa,2013,hospitalised,2,0
+13120,Ñuñoa,2013,hospitalised_respiratory,2,0
+13120,Ñuñoa,2013,hospitalised_circulatory,2,0
+13120,Ñuñoa,2014,total,2,38251
+13120,Ñuñoa,2014,respiratory,2,6744
+13120,Ñuñoa,2014,circulatory,2,940
+13120,Ñuñoa,2014,cardiopulmonary,2,7684
+13120,Ñuñoa,2014,myocardial_infarction,2,19
+13120,Ñuñoa,2014,stroke,2,31
+13120,Ñuñoa,2014,hypertensive_crisis,2,612
+13120,Ñuñoa,2014,arrhythmia,2,35
+13120,Ñuñoa,2014,trauma,2,5754
+13120,Ñuñoa,2014,hospitalised,2,0
+13120,Ñuñoa,2014,hospitalised_respiratory,2,0
+13120,Ñuñoa,2014,hospitalised_circulatory,2,0
+13120,Ñuñoa,2015,total,2,36927
+13120,Ñuñoa,2015,respiratory,2,7074
+13120,Ñuñoa,2015,circulatory,2,954
+13120,Ñuñoa,2015,cardiopulmonary,2,8028
+13120,Ñuñoa,2015,myocardial_infarction,2,18
+13120,Ñuñoa,2015,stroke,2,38
+13120,Ñuñoa,2015,hypertensive_crisis,2,709
+13120,Ñuñoa,2015,arrhythmia,2,25
+13120,Ñuñoa,2015,trauma,2,6147
+13120,Ñuñoa,2015,hospitalised,2,0
+13120,Ñuñoa,2015,hospitalised_respiratory,2,0
+13120,Ñuñoa,2015,hospitalised_circulatory,2,0
+13120,Ñuñoa,2016,total,2,37102
+13120,Ñuñoa,2016,respiratory,2,6555
+13120,Ñuñoa,2016,circulatory,2,1064
+13120,Ñuñoa,2016,cardiopulmonary,2,7619
+13120,Ñuñoa,2016,myocardial_infarction,2,22
+13120,Ñuñoa,2016,stroke,2,28
+13120,Ñuñoa,2016,hypertensive_crisis,2,835
+13120,Ñuñoa,2016,arrhythmia,2,23
+13120,Ñuñoa,2016,trauma,2,4418
+13120,Ñuñoa,2016,hospitalised,2,0
+13120,Ñuñoa,2016,hospitalised_respiratory,2,0
+13120,Ñuñoa,2016,hospitalised_circulatory,2,0
+13120,Ñuñoa,2017,total,2,34961
+13120,Ñuñoa,2017,respiratory,2,5757
+13120,Ñuñoa,2017,circulatory,2,1060
+13120,Ñuñoa,2017,cardiopulmonary,2,6817
+13120,Ñuñoa,2017,myocardial_infarction,2,17
+13120,Ñuñoa,2017,stroke,2,34
+13120,Ñuñoa,2017,hypertensive_crisis,2,776
+13120,Ñuñoa,2017,arrhythmia,2,44
+13120,Ñuñoa,2017,trauma,2,5346
+13120,Ñuñoa,2017,hospitalised,2,0
+13120,Ñuñoa,2017,hospitalised_respiratory,2,0
+13120,Ñuñoa,2017,hospitalised_circulatory,2,0
+13120,Ñuñoa,2018,total,2,33951
+13120,Ñuñoa,2018,respiratory,2,5948
+13120,Ñuñoa,2018,circulatory,2,1260
+13120,Ñuñoa,2018,cardiopulmonary,2,7208
+13120,Ñuñoa,2018,myocardial_infarction,2,9
+13120,Ñuñoa,2018,stroke,2,25
+13120,Ñuñoa,2018,hypertensive_crisis,2,901
+13120,Ñuñoa,2018,arrhythmia,2,53
+13120,Ñuñoa,2018,trauma,2,4872
+13120,Ñuñoa,2018,hospitalised,2,0
+13120,Ñuñoa,2018,hospitalised_respiratory,2,0
+13120,Ñuñoa,2018,hospitalised_circulatory,2,0
+13120,Ñuñoa,2019,total,2,31183
+13120,Ñuñoa,2019,respiratory,2,4570
+13120,Ñuñoa,2019,circulatory,2,1088
+13120,Ñuñoa,2019,cardiopulmonary,2,5658
+13120,Ñuñoa,2019,myocardial_infarction,2,16
+13120,Ñuñoa,2019,stroke,2,42
+13120,Ñuñoa,2019,hypertensive_crisis,2,652
+13120,Ñuñoa,2019,arrhythmia,2,72
+13120,Ñuñoa,2019,trauma,2,5096
+13120,Ñuñoa,2019,hospitalised,2,0
+13120,Ñuñoa,2019,hospitalised_respiratory,2,0
+13120,Ñuñoa,2019,hospitalised_circulatory,2,0
+13120,Ñuñoa,2020,total,2,28239
+13120,Ñuñoa,2020,respiratory,2,3283
+13120,Ñuñoa,2020,circulatory,2,910
+13120,Ñuñoa,2020,cardiopulmonary,2,4193
+13120,Ñuñoa,2020,myocardial_infarction,2,12
+13120,Ñuñoa,2020,stroke,2,27
+13120,Ñuñoa,2020,hypertensive_crisis,2,540
+13120,Ñuñoa,2020,arrhythmia,2,67
+13120,Ñuñoa,2020,trauma,2,4430
+13120,Ñuñoa,2020,hospitalised,2,0
+13120,Ñuñoa,2020,hospitalised_respiratory,2,0
+13120,Ñuñoa,2020,hospitalised_circulatory,2,0
+13121,Pedro Aguirre Cerda,2009,total,2,11909
+13121,Pedro Aguirre Cerda,2009,respiratory,2,4075
+13121,Pedro Aguirre Cerda,2009,circulatory,2,354
+13121,Pedro Aguirre Cerda,2009,cardiopulmonary,2,4429
+13121,Pedro Aguirre Cerda,2009,myocardial_infarction,2,8
+13121,Pedro Aguirre Cerda,2009,stroke,2,8
+13121,Pedro Aguirre Cerda,2009,hypertensive_crisis,2,313
+13121,Pedro Aguirre Cerda,2009,arrhythmia,2,4
+13121,Pedro Aguirre Cerda,2009,trauma,2,0
+13121,Pedro Aguirre Cerda,2009,hospitalised,2,0
+13121,Pedro Aguirre Cerda,2009,hospitalised_respiratory,2,0
+13121,Pedro Aguirre Cerda,2009,hospitalised_circulatory,2,0
+13121,Pedro Aguirre Cerda,2010,total,3,32872
+13121,Pedro Aguirre Cerda,2010,respiratory,3,10108
+13121,Pedro Aguirre Cerda,2010,circulatory,3,680
+13121,Pedro Aguirre Cerda,2010,cardiopulmonary,3,10788
+13121,Pedro Aguirre Cerda,2010,myocardial_infarction,3,3
+13121,Pedro Aguirre Cerda,2010,stroke,3,27
+13121,Pedro Aguirre Cerda,2010,hypertensive_crisis,3,591
+13121,Pedro Aguirre Cerda,2010,arrhythmia,3,28
+13121,Pedro Aguirre Cerda,2010,trauma,3,1299
+13121,Pedro Aguirre Cerda,2010,hospitalised,3,0
+13121,Pedro Aguirre Cerda,2010,hospitalised_respiratory,3,0
+13121,Pedro Aguirre Cerda,2010,hospitalised_circulatory,3,0
+13121,Pedro Aguirre Cerda,2011,total,3,52751
+13121,Pedro Aguirre Cerda,2011,respiratory,3,15259
+13121,Pedro Aguirre Cerda,2011,circulatory,3,1036
+13121,Pedro Aguirre Cerda,2011,cardiopulmonary,3,16295
+13121,Pedro Aguirre Cerda,2011,myocardial_infarction,3,13
+13121,Pedro Aguirre Cerda,2011,stroke,3,35
+13121,Pedro Aguirre Cerda,2011,hypertensive_crisis,3,790
+13121,Pedro Aguirre Cerda,2011,arrhythmia,3,33
+13121,Pedro Aguirre Cerda,2011,trauma,3,2754
+13121,Pedro Aguirre Cerda,2011,hospitalised,3,0
+13121,Pedro Aguirre Cerda,2011,hospitalised_respiratory,3,0
+13121,Pedro Aguirre Cerda,2011,hospitalised_circulatory,3,0
+13121,Pedro Aguirre Cerda,2012,total,3,54232
+13121,Pedro Aguirre Cerda,2012,respiratory,3,14924
+13121,Pedro Aguirre Cerda,2012,circulatory,3,909
+13121,Pedro Aguirre Cerda,2012,cardiopulmonary,3,15833
+13121,Pedro Aguirre Cerda,2012,myocardial_infarction,3,8
+13121,Pedro Aguirre Cerda,2012,stroke,3,33
+13121,Pedro Aguirre Cerda,2012,hypertensive_crisis,3,810
+13121,Pedro Aguirre Cerda,2012,arrhythmia,3,16
+13121,Pedro Aguirre Cerda,2012,trauma,3,10
+13121,Pedro Aguirre Cerda,2012,hospitalised,3,0
+13121,Pedro Aguirre Cerda,2012,hospitalised_respiratory,3,0
+13121,Pedro Aguirre Cerda,2012,hospitalised_circulatory,3,0
+13121,Pedro Aguirre Cerda,2013,total,3,53155
+13121,Pedro Aguirre Cerda,2013,respiratory,3,14513
+13121,Pedro Aguirre Cerda,2013,circulatory,3,1018
+13121,Pedro Aguirre Cerda,2013,cardiopulmonary,3,15531
+13121,Pedro Aguirre Cerda,2013,myocardial_infarction,3,13
+13121,Pedro Aguirre Cerda,2013,stroke,3,26
+13121,Pedro Aguirre Cerda,2013,hypertensive_crisis,3,885
+13121,Pedro Aguirre Cerda,2013,arrhythmia,3,26
+13121,Pedro Aguirre Cerda,2013,trauma,3,56
+13121,Pedro Aguirre Cerda,2013,hospitalised,3,0
+13121,Pedro Aguirre Cerda,2013,hospitalised_respiratory,3,0
+13121,Pedro Aguirre Cerda,2013,hospitalised_circulatory,3,0
+13121,Pedro Aguirre Cerda,2014,total,3,44900
+13121,Pedro Aguirre Cerda,2014,respiratory,3,11910
+13121,Pedro Aguirre Cerda,2014,circulatory,3,782
+13121,Pedro Aguirre Cerda,2014,cardiopulmonary,3,12692
+13121,Pedro Aguirre Cerda,2014,myocardial_infarction,3,15
+13121,Pedro Aguirre Cerda,2014,stroke,3,10
+13121,Pedro Aguirre Cerda,2014,hypertensive_crisis,3,713
+13121,Pedro Aguirre Cerda,2014,arrhythmia,3,12
+13121,Pedro Aguirre Cerda,2014,trauma,3,2
+13121,Pedro Aguirre Cerda,2014,hospitalised,3,0
+13121,Pedro Aguirre Cerda,2014,hospitalised_respiratory,3,0
+13121,Pedro Aguirre Cerda,2014,hospitalised_circulatory,3,0
+13121,Pedro Aguirre Cerda,2015,total,3,46193
+13121,Pedro Aguirre Cerda,2015,respiratory,3,13396
+13121,Pedro Aguirre Cerda,2015,circulatory,3,796
+13121,Pedro Aguirre Cerda,2015,cardiopulmonary,3,14192
+13121,Pedro Aguirre Cerda,2015,myocardial_infarction,3,9
+13121,Pedro Aguirre Cerda,2015,stroke,3,23
+13121,Pedro Aguirre Cerda,2015,hypertensive_crisis,3,719
+13121,Pedro Aguirre Cerda,2015,arrhythmia,3,4
+13121,Pedro Aguirre Cerda,2015,trauma,3,4
+13121,Pedro Aguirre Cerda,2015,hospitalised,3,0
+13121,Pedro Aguirre Cerda,2015,hospitalised_respiratory,3,0
+13121,Pedro Aguirre Cerda,2015,hospitalised_circulatory,3,0
+13121,Pedro Aguirre Cerda,2016,total,3,45476
+13121,Pedro Aguirre Cerda,2016,respiratory,3,11758
+13121,Pedro Aguirre Cerda,2016,circulatory,3,915
+13121,Pedro Aguirre Cerda,2016,cardiopulmonary,3,12673
+13121,Pedro Aguirre Cerda,2016,myocardial_infarction,3,11
+13121,Pedro Aguirre Cerda,2016,stroke,3,23
+13121,Pedro Aguirre Cerda,2016,hypertensive_crisis,3,742
+13121,Pedro Aguirre Cerda,2016,arrhythmia,3,15
+13121,Pedro Aguirre Cerda,2016,trauma,3,1495
+13121,Pedro Aguirre Cerda,2016,hospitalised,3,0
+13121,Pedro Aguirre Cerda,2016,hospitalised_respiratory,3,0
+13121,Pedro Aguirre Cerda,2016,hospitalised_circulatory,3,0
+13121,Pedro Aguirre Cerda,2017,total,3,43303
+13121,Pedro Aguirre Cerda,2017,respiratory,3,10753
+13121,Pedro Aguirre Cerda,2017,circulatory,3,849
+13121,Pedro Aguirre Cerda,2017,cardiopulmonary,3,11602
+13121,Pedro Aguirre Cerda,2017,myocardial_infarction,3,28
+13121,Pedro Aguirre Cerda,2017,stroke,3,37
+13121,Pedro Aguirre Cerda,2017,hypertensive_crisis,3,461
+13121,Pedro Aguirre Cerda,2017,arrhythmia,3,35
+13121,Pedro Aguirre Cerda,2017,trauma,3,3650
+13121,Pedro Aguirre Cerda,2017,hospitalised,3,0
+13121,Pedro Aguirre Cerda,2017,hospitalised_respiratory,3,0
+13121,Pedro Aguirre Cerda,2017,hospitalised_circulatory,3,0
+13121,Pedro Aguirre Cerda,2018,total,3,48187
+13121,Pedro Aguirre Cerda,2018,respiratory,3,11959
+13121,Pedro Aguirre Cerda,2018,circulatory,3,1290
+13121,Pedro Aguirre Cerda,2018,cardiopulmonary,3,13249
+13121,Pedro Aguirre Cerda,2018,myocardial_infarction,3,46
+13121,Pedro Aguirre Cerda,2018,stroke,3,60
+13121,Pedro Aguirre Cerda,2018,hypertensive_crisis,3,814
+13121,Pedro Aguirre Cerda,2018,arrhythmia,3,72
+13121,Pedro Aguirre Cerda,2018,trauma,3,4932
+13121,Pedro Aguirre Cerda,2018,hospitalised,3,0
+13121,Pedro Aguirre Cerda,2018,hospitalised_respiratory,3,0
+13121,Pedro Aguirre Cerda,2018,hospitalised_circulatory,3,0
+13121,Pedro Aguirre Cerda,2019,total,3,47798
+13121,Pedro Aguirre Cerda,2019,respiratory,3,10148
+13121,Pedro Aguirre Cerda,2019,circulatory,3,1205
+13121,Pedro Aguirre Cerda,2019,cardiopulmonary,3,11353
+13121,Pedro Aguirre Cerda,2019,myocardial_infarction,3,37
+13121,Pedro Aguirre Cerda,2019,stroke,3,81
+13121,Pedro Aguirre Cerda,2019,hypertensive_crisis,3,662
+13121,Pedro Aguirre Cerda,2019,arrhythmia,3,72
+13121,Pedro Aguirre Cerda,2019,trauma,3,5089
+13121,Pedro Aguirre Cerda,2019,hospitalised,3,0
+13121,Pedro Aguirre Cerda,2019,hospitalised_respiratory,3,0
+13121,Pedro Aguirre Cerda,2019,hospitalised_circulatory,3,0
+13121,Pedro Aguirre Cerda,2020,total,3,38148
+13121,Pedro Aguirre Cerda,2020,respiratory,3,6189
+13121,Pedro Aguirre Cerda,2020,circulatory,3,1008
+13121,Pedro Aguirre Cerda,2020,cardiopulmonary,3,7197
+13121,Pedro Aguirre Cerda,2020,myocardial_infarction,3,44
+13121,Pedro Aguirre Cerda,2020,stroke,3,57
+13121,Pedro Aguirre Cerda,2020,hypertensive_crisis,3,528
+13121,Pedro Aguirre Cerda,2020,arrhythmia,3,81
+13121,Pedro Aguirre Cerda,2020,trauma,3,4542
+13121,Pedro Aguirre Cerda,2020,hospitalised,3,9
+13121,Pedro Aguirre Cerda,2020,hospitalised_respiratory,3,2
+13121,Pedro Aguirre Cerda,2020,hospitalised_circulatory,3,1
+13122,Peñalolén,2009,total,3,31509
+13122,Peñalolén,2009,respiratory,3,6378
+13122,Peñalolén,2009,circulatory,3,1052
+13122,Peñalolén,2009,cardiopulmonary,3,7430
+13122,Peñalolén,2009,myocardial_infarction,3,86
+13122,Peñalolén,2009,stroke,3,75
+13122,Peñalolén,2009,hypertensive_crisis,3,432
+13122,Peñalolén,2009,arrhythmia,3,136
+13122,Peñalolén,2009,trauma,3,856
+13122,Peñalolén,2009,hospitalised,3,1637
+13122,Peñalolén,2009,hospitalised_respiratory,3,200
+13122,Peñalolén,2009,hospitalised_circulatory,3,220
+13122,Peñalolén,2010,total,5,98172
+13122,Peñalolén,2010,respiratory,5,21390
+13122,Peñalolén,2010,circulatory,5,2001
+13122,Peñalolén,2010,cardiopulmonary,5,23391
+13122,Peñalolén,2010,myocardial_infarction,5,83
+13122,Peñalolén,2010,stroke,5,146
+13122,Peñalolén,2010,hypertensive_crisis,5,1110
+13122,Peñalolén,2010,arrhythmia,5,179
+13122,Peñalolén,2010,trauma,5,6021
+13122,Peñalolén,2010,hospitalised,5,1310
+13122,Peñalolén,2010,hospitalised_respiratory,5,198
+13122,Peñalolén,2010,hospitalised_circulatory,5,248
+13122,Peñalolén,2011,total,5,98015
+13122,Peñalolén,2011,respiratory,5,21661
+13122,Peñalolén,2011,circulatory,5,1905
+13122,Peñalolén,2011,cardiopulmonary,5,23566
+13122,Peñalolén,2011,myocardial_infarction,5,59
+13122,Peñalolén,2011,stroke,5,175
+13122,Peñalolén,2011,hypertensive_crisis,5,912
+13122,Peñalolén,2011,arrhythmia,5,158
+13122,Peñalolén,2011,trauma,5,4466
+13122,Peñalolén,2011,hospitalised,5,1755
+13122,Peñalolén,2011,hospitalised_respiratory,5,198
+13122,Peñalolén,2011,hospitalised_circulatory,5,296
+13122,Peñalolén,2012,total,5,101396
+13122,Peñalolén,2012,respiratory,5,22644
+13122,Peñalolén,2012,circulatory,5,1849
+13122,Peñalolén,2012,cardiopulmonary,5,24493
+13122,Peñalolén,2012,myocardial_infarction,5,67
+13122,Peñalolén,2012,stroke,5,116
+13122,Peñalolén,2012,hypertensive_crisis,5,802
+13122,Peñalolén,2012,arrhythmia,5,193
+13122,Peñalolén,2012,trauma,5,4422
+13122,Peñalolén,2012,hospitalised,5,1603
+13122,Peñalolén,2012,hospitalised_respiratory,5,141
+13122,Peñalolén,2012,hospitalised_circulatory,5,251
+13122,Peñalolén,2013,total,5,100490
+13122,Peñalolén,2013,respiratory,5,23176
+13122,Peñalolén,2013,circulatory,5,1607
+13122,Peñalolén,2013,cardiopulmonary,5,24783
+13122,Peñalolén,2013,myocardial_infarction,5,44
+13122,Peñalolén,2013,stroke,5,153
+13122,Peñalolén,2013,hypertensive_crisis,5,637
+13122,Peñalolén,2013,arrhythmia,5,167
+13122,Peñalolén,2013,trauma,5,4588
+13122,Peñalolén,2013,hospitalised,5,1668
+13122,Peñalolén,2013,hospitalised_respiratory,5,195
+13122,Peñalolén,2013,hospitalised_circulatory,5,275
+13122,Peñalolén,2014,total,5,92547
+13122,Peñalolén,2014,respiratory,5,18719
+13122,Peñalolén,2014,circulatory,5,1913
+13122,Peñalolén,2014,cardiopulmonary,5,20632
+13122,Peñalolén,2014,myocardial_infarction,5,37
+13122,Peñalolén,2014,stroke,5,188
+13122,Peñalolén,2014,hypertensive_crisis,5,666
+13122,Peñalolén,2014,arrhythmia,5,178
+13122,Peñalolén,2014,trauma,5,5460
+13122,Peñalolén,2014,hospitalised,5,1675
+13122,Peñalolén,2014,hospitalised_respiratory,5,209
+13122,Peñalolén,2014,hospitalised_circulatory,5,306
+13122,Peñalolén,2015,total,5,94806
+13122,Peñalolén,2015,respiratory,5,19937
+13122,Peñalolén,2015,circulatory,5,1994
+13122,Peñalolén,2015,cardiopulmonary,5,21931
+13122,Peñalolén,2015,myocardial_infarction,5,55
+13122,Peñalolén,2015,stroke,5,209
+13122,Peñalolén,2015,hypertensive_crisis,5,691
+13122,Peñalolén,2015,arrhythmia,5,165
+13122,Peñalolén,2015,trauma,5,4183
+13122,Peñalolén,2015,hospitalised,5,2035
+13122,Peñalolén,2015,hospitalised_respiratory,5,225
+13122,Peñalolén,2015,hospitalised_circulatory,5,334
+13122,Peñalolén,2016,total,5,94190
+13122,Peñalolén,2016,respiratory,5,17798
+13122,Peñalolén,2016,circulatory,5,1795
+13122,Peñalolén,2016,cardiopulmonary,5,19593
+13122,Peñalolén,2016,myocardial_infarction,5,57
+13122,Peñalolén,2016,stroke,5,190
+13122,Peñalolén,2016,hypertensive_crisis,5,532
+13122,Peñalolén,2016,arrhythmia,5,171
+13122,Peñalolén,2016,trauma,5,3926
+13122,Peñalolén,2016,hospitalised,5,1943
+13122,Peñalolén,2016,hospitalised_respiratory,5,201
+13122,Peñalolén,2016,hospitalised_circulatory,5,287
+13122,Peñalolén,2017,total,5,90232
+13122,Peñalolén,2017,respiratory,5,16462
+13122,Peñalolén,2017,circulatory,5,1443
+13122,Peñalolén,2017,cardiopulmonary,5,17905
+13122,Peñalolén,2017,myocardial_infarction,5,55
+13122,Peñalolén,2017,stroke,5,127
+13122,Peñalolén,2017,hypertensive_crisis,5,354
+13122,Peñalolén,2017,arrhythmia,5,173
+13122,Peñalolén,2017,trauma,5,3339
+13122,Peñalolén,2017,hospitalised,5,1798
+13122,Peñalolén,2017,hospitalised_respiratory,5,201
+13122,Peñalolén,2017,hospitalised_circulatory,5,298
+13122,Peñalolén,2018,total,5,91223
+13122,Peñalolén,2018,respiratory,5,17851
+13122,Peñalolén,2018,circulatory,5,1421
+13122,Peñalolén,2018,cardiopulmonary,5,19272
+13122,Peñalolén,2018,myocardial_infarction,5,37
+13122,Peñalolén,2018,stroke,5,149
+13122,Peñalolén,2018,hypertensive_crisis,5,343
+13122,Peñalolén,2018,arrhythmia,5,171
+13122,Peñalolén,2018,trauma,5,7631
+13122,Peñalolén,2018,hospitalised,5,1787
+13122,Peñalolén,2018,hospitalised_respiratory,5,187
+13122,Peñalolén,2018,hospitalised_circulatory,5,405
+13122,Peñalolén,2019,total,5,90165
+13122,Peñalolén,2019,respiratory,5,15311
+13122,Peñalolén,2019,circulatory,5,1708
+13122,Peñalolén,2019,cardiopulmonary,5,17019
+13122,Peñalolén,2019,myocardial_infarction,5,43
+13122,Peñalolén,2019,stroke,5,169
+13122,Peñalolén,2019,hypertensive_crisis,5,326
+13122,Peñalolén,2019,arrhythmia,5,173
+13122,Peñalolén,2019,trauma,5,11112
+13122,Peñalolén,2019,hospitalised,5,1746
+13122,Peñalolén,2019,hospitalised_respiratory,5,188
+13122,Peñalolén,2019,hospitalised_circulatory,5,444
+13122,Peñalolén,2020,total,5,74142
+13122,Peñalolén,2020,respiratory,5,9799
+13122,Peñalolén,2020,circulatory,5,1699
+13122,Peñalolén,2020,cardiopulmonary,5,11498
+13122,Peñalolén,2020,myocardial_infarction,5,32
+13122,Peñalolén,2020,stroke,5,156
+13122,Peñalolén,2020,hypertensive_crisis,5,321
+13122,Peñalolén,2020,arrhythmia,5,144
+13122,Peñalolén,2020,trauma,5,9663
+13122,Peñalolén,2020,hospitalised,5,2354
+13122,Peñalolén,2020,hospitalised_respiratory,5,191
+13122,Peñalolén,2020,hospitalised_circulatory,5,385
+13123,Providencia,2009,total,2,59637
+13123,Providencia,2009,respiratory,2,9797
+13123,Providencia,2009,circulatory,2,1389
+13123,Providencia,2009,cardiopulmonary,2,11186
+13123,Providencia,2009,myocardial_infarction,2,44
+13123,Providencia,2009,stroke,2,314
+13123,Providencia,2009,hypertensive_crisis,2,463
+13123,Providencia,2009,arrhythmia,2,14
+13123,Providencia,2009,trauma,2,20880
+13123,Providencia,2009,hospitalised,2,5324
+13123,Providencia,2009,hospitalised_respiratory,2,686
+13123,Providencia,2009,hospitalised_circulatory,2,490
+13123,Providencia,2010,total,2,55922
+13123,Providencia,2010,respiratory,2,8746
+13123,Providencia,2010,circulatory,2,1296
+13123,Providencia,2010,cardiopulmonary,2,10042
+13123,Providencia,2010,myocardial_infarction,2,59
+13123,Providencia,2010,stroke,2,311
+13123,Providencia,2010,hypertensive_crisis,2,397
+13123,Providencia,2010,arrhythmia,2,110
+13123,Providencia,2010,trauma,2,20146
+13123,Providencia,2010,hospitalised,2,4640
+13123,Providencia,2010,hospitalised_respiratory,2,725
+13123,Providencia,2010,hospitalised_circulatory,2,512
+13123,Providencia,2011,total,2,57500
+13123,Providencia,2011,respiratory,2,8690
+13123,Providencia,2011,circulatory,2,1304
+13123,Providencia,2011,cardiopulmonary,2,9994
+13123,Providencia,2011,myocardial_infarction,2,47
+13123,Providencia,2011,stroke,2,316
+13123,Providencia,2011,hypertensive_crisis,2,388
+13123,Providencia,2011,arrhythmia,2,29
+13123,Providencia,2011,trauma,2,20310
+13123,Providencia,2011,hospitalised,2,4818
+13123,Providencia,2011,hospitalised_respiratory,2,783
+13123,Providencia,2011,hospitalised_circulatory,2,570
+13123,Providencia,2012,total,2,57030
+13123,Providencia,2012,respiratory,2,7717
+13123,Providencia,2012,circulatory,2,1332
+13123,Providencia,2012,cardiopulmonary,2,9049
+13123,Providencia,2012,myocardial_infarction,2,31
+13123,Providencia,2012,stroke,2,316
+13123,Providencia,2012,hypertensive_crisis,2,302
+13123,Providencia,2012,arrhythmia,2,32
+13123,Providencia,2012,trauma,2,19627
+13123,Providencia,2012,hospitalised,2,4943
+13123,Providencia,2012,hospitalised_respiratory,2,604
+13123,Providencia,2012,hospitalised_circulatory,2,646
+13123,Providencia,2013,total,2,54800
+13123,Providencia,2013,respiratory,2,7218
+13123,Providencia,2013,circulatory,2,1037
+13123,Providencia,2013,cardiopulmonary,2,8255
+13123,Providencia,2013,myocardial_infarction,2,22
+13123,Providencia,2013,stroke,2,277
+13123,Providencia,2013,hypertensive_crisis,2,261
+13123,Providencia,2013,arrhythmia,2,8
+13123,Providencia,2013,trauma,2,18418
+13123,Providencia,2013,hospitalised,2,4995
+13123,Providencia,2013,hospitalised_respiratory,2,726
+13123,Providencia,2013,hospitalised_circulatory,2,529
+13123,Providencia,2014,total,2,50706
+13123,Providencia,2014,respiratory,2,6109
+13123,Providencia,2014,circulatory,2,759
+13123,Providencia,2014,cardiopulmonary,2,6868
+13123,Providencia,2014,myocardial_infarction,2,22
+13123,Providencia,2014,stroke,2,227
+13123,Providencia,2014,hypertensive_crisis,2,151
+13123,Providencia,2014,arrhythmia,2,4
+13123,Providencia,2014,trauma,2,17139
+13123,Providencia,2014,hospitalised,2,4745
+13123,Providencia,2014,hospitalised_respiratory,2,596
+13123,Providencia,2014,hospitalised_circulatory,2,410
+13123,Providencia,2015,total,3,51742
+13123,Providencia,2015,respiratory,3,6669
+13123,Providencia,2015,circulatory,3,956
+13123,Providencia,2015,cardiopulmonary,3,7625
+13123,Providencia,2015,myocardial_infarction,3,28
+13123,Providencia,2015,stroke,3,273
+13123,Providencia,2015,hypertensive_crisis,3,131
+13123,Providencia,2015,arrhythmia,3,30
+13123,Providencia,2015,trauma,3,16508
+13123,Providencia,2015,hospitalised,3,4593
+13123,Providencia,2015,hospitalised_respiratory,3,630
+13123,Providencia,2015,hospitalised_circulatory,3,464
+13123,Providencia,2016,total,3,50092
+13123,Providencia,2016,respiratory,3,6428
+13123,Providencia,2016,circulatory,3,1408
+13123,Providencia,2016,cardiopulmonary,3,7836
+13123,Providencia,2016,myocardial_infarction,3,42
+13123,Providencia,2016,stroke,3,326
+13123,Providencia,2016,hypertensive_crisis,3,164
+13123,Providencia,2016,arrhythmia,3,77
+13123,Providencia,2016,trauma,3,15593
+13123,Providencia,2016,hospitalised,3,4179
+13123,Providencia,2016,hospitalised_respiratory,3,674
+13123,Providencia,2016,hospitalised_circulatory,3,504
+13123,Providencia,2017,total,3,49026
+13123,Providencia,2017,respiratory,3,6896
+13123,Providencia,2017,circulatory,3,1400
+13123,Providencia,2017,cardiopulmonary,3,8296
+13123,Providencia,2017,myocardial_infarction,3,58
+13123,Providencia,2017,stroke,3,265
+13123,Providencia,2017,hypertensive_crisis,3,129
+13123,Providencia,2017,arrhythmia,3,75
+13123,Providencia,2017,trauma,3,14504
+13123,Providencia,2017,hospitalised,3,4023
+13123,Providencia,2017,hospitalised_respiratory,3,654
+13123,Providencia,2017,hospitalised_circulatory,3,476
+13123,Providencia,2018,total,3,49988
+13123,Providencia,2018,respiratory,3,6767
+13123,Providencia,2018,circulatory,3,1364
+13123,Providencia,2018,cardiopulmonary,3,8131
+13123,Providencia,2018,myocardial_infarction,3,62
+13123,Providencia,2018,stroke,3,281
+13123,Providencia,2018,hypertensive_crisis,3,57
+13123,Providencia,2018,arrhythmia,3,123
+13123,Providencia,2018,trauma,3,13582
+13123,Providencia,2018,hospitalised,3,4325
+13123,Providencia,2018,hospitalised_respiratory,3,505
+13123,Providencia,2018,hospitalised_circulatory,3,434
+13123,Providencia,2019,total,3,47489
+13123,Providencia,2019,respiratory,3,5707
+13123,Providencia,2019,circulatory,3,1331
+13123,Providencia,2019,cardiopulmonary,3,7038
+13123,Providencia,2019,myocardial_infarction,3,96
+13123,Providencia,2019,stroke,3,274
+13123,Providencia,2019,hypertensive_crisis,3,58
+13123,Providencia,2019,arrhythmia,3,144
+13123,Providencia,2019,trauma,3,11136
+13123,Providencia,2019,hospitalised,3,4549
+13123,Providencia,2019,hospitalised_respiratory,3,537
+13123,Providencia,2019,hospitalised_circulatory,3,485
+13123,Providencia,2020,total,3,37732
+13123,Providencia,2020,respiratory,3,3652
+13123,Providencia,2020,circulatory,3,1267
+13123,Providencia,2020,cardiopulmonary,3,4919
+13123,Providencia,2020,myocardial_infarction,3,53
+13123,Providencia,2020,stroke,3,194
+13123,Providencia,2020,hypertensive_crisis,3,77
+13123,Providencia,2020,arrhythmia,3,133
+13123,Providencia,2020,trauma,3,7549
+13123,Providencia,2020,hospitalised,3,4463
+13123,Providencia,2020,hospitalised_respiratory,3,424
+13123,Providencia,2020,hospitalised_circulatory,3,535
+13124,Pudahuel,2009,total,4,46547
+13124,Pudahuel,2009,respiratory,4,13395
+13124,Pudahuel,2009,circulatory,4,1810
+13124,Pudahuel,2009,cardiopulmonary,4,15205
+13124,Pudahuel,2009,myocardial_infarction,4,3
+13124,Pudahuel,2009,stroke,4,1
+13124,Pudahuel,2009,hypertensive_crisis,4,1708
+13124,Pudahuel,2009,arrhythmia,4,7
+13124,Pudahuel,2009,trauma,4,620
+13124,Pudahuel,2009,hospitalised,4,0
+13124,Pudahuel,2009,hospitalised_respiratory,4,0
+13124,Pudahuel,2009,hospitalised_circulatory,4,0
+13124,Pudahuel,2010,total,4,105623
+13124,Pudahuel,2010,respiratory,4,25175
+13124,Pudahuel,2010,circulatory,4,4871
+13124,Pudahuel,2010,cardiopulmonary,4,30046
+13124,Pudahuel,2010,myocardial_infarction,4,8
+13124,Pudahuel,2010,stroke,4,5
+13124,Pudahuel,2010,hypertensive_crisis,4,4778
+13124,Pudahuel,2010,arrhythmia,4,36
+13124,Pudahuel,2010,trauma,4,2153
+13124,Pudahuel,2010,hospitalised,4,0
+13124,Pudahuel,2010,hospitalised_respiratory,4,0
+13124,Pudahuel,2010,hospitalised_circulatory,4,0
+13124,Pudahuel,2011,total,4,109279
+13124,Pudahuel,2011,respiratory,4,26559
+13124,Pudahuel,2011,circulatory,4,2955
+13124,Pudahuel,2011,cardiopulmonary,4,29514
+13124,Pudahuel,2011,myocardial_infarction,4,12
+13124,Pudahuel,2011,stroke,4,9
+13124,Pudahuel,2011,hypertensive_crisis,4,2923
+13124,Pudahuel,2011,arrhythmia,4,11
+13124,Pudahuel,2011,trauma,4,3175
+13124,Pudahuel,2011,hospitalised,4,0
+13124,Pudahuel,2011,hospitalised_respiratory,4,0
+13124,Pudahuel,2011,hospitalised_circulatory,4,0
+13124,Pudahuel,2012,total,4,110490
+13124,Pudahuel,2012,respiratory,4,28367
+13124,Pudahuel,2012,circulatory,4,2146
+13124,Pudahuel,2012,cardiopulmonary,4,30513
+13124,Pudahuel,2012,myocardial_infarction,4,11
+13124,Pudahuel,2012,stroke,4,31
+13124,Pudahuel,2012,hypertensive_crisis,4,2090
+13124,Pudahuel,2012,arrhythmia,4,14
+13124,Pudahuel,2012,trauma,4,8264
+13124,Pudahuel,2012,hospitalised,4,0
+13124,Pudahuel,2012,hospitalised_respiratory,4,0
+13124,Pudahuel,2012,hospitalised_circulatory,4,0
+13124,Pudahuel,2013,total,4,112291
+13124,Pudahuel,2013,respiratory,4,28488
+13124,Pudahuel,2013,circulatory,4,1960
+13124,Pudahuel,2013,cardiopulmonary,4,30448
+13124,Pudahuel,2013,myocardial_infarction,4,20
+13124,Pudahuel,2013,stroke,4,72
+13124,Pudahuel,2013,hypertensive_crisis,4,1868
+13124,Pudahuel,2013,arrhythmia,4,0
+13124,Pudahuel,2013,trauma,4,10770
+13124,Pudahuel,2013,hospitalised,4,0
+13124,Pudahuel,2013,hospitalised_respiratory,4,0
+13124,Pudahuel,2013,hospitalised_circulatory,4,0
+13124,Pudahuel,2014,total,4,113355
+13124,Pudahuel,2014,respiratory,4,25806
+13124,Pudahuel,2014,circulatory,4,1920
+13124,Pudahuel,2014,cardiopulmonary,4,27726
+13124,Pudahuel,2014,myocardial_infarction,4,45
+13124,Pudahuel,2014,stroke,4,69
+13124,Pudahuel,2014,hypertensive_crisis,4,1770
+13124,Pudahuel,2014,arrhythmia,4,4
+13124,Pudahuel,2014,trauma,4,12812
+13124,Pudahuel,2014,hospitalised,4,0
+13124,Pudahuel,2014,hospitalised_respiratory,4,0
+13124,Pudahuel,2014,hospitalised_circulatory,4,0
+13124,Pudahuel,2015,total,4,112025
+13124,Pudahuel,2015,respiratory,4,25564
+13124,Pudahuel,2015,circulatory,4,1838
+13124,Pudahuel,2015,cardiopulmonary,4,27402
+13124,Pudahuel,2015,myocardial_infarction,4,20
+13124,Pudahuel,2015,stroke,4,40
+13124,Pudahuel,2015,hypertensive_crisis,4,1758
+13124,Pudahuel,2015,arrhythmia,4,2
+13124,Pudahuel,2015,trauma,4,14328
+13124,Pudahuel,2015,hospitalised,4,0
+13124,Pudahuel,2015,hospitalised_respiratory,4,0
+13124,Pudahuel,2015,hospitalised_circulatory,4,0
+13124,Pudahuel,2016,total,4,100022
+13124,Pudahuel,2016,respiratory,4,20998
+13124,Pudahuel,2016,circulatory,4,969
+13124,Pudahuel,2016,cardiopulmonary,4,21967
+13124,Pudahuel,2016,myocardial_infarction,4,32
+13124,Pudahuel,2016,stroke,4,83
+13124,Pudahuel,2016,hypertensive_crisis,4,714
+13124,Pudahuel,2016,arrhythmia,4,18
+13124,Pudahuel,2016,trauma,4,12919
+13124,Pudahuel,2016,hospitalised,4,0
+13124,Pudahuel,2016,hospitalised_respiratory,4,0
+13124,Pudahuel,2016,hospitalised_circulatory,4,0
+13124,Pudahuel,2017,total,4,86797
+13124,Pudahuel,2017,respiratory,4,16964
+13124,Pudahuel,2017,circulatory,4,911
+13124,Pudahuel,2017,cardiopulmonary,4,17875
+13124,Pudahuel,2017,myocardial_infarction,4,16
+13124,Pudahuel,2017,stroke,4,92
+13124,Pudahuel,2017,hypertensive_crisis,4,386
+13124,Pudahuel,2017,arrhythmia,4,50
+13124,Pudahuel,2017,trauma,4,11303
+13124,Pudahuel,2017,hospitalised,4,0
+13124,Pudahuel,2017,hospitalised_respiratory,4,0
+13124,Pudahuel,2017,hospitalised_circulatory,4,0
+13124,Pudahuel,2018,total,4,83312
+13124,Pudahuel,2018,respiratory,4,16962
+13124,Pudahuel,2018,circulatory,4,1249
+13124,Pudahuel,2018,cardiopulmonary,4,18211
+13124,Pudahuel,2018,myocardial_infarction,4,24
+13124,Pudahuel,2018,stroke,4,102
+13124,Pudahuel,2018,hypertensive_crisis,4,610
+13124,Pudahuel,2018,arrhythmia,4,68
+13124,Pudahuel,2018,trauma,4,10764
+13124,Pudahuel,2018,hospitalised,4,0
+13124,Pudahuel,2018,hospitalised_respiratory,4,0
+13124,Pudahuel,2018,hospitalised_circulatory,4,0
+13124,Pudahuel,2019,total,4,78729
+13124,Pudahuel,2019,respiratory,4,13362
+13124,Pudahuel,2019,circulatory,4,1265
+13124,Pudahuel,2019,cardiopulmonary,4,14627
+13124,Pudahuel,2019,myocardial_infarction,4,27
+13124,Pudahuel,2019,stroke,4,104
+13124,Pudahuel,2019,hypertensive_crisis,4,538
+13124,Pudahuel,2019,arrhythmia,4,83
+13124,Pudahuel,2019,trauma,4,9871
+13124,Pudahuel,2019,hospitalised,4,420
+13124,Pudahuel,2019,hospitalised_respiratory,4,65
+13124,Pudahuel,2019,hospitalised_circulatory,4,57
+13124,Pudahuel,2020,total,4,65287
+13124,Pudahuel,2020,respiratory,4,9071
+13124,Pudahuel,2020,circulatory,4,1056
+13124,Pudahuel,2020,cardiopulmonary,4,10127
+13124,Pudahuel,2020,myocardial_infarction,4,16
+13124,Pudahuel,2020,stroke,4,78
+13124,Pudahuel,2020,hypertensive_crisis,4,507
+13124,Pudahuel,2020,arrhythmia,4,74
+13124,Pudahuel,2020,trauma,4,8054
+13124,Pudahuel,2020,hospitalised,4,0
+13124,Pudahuel,2020,hospitalised_respiratory,4,0
+13124,Pudahuel,2020,hospitalised_circulatory,4,0
+13125,Quilicura,2010,total,2,9097
+13125,Quilicura,2010,respiratory,2,3463
+13125,Quilicura,2010,circulatory,2,182
+13125,Quilicura,2010,cardiopulmonary,2,3645
+13125,Quilicura,2010,myocardial_infarction,2,1
+13125,Quilicura,2010,stroke,2,5
+13125,Quilicura,2010,hypertensive_crisis,2,155
+13125,Quilicura,2010,arrhythmia,2,11
+13125,Quilicura,2010,trauma,2,869
+13125,Quilicura,2010,hospitalised,2,0
+13125,Quilicura,2010,hospitalised_respiratory,2,0
+13125,Quilicura,2010,hospitalised_circulatory,2,0
+13125,Quilicura,2011,total,2,37018
+13125,Quilicura,2011,respiratory,2,10806
+13125,Quilicura,2011,circulatory,2,801
+13125,Quilicura,2011,cardiopulmonary,2,11607
+13125,Quilicura,2011,myocardial_infarction,2,5
+13125,Quilicura,2011,stroke,2,23
+13125,Quilicura,2011,hypertensive_crisis,2,616
+13125,Quilicura,2011,arrhythmia,2,43
+13125,Quilicura,2011,trauma,2,903
+13125,Quilicura,2011,hospitalised,2,0
+13125,Quilicura,2011,hospitalised_respiratory,2,0
+13125,Quilicura,2011,hospitalised_circulatory,2,0
+13125,Quilicura,2012,total,2,47764
+13125,Quilicura,2012,respiratory,2,11631
+13125,Quilicura,2012,circulatory,2,969
+13125,Quilicura,2012,cardiopulmonary,2,12600
+13125,Quilicura,2012,myocardial_infarction,2,17
+13125,Quilicura,2012,stroke,2,45
+13125,Quilicura,2012,hypertensive_crisis,2,434
+13125,Quilicura,2012,arrhythmia,2,54
+13125,Quilicura,2012,trauma,2,1218
+13125,Quilicura,2012,hospitalised,2,0
+13125,Quilicura,2012,hospitalised_respiratory,2,0
+13125,Quilicura,2012,hospitalised_circulatory,2,0
+13125,Quilicura,2013,total,3,66523
+13125,Quilicura,2013,respiratory,3,19331
+13125,Quilicura,2013,circulatory,3,1290
+13125,Quilicura,2013,cardiopulmonary,3,20621
+13125,Quilicura,2013,myocardial_infarction,3,46
+13125,Quilicura,2013,stroke,3,65
+13125,Quilicura,2013,hypertensive_crisis,3,588
+13125,Quilicura,2013,arrhythmia,3,68
+13125,Quilicura,2013,trauma,3,4527
+13125,Quilicura,2013,hospitalised,3,0
+13125,Quilicura,2013,hospitalised_respiratory,3,0
+13125,Quilicura,2013,hospitalised_circulatory,3,0
+13125,Quilicura,2014,total,3,79448
+13125,Quilicura,2014,respiratory,3,19280
+13125,Quilicura,2014,circulatory,3,1293
+13125,Quilicura,2014,cardiopulmonary,3,20573
+13125,Quilicura,2014,myocardial_infarction,3,25
+13125,Quilicura,2014,stroke,3,66
+13125,Quilicura,2014,hypertensive_crisis,3,853
+13125,Quilicura,2014,arrhythmia,3,46
+13125,Quilicura,2014,trauma,3,3491
+13125,Quilicura,2014,hospitalised,3,0
+13125,Quilicura,2014,hospitalised_respiratory,3,0
+13125,Quilicura,2014,hospitalised_circulatory,3,0
+13125,Quilicura,2015,total,3,82872
+13125,Quilicura,2015,respiratory,3,21617
+13125,Quilicura,2015,circulatory,3,1425
+13125,Quilicura,2015,cardiopulmonary,3,23042
+13125,Quilicura,2015,myocardial_infarction,3,11
+13125,Quilicura,2015,stroke,3,66
+13125,Quilicura,2015,hypertensive_crisis,3,988
+13125,Quilicura,2015,arrhythmia,3,18
+13125,Quilicura,2015,trauma,3,4775
+13125,Quilicura,2015,hospitalised,3,0
+13125,Quilicura,2015,hospitalised_respiratory,3,0
+13125,Quilicura,2015,hospitalised_circulatory,3,0
+13125,Quilicura,2016,total,3,81662
+13125,Quilicura,2016,respiratory,3,18353
+13125,Quilicura,2016,circulatory,3,1716
+13125,Quilicura,2016,cardiopulmonary,3,20069
+13125,Quilicura,2016,myocardial_infarction,3,5
+13125,Quilicura,2016,stroke,3,67
+13125,Quilicura,2016,hypertensive_crisis,3,1110
+13125,Quilicura,2016,arrhythmia,3,7
+13125,Quilicura,2016,trauma,3,8412
+13125,Quilicura,2016,hospitalised,3,0
+13125,Quilicura,2016,hospitalised_respiratory,3,0
+13125,Quilicura,2016,hospitalised_circulatory,3,0
+13125,Quilicura,2017,total,3,79989
+13125,Quilicura,2017,respiratory,3,17222
+13125,Quilicura,2017,circulatory,3,1267
+13125,Quilicura,2017,cardiopulmonary,3,18489
+13125,Quilicura,2017,myocardial_infarction,3,8
+13125,Quilicura,2017,stroke,3,64
+13125,Quilicura,2017,hypertensive_crisis,3,781
+13125,Quilicura,2017,arrhythmia,3,2
+13125,Quilicura,2017,trauma,3,7477
+13125,Quilicura,2017,hospitalised,3,0
+13125,Quilicura,2017,hospitalised_respiratory,3,0
+13125,Quilicura,2017,hospitalised_circulatory,3,0
+13125,Quilicura,2018,total,3,74786
+13125,Quilicura,2018,respiratory,3,17262
+13125,Quilicura,2018,circulatory,3,1225
+13125,Quilicura,2018,cardiopulmonary,3,18487
+13125,Quilicura,2018,myocardial_infarction,3,11
+13125,Quilicura,2018,stroke,3,97
+13125,Quilicura,2018,hypertensive_crisis,3,564
+13125,Quilicura,2018,arrhythmia,3,1
+13125,Quilicura,2018,trauma,3,7972
+13125,Quilicura,2018,hospitalised,3,0
+13125,Quilicura,2018,hospitalised_respiratory,3,0
+13125,Quilicura,2018,hospitalised_circulatory,3,0
+13125,Quilicura,2019,total,3,71442
+13125,Quilicura,2019,respiratory,3,14486
+13125,Quilicura,2019,circulatory,3,1782
+13125,Quilicura,2019,cardiopulmonary,3,16268
+13125,Quilicura,2019,myocardial_infarction,3,12
+13125,Quilicura,2019,stroke,3,82
+13125,Quilicura,2019,hypertensive_crisis,3,603
+13125,Quilicura,2019,arrhythmia,3,16
+13125,Quilicura,2019,trauma,3,8822
+13125,Quilicura,2019,hospitalised,3,0
+13125,Quilicura,2019,hospitalised_respiratory,3,0
+13125,Quilicura,2019,hospitalised_circulatory,3,0
+13125,Quilicura,2020,total,3,55450
+13125,Quilicura,2020,respiratory,3,8819
+13125,Quilicura,2020,circulatory,3,2004
+13125,Quilicura,2020,cardiopulmonary,3,10823
+13125,Quilicura,2020,myocardial_infarction,3,27
+13125,Quilicura,2020,stroke,3,58
+13125,Quilicura,2020,hypertensive_crisis,3,805
+13125,Quilicura,2020,arrhythmia,3,12
+13125,Quilicura,2020,trauma,3,7879
+13125,Quilicura,2020,hospitalised,3,0
+13125,Quilicura,2020,hospitalised_respiratory,3,0
+13125,Quilicura,2020,hospitalised_circulatory,3,0
+13126,Quinta Normal,2009,total,1,9648
+13126,Quinta Normal,2009,respiratory,1,2934
+13126,Quinta Normal,2009,circulatory,1,158
+13126,Quinta Normal,2009,cardiopulmonary,1,3092
+13126,Quinta Normal,2009,myocardial_infarction,1,4
+13126,Quinta Normal,2009,stroke,1,4
+13126,Quinta Normal,2009,hypertensive_crisis,1,143
+13126,Quinta Normal,2009,arrhythmia,1,4
+13126,Quinta Normal,2009,trauma,1,236
+13126,Quinta Normal,2009,hospitalised,1,0
+13126,Quinta Normal,2009,hospitalised_respiratory,1,0
+13126,Quinta Normal,2009,hospitalised_circulatory,1,0
+13126,Quinta Normal,2010,total,1,22982
+13126,Quinta Normal,2010,respiratory,1,6040
+13126,Quinta Normal,2010,circulatory,1,373
+13126,Quinta Normal,2010,cardiopulmonary,1,6413
+13126,Quinta Normal,2010,myocardial_infarction,1,8
+13126,Quinta Normal,2010,stroke,1,12
+13126,Quinta Normal,2010,hypertensive_crisis,1,315
+13126,Quinta Normal,2010,arrhythmia,1,12
+13126,Quinta Normal,2010,trauma,1,749
+13126,Quinta Normal,2010,hospitalised,1,0
+13126,Quinta Normal,2010,hospitalised_respiratory,1,0
+13126,Quinta Normal,2010,hospitalised_circulatory,1,0
+13126,Quinta Normal,2011,total,1,23023
+13126,Quinta Normal,2011,respiratory,1,6026
+13126,Quinta Normal,2011,circulatory,1,403
+13126,Quinta Normal,2011,cardiopulmonary,1,6429
+13126,Quinta Normal,2011,myocardial_infarction,1,11
+13126,Quinta Normal,2011,stroke,1,33
+13126,Quinta Normal,2011,hypertensive_crisis,1,318
+13126,Quinta Normal,2011,arrhythmia,1,20
+13126,Quinta Normal,2011,trauma,1,1086
+13126,Quinta Normal,2011,hospitalised,1,0
+13126,Quinta Normal,2011,hospitalised_respiratory,1,0
+13126,Quinta Normal,2011,hospitalised_circulatory,1,0
+13126,Quinta Normal,2012,total,2,27603
+13126,Quinta Normal,2012,respiratory,2,7330
+13126,Quinta Normal,2012,circulatory,2,603
+13126,Quinta Normal,2012,cardiopulmonary,2,7933
+13126,Quinta Normal,2012,myocardial_infarction,2,16
+13126,Quinta Normal,2012,stroke,2,26
+13126,Quinta Normal,2012,hypertensive_crisis,2,438
+13126,Quinta Normal,2012,arrhythmia,2,41
+13126,Quinta Normal,2012,trauma,2,2401
+13126,Quinta Normal,2012,hospitalised,2,0
+13126,Quinta Normal,2012,hospitalised_respiratory,2,0
+13126,Quinta Normal,2012,hospitalised_circulatory,2,0
+13126,Quinta Normal,2013,total,2,31088
+13126,Quinta Normal,2013,respiratory,2,8628
+13126,Quinta Normal,2013,circulatory,2,720
+13126,Quinta Normal,2013,cardiopulmonary,2,9348
+13126,Quinta Normal,2013,myocardial_infarction,2,44
+13126,Quinta Normal,2013,stroke,2,29
+13126,Quinta Normal,2013,hypertensive_crisis,2,437
+13126,Quinta Normal,2013,arrhythmia,2,83
+13126,Quinta Normal,2013,trauma,2,4090
+13126,Quinta Normal,2013,hospitalised,2,0
+13126,Quinta Normal,2013,hospitalised_respiratory,2,0
+13126,Quinta Normal,2013,hospitalised_circulatory,2,0
+13126,Quinta Normal,2014,total,2,30258
+13126,Quinta Normal,2014,respiratory,2,8249
+13126,Quinta Normal,2014,circulatory,2,833
+13126,Quinta Normal,2014,cardiopulmonary,2,9082
+13126,Quinta Normal,2014,myocardial_infarction,2,26
+13126,Quinta Normal,2014,stroke,2,30
+13126,Quinta Normal,2014,hypertensive_crisis,2,587
+13126,Quinta Normal,2014,arrhythmia,2,54
+13126,Quinta Normal,2014,trauma,2,4200
+13126,Quinta Normal,2014,hospitalised,2,0
+13126,Quinta Normal,2014,hospitalised_respiratory,2,0
+13126,Quinta Normal,2014,hospitalised_circulatory,2,0
+13126,Quinta Normal,2015,total,2,32624
+13126,Quinta Normal,2015,respiratory,2,9450
+13126,Quinta Normal,2015,circulatory,2,659
+13126,Quinta Normal,2015,cardiopulmonary,2,10109
+13126,Quinta Normal,2015,myocardial_infarction,2,41
+13126,Quinta Normal,2015,stroke,2,41
+13126,Quinta Normal,2015,hypertensive_crisis,2,354
+13126,Quinta Normal,2015,arrhythmia,2,38
+13126,Quinta Normal,2015,trauma,2,4631
+13126,Quinta Normal,2015,hospitalised,2,0
+13126,Quinta Normal,2015,hospitalised_respiratory,2,0
+13126,Quinta Normal,2015,hospitalised_circulatory,2,0
+13126,Quinta Normal,2016,total,2,33268
+13126,Quinta Normal,2016,respiratory,2,8451
+13126,Quinta Normal,2016,circulatory,2,737
+13126,Quinta Normal,2016,cardiopulmonary,2,9188
+13126,Quinta Normal,2016,myocardial_infarction,2,42
+13126,Quinta Normal,2016,stroke,2,32
+13126,Quinta Normal,2016,hypertensive_crisis,2,379
+13126,Quinta Normal,2016,arrhythmia,2,51
+13126,Quinta Normal,2016,trauma,2,4889
+13126,Quinta Normal,2016,hospitalised,2,0
+13126,Quinta Normal,2016,hospitalised_respiratory,2,0
+13126,Quinta Normal,2016,hospitalised_circulatory,2,0
+13126,Quinta Normal,2017,total,2,34103
+13126,Quinta Normal,2017,respiratory,2,8607
+13126,Quinta Normal,2017,circulatory,2,610
+13126,Quinta Normal,2017,cardiopulmonary,2,9217
+13126,Quinta Normal,2017,myocardial_infarction,2,43
+13126,Quinta Normal,2017,stroke,2,34
+13126,Quinta Normal,2017,hypertensive_crisis,2,309
+13126,Quinta Normal,2017,arrhythmia,2,30
+13126,Quinta Normal,2017,trauma,2,4954
+13126,Quinta Normal,2017,hospitalised,2,0
+13126,Quinta Normal,2017,hospitalised_respiratory,2,0
+13126,Quinta Normal,2017,hospitalised_circulatory,2,0
+13126,Quinta Normal,2018,total,2,33626
+13126,Quinta Normal,2018,respiratory,2,8930
+13126,Quinta Normal,2018,circulatory,2,553
+13126,Quinta Normal,2018,cardiopulmonary,2,9483
+13126,Quinta Normal,2018,myocardial_infarction,2,25
+13126,Quinta Normal,2018,stroke,2,43
+13126,Quinta Normal,2018,hypertensive_crisis,2,338
+13126,Quinta Normal,2018,arrhythmia,2,40
+13126,Quinta Normal,2018,trauma,2,4491
+13126,Quinta Normal,2018,hospitalised,2,0
+13126,Quinta Normal,2018,hospitalised_respiratory,2,0
+13126,Quinta Normal,2018,hospitalised_circulatory,2,0
+13126,Quinta Normal,2019,total,2,31061
+13126,Quinta Normal,2019,respiratory,2,6919
+13126,Quinta Normal,2019,circulatory,2,494
+13126,Quinta Normal,2019,cardiopulmonary,2,7413
+13126,Quinta Normal,2019,myocardial_infarction,2,27
+13126,Quinta Normal,2019,stroke,2,32
+13126,Quinta Normal,2019,hypertensive_crisis,2,324
+13126,Quinta Normal,2019,arrhythmia,2,28
+13126,Quinta Normal,2019,trauma,2,4404
+13126,Quinta Normal,2019,hospitalised,2,0
+13126,Quinta Normal,2019,hospitalised_respiratory,2,0
+13126,Quinta Normal,2019,hospitalised_circulatory,2,0
+13126,Quinta Normal,2020,total,2,23361
+13126,Quinta Normal,2020,respiratory,2,4220
+13126,Quinta Normal,2020,circulatory,2,568
+13126,Quinta Normal,2020,cardiopulmonary,2,4788
+13126,Quinta Normal,2020,myocardial_infarction,2,29
+13126,Quinta Normal,2020,stroke,2,48
+13126,Quinta Normal,2020,hypertensive_crisis,2,354
+13126,Quinta Normal,2020,arrhythmia,2,30
+13126,Quinta Normal,2020,trauma,2,3178
+13126,Quinta Normal,2020,hospitalised,2,0
+13126,Quinta Normal,2020,hospitalised_respiratory,2,0
+13126,Quinta Normal,2020,hospitalised_circulatory,2,0
+13127,Recoleta,2010,total,3,13591
+13127,Recoleta,2010,respiratory,3,4901
+13127,Recoleta,2010,circulatory,3,386
+13127,Recoleta,2010,cardiopulmonary,3,5287
+13127,Recoleta,2010,myocardial_infarction,3,3
+13127,Recoleta,2010,stroke,3,7
+13127,Recoleta,2010,hypertensive_crisis,3,330
+13127,Recoleta,2010,arrhythmia,3,6
+13127,Recoleta,2010,trauma,3,741
+13127,Recoleta,2010,hospitalised,3,0
+13127,Recoleta,2010,hospitalised_respiratory,3,0
+13127,Recoleta,2010,hospitalised_circulatory,3,0
+13127,Recoleta,2011,total,3,39840
+13127,Recoleta,2011,respiratory,3,13043
+13127,Recoleta,2011,circulatory,3,1133
+13127,Recoleta,2011,cardiopulmonary,3,14176
+13127,Recoleta,2011,myocardial_infarction,3,3
+13127,Recoleta,2011,stroke,3,8
+13127,Recoleta,2011,hypertensive_crisis,3,913
+13127,Recoleta,2011,arrhythmia,3,17
+13127,Recoleta,2011,trauma,3,1471
+13127,Recoleta,2011,hospitalised,3,0
+13127,Recoleta,2011,hospitalised_respiratory,3,0
+13127,Recoleta,2011,hospitalised_circulatory,3,0
+13127,Recoleta,2012,total,3,42295
+13127,Recoleta,2012,respiratory,3,13909
+13127,Recoleta,2012,circulatory,3,983
+13127,Recoleta,2012,cardiopulmonary,3,14892
+13127,Recoleta,2012,myocardial_infarction,3,5
+13127,Recoleta,2012,stroke,3,5
+13127,Recoleta,2012,hypertensive_crisis,3,814
+13127,Recoleta,2012,arrhythmia,3,6
+13127,Recoleta,2012,trauma,3,1630
+13127,Recoleta,2012,hospitalised,3,0
+13127,Recoleta,2012,hospitalised_respiratory,3,0
+13127,Recoleta,2012,hospitalised_circulatory,3,0
+13127,Recoleta,2013,total,3,45805
+13127,Recoleta,2013,respiratory,3,14922
+13127,Recoleta,2013,circulatory,3,909
+13127,Recoleta,2013,cardiopulmonary,3,15831
+13127,Recoleta,2013,myocardial_infarction,3,5
+13127,Recoleta,2013,stroke,3,13
+13127,Recoleta,2013,hypertensive_crisis,3,752
+13127,Recoleta,2013,arrhythmia,3,9
+13127,Recoleta,2013,trauma,3,1856
+13127,Recoleta,2013,hospitalised,3,0
+13127,Recoleta,2013,hospitalised_respiratory,3,0
+13127,Recoleta,2013,hospitalised_circulatory,3,0
+13127,Recoleta,2014,total,3,41093
+13127,Recoleta,2014,respiratory,3,12509
+13127,Recoleta,2014,circulatory,3,652
+13127,Recoleta,2014,cardiopulmonary,3,13161
+13127,Recoleta,2014,myocardial_infarction,3,9
+13127,Recoleta,2014,stroke,3,9
+13127,Recoleta,2014,hypertensive_crisis,3,533
+13127,Recoleta,2014,arrhythmia,3,4
+13127,Recoleta,2014,trauma,3,1446
+13127,Recoleta,2014,hospitalised,3,0
+13127,Recoleta,2014,hospitalised_respiratory,3,0
+13127,Recoleta,2014,hospitalised_circulatory,3,0
+13127,Recoleta,2015,total,3,42847
+13127,Recoleta,2015,respiratory,3,13976
+13127,Recoleta,2015,circulatory,3,466
+13127,Recoleta,2015,cardiopulmonary,3,14442
+13127,Recoleta,2015,myocardial_infarction,3,11
+13127,Recoleta,2015,stroke,3,16
+13127,Recoleta,2015,hypertensive_crisis,3,386
+13127,Recoleta,2015,arrhythmia,3,2
+13127,Recoleta,2015,trauma,3,1162
+13127,Recoleta,2015,hospitalised,3,0
+13127,Recoleta,2015,hospitalised_respiratory,3,0
+13127,Recoleta,2015,hospitalised_circulatory,3,0
+13127,Recoleta,2016,total,3,39315
+13127,Recoleta,2016,respiratory,3,11742
+13127,Recoleta,2016,circulatory,3,484
+13127,Recoleta,2016,cardiopulmonary,3,12226
+13127,Recoleta,2016,myocardial_infarction,3,7
+13127,Recoleta,2016,stroke,3,10
+13127,Recoleta,2016,hypertensive_crisis,3,362
+13127,Recoleta,2016,arrhythmia,3,16
+13127,Recoleta,2016,trauma,3,2161
+13127,Recoleta,2016,hospitalised,3,0
+13127,Recoleta,2016,hospitalised_respiratory,3,0
+13127,Recoleta,2016,hospitalised_circulatory,3,0
+13127,Recoleta,2017,total,3,44623
+13127,Recoleta,2017,respiratory,3,12608
+13127,Recoleta,2017,circulatory,3,779
+13127,Recoleta,2017,cardiopulmonary,3,13387
+13127,Recoleta,2017,myocardial_infarction,3,11
+13127,Recoleta,2017,stroke,3,16
+13127,Recoleta,2017,hypertensive_crisis,3,540
+13127,Recoleta,2017,arrhythmia,3,27
+13127,Recoleta,2017,trauma,3,4612
+13127,Recoleta,2017,hospitalised,3,62
+13127,Recoleta,2017,hospitalised_respiratory,3,38
+13127,Recoleta,2017,hospitalised_circulatory,3,6
+13127,Recoleta,2018,total,3,56291
+13127,Recoleta,2018,respiratory,3,14683
+13127,Recoleta,2018,circulatory,3,1088
+13127,Recoleta,2018,cardiopulmonary,3,15771
+13127,Recoleta,2018,myocardial_infarction,3,19
+13127,Recoleta,2018,stroke,3,41
+13127,Recoleta,2018,hypertensive_crisis,3,698
+13127,Recoleta,2018,arrhythmia,3,40
+13127,Recoleta,2018,trauma,3,7538
+13127,Recoleta,2018,hospitalised,3,0
+13127,Recoleta,2018,hospitalised_respiratory,3,0
+13127,Recoleta,2018,hospitalised_circulatory,3,0
+13127,Recoleta,2019,total,3,52095
+13127,Recoleta,2019,respiratory,3,11442
+13127,Recoleta,2019,circulatory,3,1137
+13127,Recoleta,2019,cardiopulmonary,3,12579
+13127,Recoleta,2019,myocardial_infarction,3,27
+13127,Recoleta,2019,stroke,3,51
+13127,Recoleta,2019,hypertensive_crisis,3,585
+13127,Recoleta,2019,arrhythmia,3,70
+13127,Recoleta,2019,trauma,3,7464
+13127,Recoleta,2019,hospitalised,3,178
+13127,Recoleta,2019,hospitalised_respiratory,3,15
+13127,Recoleta,2019,hospitalised_circulatory,3,34
+13127,Recoleta,2020,total,3,39509
+13127,Recoleta,2020,respiratory,3,6346
+13127,Recoleta,2020,circulatory,3,1104
+13127,Recoleta,2020,cardiopulmonary,3,7450
+13127,Recoleta,2020,myocardial_infarction,3,15
+13127,Recoleta,2020,stroke,3,50
+13127,Recoleta,2020,hypertensive_crisis,3,568
+13127,Recoleta,2020,arrhythmia,3,86
+13127,Recoleta,2020,trauma,3,6064
+13127,Recoleta,2020,hospitalised,3,132
+13127,Recoleta,2020,hospitalised_respiratory,3,37
+13127,Recoleta,2020,hospitalised_circulatory,3,17
+13128,Renca,2009,total,2,31286
+13128,Renca,2009,respiratory,2,11193
+13128,Renca,2009,circulatory,2,583
+13128,Renca,2009,cardiopulmonary,2,11776
+13128,Renca,2009,myocardial_infarction,2,9
+13128,Renca,2009,stroke,2,5
+13128,Renca,2009,hypertensive_crisis,2,310
+13128,Renca,2009,arrhythmia,2,1
+13128,Renca,2009,trauma,2,1067
+13128,Renca,2009,hospitalised,2,0
+13128,Renca,2009,hospitalised_respiratory,2,0
+13128,Renca,2009,hospitalised_circulatory,2,0
+13128,Renca,2010,total,2,64213
+13128,Renca,2010,respiratory,2,18963
+13128,Renca,2010,circulatory,2,1130
+13128,Renca,2010,cardiopulmonary,2,20093
+13128,Renca,2010,myocardial_infarction,2,15
+13128,Renca,2010,stroke,2,28
+13128,Renca,2010,hypertensive_crisis,2,454
+13128,Renca,2010,arrhythmia,2,31
+13128,Renca,2010,trauma,2,2796
+13128,Renca,2010,hospitalised,2,0
+13128,Renca,2010,hospitalised_respiratory,2,0
+13128,Renca,2010,hospitalised_circulatory,2,0
+13128,Renca,2011,total,2,66182
+13128,Renca,2011,respiratory,2,19004
+13128,Renca,2011,circulatory,2,1227
+13128,Renca,2011,cardiopulmonary,2,20231
+13128,Renca,2011,myocardial_infarction,2,7
+13128,Renca,2011,stroke,2,35
+13128,Renca,2011,hypertensive_crisis,2,531
+13128,Renca,2011,arrhythmia,2,6
+13128,Renca,2011,trauma,2,3120
+13128,Renca,2011,hospitalised,2,0
+13128,Renca,2011,hospitalised_respiratory,2,0
+13128,Renca,2011,hospitalised_circulatory,2,0
+13128,Renca,2012,total,2,67166
+13128,Renca,2012,respiratory,2,19137
+13128,Renca,2012,circulatory,2,1488
+13128,Renca,2012,cardiopulmonary,2,20625
+13128,Renca,2012,myocardial_infarction,2,4
+13128,Renca,2012,stroke,2,31
+13128,Renca,2012,hypertensive_crisis,2,704
+13128,Renca,2012,arrhythmia,2,1
+13128,Renca,2012,trauma,2,5248
+13128,Renca,2012,hospitalised,2,0
+13128,Renca,2012,hospitalised_respiratory,2,0
+13128,Renca,2012,hospitalised_circulatory,2,0
+13128,Renca,2013,total,3,73618
+13128,Renca,2013,respiratory,3,21760
+13128,Renca,2013,circulatory,3,1577
+13128,Renca,2013,cardiopulmonary,3,23337
+13128,Renca,2013,myocardial_infarction,3,13
+13128,Renca,2013,stroke,3,44
+13128,Renca,2013,hypertensive_crisis,3,884
+13128,Renca,2013,arrhythmia,3,4
+13128,Renca,2013,trauma,3,7485
+13128,Renca,2013,hospitalised,3,0
+13128,Renca,2013,hospitalised_respiratory,3,0
+13128,Renca,2013,hospitalised_circulatory,3,0
+13128,Renca,2014,total,3,66789
+13128,Renca,2014,respiratory,3,18652
+13128,Renca,2014,circulatory,3,1744
+13128,Renca,2014,cardiopulmonary,3,20396
+13128,Renca,2014,myocardial_infarction,3,4
+13128,Renca,2014,stroke,3,41
+13128,Renca,2014,hypertensive_crisis,3,1088
+13128,Renca,2014,arrhythmia,3,0
+13128,Renca,2014,trauma,3,8418
+13128,Renca,2014,hospitalised,3,0
+13128,Renca,2014,hospitalised_respiratory,3,0
+13128,Renca,2014,hospitalised_circulatory,3,0
+13128,Renca,2015,total,3,69492
+13128,Renca,2015,respiratory,3,19328
+13128,Renca,2015,circulatory,3,2047
+13128,Renca,2015,cardiopulmonary,3,21375
+13128,Renca,2015,myocardial_infarction,3,4
+13128,Renca,2015,stroke,3,42
+13128,Renca,2015,hypertensive_crisis,3,1203
+13128,Renca,2015,arrhythmia,3,1
+13128,Renca,2015,trauma,3,8805
+13128,Renca,2015,hospitalised,3,0
+13128,Renca,2015,hospitalised_respiratory,3,0
+13128,Renca,2015,hospitalised_circulatory,3,0
+13128,Renca,2016,total,3,71915
+13128,Renca,2016,respiratory,3,18319
+13128,Renca,2016,circulatory,3,2152
+13128,Renca,2016,cardiopulmonary,3,20471
+13128,Renca,2016,myocardial_infarction,3,4
+13128,Renca,2016,stroke,3,55
+13128,Renca,2016,hypertensive_crisis,3,1219
+13128,Renca,2016,arrhythmia,3,6
+13128,Renca,2016,trauma,3,9041
+13128,Renca,2016,hospitalised,3,0
+13128,Renca,2016,hospitalised_respiratory,3,0
+13128,Renca,2016,hospitalised_circulatory,3,0
+13128,Renca,2017,total,3,67015
+13128,Renca,2017,respiratory,3,15167
+13128,Renca,2017,circulatory,3,1258
+13128,Renca,2017,cardiopulmonary,3,16425
+13128,Renca,2017,myocardial_infarction,3,15
+13128,Renca,2017,stroke,3,35
+13128,Renca,2017,hypertensive_crisis,3,686
+13128,Renca,2017,arrhythmia,3,34
+13128,Renca,2017,trauma,3,7515
+13128,Renca,2017,hospitalised,3,0
+13128,Renca,2017,hospitalised_respiratory,3,0
+13128,Renca,2017,hospitalised_circulatory,3,0
+13128,Renca,2018,total,3,67557
+13128,Renca,2018,respiratory,3,15985
+13128,Renca,2018,circulatory,3,1017
+13128,Renca,2018,cardiopulmonary,3,17002
+13128,Renca,2018,myocardial_infarction,3,26
+13128,Renca,2018,stroke,3,55
+13128,Renca,2018,hypertensive_crisis,3,447
+13128,Renca,2018,arrhythmia,3,89
+13128,Renca,2018,trauma,3,7883
+13128,Renca,2018,hospitalised,3,0
+13128,Renca,2018,hospitalised_respiratory,3,0
+13128,Renca,2018,hospitalised_circulatory,3,0
+13128,Renca,2019,total,3,70832
+13128,Renca,2019,respiratory,3,15064
+13128,Renca,2019,circulatory,3,1079
+13128,Renca,2019,cardiopulmonary,3,16143
+13128,Renca,2019,myocardial_infarction,3,28
+13128,Renca,2019,stroke,3,59
+13128,Renca,2019,hypertensive_crisis,3,449
+13128,Renca,2019,arrhythmia,3,107
+13128,Renca,2019,trauma,3,8905
+13128,Renca,2019,hospitalised,3,1316
+13128,Renca,2019,hospitalised_respiratory,3,158
+13128,Renca,2019,hospitalised_circulatory,3,218
+13128,Renca,2020,total,3,58726
+13128,Renca,2020,respiratory,3,9873
+13128,Renca,2020,circulatory,3,1039
+13128,Renca,2020,cardiopulmonary,3,10912
+13128,Renca,2020,myocardial_infarction,3,15
+13128,Renca,2020,stroke,3,64
+13128,Renca,2020,hypertensive_crisis,3,466
+13128,Renca,2020,arrhythmia,3,88
+13128,Renca,2020,trauma,3,7825
+13128,Renca,2020,hospitalised,3,0
+13128,Renca,2020,hospitalised_respiratory,3,0
+13128,Renca,2020,hospitalised_circulatory,3,0
+13129,San Joaquín,2009,total,1,5846
+13129,San Joaquín,2009,respiratory,1,2527
+13129,San Joaquín,2009,circulatory,1,199
+13129,San Joaquín,2009,cardiopulmonary,1,2726
+13129,San Joaquín,2009,myocardial_infarction,1,0
+13129,San Joaquín,2009,stroke,1,1
+13129,San Joaquín,2009,hypertensive_crisis,1,136
+13129,San Joaquín,2009,arrhythmia,1,61
+13129,San Joaquín,2009,trauma,1,866
+13129,San Joaquín,2009,hospitalised,1,0
+13129,San Joaquín,2009,hospitalised_respiratory,1,0
+13129,San Joaquín,2009,hospitalised_circulatory,1,0
+13129,San Joaquín,2010,total,1,16501
+13129,San Joaquín,2010,respiratory,1,5893
+13129,San Joaquín,2010,circulatory,1,316
+13129,San Joaquín,2010,cardiopulmonary,1,6209
+13129,San Joaquín,2010,myocardial_infarction,1,2
+13129,San Joaquín,2010,stroke,1,8
+13129,San Joaquín,2010,hypertensive_crisis,1,292
+13129,San Joaquín,2010,arrhythmia,1,3
+13129,San Joaquín,2010,trauma,1,1643
+13129,San Joaquín,2010,hospitalised,1,0
+13129,San Joaquín,2010,hospitalised_respiratory,1,0
+13129,San Joaquín,2010,hospitalised_circulatory,1,0
+13129,San Joaquín,2011,total,1,18010
+13129,San Joaquín,2011,respiratory,1,6325
+13129,San Joaquín,2011,circulatory,1,375
+13129,San Joaquín,2011,cardiopulmonary,1,6700
+13129,San Joaquín,2011,myocardial_infarction,1,1
+13129,San Joaquín,2011,stroke,1,4
+13129,San Joaquín,2011,hypertensive_crisis,1,339
+13129,San Joaquín,2011,arrhythmia,1,13
+13129,San Joaquín,2011,trauma,1,1385
+13129,San Joaquín,2011,hospitalised,1,0
+13129,San Joaquín,2011,hospitalised_respiratory,1,0
+13129,San Joaquín,2011,hospitalised_circulatory,1,0
+13129,San Joaquín,2012,total,2,21372
+13129,San Joaquín,2012,respiratory,2,7647
+13129,San Joaquín,2012,circulatory,2,573
+13129,San Joaquín,2012,cardiopulmonary,2,8220
+13129,San Joaquín,2012,myocardial_infarction,2,1
+13129,San Joaquín,2012,stroke,2,5
+13129,San Joaquín,2012,hypertensive_crisis,2,382
+13129,San Joaquín,2012,arrhythmia,2,140
+13129,San Joaquín,2012,trauma,2,1496
+13129,San Joaquín,2012,hospitalised,2,0
+13129,San Joaquín,2012,hospitalised_respiratory,2,0
+13129,San Joaquín,2012,hospitalised_circulatory,2,0
+13129,San Joaquín,2013,total,2,24154
+13129,San Joaquín,2013,respiratory,2,8354
+13129,San Joaquín,2013,circulatory,2,220
+13129,San Joaquín,2013,cardiopulmonary,2,8574
+13129,San Joaquín,2013,myocardial_infarction,2,8
+13129,San Joaquín,2013,stroke,2,9
+13129,San Joaquín,2013,hypertensive_crisis,2,114
+13129,San Joaquín,2013,arrhythmia,2,8
+13129,San Joaquín,2013,trauma,2,2363
+13129,San Joaquín,2013,hospitalised,2,0
+13129,San Joaquín,2013,hospitalised_respiratory,2,0
+13129,San Joaquín,2013,hospitalised_circulatory,2,0
+13129,San Joaquín,2014,total,2,21920
+13129,San Joaquín,2014,respiratory,2,6922
+13129,San Joaquín,2014,circulatory,2,171
+13129,San Joaquín,2014,cardiopulmonary,2,7093
+13129,San Joaquín,2014,myocardial_infarction,2,10
+13129,San Joaquín,2014,stroke,2,8
+13129,San Joaquín,2014,hypertensive_crisis,2,8
+13129,San Joaquín,2014,arrhythmia,2,7
+13129,San Joaquín,2014,trauma,2,2098
+13129,San Joaquín,2014,hospitalised,2,0
+13129,San Joaquín,2014,hospitalised_respiratory,2,0
+13129,San Joaquín,2014,hospitalised_circulatory,2,0
+13129,San Joaquín,2015,total,2,23030
+13129,San Joaquín,2015,respiratory,2,7550
+13129,San Joaquín,2015,circulatory,2,213
+13129,San Joaquín,2015,cardiopulmonary,2,7763
+13129,San Joaquín,2015,myocardial_infarction,2,10
+13129,San Joaquín,2015,stroke,2,13
+13129,San Joaquín,2015,hypertensive_crisis,2,11
+13129,San Joaquín,2015,arrhythmia,2,20
+13129,San Joaquín,2015,trauma,2,2519
+13129,San Joaquín,2015,hospitalised,2,0
+13129,San Joaquín,2015,hospitalised_respiratory,2,0
+13129,San Joaquín,2015,hospitalised_circulatory,2,0
+13129,San Joaquín,2016,total,2,23578
+13129,San Joaquín,2016,respiratory,2,6743
+13129,San Joaquín,2016,circulatory,2,201
+13129,San Joaquín,2016,cardiopulmonary,2,6944
+13129,San Joaquín,2016,myocardial_infarction,2,12
+13129,San Joaquín,2016,stroke,2,17
+13129,San Joaquín,2016,hypertensive_crisis,2,9
+13129,San Joaquín,2016,arrhythmia,2,16
+13129,San Joaquín,2016,trauma,2,2523
+13129,San Joaquín,2016,hospitalised,2,0
+13129,San Joaquín,2016,hospitalised_respiratory,2,0
+13129,San Joaquín,2016,hospitalised_circulatory,2,0
+13129,San Joaquín,2017,total,2,24091
+13129,San Joaquín,2017,respiratory,2,6437
+13129,San Joaquín,2017,circulatory,2,323
+13129,San Joaquín,2017,cardiopulmonary,2,6760
+13129,San Joaquín,2017,myocardial_infarction,2,14
+13129,San Joaquín,2017,stroke,2,16
+13129,San Joaquín,2017,hypertensive_crisis,2,77
+13129,San Joaquín,2017,arrhythmia,2,38
+13129,San Joaquín,2017,trauma,2,2737
+13129,San Joaquín,2017,hospitalised,2,0
+13129,San Joaquín,2017,hospitalised_respiratory,2,0
+13129,San Joaquín,2017,hospitalised_circulatory,2,0
+13129,San Joaquín,2018,total,2,25978
+13129,San Joaquín,2018,respiratory,2,7409
+13129,San Joaquín,2018,circulatory,2,483
+13129,San Joaquín,2018,cardiopulmonary,2,7892
+13129,San Joaquín,2018,myocardial_infarction,2,18
+13129,San Joaquín,2018,stroke,2,28
+13129,San Joaquín,2018,hypertensive_crisis,2,150
+13129,San Joaquín,2018,arrhythmia,2,38
+13129,San Joaquín,2018,trauma,2,2660
+13129,San Joaquín,2018,hospitalised,2,0
+13129,San Joaquín,2018,hospitalised_respiratory,2,0
+13129,San Joaquín,2018,hospitalised_circulatory,2,0
+13129,San Joaquín,2019,total,2,23856
+13129,San Joaquín,2019,respiratory,2,5707
+13129,San Joaquín,2019,circulatory,2,466
+13129,San Joaquín,2019,cardiopulmonary,2,6173
+13129,San Joaquín,2019,myocardial_infarction,2,13
+13129,San Joaquín,2019,stroke,2,15
+13129,San Joaquín,2019,hypertensive_crisis,2,159
+13129,San Joaquín,2019,arrhythmia,2,42
+13129,San Joaquín,2019,trauma,2,2532
+13129,San Joaquín,2019,hospitalised,2,0
+13129,San Joaquín,2019,hospitalised_respiratory,2,0
+13129,San Joaquín,2019,hospitalised_circulatory,2,0
+13129,San Joaquín,2020,total,2,20152
+13129,San Joaquín,2020,respiratory,2,3388
+13129,San Joaquín,2020,circulatory,2,440
+13129,San Joaquín,2020,cardiopulmonary,2,3828
+13129,San Joaquín,2020,myocardial_infarction,2,21
+13129,San Joaquín,2020,stroke,2,25
+13129,San Joaquín,2020,hypertensive_crisis,2,143
+13129,San Joaquín,2020,arrhythmia,2,25
+13129,San Joaquín,2020,trauma,2,2171
+13129,San Joaquín,2020,hospitalised,2,0
+13129,San Joaquín,2020,hospitalised_respiratory,2,0
+13129,San Joaquín,2020,hospitalised_circulatory,2,0
+13130,San Miguel,2009,total,2,81369
+13130,San Miguel,2009,respiratory,2,9275
+13130,San Miguel,2009,circulatory,2,1330
+13130,San Miguel,2009,cardiopulmonary,2,10605
+13130,San Miguel,2009,myocardial_infarction,2,165
+13130,San Miguel,2009,stroke,2,389
+13130,San Miguel,2009,hypertensive_crisis,2,574
+13130,San Miguel,2009,arrhythmia,2,4
+13130,San Miguel,2009,trauma,2,15753
+13130,San Miguel,2009,hospitalised,2,7980
+13130,San Miguel,2009,hospitalised_respiratory,2,547
+13130,San Miguel,2009,hospitalised_circulatory,2,484
+13130,San Miguel,2010,total,3,83743
+13130,San Miguel,2010,respiratory,3,10320
+13130,San Miguel,2010,circulatory,3,1670
+13130,San Miguel,2010,cardiopulmonary,3,11990
+13130,San Miguel,2010,myocardial_infarction,3,165
+13130,San Miguel,2010,stroke,3,469
+13130,San Miguel,2010,hypertensive_crisis,3,677
+13130,San Miguel,2010,arrhythmia,3,7
+13130,San Miguel,2010,trauma,3,15802
+13130,San Miguel,2010,hospitalised,3,7627
+13130,San Miguel,2010,hospitalised_respiratory,3,540
+13130,San Miguel,2010,hospitalised_circulatory,3,581
+13130,San Miguel,2011,total,3,96476
+13130,San Miguel,2011,respiratory,3,13345
+13130,San Miguel,2011,circulatory,3,1750
+13130,San Miguel,2011,cardiopulmonary,3,15095
+13130,San Miguel,2011,myocardial_infarction,3,235
+13130,San Miguel,2011,stroke,3,530
+13130,San Miguel,2011,hypertensive_crisis,3,560
+13130,San Miguel,2011,arrhythmia,3,19
+13130,San Miguel,2011,trauma,3,17077
+13130,San Miguel,2011,hospitalised,3,7685
+13130,San Miguel,2011,hospitalised_respiratory,3,555
+13130,San Miguel,2011,hospitalised_circulatory,3,698
+13130,San Miguel,2012,total,3,101120
+13130,San Miguel,2012,respiratory,3,14543
+13130,San Miguel,2012,circulatory,3,1969
+13130,San Miguel,2012,cardiopulmonary,3,16512
+13130,San Miguel,2012,myocardial_infarction,3,189
+13130,San Miguel,2012,stroke,3,630
+13130,San Miguel,2012,hypertensive_crisis,3,639
+13130,San Miguel,2012,arrhythmia,3,27
+13130,San Miguel,2012,trauma,3,16259
+13130,San Miguel,2012,hospitalised,3,7700
+13130,San Miguel,2012,hospitalised_respiratory,3,518
+13130,San Miguel,2012,hospitalised_circulatory,3,659
+13130,San Miguel,2013,total,3,97171
+13130,San Miguel,2013,respiratory,3,14673
+13130,San Miguel,2013,circulatory,3,1625
+13130,San Miguel,2013,cardiopulmonary,3,16298
+13130,San Miguel,2013,myocardial_infarction,3,189
+13130,San Miguel,2013,stroke,3,542
+13130,San Miguel,2013,hypertensive_crisis,3,449
+13130,San Miguel,2013,arrhythmia,3,59
+13130,San Miguel,2013,trauma,3,15894
+13130,San Miguel,2013,hospitalised,3,6678
+13130,San Miguel,2013,hospitalised_respiratory,3,537
+13130,San Miguel,2013,hospitalised_circulatory,3,755
+13130,San Miguel,2014,total,3,94410
+13130,San Miguel,2014,respiratory,3,12768
+13130,San Miguel,2014,circulatory,3,1380
+13130,San Miguel,2014,cardiopulmonary,3,14148
+13130,San Miguel,2014,myocardial_infarction,3,193
+13130,San Miguel,2014,stroke,3,580
+13130,San Miguel,2014,hypertensive_crisis,3,254
+13130,San Miguel,2014,arrhythmia,3,64
+13130,San Miguel,2014,trauma,3,15455
+13130,San Miguel,2014,hospitalised,3,6726
+13130,San Miguel,2014,hospitalised_respiratory,3,544
+13130,San Miguel,2014,hospitalised_circulatory,3,714
+13130,San Miguel,2015,total,3,96071
+13130,San Miguel,2015,respiratory,3,14130
+13130,San Miguel,2015,circulatory,3,1623
+13130,San Miguel,2015,cardiopulmonary,3,15753
+13130,San Miguel,2015,myocardial_infarction,3,295
+13130,San Miguel,2015,stroke,3,519
+13130,San Miguel,2015,hypertensive_crisis,3,316
+13130,San Miguel,2015,arrhythmia,3,79
+13130,San Miguel,2015,trauma,3,16307
+13130,San Miguel,2015,hospitalised,3,6458
+13130,San Miguel,2015,hospitalised_respiratory,3,612
+13130,San Miguel,2015,hospitalised_circulatory,3,702
+13130,San Miguel,2016,total,3,87919
+13130,San Miguel,2016,respiratory,3,11861
+13130,San Miguel,2016,circulatory,3,1824
+13130,San Miguel,2016,cardiopulmonary,3,13685
+13130,San Miguel,2016,myocardial_infarction,3,351
+13130,San Miguel,2016,stroke,3,511
+13130,San Miguel,2016,hypertensive_crisis,3,315
+13130,San Miguel,2016,arrhythmia,3,97
+13130,San Miguel,2016,trauma,3,15966
+13130,San Miguel,2016,hospitalised,3,6946
+13130,San Miguel,2016,hospitalised_respiratory,3,593
+13130,San Miguel,2016,hospitalised_circulatory,3,775
+13130,San Miguel,2017,total,3,88381
+13130,San Miguel,2017,respiratory,3,11491
+13130,San Miguel,2017,circulatory,3,2127
+13130,San Miguel,2017,cardiopulmonary,3,13618
+13130,San Miguel,2017,myocardial_infarction,3,291
+13130,San Miguel,2017,stroke,3,584
+13130,San Miguel,2017,hypertensive_crisis,3,255
+13130,San Miguel,2017,arrhythmia,3,140
+13130,San Miguel,2017,trauma,3,17314
+13130,San Miguel,2017,hospitalised,3,7304
+13130,San Miguel,2017,hospitalised_respiratory,3,669
+13130,San Miguel,2017,hospitalised_circulatory,3,857
+13130,San Miguel,2018,total,3,86754
+13130,San Miguel,2018,respiratory,3,11878
+13130,San Miguel,2018,circulatory,3,2831
+13130,San Miguel,2018,cardiopulmonary,3,14709
+13130,San Miguel,2018,myocardial_infarction,3,128
+13130,San Miguel,2018,stroke,3,599
+13130,San Miguel,2018,hypertensive_crisis,3,241
+13130,San Miguel,2018,arrhythmia,3,260
+13130,San Miguel,2018,trauma,3,20246
+13130,San Miguel,2018,hospitalised,3,7295
+13130,San Miguel,2018,hospitalised_respiratory,3,706
+13130,San Miguel,2018,hospitalised_circulatory,3,650
+13130,San Miguel,2019,total,3,85937
+13130,San Miguel,2019,respiratory,3,9992
+13130,San Miguel,2019,circulatory,3,3101
+13130,San Miguel,2019,cardiopulmonary,3,13093
+13130,San Miguel,2019,myocardial_infarction,3,132
+13130,San Miguel,2019,stroke,3,587
+13130,San Miguel,2019,hypertensive_crisis,3,224
+13130,San Miguel,2019,arrhythmia,3,299
+13130,San Miguel,2019,trauma,3,20191
+13130,San Miguel,2019,hospitalised,3,8015
+13130,San Miguel,2019,hospitalised_respiratory,3,712
+13130,San Miguel,2019,hospitalised_circulatory,3,723
+13130,San Miguel,2020,total,3,73435
+13130,San Miguel,2020,respiratory,3,7082
+13130,San Miguel,2020,circulatory,3,2887
+13130,San Miguel,2020,cardiopulmonary,3,9969
+13130,San Miguel,2020,myocardial_infarction,3,149
+13130,San Miguel,2020,stroke,3,510
+13130,San Miguel,2020,hypertensive_crisis,3,267
+13130,San Miguel,2020,arrhythmia,3,262
+13130,San Miguel,2020,trauma,3,16387
+13130,San Miguel,2020,hospitalised,3,8161
+13130,San Miguel,2020,hospitalised_respiratory,3,565
+13130,San Miguel,2020,hospitalised_circulatory,3,793
+13131,San Ramón,2009,total,3,71217
+13131,San Ramón,2009,respiratory,3,25082
+13131,San Ramón,2009,circulatory,3,1048
+13131,San Ramón,2009,cardiopulmonary,3,26130
+13131,San Ramón,2009,myocardial_infarction,3,13
+13131,San Ramón,2009,stroke,3,52
+13131,San Ramón,2009,hypertensive_crisis,3,475
+13131,San Ramón,2009,arrhythmia,3,78
+13131,San Ramón,2009,trauma,3,10467
+13131,San Ramón,2009,hospitalised,3,1932
+13131,San Ramón,2009,hospitalised_respiratory,3,387
+13131,San Ramón,2009,hospitalised_circulatory,3,143
+13131,San Ramón,2010,total,4,101306
+13131,San Ramón,2010,respiratory,4,28976
+13131,San Ramón,2010,circulatory,4,3456
+13131,San Ramón,2010,cardiopulmonary,4,32432
+13131,San Ramón,2010,myocardial_infarction,4,55
+13131,San Ramón,2010,stroke,4,192
+13131,San Ramón,2010,hypertensive_crisis,4,1708
+13131,San Ramón,2010,arrhythmia,4,172
+13131,San Ramón,2010,trauma,4,17600
+13131,San Ramón,2010,hospitalised,4,3245
+13131,San Ramón,2010,hospitalised_respiratory,4,557
+13131,San Ramón,2010,hospitalised_circulatory,4,304
+13131,San Ramón,2011,total,4,93397
+13131,San Ramón,2011,respiratory,4,23859
+13131,San Ramón,2011,circulatory,4,2806
+13131,San Ramón,2011,cardiopulmonary,4,26665
+13131,San Ramón,2011,myocardial_infarction,4,50
+13131,San Ramón,2011,stroke,4,146
+13131,San Ramón,2011,hypertensive_crisis,4,1332
+13131,San Ramón,2011,arrhythmia,4,134
+13131,San Ramón,2011,trauma,4,15293
+13131,San Ramón,2011,hospitalised,4,2983
+13131,San Ramón,2011,hospitalised_respiratory,4,442
+13131,San Ramón,2011,hospitalised_circulatory,4,259
+13131,San Ramón,2012,total,4,100533
+13131,San Ramón,2012,respiratory,4,24439
+13131,San Ramón,2012,circulatory,4,2937
+13131,San Ramón,2012,cardiopulmonary,4,27376
+13131,San Ramón,2012,myocardial_infarction,4,70
+13131,San Ramón,2012,stroke,4,152
+13131,San Ramón,2012,hypertensive_crisis,4,1190
+13131,San Ramón,2012,arrhythmia,4,118
+13131,San Ramón,2012,trauma,4,16503
+13131,San Ramón,2012,hospitalised,4,3221
+13131,San Ramón,2012,hospitalised_respiratory,4,415
+13131,San Ramón,2012,hospitalised_circulatory,4,287
+13131,San Ramón,2013,total,4,95534
+13131,San Ramón,2013,respiratory,4,22277
+13131,San Ramón,2013,circulatory,4,2064
+13131,San Ramón,2013,cardiopulmonary,4,24341
+13131,San Ramón,2013,myocardial_infarction,4,24
+13131,San Ramón,2013,stroke,4,86
+13131,San Ramón,2013,hypertensive_crisis,4,689
+13131,San Ramón,2013,arrhythmia,4,106
+13131,San Ramón,2013,trauma,4,15288
+13131,San Ramón,2013,hospitalised,4,3127
+13131,San Ramón,2013,hospitalised_respiratory,4,464
+13131,San Ramón,2013,hospitalised_circulatory,4,342
+13131,San Ramón,2014,total,4,85507
+13131,San Ramón,2014,respiratory,4,17608
+13131,San Ramón,2014,circulatory,4,1887
+13131,San Ramón,2014,cardiopulmonary,4,19495
+13131,San Ramón,2014,myocardial_infarction,4,25
+13131,San Ramón,2014,stroke,4,67
+13131,San Ramón,2014,hypertensive_crisis,4,474
+13131,San Ramón,2014,arrhythmia,4,84
+13131,San Ramón,2014,trauma,4,14079
+13131,San Ramón,2014,hospitalised,4,3127
+13131,San Ramón,2014,hospitalised_respiratory,4,444
+13131,San Ramón,2014,hospitalised_circulatory,4,399
+13131,San Ramón,2015,total,4,83718
+13131,San Ramón,2015,respiratory,4,18697
+13131,San Ramón,2015,circulatory,4,2019
+13131,San Ramón,2015,cardiopulmonary,4,20716
+13131,San Ramón,2015,myocardial_infarction,4,45
+13131,San Ramón,2015,stroke,4,126
+13131,San Ramón,2015,hypertensive_crisis,4,568
+13131,San Ramón,2015,arrhythmia,4,72
+13131,San Ramón,2015,trauma,4,13407
+13131,San Ramón,2015,hospitalised,4,3506
+13131,San Ramón,2015,hospitalised_respiratory,4,509
+13131,San Ramón,2015,hospitalised_circulatory,4,425
+13131,San Ramón,2016,total,4,80489
+13131,San Ramón,2016,respiratory,4,14997
+13131,San Ramón,2016,circulatory,4,2366
+13131,San Ramón,2016,cardiopulmonary,4,17363
+13131,San Ramón,2016,myocardial_infarction,4,33
+13131,San Ramón,2016,stroke,4,154
+13131,San Ramón,2016,hypertensive_crisis,4,503
+13131,San Ramón,2016,arrhythmia,4,127
+13131,San Ramón,2016,trauma,4,11751
+13131,San Ramón,2016,hospitalised,4,3141
+13131,San Ramón,2016,hospitalised_respiratory,4,391
+13131,San Ramón,2016,hospitalised_circulatory,4,434
+13131,San Ramón,2017,total,4,84692
+13131,San Ramón,2017,respiratory,4,14714
+13131,San Ramón,2017,circulatory,4,2883
+13131,San Ramón,2017,cardiopulmonary,4,17597
+13131,San Ramón,2017,myocardial_infarction,4,57
+13131,San Ramón,2017,stroke,4,286
+13131,San Ramón,2017,hypertensive_crisis,4,366
+13131,San Ramón,2017,arrhythmia,4,174
+13131,San Ramón,2017,trauma,4,13102
+13131,San Ramón,2017,hospitalised,4,3509
+13131,San Ramón,2017,hospitalised_respiratory,4,401
+13131,San Ramón,2017,hospitalised_circulatory,4,432
+13131,San Ramón,2018,total,4,84936
+13131,San Ramón,2018,respiratory,4,15160
+13131,San Ramón,2018,circulatory,4,3878
+13131,San Ramón,2018,cardiopulmonary,4,19038
+13131,San Ramón,2018,myocardial_infarction,4,98
+13131,San Ramón,2018,stroke,4,316
+13131,San Ramón,2018,hypertensive_crisis,4,422
+13131,San Ramón,2018,arrhythmia,4,172
+13131,San Ramón,2018,trauma,4,12516
+13131,San Ramón,2018,hospitalised,4,3746
+13131,San Ramón,2018,hospitalised_respiratory,4,432
+13131,San Ramón,2018,hospitalised_circulatory,4,520
+13131,San Ramón,2019,total,4,75491
+13131,San Ramón,2019,respiratory,4,12082
+13131,San Ramón,2019,circulatory,4,3544
+13131,San Ramón,2019,cardiopulmonary,4,15626
+13131,San Ramón,2019,myocardial_infarction,4,86
+13131,San Ramón,2019,stroke,4,245
+13131,San Ramón,2019,hypertensive_crisis,4,444
+13131,San Ramón,2019,arrhythmia,4,169
+13131,San Ramón,2019,trauma,4,11507
+13131,San Ramón,2019,hospitalised,4,3226
+13131,San Ramón,2019,hospitalised_respiratory,4,316
+13131,San Ramón,2019,hospitalised_circulatory,4,471
+13131,San Ramón,2020,total,4,67312
+13131,San Ramón,2020,respiratory,4,8323
+13131,San Ramón,2020,circulatory,4,3349
+13131,San Ramón,2020,cardiopulmonary,4,11672
+13131,San Ramón,2020,myocardial_infarction,4,72
+13131,San Ramón,2020,stroke,4,233
+13131,San Ramón,2020,hypertensive_crisis,4,450
+13131,San Ramón,2020,arrhythmia,4,191
+13131,San Ramón,2020,trauma,4,12185
+13131,San Ramón,2020,hospitalised,4,2711
+13131,San Ramón,2020,hospitalised_respiratory,4,199
+13131,San Ramón,2020,hospitalised_circulatory,4,305
+13201,Puente Alto,2009,total,7,146831
+13201,Puente Alto,2009,respiratory,7,38604
+13201,Puente Alto,2009,circulatory,7,2135
+13201,Puente Alto,2009,cardiopulmonary,7,40739
+13201,Puente Alto,2009,myocardial_infarction,7,373
+13201,Puente Alto,2009,stroke,7,552
+13201,Puente Alto,2009,hypertensive_crisis,7,768
+13201,Puente Alto,2009,arrhythmia,7,33
+13201,Puente Alto,2009,trauma,7,27470
+13201,Puente Alto,2009,hospitalised,7,7600
+13201,Puente Alto,2009,hospitalised_respiratory,7,1282
+13201,Puente Alto,2009,hospitalised_circulatory,7,1071
+13201,Puente Alto,2010,total,7,214329
+13201,Puente Alto,2010,respiratory,7,58562
+13201,Puente Alto,2010,circulatory,7,3106
+13201,Puente Alto,2010,cardiopulmonary,7,61668
+13201,Puente Alto,2010,myocardial_infarction,7,303
+13201,Puente Alto,2010,stroke,7,496
+13201,Puente Alto,2010,hypertensive_crisis,7,1558
+13201,Puente Alto,2010,arrhythmia,7,43
+13201,Puente Alto,2010,trauma,7,31495
+13201,Puente Alto,2010,hospitalised,7,5733
+13201,Puente Alto,2010,hospitalised_respiratory,7,1217
+13201,Puente Alto,2010,hospitalised_circulatory,7,862
+13201,Puente Alto,2011,total,7,202600
+13201,Puente Alto,2011,respiratory,7,49378
+13201,Puente Alto,2011,circulatory,7,2578
+13201,Puente Alto,2011,cardiopulmonary,7,51956
+13201,Puente Alto,2011,myocardial_infarction,7,208
+13201,Puente Alto,2011,stroke,7,303
+13201,Puente Alto,2011,hypertensive_crisis,7,1138
+13201,Puente Alto,2011,arrhythmia,7,82
+13201,Puente Alto,2011,trauma,7,33145
+13201,Puente Alto,2011,hospitalised,7,5749
+13201,Puente Alto,2011,hospitalised_respiratory,7,1141
+13201,Puente Alto,2011,hospitalised_circulatory,7,649
+13201,Puente Alto,2012,total,7,213408
+13201,Puente Alto,2012,respiratory,7,53115
+13201,Puente Alto,2012,circulatory,7,3048
+13201,Puente Alto,2012,cardiopulmonary,7,56163
+13201,Puente Alto,2012,myocardial_infarction,7,161
+13201,Puente Alto,2012,stroke,7,205
+13201,Puente Alto,2012,hypertensive_crisis,7,1255
+13201,Puente Alto,2012,arrhythmia,7,123
+13201,Puente Alto,2012,trauma,7,25218
+13201,Puente Alto,2012,hospitalised,7,6388
+13201,Puente Alto,2012,hospitalised_respiratory,7,1114
+13201,Puente Alto,2012,hospitalised_circulatory,7,490
+13201,Puente Alto,2013,total,7,195958
+13201,Puente Alto,2013,respiratory,7,50122
+13201,Puente Alto,2013,circulatory,7,3186
+13201,Puente Alto,2013,cardiopulmonary,7,53308
+13201,Puente Alto,2013,myocardial_infarction,7,284
+13201,Puente Alto,2013,stroke,7,416
+13201,Puente Alto,2013,hypertensive_crisis,7,1130
+13201,Puente Alto,2013,arrhythmia,7,127
+13201,Puente Alto,2013,trauma,7,25021
+13201,Puente Alto,2013,hospitalised,7,7247
+13201,Puente Alto,2013,hospitalised_respiratory,7,1326
+13201,Puente Alto,2013,hospitalised_circulatory,7,704
+13201,Puente Alto,2014,total,7,179134
+13201,Puente Alto,2014,respiratory,7,40788
+13201,Puente Alto,2014,circulatory,7,2547
+13201,Puente Alto,2014,cardiopulmonary,7,43335
+13201,Puente Alto,2014,myocardial_infarction,7,214
+13201,Puente Alto,2014,stroke,7,387
+13201,Puente Alto,2014,hypertensive_crisis,7,962
+13201,Puente Alto,2014,arrhythmia,7,112
+13201,Puente Alto,2014,trauma,7,30455
+13201,Puente Alto,2014,hospitalised,7,7164
+13201,Puente Alto,2014,hospitalised_respiratory,7,1350
+13201,Puente Alto,2014,hospitalised_circulatory,7,527
+13201,Puente Alto,2015,total,7,197380
+13201,Puente Alto,2015,respiratory,7,49695
+13201,Puente Alto,2015,circulatory,7,2444
+13201,Puente Alto,2015,cardiopulmonary,7,52139
+13201,Puente Alto,2015,myocardial_infarction,7,227
+13201,Puente Alto,2015,stroke,7,280
+13201,Puente Alto,2015,hypertensive_crisis,7,957
+13201,Puente Alto,2015,arrhythmia,7,153
+13201,Puente Alto,2015,trauma,7,29146
+13201,Puente Alto,2015,hospitalised,7,6532
+13201,Puente Alto,2015,hospitalised_respiratory,7,1198
+13201,Puente Alto,2015,hospitalised_circulatory,7,447
+13201,Puente Alto,2016,total,7,198359
+13201,Puente Alto,2016,respiratory,7,45452
+13201,Puente Alto,2016,circulatory,7,2312
+13201,Puente Alto,2016,cardiopulmonary,7,47764
+13201,Puente Alto,2016,myocardial_infarction,7,234
+13201,Puente Alto,2016,stroke,7,315
+13201,Puente Alto,2016,hypertensive_crisis,7,689
+13201,Puente Alto,2016,arrhythmia,7,125
+13201,Puente Alto,2016,trauma,7,24542
+13201,Puente Alto,2016,hospitalised,7,6425
+13201,Puente Alto,2016,hospitalised_respiratory,7,992
+13201,Puente Alto,2016,hospitalised_circulatory,7,425
+13201,Puente Alto,2017,total,7,205451
+13201,Puente Alto,2017,respiratory,7,46879
+13201,Puente Alto,2017,circulatory,7,2254
+13201,Puente Alto,2017,cardiopulmonary,7,49133
+13201,Puente Alto,2017,myocardial_infarction,7,185
+13201,Puente Alto,2017,stroke,7,248
+13201,Puente Alto,2017,hypertensive_crisis,7,780
+13201,Puente Alto,2017,arrhythmia,7,114
+13201,Puente Alto,2017,trauma,7,19662
+13201,Puente Alto,2017,hospitalised,7,7379
+13201,Puente Alto,2017,hospitalised_respiratory,7,987
+13201,Puente Alto,2017,hospitalised_circulatory,7,412
+13201,Puente Alto,2018,total,7,207053
+13201,Puente Alto,2018,respiratory,7,49025
+13201,Puente Alto,2018,circulatory,7,2500
+13201,Puente Alto,2018,cardiopulmonary,7,51525
+13201,Puente Alto,2018,myocardial_infarction,7,294
+13201,Puente Alto,2018,stroke,7,330
+13201,Puente Alto,2018,hypertensive_crisis,7,755
+13201,Puente Alto,2018,arrhythmia,7,241
+13201,Puente Alto,2018,trauma,7,15683
+13201,Puente Alto,2018,hospitalised,7,7349
+13201,Puente Alto,2018,hospitalised_respiratory,7,1044
+13201,Puente Alto,2018,hospitalised_circulatory,7,603
+13201,Puente Alto,2019,total,7,194775
+13201,Puente Alto,2019,respiratory,7,39837
+13201,Puente Alto,2019,circulatory,7,2400
+13201,Puente Alto,2019,cardiopulmonary,7,42237
+13201,Puente Alto,2019,myocardial_infarction,7,286
+13201,Puente Alto,2019,stroke,7,343
+13201,Puente Alto,2019,hypertensive_crisis,7,695
+13201,Puente Alto,2019,arrhythmia,7,252
+13201,Puente Alto,2019,trauma,7,13827
+13201,Puente Alto,2019,hospitalised,7,7350
+13201,Puente Alto,2019,hospitalised_respiratory,7,982
+13201,Puente Alto,2019,hospitalised_circulatory,7,577
+13201,Puente Alto,2020,total,7,160779
+13201,Puente Alto,2020,respiratory,7,24693
+13201,Puente Alto,2020,circulatory,7,2405
+13201,Puente Alto,2020,cardiopulmonary,7,27098
+13201,Puente Alto,2020,myocardial_infarction,7,231
+13201,Puente Alto,2020,stroke,7,238
+13201,Puente Alto,2020,hypertensive_crisis,7,749
+13201,Puente Alto,2020,arrhythmia,7,283
+13201,Puente Alto,2020,trauma,7,10725
+13201,Puente Alto,2020,hospitalised,7,7094
+13201,Puente Alto,2020,hospitalised_respiratory,7,742
+13201,Puente Alto,2020,hospitalised_circulatory,7,609

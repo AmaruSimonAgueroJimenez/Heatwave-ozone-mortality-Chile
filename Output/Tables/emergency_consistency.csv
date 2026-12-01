@@ -1,0 +1,61 @@
+year,total_of,parts,establishment_days,equal,equal_pct,total_visits,parts_visits
+2009,total,"respiratory, circulatory, trauma, diarrhoea, covid_confirmed, covid_suspected, mental, other_causes",5425,5396,99.4654377880184,1047398,1041990
+2010,total,"respiratory, circulatory, trauma, diarrhoea, covid_confirmed, covid_suspected, mental, other_causes",11705,11703,99.982913284921,1811363,1811401
+2011,total,"respiratory, circulatory, trauma, diarrhoea, covid_confirmed, covid_suspected, mental, other_causes",12667,12667,100,1959811,1959811
+2012,total,"respiratory, circulatory, trauma, diarrhoea, covid_confirmed, covid_suspected, mental, other_causes",13285,13285,100,2036625,2036625
+2013,total,"respiratory, circulatory, trauma, diarrhoea, covid_confirmed, covid_suspected, mental, other_causes",14308,14308,100,2071376,2071376
+2014,total,"respiratory, circulatory, trauma, diarrhoea, covid_confirmed, covid_suspected, mental, other_causes",14500,14500,100,1984520,1984520
+2015,total,"respiratory, circulatory, trauma, diarrhoea, covid_confirmed, covid_suspected, mental, other_causes",14918,14918,100,2051441,2051441
+2016,total,"respiratory, circulatory, trauma, diarrhoea, covid_confirmed, covid_suspected, mental, other_causes",15259,15259,100,2002931,2002931
+2017,total,"respiratory, circulatory, trauma, diarrhoea, covid_confirmed, covid_suspected, mental, other_causes",15308,15308,100,1965013,1965013
+2018,total,"respiratory, circulatory, trauma, diarrhoea, covid_confirmed, covid_suspected, mental, other_causes",15286,15286,100,1988527,1988527
+2019,total,"respiratory, circulatory, trauma, diarrhoea, covid_confirmed, covid_suspected, mental, other_causes",15391,15391,100,1923063,1923063
+2020,total,"respiratory, circulatory, trauma, diarrhoea, covid_confirmed, covid_suspected, mental, other_causes",15663,15079,96.2714677903339,1605242,1608002
+2009,respiratory,"upper_respiratory, influenza, pneumonia, bronchitis, obstructive_crisis, other_respiratory",5425,5423,99.963133640553,266094,266083
+2010,respiratory,"upper_respiratory, influenza, pneumonia, bronchitis, obstructive_crisis, other_respiratory",11705,11705,100,461174,461174
+2011,respiratory,"upper_respiratory, influenza, pneumonia, bronchitis, obstructive_crisis, other_respiratory",12667,12667,100,480481,480481
+2012,respiratory,"upper_respiratory, influenza, pneumonia, bronchitis, obstructive_crisis, other_respiratory",13285,13285,100,494007,494007
+2013,respiratory,"upper_respiratory, influenza, pneumonia, bronchitis, obstructive_crisis, other_respiratory",14308,14308,100,513344,513344
+2014,respiratory,"upper_respiratory, influenza, pneumonia, bronchitis, obstructive_crisis, other_respiratory",14500,14500,100,448776,448776
+2015,respiratory,"upper_respiratory, influenza, pneumonia, bronchitis, obstructive_crisis, other_respiratory",14918,14918,100,486259,486259
+2016,respiratory,"upper_respiratory, influenza, pneumonia, bronchitis, obstructive_crisis, other_respiratory",15259,15259,100,429358,429358
+2017,respiratory,"upper_respiratory, influenza, pneumonia, bronchitis, obstructive_crisis, other_respiratory",15308,15308,100,411138,411138
+2018,respiratory,"upper_respiratory, influenza, pneumonia, bronchitis, obstructive_crisis, other_respiratory",15286,15286,100,426629,426629
+2019,respiratory,"upper_respiratory, influenza, pneumonia, bronchitis, obstructive_crisis, other_respiratory",15391,15391,100,350907,350907
+2020,respiratory,"upper_respiratory, influenza, pneumonia, bronchitis, obstructive_crisis, other_respiratory",15663,15663,100,225225,225225
+2009,circulatory,"myocardial_infarction, stroke, hypertensive_crisis, arrhythmia, other_circulatory",5425,5423,99.963133640553,25762,25760
+2010,circulatory,"myocardial_infarction, stroke, hypertensive_crisis, arrhythmia, other_circulatory",11705,11705,100,47161,47161
+2011,circulatory,"myocardial_infarction, stroke, hypertensive_crisis, arrhythmia, other_circulatory",12667,12667,100,45828,45828
+2012,circulatory,"myocardial_infarction, stroke, hypertensive_crisis, arrhythmia, other_circulatory",13285,13285,100,44948,44948
+2013,circulatory,"myocardial_infarction, stroke, hypertensive_crisis, arrhythmia, other_circulatory",14308,14308,100,43288,43288
+2014,circulatory,"myocardial_infarction, stroke, hypertensive_crisis, arrhythmia, other_circulatory",14500,14500,100,40713,40713
+2015,circulatory,"myocardial_infarction, stroke, hypertensive_crisis, arrhythmia, other_circulatory",14918,14918,100,40489,40489
+2016,circulatory,"myocardial_infarction, stroke, hypertensive_crisis, arrhythmia, other_circulatory",15259,15259,100,38822,38822
+2017,circulatory,"myocardial_infarction, stroke, hypertensive_crisis, arrhythmia, other_circulatory",15308,15308,100,36601,36601
+2018,circulatory,"myocardial_infarction, stroke, hypertensive_crisis, arrhythmia, other_circulatory",15286,15286,100,38828,38828
+2019,circulatory,"myocardial_infarction, stroke, hypertensive_crisis, arrhythmia, other_circulatory",15391,15391,100,41395,41395
+2020,circulatory,"myocardial_infarction, stroke, hypertensive_crisis, arrhythmia, other_circulatory",15663,15663,100,41011,41011
+2009,trauma,"traffic_accidents, other_external",5425,5425,100,166190,166190
+2010,trauma,"traffic_accidents, other_external",11705,11705,100,234368,234368
+2011,trauma,"traffic_accidents, other_external",12667,12667,100,249635,249635
+2012,trauma,"traffic_accidents, other_external",13285,13285,100,240461,240461
+2013,trauma,"traffic_accidents, other_external",14308,14308,100,256044,256044
+2014,trauma,"traffic_accidents, other_external",14500,14500,100,252169,252169
+2015,trauma,"traffic_accidents, other_external",14918,14918,100,245420,245420
+2016,trauma,"traffic_accidents, other_external",15259,15259,100,237050,237050
+2017,trauma,"traffic_accidents, other_external",15308,15308,100,234546,234546
+2018,trauma,"traffic_accidents, other_external",15286,15286,100,223759,223759
+2019,trauma,"traffic_accidents, other_external",15391,15391,100,258511,258511
+2020,trauma,"traffic_accidents, other_external",15663,15649,99.9106173785354,217875,217643
+2009,hospitalised,"hospitalised_respiratory, hospitalised_circulatory, hospitalised_trauma, hospitalised_other",5425,5425,100,45173,45173
+2010,hospitalised,"hospitalised_respiratory, hospitalised_circulatory, hospitalised_trauma, hospitalised_other",11705,11705,100,40248,40248
+2011,hospitalised,"hospitalised_respiratory, hospitalised_circulatory, hospitalised_trauma, hospitalised_other",12667,12667,100,41211,41211
+2012,hospitalised,"hospitalised_respiratory, hospitalised_circulatory, hospitalised_trauma, hospitalised_other",13285,13285,100,41936,41936
+2013,hospitalised,"hospitalised_respiratory, hospitalised_circulatory, hospitalised_trauma, hospitalised_other",14308,14308,100,41089,41089
+2014,hospitalised,"hospitalised_respiratory, hospitalised_circulatory, hospitalised_trauma, hospitalised_other",14500,14500,100,41100,41100
+2015,hospitalised,"hospitalised_respiratory, hospitalised_circulatory, hospitalised_trauma, hospitalised_other",14918,14918,100,44025,44025
+2016,hospitalised,"hospitalised_respiratory, hospitalised_circulatory, hospitalised_trauma, hospitalised_other",15259,15259,100,45407,45407
+2017,hospitalised,"hospitalised_respiratory, hospitalised_circulatory, hospitalised_trauma, hospitalised_other",15308,15308,100,48730,48730
+2018,hospitalised,"hospitalised_respiratory, hospitalised_circulatory, hospitalised_trauma, hospitalised_other",15286,15286,100,51020,51020
+2019,hospitalised,"hospitalised_respiratory, hospitalised_circulatory, hospitalised_trauma, hospitalised_other",15391,15391,100,54661,54661
+2020,hospitalised,"hospitalised_respiratory, hospitalised_circulatory, hospitalised_trauma, hospitalised_other",15663,15196,97.0184511268595,52294,50568

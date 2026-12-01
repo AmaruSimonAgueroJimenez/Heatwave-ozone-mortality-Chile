@@ -6,6 +6,9 @@
 # Outputs
 #   Data/Derived/exposure_temperature.csv    one row per municipality and day
 #   Output/Tables/temperature_thresholds.csv thresholds by municipality
+#   Output/Tables/temperature_thresholds_reference.csv   the thresholds published
+#                                            in the reference repository against
+#                                            the same calculation done here
 #
 # Definitions (analysis plan): a day is a heatwave day when it is at least the
 # n-th consecutive day (n = 2, 3, 4) with maximum temperature above the 90th,
@@ -14,6 +17,14 @@
 # 15 indicators in total.
 #
 # Consecutive days are counted within each municipality on a complete calendar.
+#
+# The principal investigator refers the calculation of the percentiles to the
+# reference article (Blanco and others, 2026) and to its code. They are
+# computed here as in that code (HeatWave_PretermBirth_Chile, Code/2.0
+# HW_process_data.R): for each municipality, over all the days of the year of
+# the reference years, with the default quantile of R (type 7); a day is hot
+# when its maximum temperature is strictly above the threshold. Section 2
+# checks the calculation against the thresholds published in that repository.
 
 source(here::here("Code", "00_setup.R"))
 source(here::here("Code", "01_functions.R"))
@@ -48,10 +59,15 @@ temp[, warm_season := is_warm_season(date, warm_months)]
 # indicators use the one set in the configuration.
 temp[, in_reference := year >= ref_years[1] & year <= ref_years[2] & !temp_filled]
 
-percentile_table <- function(rule) {
-  days <- if (rule == "warm_season") temp[in_reference & warm_season] else temp[in_reference == TRUE]
+# Percentiles of the daily maximum temperature of each municipality over `days`
+municipal_percentiles <- function(days) {
   out <- days[, as.list(stats::quantile(tmax, percentiles / 100, type = 7, names = FALSE)), by = com]
   setnames(out, c("com", paste0("p", percentiles)))
+  out
+}
+percentile_table <- function(rule) {
+  days <- if (rule == "warm_season") temp[in_reference & warm_season] else temp[in_reference == TRUE]
+  out <- municipal_percentiles(days)
   out[, season_rule := rule]
   out
 }
@@ -62,6 +78,41 @@ fwrite(thresholds_all, file.path(dir_tables, "temperature_thresholds.csv"))
 
 thresholds <- thresholds_all[season_rule == get_param("temperature", "percentile_season"),
                              c("com", paste0("p", percentiles)), with = FALSE]
+
+# The reference code computes its thresholds over all the days of the years
+# below (the analysis plan of this study sets other reference years). The
+# same calculation over those years must give the thresholds published in its
+# repository: if it does not, this script is not computing what it says.
+published <- fread(here::here(get_param("temperature", "reference_thresholds_file")))
+article_years <- get_param("temperature", "reference_thresholds_years")
+stopifnot(
+  identical(names(published), c("com", paste0("p", percentiles))),
+  setequal(published$com, municipalities$code),
+  min(temp$year) <= article_years[1], max(temp$year) >= article_years[2]
+)
+long <- function(table, value_name) {
+  melt(table, id.vars = "com", measure.vars = paste0("p", percentiles),
+       variable.name = "percentile", value.name = value_name)
+}
+reference_check <- Reduce(function(a, b) merge(a, b, by = c("com", "percentile")), list(
+  long(published, "published"),
+  long(municipal_percentiles(temp[year >= article_years[1] & year <= article_years[2] & !temp_filled]),
+       "recomputed"),
+  long(thresholds, "this_study")
+))
+stopifnot(nrow(reference_check) == nrow(municipalities) * length(percentiles), !anyNA(reference_check))
+reference_check[, difference := recomputed - published]
+reference_check[, this_study_minus_published := this_study - published]
+reference_check <- merge(municipalities, reference_check, by.x = "code", by.y = "com")
+setnames(reference_check, c("code", "name"), c("com", "municipality"))
+setorder(reference_check, percentile, com)
+fwrite(reference_check, file.path(dir_tables, "temperature_thresholds_reference.csv"))
+if (max(abs(reference_check$difference)) > get_param("temperature", "reference_thresholds_tolerance")) {
+  stop("The percentiles over ", paste(article_years, collapse = "-"), " differ from the thresholds ",
+       "published in the reference repository by up to ",
+       format(max(abs(reference_check$difference)), digits = 3),
+       " degrees: see Output/Tables/temperature_thresholds_reference.csv.", call. = FALSE)
+}
 temp <- merge(temp, thresholds, by = "com")
 setorder(temp, com, date)
 

@@ -1,0 +1,216 @@
+chapter,codes,title,non_accidental,year,deaths
+I,A00-B99,Certain infectious and parasitic diseases,TRUE,2009,244
+I,A00-B99,Certain infectious and parasitic diseases,TRUE,2010,233
+I,A00-B99,Certain infectious and parasitic diseases,TRUE,2011,211
+I,A00-B99,Certain infectious and parasitic diseases,TRUE,2012,278
+I,A00-B99,Certain infectious and parasitic diseases,TRUE,2013,338
+I,A00-B99,Certain infectious and parasitic diseases,TRUE,2014,333
+I,A00-B99,Certain infectious and parasitic diseases,TRUE,2015,317
+I,A00-B99,Certain infectious and parasitic diseases,TRUE,2016,307
+I,A00-B99,Certain infectious and parasitic diseases,TRUE,2017,264
+I,A00-B99,Certain infectious and parasitic diseases,TRUE,2018,322
+I,A00-B99,Certain infectious and parasitic diseases,TRUE,2019,340
+I,A00-B99,Certain infectious and parasitic diseases,TRUE,2020,304
+II,C00-D48,Neoplasms,TRUE,2009,3108
+II,C00-D48,Neoplasms,TRUE,2010,3261
+II,C00-D48,Neoplasms,TRUE,2011,3267
+II,C00-D48,Neoplasms,TRUE,2012,3339
+II,C00-D48,Neoplasms,TRUE,2013,3318
+II,C00-D48,Neoplasms,TRUE,2014,3319
+II,C00-D48,Neoplasms,TRUE,2015,3476
+II,C00-D48,Neoplasms,TRUE,2016,3405
+II,C00-D48,Neoplasms,TRUE,2017,3363
+II,C00-D48,Neoplasms,TRUE,2018,3411
+II,C00-D48,Neoplasms,TRUE,2019,3611
+II,C00-D48,Neoplasms,TRUE,2020,3538
+III,D50-D89,Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism,TRUE,2009,56
+III,D50-D89,Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism,TRUE,2010,47
+III,D50-D89,Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism,TRUE,2011,44
+III,D50-D89,Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism,TRUE,2012,53
+III,D50-D89,Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism,TRUE,2013,64
+III,D50-D89,Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism,TRUE,2014,53
+III,D50-D89,Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism,TRUE,2015,42
+III,D50-D89,Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism,TRUE,2016,56
+III,D50-D89,Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism,TRUE,2017,55
+III,D50-D89,Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism,TRUE,2018,67
+III,D50-D89,Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism,TRUE,2019,76
+III,D50-D89,Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism,TRUE,2020,74
+IV,E00-E90,"Endocrine, nutritional and metabolic diseases",TRUE,2009,516
+IV,E00-E90,"Endocrine, nutritional and metabolic diseases",TRUE,2010,572
+IV,E00-E90,"Endocrine, nutritional and metabolic diseases",TRUE,2011,592
+IV,E00-E90,"Endocrine, nutritional and metabolic diseases",TRUE,2012,590
+IV,E00-E90,"Endocrine, nutritional and metabolic diseases",TRUE,2013,600
+IV,E00-E90,"Endocrine, nutritional and metabolic diseases",TRUE,2014,631
+IV,E00-E90,"Endocrine, nutritional and metabolic diseases",TRUE,2015,665
+IV,E00-E90,"Endocrine, nutritional and metabolic diseases",TRUE,2016,731
+IV,E00-E90,"Endocrine, nutritional and metabolic diseases",TRUE,2017,624
+IV,E00-E90,"Endocrine, nutritional and metabolic diseases",TRUE,2018,445
+IV,E00-E90,"Endocrine, nutritional and metabolic diseases",TRUE,2019,491
+IV,E00-E90,"Endocrine, nutritional and metabolic diseases",TRUE,2020,465
+V,F00-F99,Mental and behavioural disorders,TRUE,2009,398
+V,F00-F99,Mental and behavioural disorders,TRUE,2010,352
+V,F00-F99,Mental and behavioural disorders,TRUE,2011,379
+V,F00-F99,Mental and behavioural disorders,TRUE,2012,392
+V,F00-F99,Mental and behavioural disorders,TRUE,2013,307
+V,F00-F99,Mental and behavioural disorders,TRUE,2014,258
+V,F00-F99,Mental and behavioural disorders,TRUE,2015,224
+V,F00-F99,Mental and behavioural disorders,TRUE,2016,235
+V,F00-F99,Mental and behavioural disorders,TRUE,2017,252
+V,F00-F99,Mental and behavioural disorders,TRUE,2018,297
+V,F00-F99,Mental and behavioural disorders,TRUE,2019,322
+V,F00-F99,Mental and behavioural disorders,TRUE,2020,287
+VI,G00-G99,Diseases of the nervous system,TRUE,2009,409
+VI,G00-G99,Diseases of the nervous system,TRUE,2010,411
+VI,G00-G99,Diseases of the nervous system,TRUE,2011,476
+VI,G00-G99,Diseases of the nervous system,TRUE,2012,495
+VI,G00-G99,Diseases of the nervous system,TRUE,2013,516
+VI,G00-G99,Diseases of the nervous system,TRUE,2014,449
+VI,G00-G99,Diseases of the nervous system,TRUE,2015,498
+VI,G00-G99,Diseases of the nervous system,TRUE,2016,469
+VI,G00-G99,Diseases of the nervous system,TRUE,2017,518
+VI,G00-G99,Diseases of the nervous system,TRUE,2018,498
+VI,G00-G99,Diseases of the nervous system,TRUE,2019,436
+VI,G00-G99,Diseases of the nervous system,TRUE,2020,497
+VII,H00-H59,Diseases of the eye and adnexa,TRUE,2015,1
+VII,H00-H59,Diseases of the eye and adnexa,TRUE,2019,2
+VII,H00-H59,Diseases of the eye and adnexa,TRUE,2020,1
+VIII,H60-H95,Diseases of the ear and mastoid process,TRUE,2009,2
+VIII,H60-H95,Diseases of the ear and mastoid process,TRUE,2012,1
+VIII,H60-H95,Diseases of the ear and mastoid process,TRUE,2013,1
+VIII,H60-H95,Diseases of the ear and mastoid process,TRUE,2014,1
+VIII,H60-H95,Diseases of the ear and mastoid process,TRUE,2017,1
+VIII,H60-H95,Diseases of the ear and mastoid process,TRUE,2019,1
+VIII,H60-H95,Diseases of the ear and mastoid process,TRUE,2020,1
+IX,I00-I99,Diseases of the circulatory system,TRUE,2009,2972
+IX,I00-I99,Diseases of the circulatory system,TRUE,2010,3053
+IX,I00-I99,Diseases of the circulatory system,TRUE,2011,3090
+IX,I00-I99,Diseases of the circulatory system,TRUE,2012,3129
+IX,I00-I99,Diseases of the circulatory system,TRUE,2013,3233
+IX,I00-I99,Diseases of the circulatory system,TRUE,2014,3361
+IX,I00-I99,Diseases of the circulatory system,TRUE,2015,3426
+IX,I00-I99,Diseases of the circulatory system,TRUE,2016,3324
+IX,I00-I99,Diseases of the circulatory system,TRUE,2017,3249
+IX,I00-I99,Diseases of the circulatory system,TRUE,2018,3281
+IX,I00-I99,Diseases of the circulatory system,TRUE,2019,3260
+IX,I00-I99,Diseases of the circulatory system,TRUE,2020,3167
+X,J00-J99,Diseases of the respiratory system,TRUE,2009,924
+X,J00-J99,Diseases of the respiratory system,TRUE,2010,895
+X,J00-J99,Diseases of the respiratory system,TRUE,2011,928
+X,J00-J99,Diseases of the respiratory system,TRUE,2012,1061
+X,J00-J99,Diseases of the respiratory system,TRUE,2013,1112
+X,J00-J99,Diseases of the respiratory system,TRUE,2014,1101
+X,J00-J99,Diseases of the respiratory system,TRUE,2015,1076
+X,J00-J99,Diseases of the respiratory system,TRUE,2016,1011
+X,J00-J99,Diseases of the respiratory system,TRUE,2017,1146
+X,J00-J99,Diseases of the respiratory system,TRUE,2018,1278
+X,J00-J99,Diseases of the respiratory system,TRUE,2019,1451
+X,J00-J99,Diseases of the respiratory system,TRUE,2020,1484
+XI,K00-K93,Diseases of the digestive system,TRUE,2009,809
+XI,K00-K93,Diseases of the digestive system,TRUE,2010,862
+XI,K00-K93,Diseases of the digestive system,TRUE,2011,949
+XI,K00-K93,Diseases of the digestive system,TRUE,2012,878
+XI,K00-K93,Diseases of the digestive system,TRUE,2013,928
+XI,K00-K93,Diseases of the digestive system,TRUE,2014,958
+XI,K00-K93,Diseases of the digestive system,TRUE,2015,940
+XI,K00-K93,Diseases of the digestive system,TRUE,2016,920
+XI,K00-K93,Diseases of the digestive system,TRUE,2017,915
+XI,K00-K93,Diseases of the digestive system,TRUE,2018,910
+XI,K00-K93,Diseases of the digestive system,TRUE,2019,981
+XI,K00-K93,Diseases of the digestive system,TRUE,2020,1021
+XII,L00-L99,Diseases of the skin and subcutaneous tissue,TRUE,2009,22
+XII,L00-L99,Diseases of the skin and subcutaneous tissue,TRUE,2010,32
+XII,L00-L99,Diseases of the skin and subcutaneous tissue,TRUE,2011,13
+XII,L00-L99,Diseases of the skin and subcutaneous tissue,TRUE,2012,11
+XII,L00-L99,Diseases of the skin and subcutaneous tissue,TRUE,2013,20
+XII,L00-L99,Diseases of the skin and subcutaneous tissue,TRUE,2014,30
+XII,L00-L99,Diseases of the skin and subcutaneous tissue,TRUE,2015,46
+XII,L00-L99,Diseases of the skin and subcutaneous tissue,TRUE,2016,51
+XII,L00-L99,Diseases of the skin and subcutaneous tissue,TRUE,2017,96
+XII,L00-L99,Diseases of the skin and subcutaneous tissue,TRUE,2018,75
+XII,L00-L99,Diseases of the skin and subcutaneous tissue,TRUE,2019,119
+XII,L00-L99,Diseases of the skin and subcutaneous tissue,TRUE,2020,92
+XIII,M00-M99,Diseases of the musculoskeletal system and connective tissue,TRUE,2009,47
+XIII,M00-M99,Diseases of the musculoskeletal system and connective tissue,TRUE,2010,65
+XIII,M00-M99,Diseases of the musculoskeletal system and connective tissue,TRUE,2011,67
+XIII,M00-M99,Diseases of the musculoskeletal system and connective tissue,TRUE,2012,65
+XIII,M00-M99,Diseases of the musculoskeletal system and connective tissue,TRUE,2013,56
+XIII,M00-M99,Diseases of the musculoskeletal system and connective tissue,TRUE,2014,55
+XIII,M00-M99,Diseases of the musculoskeletal system and connective tissue,TRUE,2015,69
+XIII,M00-M99,Diseases of the musculoskeletal system and connective tissue,TRUE,2016,95
+XIII,M00-M99,Diseases of the musculoskeletal system and connective tissue,TRUE,2017,81
+XIII,M00-M99,Diseases of the musculoskeletal system and connective tissue,TRUE,2018,69
+XIII,M00-M99,Diseases of the musculoskeletal system and connective tissue,TRUE,2019,67
+XIII,M00-M99,Diseases of the musculoskeletal system and connective tissue,TRUE,2020,76
+XIV,N00-N99,Diseases of the genitourinary system,TRUE,2009,307
+XIV,N00-N99,Diseases of the genitourinary system,TRUE,2010,361
+XIV,N00-N99,Diseases of the genitourinary system,TRUE,2011,310
+XIV,N00-N99,Diseases of the genitourinary system,TRUE,2012,265
+XIV,N00-N99,Diseases of the genitourinary system,TRUE,2013,318
+XIV,N00-N99,Diseases of the genitourinary system,TRUE,2014,343
+XIV,N00-N99,Diseases of the genitourinary system,TRUE,2015,333
+XIV,N00-N99,Diseases of the genitourinary system,TRUE,2016,377
+XIV,N00-N99,Diseases of the genitourinary system,TRUE,2017,398
+XIV,N00-N99,Diseases of the genitourinary system,TRUE,2018,410
+XIV,N00-N99,Diseases of the genitourinary system,TRUE,2019,412
+XIV,N00-N99,Diseases of the genitourinary system,TRUE,2020,447
+XV,O00-O99,"Pregnancy, childbirth and the puerperium",TRUE,2009,5
+XV,O00-O99,"Pregnancy, childbirth and the puerperium",TRUE,2010,7
+XV,O00-O99,"Pregnancy, childbirth and the puerperium",TRUE,2011,7
+XV,O00-O99,"Pregnancy, childbirth and the puerperium",TRUE,2012,5
+XV,O00-O99,"Pregnancy, childbirth and the puerperium",TRUE,2013,6
+XV,O00-O99,"Pregnancy, childbirth and the puerperium",TRUE,2014,5
+XV,O00-O99,"Pregnancy, childbirth and the puerperium",TRUE,2015,8
+XV,O00-O99,"Pregnancy, childbirth and the puerperium",TRUE,2016,7
+XV,O00-O99,"Pregnancy, childbirth and the puerperium",TRUE,2017,8
+XV,O00-O99,"Pregnancy, childbirth and the puerperium",TRUE,2018,8
+XV,O00-O99,"Pregnancy, childbirth and the puerperium",TRUE,2019,4
+XV,O00-O99,"Pregnancy, childbirth and the puerperium",TRUE,2020,6
+XVI,P00-P96,Certain conditions originating in the perinatal period,TRUE,2009,115
+XVI,P00-P96,Certain conditions originating in the perinatal period,TRUE,2010,122
+XVI,P00-P96,Certain conditions originating in the perinatal period,TRUE,2011,125
+XVI,P00-P96,Certain conditions originating in the perinatal period,TRUE,2012,97
+XVI,P00-P96,Certain conditions originating in the perinatal period,TRUE,2013,100
+XVI,P00-P96,Certain conditions originating in the perinatal period,TRUE,2014,114
+XVI,P00-P96,Certain conditions originating in the perinatal period,TRUE,2015,111
+XVI,P00-P96,Certain conditions originating in the perinatal period,TRUE,2016,92
+XVI,P00-P96,Certain conditions originating in the perinatal period,TRUE,2017,109
+XVI,P00-P96,Certain conditions originating in the perinatal period,TRUE,2018,92
+XVI,P00-P96,Certain conditions originating in the perinatal period,TRUE,2019,77
+XVI,P00-P96,Certain conditions originating in the perinatal period,TRUE,2020,59
+XVII,Q00-Q99,"Congenital malformations, deformations and chromosomal abnormalities",TRUE,2009,117
+XVII,Q00-Q99,"Congenital malformations, deformations and chromosomal abnormalities",TRUE,2010,90
+XVII,Q00-Q99,"Congenital malformations, deformations and chromosomal abnormalities",TRUE,2011,137
+XVII,Q00-Q99,"Congenital malformations, deformations and chromosomal abnormalities",TRUE,2012,128
+XVII,Q00-Q99,"Congenital malformations, deformations and chromosomal abnormalities",TRUE,2013,98
+XVII,Q00-Q99,"Congenital malformations, deformations and chromosomal abnormalities",TRUE,2014,119
+XVII,Q00-Q99,"Congenital malformations, deformations and chromosomal abnormalities",TRUE,2015,121
+XVII,Q00-Q99,"Congenital malformations, deformations and chromosomal abnormalities",TRUE,2016,116
+XVII,Q00-Q99,"Congenital malformations, deformations and chromosomal abnormalities",TRUE,2017,110
+XVII,Q00-Q99,"Congenital malformations, deformations and chromosomal abnormalities",TRUE,2018,91
+XVII,Q00-Q99,"Congenital malformations, deformations and chromosomal abnormalities",TRUE,2019,87
+XVII,Q00-Q99,"Congenital malformations, deformations and chromosomal abnormalities",TRUE,2020,92
+XVIII,R00-R99,"Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",TRUE,2009,181
+XVIII,R00-R99,"Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",TRUE,2010,181
+XVIII,R00-R99,"Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",TRUE,2011,196
+XVIII,R00-R99,"Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",TRUE,2012,203
+XVIII,R00-R99,"Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",TRUE,2013,170
+XVIII,R00-R99,"Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",TRUE,2014,220
+XVIII,R00-R99,"Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",TRUE,2015,228
+XVIII,R00-R99,"Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",TRUE,2016,250
+XVIII,R00-R99,"Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",TRUE,2017,341
+XVIII,R00-R99,"Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",TRUE,2018,375
+XVIII,R00-R99,"Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",TRUE,2019,370
+XVIII,R00-R99,"Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",TRUE,2020,363
+XIX,S00-T98,"Injury, poisoning and certain other consequences of external causes",FALSE,2009,983
+XIX,S00-T98,"Injury, poisoning and certain other consequences of external causes",FALSE,2010,1063
+XIX,S00-T98,"Injury, poisoning and certain other consequences of external causes",FALSE,2011,915
+XIX,S00-T98,"Injury, poisoning and certain other consequences of external causes",FALSE,2012,909
+XIX,S00-T98,"Injury, poisoning and certain other consequences of external causes",FALSE,2013,875
+XIX,S00-T98,"Injury, poisoning and certain other consequences of external causes",FALSE,2014,929
+XIX,S00-T98,"Injury, poisoning and certain other consequences of external causes",FALSE,2015,945
+XIX,S00-T98,"Injury, poisoning and certain other consequences of external causes",FALSE,2016,909
+XIX,S00-T98,"Injury, poisoning and certain other consequences of external causes",FALSE,2017,888
+XIX,S00-T98,"Injury, poisoning and certain other consequences of external causes",FALSE,2018,955
+XIX,S00-T98,"Injury, poisoning and certain other consequences of external causes",FALSE,2019,1008
+XIX,S00-T98,"Injury, poisoning and certain other consequences of external causes",FALSE,2020,943
+XXII,U00-U99,Codes for special purposes,FALSE,2020,595

@@ -1,0 +1,183 @@
+cause,grouping,age_group,sex,admissions,share_pct
+all_admissions,plan,0-64,female,34150,31.2651633753559
+all_admissions,plan,0-64,male,40841,37.3909381380062
+all_admissions,plan,0-64,undetermined,5,0.00457762274895401
+all_admissions,plan,65-84,female,13877,12.704734177447
+all_admissions,plan,65-84,male,13635,12.4831772363976
+all_admissions,plan,85+,female,4462,4.08507054116656
+all_admissions,plan,85+,male,2257,2.06633890887784
+all_admissions,emergency,Under 1,female,5021,4.59684876449962
+all_admissions,emergency,Under 1,male,6096,5.58103765552473
+all_admissions,emergency,Under 1,undetermined,3,0.00274657364937241
+all_admissions,emergency,1-4,female,2380,2.17894842850211
+all_admissions,emergency,1-4,male,2903,2.6577677680427
+all_admissions,emergency,5-14,female,3502,3.20616697336739
+all_admissions,emergency,5-14,male,4437,4.06218242742179
+all_admissions,emergency,15-64,female,23247,21.2831992089868
+all_admissions,emergency,15-64,male,27405,25.089950287017
+all_admissions,emergency,15-64,undetermined,2,0.00183104909958161
+all_admissions,emergency,65+,female,18339,16.7898047186135
+all_admissions,emergency,65+,male,15892,14.5495161452754
+non_accidental,plan,0-64,female,28582,32.3757957454521
+non_accidental,plan,0-64,male,30602,34.6639178994586
+non_accidental,plan,0-64,undetermined,3,0.0033982012188215
+non_accidental,plan,65-84,female,11593,13.1317822432659
+non_accidental,plan,65-84,male,11983,13.5735484017127
+non_accidental,plan,85+,female,3530,3.9985501008133
+non_accidental,plan,85+,male,1989,2.25300740807866
+non_accidental,emergency,Under 1,female,4647,5.26381368795451
+non_accidental,emergency,Under 1,male,5664,6.415803901135
+non_accidental,emergency,Under 1,undetermined,3,0.0033982012188215
+non_accidental,emergency,1-4,female,1843,2.08762828209601
+non_accidental,emergency,1-4,male,2153,2.43877574137423
+non_accidental,emergency,5-14,female,2663,3.01646994857389
+non_accidental,emergency,5-14,male,3209,3.6349425703994
+non_accidental,emergency,15-64,female,19429,22.0078838268277
+non_accidental,emergency,15-64,male,19576,22.1743956865499
+non_accidental,emergency,65+,female,15123,17.1303323440792
+non_accidental,emergency,65+,male,13972,15.8265558097914
+cardiovascular,plan,0-64,female,2163,14.9357823505041
+cardiovascular,plan,0-64,male,3899,26.9230769230769
+cardiovascular,plan,65-84,female,3324,22.9526308520923
+cardiovascular,plan,65-84,male,3552,24.5269990332827
+cardiovascular,plan,85+,female,1056,7.29181052340837
+cardiovascular,plan,85+,male,488,3.36970031763569
+cardiovascular,emergency,Under 1,female,17,0.117387101229112
+cardiovascular,emergency,Under 1,male,17,0.117387101229112
+cardiovascular,emergency,1-4,female,14,0.0966717304239746
+cardiovascular,emergency,1-4,male,13,0.0897666068222621
+cardiovascular,emergency,5-14,female,33,0.227869078856512
+cardiovascular,emergency,5-14,male,57,0.393592045297611
+cardiovascular,emergency,15-64,female,2099,14.4938544399945
+cardiovascular,emergency,15-64,male,3812,26.3223311697279
+cardiovascular,emergency,65+,female,4380,30.2444413755006
+cardiovascular,emergency,65+,male,4040,27.8966993509184
+ischemic_heart,plan,0-64,female,456,13.0285714285714
+ischemic_heart,plan,0-64,male,1338,38.2285714285714
+ischemic_heart,plan,65-84,female,599,17.1142857142857
+ischemic_heart,plan,65-84,male,930,26.5714285714286
+ischemic_heart,plan,85+,female,104,2.97142857142857
+ischemic_heart,plan,85+,male,73,2.08571428571429
+ischemic_heart,emergency,5-14,male,1,0.0285714285714286
+ischemic_heart,emergency,15-64,female,456,13.0285714285714
+ischemic_heart,emergency,15-64,male,1337,38.2
+ischemic_heart,emergency,65+,female,703,20.0857142857143
+ischemic_heart,emergency,65+,male,1003,28.6571428571429
+acute_myocardial_infarction,plan,0-64,female,301,12.4174917491749
+acute_myocardial_infarction,plan,0-64,male,995,41.0478547854786
+acute_myocardial_infarction,plan,65-84,female,381,15.7178217821782
+acute_myocardial_infarction,plan,65-84,male,625,25.7838283828383
+acute_myocardial_infarction,plan,85+,female,75,3.09405940594059
+acute_myocardial_infarction,plan,85+,male,47,1.93894389438944
+acute_myocardial_infarction,emergency,5-14,male,1,0.0412541254125413
+acute_myocardial_infarction,emergency,15-64,female,301,12.4174917491749
+acute_myocardial_infarction,emergency,15-64,male,994,41.006600660066
+acute_myocardial_infarction,emergency,65+,female,456,18.8118811881188
+acute_myocardial_infarction,emergency,65+,male,672,27.7227722772277
+hypertensive,plan,0-64,female,57,19.1275167785235
+hypertensive,plan,0-64,male,63,21.1409395973154
+hypertensive,plan,65-84,female,86,28.8590604026846
+hypertensive,plan,65-84,male,62,20.8053691275168
+hypertensive,plan,85+,female,23,7.71812080536913
+hypertensive,plan,85+,male,7,2.3489932885906
+hypertensive,emergency,1-4,female,1,0.335570469798658
+hypertensive,emergency,1-4,male,1,0.335570469798658
+hypertensive,emergency,5-14,female,1,0.335570469798658
+hypertensive,emergency,5-14,male,2,0.671140939597315
+hypertensive,emergency,15-64,female,55,18.4563758389262
+hypertensive,emergency,15-64,male,60,20.1342281879195
+hypertensive,emergency,65+,female,109,36.5771812080537
+hypertensive,emergency,65+,male,69,23.1543624161074
+cerebrovascular,plan,0-64,female,637,15.7167530224525
+cerebrovascular,plan,0-64,male,971,23.9575622995312
+cerebrovascular,plan,65-84,female,963,23.760177646188
+cerebrovascular,plan,65-84,male,1006,24.8211201579077
+cerebrovascular,plan,85+,female,327,8.06809770540341
+cerebrovascular,plan,85+,male,149,3.67628916851715
+cerebrovascular,emergency,Under 1,female,3,0.074019245003701
+cerebrovascular,emergency,Under 1,male,3,0.074019245003701
+cerebrovascular,emergency,1-4,female,1,0.0246730816679003
+cerebrovascular,emergency,1-4,male,3,0.074019245003701
+cerebrovascular,emergency,5-14,female,1,0.0246730816679003
+cerebrovascular,emergency,5-14,male,3,0.074019245003701
+cerebrovascular,emergency,15-64,female,632,15.593387614113
+cerebrovascular,emergency,15-64,male,962,23.7355045645201
+cerebrovascular,emergency,65+,female,1290,31.8282753515914
+cerebrovascular,emergency,65+,male,1155,28.4974093264249
+ischemic_stroke,plan,0-64,female,398,14.7626112759644
+ischemic_stroke,plan,0-64,male,628,23.2937685459941
+ischemic_stroke,plan,65-84,female,658,24.406528189911
+ischemic_stroke,plan,65-84,male,695,25.7789317507418
+ischemic_stroke,plan,85+,female,220,8.16023738872404
+ischemic_stroke,plan,85+,male,97,3.59792284866469
+ischemic_stroke,emergency,Under 1,female,1,0.0370919881305638
+ischemic_stroke,emergency,1-4,male,1,0.0370919881305638
+ischemic_stroke,emergency,5-14,female,1,0.0370919881305638
+ischemic_stroke,emergency,15-64,female,396,14.6884272997033
+ischemic_stroke,emergency,15-64,male,627,23.2566765578635
+ischemic_stroke,emergency,65+,female,878,32.566765578635
+ischemic_stroke,emergency,65+,male,792,29.3768545994065
+hemorrhagic_stroke,plan,0-64,female,121,17.741935483871
+hemorrhagic_stroke,plan,0-64,male,193,28.2991202346041
+hemorrhagic_stroke,plan,65-84,female,159,23.3137829912024
+hemorrhagic_stroke,plan,65-84,male,133,19.5014662756598
+hemorrhagic_stroke,plan,85+,female,51,7.47800586510264
+hemorrhagic_stroke,plan,85+,male,25,3.66568914956012
+hemorrhagic_stroke,emergency,Under 1,female,2,0.293255131964809
+hemorrhagic_stroke,emergency,Under 1,male,1,0.146627565982405
+hemorrhagic_stroke,emergency,1-4,male,1,0.146627565982405
+hemorrhagic_stroke,emergency,15-64,female,119,17.4486803519062
+hemorrhagic_stroke,emergency,15-64,male,191,28.0058651026393
+hemorrhagic_stroke,emergency,65+,female,210,30.791788856305
+hemorrhagic_stroke,emergency,65+,male,158,23.1671554252199
+respiratory,plan,0-64,female,2329,23.3226517123974
+respiratory,plan,0-64,male,3230,32.3452833967555
+respiratory,plan,0-64,undetermined,1,0.0100140196274785
+respiratory,plan,65-84,female,1555,15.571800520729
+respiratory,plan,65-84,male,1619,16.2126977768876
+respiratory,plan,85+,female,788,7.89104746645303
+respiratory,plan,85+,male,464,4.64650510715001
+respiratory,emergency,Under 1,female,419,4.19587422391348
+respiratory,emergency,Under 1,male,670,6.70939315041058
+respiratory,emergency,Under 1,undetermined,1,0.0100140196274785
+respiratory,emergency,1-4,female,501,5.01702383336671
+respiratory,emergency,1-4,male,678,6.7895053074304
+respiratory,emergency,5-14,female,320,3.20448628079311
+respiratory,emergency,5-14,male,415,4.15581814540357
+respiratory,emergency,15-64,female,1089,10.9052673743241
+respiratory,emergency,15-64,male,1467,14.6905667935109
+respiratory,emergency,65+,female,2343,23.4628479871821
+respiratory,emergency,65+,male,2083,20.8592028840377
+copd,plan,0-64,female,184,12.3905723905724
+copd,plan,0-64,male,184,12.3905723905724
+copd,plan,65-84,female,416,28.013468013468
+copd,plan,65-84,male,469,31.5824915824916
+copd,plan,85+,female,146,9.83164983164983
+copd,plan,85+,male,86,5.79124579124579
+copd,emergency,Under 1,female,3,0.202020202020202
+copd,emergency,1-4,female,5,0.336700336700337
+copd,emergency,1-4,male,5,0.336700336700337
+copd,emergency,5-14,female,1,0.0673400673400673
+copd,emergency,5-14,male,1,0.0673400673400673
+copd,emergency,15-64,female,175,11.7845117845118
+copd,emergency,15-64,male,178,11.986531986532
+copd,emergency,65+,female,562,37.8451178451179
+copd,emergency,65+,male,555,37.3737373737374
+cardiopulmonary,plan,0-64,female,4492,18.3586725519045
+cardiopulmonary,plan,0-64,male,7129,29.136014386137
+cardiopulmonary,plan,0-64,undetermined,1,0.00408697073728952
+cardiopulmonary,plan,65-84,female,4879,19.9403302272356
+cardiopulmonary,plan,65-84,male,5171,21.1337256825241
+cardiopulmonary,plan,85+,female,1844,7.53637403956188
+cardiopulmonary,plan,85+,male,952,3.89079614189962
+cardiopulmonary,emergency,Under 1,female,436,1.78191924145823
+cardiopulmonary,emergency,Under 1,male,687,2.8077488965179
+cardiopulmonary,emergency,Under 1,undetermined,1,0.00408697073728952
+cardiopulmonary,emergency,1-4,female,515,2.1047899297041
+cardiopulmonary,emergency,1-4,male,691,2.82409677946706
+cardiopulmonary,emergency,5-14,female,353,1.4427006702632
+cardiopulmonary,emergency,5-14,male,472,1.92905018800065
+cardiopulmonary,emergency,15-64,female,3188,13.029262710479
+cardiopulmonary,emergency,15-64,male,5279,21.5751185221514
+cardiopulmonary,emergency,65+,female,6723,27.4767042667975
+cardiopulmonary,emergency,65+,male,6123,25.0245218244237

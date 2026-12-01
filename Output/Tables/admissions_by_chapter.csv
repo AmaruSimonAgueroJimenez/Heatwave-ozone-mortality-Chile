@@ -1,0 +1,24 @@
+chapter,codes,label,title,records,urgent,admissions,share_pct
+I,A00-B99,Infectious and parasitic,Certain infectious and parasitic diseases,6198,5735,5464,5.00242614005695
+II,C00-D48,Neoplasms,Neoplasms,16233,4795,4471,4.09331026211468
+III,D50-D89,Blood and immune mechanism,Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism,1585,1284,1229,1.1251796716929
+IV,E00-E90,"Endocrine, nutritional and metabolic","Endocrine, nutritional and metabolic diseases",5608,3843,3694,3.38194768692723
+V,F00-F99,Mental and behavioural,Mental and behavioural disorders,2665,1866,1679,1.53716571909876
+VI,G00-G99,Nervous system,Diseases of the nervous system,4203,2865,2698,2.47008523533559
+VII,H00-H59,Eye and adnexa,Diseases of the eye and adnexa,13463,333,317,0.290221282283684
+VIII,H60-H95,Ear and mastoid process,Diseases of the ear and mastoid process,805,268,260,0.238036382945609
+IX,I00-I99,Circulatory system,Diseases of the circulatory system,20291,15846,14482,13.2586265300704
+X,J00-J99,Respiratory system,Diseases of the respiratory system,13163,10464,9986,9.14242815421096
+XI,K00-K93,Digestive system,Diseases of the digestive system,31126,21363,20662,18.9165682477776
+XII,L00-L99,Skin and subcutaneous tissue,Diseases of the skin and subcutaneous tissue,2929,2231,2146,1.96471568385106
+XIII,M00-M99,Musculoskeletal system,Diseases of the musculoskeletal system and connective tissue,5899,1536,1449,1.32659507264687
+XIV,N00-N99,Genitourinary system,Diseases of the genitourinary system,19594,10444,10061,9.21109249544527
+XV,O00-O99,Pregnancy and childbirth,"Pregnancy, childbirth and the puerperium",44260,611,597,0.546568156225109
+XVI,P00-P96,Perinatal conditions,Certain conditions originating in the perinatal period,7029,6473,6356,5.81907403847034
+XVII,Q00-Q99,Congenital malformations,"Congenital malformations, deformations and chromosomal abnormalities",3342,723,633,0.579527040017578
+XVIII,R00-R99,Ill-defined causes,"Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified",2522,2173,2098,1.9207705054611
+XIX,S00-T98,Injuries and poisoning,"Injury, poisoning and certain other consequences of external causes",25150,19615,17980,16.4611314052386
+XX,V01-Y98,External causes,External causes of morbidity and mortality,12,9,9,0.00823972094811722
+XXI,Z00-Z99,Contact with health services,Factors influencing health status and contact with health services,12655,1234,1085,0.993344136523021
+XXII,U00-U99,Special purposes (U codes),Codes for special purposes,1041,1010,974,0.891720911496242
+,,Without a code of the ICD-10,,1367,998,897,0.82122552116235

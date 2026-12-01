@@ -1,0 +1,191 @@
+variable,description,values,missing
+com,"Municipality, code (INE)",13101 to 13201,0
+date,Referent day of at least one death,2009-01-01 to 2020-12-31,0
+hw_p90_2d_lag0,Heatwave day: at least the n-th consecutive day above the threshold (1/0). Same day,0 to 1,0
+hw_p90_3d_lag0,Heatwave day: at least the n-th consecutive day above the threshold (1/0). Same day,0 to 1,0
+hw_p90_4d_lag0,Heatwave day: at least the n-th consecutive day above the threshold (1/0). Same day,0 to 1,0
+hw_p95_2d_lag0,Heatwave day: at least the n-th consecutive day above the threshold (1/0). Same day,0 to 1,0
+hw_p95_3d_lag0,Heatwave day: at least the n-th consecutive day above the threshold (1/0). Same day,0 to 1,0
+hw_p95_4d_lag0,Heatwave day: at least the n-th consecutive day above the threshold (1/0). Same day,0 to 1,0
+hw_p99_2d_lag0,Heatwave day: at least the n-th consecutive day above the threshold (1/0). Same day,0 to 1,0
+hw_p99_3d_lag0,Heatwave day: at least the n-th consecutive day above the threshold (1/0). Same day,0 to 1,0
+hw_p99_4d_lag0,Heatwave day: at least the n-th consecutive day above the threshold (1/0). Same day,0 to 1,0
+hw_30c_2d_lag0,Heatwave day: at least the n-th consecutive day above the threshold (1/0). Same day,0 to 1,0
+hw_30c_3d_lag0,Heatwave day: at least the n-th consecutive day above the threshold (1/0). Same day,0 to 1,0
+hw_30c_4d_lag0,Heatwave day: at least the n-th consecutive day above the threshold (1/0). Same day,0 to 1,0
+hw_ehf_2d_lag0,"Heatwave day: excess heat factor above zero, window in the name (1/0). Same day",0 to 1,0
+hw_ehf_3d_lag0,"Heatwave day: excess heat factor above zero, window in the name (1/0). Same day",0 to 1,0
+hw_ehf_4d_lag0,"Heatwave day: excess heat factor above zero, window in the name (1/0). Same day",0 to 1,0
+o3_idw_gt_p50_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,0
+o3_idw_gt_p75_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,0
+o3_idw_gt_p90_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,0
+o3obs_idw_gt_p50_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,71
+o3obs_idw_gt_p75_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,71
+o3obs_idw_gt_p90_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,71
+o3mda8_idw_gt_p50_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,79
+o3mda8_idw_gt_p75_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,79
+o3mda8_idw_gt_p90_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,79
+o3_ok_gt_p50_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,10
+o3_ok_gt_p75_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,10
+o3_ok_gt_p90_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,10
+o3obs_ok_gt_p50_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,65
+o3obs_ok_gt_p75_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,65
+o3obs_ok_gt_p90_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,65
+o3mda8_ok_gt_p50_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,99
+o3mda8_ok_gt_p75_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,99
+o3mda8_ok_gt_p90_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,99
+tmax_lag0,"Daily maximum temperature, CR2MET v2.5 (degrees C). Same day",2.959 to 39.930,0
+tad_lag0,Daily mean temperature: (tmax + next-day tmin) / 2 (degrees C). Same day,1.653 to 27.539,0
+o3_idw_lag0,"Ozone, 24-hour mean, delivered interpolated series (ppb). Same day",2.23136 to 49.60960,0
+o3obs_idw_lag0,"Ozone, 24-hour mean rebuilt from hourly records without trimming or imputation (ppb). Same day",2.23137 to 72.31789,71
+o3mda8_idw_lag0,"Ozone, daily maximum 8-hour mean rebuilt from hourly records (ppb). Same day",4.86975 to 130.09388,79
+pm25_idw_lag0,"PM2.5, delivered interpolated series (ug/m3). Same day",3.16848 to 78.12889,0
+no2_idw_lag0,"Nitrogen dioxide, delivered interpolated series (ppb). Same day",1.81126 to 51.95604,23
+hum_idw_lag0,"Relative humidity, delivered interpolated series (percent). Same day",22.6180 to 91.3949,0
+o3_ok_lag0,"Ozone, 24-hour mean, delivered interpolated series (ppb). Same day",0.0118695 to 66.3662191,10
+o3obs_ok_lag0,"Ozone, 24-hour mean rebuilt from hourly records without trimming or imputation (ppb). Same day",2.03541 to 51.23300,65
+o3mda8_ok_lag0,"Ozone, daily maximum 8-hour mean rebuilt from hourly records (ppb). Same day",6.06822 to 110.70069,99
+pm25_ok_lag0,"PM2.5, delivered interpolated series (ug/m3). Same day",1.52486 to 76.03919,1
+no2_ok_lag0,"Nitrogen dioxide, delivered interpolated series (ppb). Same day",1.64241 to 54.47839,1
+hum_ok_lag0,"Relative humidity, delivered interpolated series (percent). Same day",7.20604 to 98.49287,0
+hw_p90_2d_lag1,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 1 day before,0 to 1,0
+hw_p90_3d_lag1,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 1 day before,0 to 1,0
+hw_p90_4d_lag1,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 1 day before,0 to 1,0
+hw_p95_2d_lag1,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 1 day before,0 to 1,0
+hw_p95_3d_lag1,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 1 day before,0 to 1,0
+hw_p95_4d_lag1,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 1 day before,0 to 1,0
+hw_p99_2d_lag1,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 1 day before,0 to 1,0
+hw_p99_3d_lag1,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 1 day before,0 to 1,0
+hw_p99_4d_lag1,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 1 day before,0 to 1,0
+hw_30c_2d_lag1,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 1 day before,0 to 1,0
+hw_30c_3d_lag1,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 1 day before,0 to 1,0
+hw_30c_4d_lag1,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 1 day before,0 to 1,0
+hw_ehf_2d_lag1,"Heatwave day: excess heat factor above zero, window in the name (1/0). 1 day before",0 to 1,0
+hw_ehf_3d_lag1,"Heatwave day: excess heat factor above zero, window in the name (1/0). 1 day before",0 to 1,0
+hw_ehf_4d_lag1,"Heatwave day: excess heat factor above zero, window in the name (1/0). 1 day before",0 to 1,0
+o3_idw_gt_p50_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,0
+o3_idw_gt_p75_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,0
+o3_idw_gt_p90_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,0
+o3obs_idw_gt_p50_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,71
+o3obs_idw_gt_p75_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,71
+o3obs_idw_gt_p90_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,71
+o3mda8_idw_gt_p50_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,79
+o3mda8_idw_gt_p75_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,79
+o3mda8_idw_gt_p90_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,79
+o3_ok_gt_p50_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,10
+o3_ok_gt_p75_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,10
+o3_ok_gt_p90_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,10
+o3obs_ok_gt_p50_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,66
+o3obs_ok_gt_p75_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,66
+o3obs_ok_gt_p90_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,66
+o3mda8_ok_gt_p50_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,100
+o3mda8_ok_gt_p75_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,100
+o3mda8_ok_gt_p90_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,100
+tmax_lag1,"Daily maximum temperature, CR2MET v2.5 (degrees C). 1 day before",2.959 to 39.930,0
+tad_lag1,Daily mean temperature: (tmax + next-day tmin) / 2 (degrees C). 1 day before,1.653 to 27.539,0
+o3_idw_lag1,"Ozone, 24-hour mean, delivered interpolated series (ppb). 1 day before",2.23136 to 49.60960,0
+o3obs_idw_lag1,"Ozone, 24-hour mean rebuilt from hourly records without trimming or imputation (ppb). 1 day before",2.23137 to 72.31789,71
+o3mda8_idw_lag1,"Ozone, daily maximum 8-hour mean rebuilt from hourly records (ppb). 1 day before",4.86975 to 130.09388,79
+pm25_idw_lag1,"PM2.5, delivered interpolated series (ug/m3). 1 day before",3.16848 to 78.12889,0
+no2_idw_lag1,"Nitrogen dioxide, delivered interpolated series (ppb). 1 day before",1.81126 to 51.95604,24
+hum_idw_lag1,"Relative humidity, delivered interpolated series (percent). 1 day before",22.6180 to 91.3949,0
+o3_ok_lag1,"Ozone, 24-hour mean, delivered interpolated series (ppb). 1 day before",0.0118695 to 66.3662191,10
+o3obs_ok_lag1,"Ozone, 24-hour mean rebuilt from hourly records without trimming or imputation (ppb). 1 day before",2.03541 to 51.23300,66
+o3mda8_ok_lag1,"Ozone, daily maximum 8-hour mean rebuilt from hourly records (ppb). 1 day before",6.06822 to 110.70069,100
+pm25_ok_lag1,"PM2.5, delivered interpolated series (ug/m3). 1 day before",1.52486 to 76.03919,1
+no2_ok_lag1,"Nitrogen dioxide, delivered interpolated series (ppb). 1 day before",1.64241 to 51.37747,1
+hum_ok_lag1,"Relative humidity, delivered interpolated series (percent). 1 day before",7.20604 to 98.49287,0
+hw_p90_2d_lag2,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 2 days before,0 to 1,0
+hw_p90_3d_lag2,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 2 days before,0 to 1,0
+hw_p90_4d_lag2,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 2 days before,0 to 1,0
+hw_p95_2d_lag2,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 2 days before,0 to 1,0
+hw_p95_3d_lag2,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 2 days before,0 to 1,0
+hw_p95_4d_lag2,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 2 days before,0 to 1,0
+hw_p99_2d_lag2,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 2 days before,0 to 1,0
+hw_p99_3d_lag2,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 2 days before,0 to 1,0
+hw_p99_4d_lag2,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 2 days before,0 to 1,0
+hw_30c_2d_lag2,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 2 days before,0 to 1,0
+hw_30c_3d_lag2,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 2 days before,0 to 1,0
+hw_30c_4d_lag2,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 2 days before,0 to 1,0
+hw_ehf_2d_lag2,"Heatwave day: excess heat factor above zero, window in the name (1/0). 2 days before",0 to 1,0
+hw_ehf_3d_lag2,"Heatwave day: excess heat factor above zero, window in the name (1/0). 2 days before",0 to 1,0
+hw_ehf_4d_lag2,"Heatwave day: excess heat factor above zero, window in the name (1/0). 2 days before",0 to 1,0
+o3_idw_gt_p50_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,0
+o3_idw_gt_p75_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,0
+o3_idw_gt_p90_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,0
+o3obs_idw_gt_p50_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,71
+o3obs_idw_gt_p75_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,71
+o3obs_idw_gt_p90_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,71
+o3mda8_idw_gt_p50_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,78
+o3mda8_idw_gt_p75_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,78
+o3mda8_idw_gt_p90_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,78
+o3_ok_gt_p50_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,10
+o3_ok_gt_p75_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,10
+o3_ok_gt_p90_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,10
+o3obs_ok_gt_p50_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,66
+o3obs_ok_gt_p75_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,66
+o3obs_ok_gt_p90_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,66
+o3mda8_ok_gt_p50_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,100
+o3mda8_ok_gt_p75_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,100
+o3mda8_ok_gt_p90_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,100
+tmax_lag2,"Daily maximum temperature, CR2MET v2.5 (degrees C). 2 days before",2.959 to 39.930,0
+tad_lag2,Daily mean temperature: (tmax + next-day tmin) / 2 (degrees C). 2 days before,1.653 to 27.539,0
+o3_idw_lag2,"Ozone, 24-hour mean, delivered interpolated series (ppb). 2 days before",2.23136 to 49.58951,0
+o3obs_idw_lag2,"Ozone, 24-hour mean rebuilt from hourly records without trimming or imputation (ppb). 2 days before",2.23137 to 72.31789,71
+o3mda8_idw_lag2,"Ozone, daily maximum 8-hour mean rebuilt from hourly records (ppb). 2 days before",4.86975 to 130.09388,78
+pm25_idw_lag2,"PM2.5, delivered interpolated series (ug/m3). 2 days before",3.16848 to 78.12889,0
+no2_idw_lag2,"Nitrogen dioxide, delivered interpolated series (ppb). 2 days before",1.81126 to 51.95604,25
+hum_idw_lag2,"Relative humidity, delivered interpolated series (percent). 2 days before",22.6180 to 91.3949,0
+o3_ok_lag2,"Ozone, 24-hour mean, delivered interpolated series (ppb). 2 days before",0.0118695 to 66.3662191,10
+o3obs_ok_lag2,"Ozone, 24-hour mean rebuilt from hourly records without trimming or imputation (ppb). 2 days before",2.03541 to 51.23300,66
+o3mda8_ok_lag2,"Ozone, daily maximum 8-hour mean rebuilt from hourly records (ppb). 2 days before",6.06822 to 110.70069,100
+pm25_ok_lag2,"PM2.5, delivered interpolated series (ug/m3). 2 days before",1.52486 to 76.03919,1
+no2_ok_lag2,"Nitrogen dioxide, delivered interpolated series (ppb). 2 days before",1.64241 to 51.37747,1
+hum_ok_lag2,"Relative humidity, delivered interpolated series (percent). 2 days before",7.20604 to 98.49287,0
+hw_p90_2d_lag3,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 3 days before,0 to 1,0
+hw_p90_3d_lag3,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 3 days before,0 to 1,0
+hw_p90_4d_lag3,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 3 days before,0 to 1,0
+hw_p95_2d_lag3,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 3 days before,0 to 1,0
+hw_p95_3d_lag3,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 3 days before,0 to 1,0
+hw_p95_4d_lag3,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 3 days before,0 to 1,0
+hw_p99_2d_lag3,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 3 days before,0 to 1,0
+hw_p99_3d_lag3,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 3 days before,0 to 1,0
+hw_p99_4d_lag3,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 3 days before,0 to 1,0
+hw_30c_2d_lag3,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 3 days before,0 to 1,0
+hw_30c_3d_lag3,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 3 days before,0 to 1,0
+hw_30c_4d_lag3,Heatwave day: at least the n-th consecutive day above the threshold (1/0). 3 days before,0 to 1,0
+hw_ehf_2d_lag3,"Heatwave day: excess heat factor above zero, window in the name (1/0). 3 days before",0 to 1,0
+hw_ehf_3d_lag3,"Heatwave day: excess heat factor above zero, window in the name (1/0). 3 days before",0 to 1,0
+hw_ehf_4d_lag3,"Heatwave day: excess heat factor above zero, window in the name (1/0). 3 days before",0 to 1,0
+o3_idw_gt_p50_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,0
+o3_idw_gt_p75_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,0
+o3_idw_gt_p90_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,0
+o3obs_idw_gt_p50_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,71
+o3obs_idw_gt_p75_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,71
+o3obs_idw_gt_p90_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,71
+o3mda8_idw_gt_p50_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,78
+o3mda8_idw_gt_p75_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,78
+o3mda8_idw_gt_p90_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,78
+o3_ok_gt_p50_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,10
+o3_ok_gt_p75_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,10
+o3_ok_gt_p90_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,10
+o3obs_ok_gt_p50_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,66
+o3obs_ok_gt_p75_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,66
+o3obs_ok_gt_p90_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,66
+o3mda8_ok_gt_p50_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,100
+o3mda8_ok_gt_p75_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,100
+o3mda8_ok_gt_p90_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,100
+tmax_lag3,"Daily maximum temperature, CR2MET v2.5 (degrees C). 3 days before",2.959 to 39.930,0
+tad_lag3,Daily mean temperature: (tmax + next-day tmin) / 2 (degrees C). 3 days before,1.653 to 27.539,0
+o3_idw_lag3,"Ozone, 24-hour mean, delivered interpolated series (ppb). 3 days before",2.23136 to 49.60960,0
+o3obs_idw_lag3,"Ozone, 24-hour mean rebuilt from hourly records without trimming or imputation (ppb). 3 days before",2.23137 to 71.74382,71
+o3mda8_idw_lag3,"Ozone, daily maximum 8-hour mean rebuilt from hourly records (ppb). 3 days before",4.86975 to 121.80027,78
+pm25_idw_lag3,"PM2.5, delivered interpolated series (ug/m3). 3 days before",3.16848 to 78.12889,0
+no2_idw_lag3,"Nitrogen dioxide, delivered interpolated series (ppb). 3 days before",1.81126 to 51.95604,26
+hum_idw_lag3,"Relative humidity, delivered interpolated series (percent). 3 days before",22.6180 to 91.3949,0
+o3_ok_lag3,"Ozone, 24-hour mean, delivered interpolated series (ppb). 3 days before",0.0118695 to 66.3662191,10
+o3obs_ok_lag3,"Ozone, 24-hour mean rebuilt from hourly records without trimming or imputation (ppb). 3 days before",2.03541 to 51.23300,66
+o3mda8_ok_lag3,"Ozone, daily maximum 8-hour mean rebuilt from hourly records (ppb). 3 days before",6.06822 to 110.70069,100
+pm25_ok_lag3,"PM2.5, delivered interpolated series (ug/m3). 3 days before",1.52486 to 76.03919,1
+no2_ok_lag3,"Nitrogen dioxide, delivered interpolated series (ppb). 3 days before",1.64241 to 51.37747,1
+hum_ok_lag3,"Relative humidity, delivered interpolated series (percent). 3 days before",7.20604 to 98.49287,0

@@ -1,0 +1,73 @@
+cause,rank,category,name_in_the_records,deaths,share_pct,categories
+all_causes,1,I21,Infarto agudo del miocardio,8403,5.70561394931965,787
+all_causes,2,C34,Tumor maligno de los bronquios y del pulmón,5665,3.84651946006138,787
+all_causes,3,J18,"Neumonía, organismo no especificado",4556,3.09351150221353,787
+all_causes,4,C16,Tumor maligno del estómago,4174,2.83413455009642,787
+all_causes,5,J44,Otras enfermedades pulmonares obstructivas crónicas,3699,2.51161085309215,787
+all_causes,6,I11,Enfermedad cardíaca hipertensiva,3346,2.27192482142372,787
+all_causes,7,I64,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",3292,2.23525896955376,787
+all_causes,8,I10,Hipertensión esencial (primaria),3147,2.13680436731036,787
+all_causes,9,F03,"Demencia , no especificada",2936,1.99353594611478,787
+all_causes,10,E11,Diabetes mellitus no insulinodependiente,2867,1.94668513539205,787
+non_accidental,1,I21,Infarto agudo del miocardio,8403,6.20793593333284,668
+non_accidental,2,C34,Tumor maligno de los bronquios y del pulmón,5665,4.185166852592,668
+non_accidental,3,J18,"Neumonía, organismo no especificado",4556,3.36586410951618,668
+non_accidental,4,C16,Tumor maligno del estómago,4174,3.0836516227218,668
+non_accidental,5,J44,Otras enfermedades pulmonares obstructivas crónicas,3699,2.73273295458743,668
+non_accidental,6,I11,Enfermedad cardíaca hipertensiva,3346,2.47194497595284,668
+non_accidental,7,I64,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",3292,2.43205106420704,668
+non_accidental,8,I10,Hipertensión esencial (primaria),3147,2.32492852340812,668
+non_accidental,9,F03,"Demencia , no especificada",2936,2.16904675714212,668
+non_accidental,10,E11,Diabetes mellitus no insulinodependiente,2867,2.1180712032447,668
+cardiovascular,1,I21,Infarto agudo del miocardio,8403,21.8004929303412,57
+cardiovascular,2,I11,Enfermedad cardíaca hipertensiva,3346,8.68076274484369,57
+cardiovascular,3,I64,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",3292,8.54066675314567,57
+cardiovascular,4,I10,Hipertensión esencial (primaria),3147,8.16448307173434,57
+cardiovascular,5,I69,Secuelas de enfermedad cerebrovascular,2583,6.70125826955507,57
+cardiovascular,6,I25,Enfermedad isquémica crónica del corazón,2501,6.48851991179141,57
+cardiovascular,7,I61,Hemorragia intraencefálica,2311,5.99558957063173,57
+cardiovascular,8,I50,Insuficiencia cardíaca,2190,5.68167077441951,57
+cardiovascular,9,I67,Otras enfermedades cerebrovasculares,1639,4.25217278505643,57
+cardiovascular,10,I48,Fibrilación y aleteo auricular,1165,3.02244130237385,57
+ischemic_heart,1,I21,Infarto agudo del miocardio,8403,75.1677251990339,4
+ischemic_heart,2,I25,Enfermedad isquémica crónica del corazón,2501,22.3723052151355,4
+ischemic_heart,3,I24,Otras enfermedades isquémicas agudas del corazón,263,2.35262545844888,4
+ischemic_heart,4,I20,Angina de pecho,12,0.107344127381698,4
+acute_myocardial_infarction,1,I21,Infarto agudo del miocardio,8403,100,1
+hypertensive,1,I11,Enfermedad cardíaca hipertensiva,3346,43.2467364611607,4
+hypertensive,2,I10,Hipertensión esencial (primaria),3147,40.6746801085692,4
+hypertensive,3,I12,Enfermedad renal hipertensiva,874,11.2963681013313,4
+hypertensive,4,I13,Enfermedad cardiorrenal hipertensiva,370,4.78221532893887,4
+cerebrovascular,1,I64,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",3292,28.8240959635759,7
+cerebrovascular,2,I69,Secuelas de enfermedad cerebrovascular,2583,22.6162332545311,7
+cerebrovascular,3,I61,Hemorragia intraencefálica,2311,20.2346554592417,7
+cerebrovascular,4,I67,Otras enfermedades cerebrovasculares,1639,14.3507573767621,7
+cerebrovascular,5,I60,Hemorragia subaracnoidea,702,6.14657210401891,7
+cerebrovascular,6,I63,Infarto cerebral,571,4.9995622099641,7
+cerebrovascular,7,I62,Otras hemorragias intracraneales no traumáticas,323,2.82812363190614,7
+ischemic_stroke,1,I63,Infarto cerebral,571,100,1
+hemorrhagic_stroke,1,I61,Hemorragia intraencefálica,2311,76.7009624958513,2
+hemorrhagic_stroke,2,I60,Hemorragia subaracnoidea,702,23.2990375041487,2
+respiratory,1,J18,"Neumonía, organismo no especificado",4556,33.8308457711443,44
+respiratory,2,J44,Otras enfermedades pulmonares obstructivas crónicas,3699,27.4671419024282,44
+respiratory,3,J84,Otras enfermedades pulmonares intersticiales,1815,13.4773891735353,44
+respiratory,4,J69,Neumonitis debida a sólidos y líquidos,882,6.54934283804856,44
+respiratory,5,J98,Otros trastornos respiratorios,691,5.1310611123487,44
+respiratory,6,J96,"Insuficiencia respiratoria, no clasificada en otra parte",311,2.30934877849558,44
+respiratory,7,J81,Edema pulmonar,306,2.27222098462909,44
+respiratory,8,J45,Asma,230,1.70787851785847,44
+respiratory,9,J15,"Neumonía bacteriana, no clasificada en otra parte",218,1.6187718125789,44
+respiratory,10,J43,Enfisema,204,1.51481398975273,44
+copd,1,J44,Otras enfermedades pulmonares obstructivas crónicas,3699,94.2420382165605,3
+copd,2,J43,Enfisema,204,5.19745222929936,3
+copd,3,J42,Bronquitis crónica no especificada,22,0.560509554140127,3
+cardiopulmonary,1,I21,Infarto agudo del miocardio,8403,16.1558871029762,101
+cardiopulmonary,2,J18,"Neumonía, organismo no especificado",4556,8.75951703453049,101
+cardiopulmonary,3,J44,Otras enfermedades pulmonares obstructivas crónicas,3699,7.1118203491502,101
+cardiopulmonary,4,I11,Enfermedad cardíaca hipertensiva,3346,6.43313081596555,101
+cardiopulmonary,5,I64,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",3292,6.32930862108744,101
+cardiopulmonary,6,I10,Hipertensión esencial (primaria),3147,6.05052680150735,101
+cardiopulmonary,7,I69,Secuelas de enfermedad cerebrovascular,2583,4.96616165500269,101
+cardiopulmonary,8,I25,Enfermedad isquémica crónica del corazón,2501,4.80850572944705,101
+cardiopulmonary,9,I61,Hemorragia intraencefálica,2311,4.4432054141352,101
+cardiopulmonary,10,I50,Insuficiencia cardíaca,2190,4.21056679227871,101

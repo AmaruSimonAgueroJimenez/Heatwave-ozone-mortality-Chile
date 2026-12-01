@@ -497,4 +497,309 @@ message_variance <- tryCatch(kriging_sd(c(4, -0.5), rounding = 1e-6), error = fu
 check("kriging_sd stops when a variance is below zero by more than the rounding",
       grepl("below zero by more than the rounding", message_variance, fixed = TRUE))
 
+# ---- 20. Scripts of the pipeline: the list and the rule of the reports -------
+pipeline <- read_pipeline()
+registered <- unlist(lapply(pipeline, `[[`, "writes"), use.names = FALSE)
+script_of <- setNames(rep(names(pipeline), lengths(lapply(pipeline, `[[`, "writes"))), basename(registered))
+check("config/pipeline.yml lists the scripts of Code/ from 10 on, in their order",
+      identical(names(pipeline), sort(list.files(here::here("Code"), pattern = "^[1-9][0-9]_.*\\.R$"))))
+check("config/pipeline.yml: every file is in the tables, the figures or the derived data, under one name",
+      all(grepl("^(Output/(Tables|Figures)|Data/Derived)/[^/]+$", registered)) &&
+      !anyDuplicated(basename(registered)))
+# A file is named in a script by its name, or without the extension when it is a figure
+names_file <- function(text, file) {
+  grepl(file, text, fixed = TRUE) ||
+    (grepl("\\.(png|pdf)$", file) && grepl(sub("\\.(png|pdf)$", "", file), text, fixed = TRUE))
+}
+script_text <- lapply(setNames(nm = names(pipeline)), function(script) {
+  paste(readLines(here::here("Code", script), warn = FALSE), collapse = "\n")
+})
+check("config/pipeline.yml: every script names the files it is said to write",
+      all(vapply(names(pipeline), function(script) {
+        all(vapply(basename(unlist(pipeline[[script]]$writes)), names_file, logical(1),
+                   text = script_text[[script]]))
+      }, logical(1))))
+check("config/pipeline.yml: the scripts a script needs are those whose files it names",
+      all(vapply(names(pipeline), function(script) {
+        others <- script_of[script_of != script]
+        named <- unique(others[vapply(names(others), function(file) {
+          grepl(file, script_text[[script]], fixed = TRUE)
+        }, logical(1))])
+        setequal(named, unlist(pipeline[[script]]$needs))
+      }, logical(1))))
+
+# The rule, on four scripts that only write their files: b needs a, c needs b
+toy_root <- file.path(tempdir(), "pipeline_check")
+unlink(toy_root, recursive = TRUE)
+dir.create(toy_root)
+toy <- list(a.R = list(needs = list(), writes = list("a.txt")),
+            b.R = list(needs = list("a.R"), writes = list("b1.txt", "b2.txt")),
+            c.R = list(needs = list("b.R"), writes = list("c.txt")),
+            d.R = list(needs = list(), writes = list("d.txt")))
+ran <- character(0)
+toy_run <- function(script) {
+  ran <<- c(ran, script)
+  for (file in unlist(toy[[script]]$writes)) writeLines(script, file.path(toy_root, file))
+}
+toy_ask <- function(scripts, run = toy_run) {
+  ran <<- character(0)
+  run_missing_scripts(scripts, pipeline = toy, run = run, root = toy_root)
+  ran
+}
+check("run_missing_scripts: a script that has not been run is run after the scripts it needs",
+      identical(toy_ask(c("d.R", "c.R")), c("a.R", "b.R", "c.R", "d.R")))
+check("run_missing_scripts: nothing is run when every file exists",
+      identical(toy_ask(c("c.R", "d.R")), character(0)))
+unlink(file.path(toy_root, "b2.txt"))
+check("run_missing_scripts: a script whose files exist is not run again",
+      identical(toy_ask("c.R"), character(0)))
+unlink(file.path(toy_root, "c.txt"))
+check("run_missing_scripts: of the scripts it needs, only those with a missing file are run",
+      identical(toy_ask("c.R"), c("b.R", "c.R")))
+unlink(file.path(toy_root, "d.txt"))
+message_not_written <- tryCatch(toy_ask("d.R", run = function(script) NULL),
+                                error = function(e) conditionMessage(e))
+check("run_missing_scripts stops when a script ran and one of its files is still missing",
+      grepl("d.R ran but did not write", message_not_written, fixed = TRUE) &&
+      grepl("d.txt", message_not_written, fixed = TRUE))
+message_unknown <- tryCatch(toy_ask("z.R"), error = function(e) conditionMessage(e))
+check("run_missing_scripts stops for a script that the list does not have",
+      grepl("Not in config/pipeline.yml: z.R", message_unknown, fixed = TRUE))
+
+# The R reports: every file of the list that a report names in its code
+# belongs to a script that the report asks for
+for (report in list.files(here::here("docs"), pattern = "^[^p_].*\\.qmd$")) {
+  lines <- readLines(here::here("docs", report), warn = FALSE)
+  fence <- grep("^```", lines)
+  stopifnot(length(fence) %% 2 == 0)
+  chunks <- Map(function(from, to) lines[from:to], fence[c(TRUE, FALSE)], fence[c(FALSE, TRUE)])
+  runs <- vapply(chunks, function(chunk) {
+    grepl("^```\\{r", chunk[1]) && !any(grepl("^#\\| eval: false", chunk))
+  }, logical(1))
+  code <- paste(c(unlist(chunks[runs]),
+                  unlist(regmatches(lines, gregexpr("`r [^`]+`", lines)))), collapse = "\n")
+  call <- regmatches(code, regexpr("run_missing_scripts\\(c\\([^)]*\\)\\)", code))
+  asked <- if (length(call) == 1) unlist(regmatches(call, gregexpr("[0-9]{2}_[a-z_0-9]+\\.R", call))) else character(0)
+  quoted <- function(name) grepl(paste0("\"", name, "\""), code, fixed = TRUE)
+  named <- unique(script_of[vapply(names(script_of), function(file) {
+    quoted(file) || (grepl("\\.(png|pdf)$", file) && quoted(sub("\\.(png|pdf)$", "", file)))
+  }, logical(1))])
+  check(sprintf("%s asks for the scripts whose files it reads", report),
+        length(asked) > 0 && all(asked %in% names(pipeline)) && all(named %in% asked))
+}
+
+# ---- 21. Maps: polygons of the region, abbreviations, reference thresholds ----
+map_rules <- get_param("maps")
+study_codes <- sort(study_municipalities()$code)
+shapes <- read_map_shapes(here::here(map_rules$region_polygons_file), map_rules$region_municipalities,
+                          study_codes, map_rules$margin_km, get_param("interpolation", "crs_epsg"))
+study_box <- sf::st_bbox(shapes$study)
+check("the polygons of the region hold the study municipalities and the other municipalities",
+      identical(shapes$study$com, study_codes) &&
+      nrow(shapes$study) + nrow(shapes$others) == map_rules$region_municipalities &&
+      !any(shapes$others$com %in% study_codes))
+check("the frame of the maps is the study municipalities and the margin",
+      isTRUE(all.equal(unname(shapes$frame[c("xmax", "ymax")] - study_box[c("xmax", "ymax")]),
+                       rep(map_rules$margin_km * 1000, 2))) &&
+      isTRUE(all.equal(unname(study_box[c("xmin", "ymin")] - shapes$frame[c("xmin", "ymin")]),
+                       rep(map_rules$margin_km * 1000, 2))))
+abbreviations <- fread(here::here(map_rules$abbreviations_file), encoding = "UTF-8")
+check("every study municipality, and no other, has an abbreviation of three capital letters of its own",
+      setequal(abbreviations$code, study_codes) && !anyDuplicated(abbreviations$code) &&
+      !anyDuplicated(abbreviations$abbreviation) && all(nchar(abbreviations$abbreviation) == 3) &&
+      all(abbreviations$abbreviation == toupper(abbreviations$abbreviation)))
+published <- fread(here::here(get_param("temperature", "reference_thresholds_file")))
+check("the thresholds of the reference repository: one row per study municipality, in increasing order",
+      setequal(published$com, study_codes) && !anyDuplicated(published$com) && !anyNA(published) &&
+      identical(names(published), c("com", paste0("p", unlist(get_param("temperature", "percentile_thresholds"))))) &&
+      all(published$p90 < published$p95 & published$p95 < published$p99))
+
+# ---- 22. Deaths: days with too few records, rates, sets of referent days -----
+counts <- rpois(400, 80)
+counts_cut <- counts
+counts_cut[c(150, 151)] <- round(0.3 * counts[c(150, 151)])
+flagged <- flag_deficit_days(counts_cut, window = 29, level = 0.01)
+check("flag_deficit_days flags the two days that lost most of their events, and no other day",
+      identical(which(flagged$deficit), c(150L, 151L)) &&
+      !any(flag_deficit_days(counts, window = 29, level = 0.01)$deficit))
+check("flag_deficit_days: the count expected is the median of the other days of the window",
+      flagged$expected[200] == median(counts_cut[c(186:199, 201:214)]) &&
+      flagged$expected[1] == median(counts_cut[2:15]) &&
+      flagged$expected[400] == median(counts_cut[386:399]) &&
+      isTRUE(all.equal(flagged$p_low[200], ppois(counts_cut[200], flagged$expected[200]))) &&
+      isTRUE(all.equal(flagged$ratio, counts_cut / flagged$expected)))
+
+exact <- poisson.test(37, 52000, conf.level = 0.9)$conf.int
+check("poisson_rate: the rate and the exact interval of poisson.test",
+      isTRUE(all.equal(unname(poisson_rate(37, 52000, 0.9)), c(37 / 52000, exact[1], exact[2]))))
+check("poisson_rate: with no deaths the rate and its lower limit are zero",
+      identical(unname(poisson_rate(0, 1000, 0.95)[c("rate", "lower")]), c(0, 0)) &&
+      isTRUE(all.equal(poisson_rate(0, 1000, 0.95)[["upper"]], -log(0.025) / 1000)))
+band_deaths <- c(3, 10, 40)
+band_population <- c(50000, 20000, 8000)
+standard_population <- c(60, 30, 10)
+by_hand <- sum(c(0.6, 0.3, 0.1) * band_deaths / band_population)
+adjusted <- standardised_rate(band_deaths, band_population, standard_population, 0.95)
+check("standardised_rate: the mean of the rates of the age bands, weighted by the standard population",
+      isTRUE(all.equal(adjusted[["rate"]], by_hand)) && adjusted[["lower"]] < by_hand &&
+      by_hand < adjusted[["upper"]] &&
+      isTRUE(all.equal(adjusted, standardised_rate(band_deaths, band_population,
+                                                   1000 * standard_population, 0.95))))
+check("standardised_rate: with the population of the group as the standard, it is the crude rate",
+      isTRUE(all.equal(standardised_rate(band_deaths, band_population, band_population, 0.95)[["rate"]],
+                       sum(band_deaths) / sum(band_population))))
+check("standardised_rate: with one age band, or equal bands, the interval is the exact Poisson interval",
+      isTRUE(all.equal(standardised_rate(37, 52000, 1, 0.95), poisson_rate(37, 52000, 0.95))) &&
+      isTRUE(all.equal(standardised_rate(c(5, 12, 20), rep(10000, 3), rep(1, 3), 0.95),
+                       poisson_rate(37, 30000, 0.95))))
+# The example of Fay and Feuer (1997), with the data of Fleiss (1981): cases of
+# Down's syndrome and births by age of the mother (six groups), for children
+# of birth order five or more; the standard is the births of every birth
+# order. The rate and the interval are those that the gamma method of the R
+# package dsrTest gives for the same data, per 100,000 births.
+example_cases <- c(0, 8, 63, 112, 262, 295)
+example_births <- c(327, 30666, 123419, 149919, 104088, 34392)
+example_standard <- c(230061, 329449, 114920, 39487, 14208, 3052) +
+  c(72202, 326701, 208667, 83228, 28466, 5375) + c(15050, 175702, 207081, 117300, 45026, 8660) +
+  c(2293, 68800, 132424, 98301, 46075, 9834) + example_births
+check("standardised_rate: the published example of Fay and Feuer, 75.5 (67.7 to 188.3) per 100,000",
+      isTRUE(all.equal(unname(1e5 * standardised_rate(example_cases, example_births, example_standard, 0.95)),
+                       c(75.52901, 67.70212, 188.30017), tolerance = 1e-7)))
+# Deaths drawn with known rates: the interval holds the true standardised rate
+# at least as often as its level says (the interval of Fay and Feuer is cautious)
+true_rates <- c(2e-4, 1e-3, 8e-3)
+true_adjusted <- sum(c(0.6, 0.3, 0.1) * true_rates)
+covered <- replicate(4000, {
+  interval <- standardised_rate(rpois(3, true_rates * band_population), band_population,
+                                standard_population, 0.95)
+  interval[["lower"]] <= true_adjusted && true_adjusted <= interval[["upper"]]
+})
+check(sprintf("standardised_rate: the 95%% interval holds the true rate in %.1f%% of 4,000 simulated groups",
+              100 * mean(covered)),
+      mean(covered) >= 0.95 - 2 * sqrt(0.95 * 0.05 / 4000))
+exact_binomial <- binom.test(37, 520, conf.level = 0.9)$conf.int
+check("exact_share: the share and the exact interval of binom.test",
+      isTRUE(all.equal(unname(exact_share(37, 520, 0.9)), c(37 / 520, exact_binomial[1], exact_binomial[2]))))
+# With no event the upper limit p solves (1 - p)^n = alpha / 2, and with every
+# event the lower limit solves p^n = alpha / 2
+check("exact_share: with no event the lower limit is zero, and with every event the upper limit is one",
+      identical(unname(exact_share(0, 50, 0.95)[c("share", "lower")]), c(0, 0)) &&
+      isTRUE(all.equal(exact_share(0, 50, 0.95)[["upper"]], 1 - 0.025^(1 / 50))) &&
+      identical(unname(exact_share(50, 50, 0.95)[c("share", "upper")]), c(1, 1)) &&
+      isTRUE(all.equal(exact_share(50, 50, 0.95)[["lower"]], 0.025^(1 / 50))))
+
+sets <- varies_within(value = c(0, 0, 0, 1, 0, 1, NA, 1, 1, 1),
+                      set = c("a", "a", "a", "a", "b", "b", "c", "c", "d", "d"))
+check("varies_within: a set varies when its days do not share one value; a missing day leaves it unknown",
+      identical(sets$set, c("a", "b", "c", "d")) && identical(sets$days, c(4L, 2L, 2L, 2L)) &&
+      identical(sets$varies, c(TRUE, TRUE, NA, FALSE)))
+check("icd10_ranges_text writes a range of one category as the category",
+      identical(icd10_ranges_text(list("I00-I99", "J00-J99")), "I00-I99, J00-J99") &&
+      identical(icd10_ranges_text(list("I63-I63")), "I63"))
+check("describe_values: the range of a number or a date, the rows that are TRUE, the values of a text",
+      identical(describe_values(c(3, 1, NA, 20)), "1 to 20") &&
+      identical(describe_values(as.Date(c("2010-02-01", "2009-12-31"))), "2009-12-31 to 2010-02-01") &&
+      identical(describe_values(c(TRUE, FALSE, TRUE)), "TRUE in 2 rows") &&
+      identical(describe_values(c("b", "a", NA, "b")), "a; b"))
+chapters <- fread(here::here(get_param("mortality_description", "icd10_chapters_file")), encoding = "UTF-8")
+chapter_from <- icd10_key(substr(chapters$codes, 1, 3))
+chapter_to <- icd10_key(substr(chapters$codes, 5, 7))
+check("the ICD-10 chapters: 22 ranges of codes that do not overlap",
+      nrow(chapters) == 22 && !anyDuplicated(chapters$chapter) && all(chapter_from <= chapter_to) &&
+      all(sort(chapter_from)[-1] > sort(chapter_to)[-22]))
+
+# ---- 23. Maps that the reader chooses; configuration files -------------------
+toy_codes <- 1:8
+collection <- new_map_collection(toy_codes)
+collection$add("few", "toy", "a", "Few values", "one line", "units", 0, "blue",
+               data.table(com = toy_codes, value = c(1, 1, 2, 2, 3, 3, 3, NA)), missing_label = "No value")
+collection$add("many", "toy", c("b", "c"), "Many values", c("first line", "second line"), "units", 1,
+               "orange", data.table(com = rev(toy_codes), value = seq(7.46, 0.04, length.out = 8)))
+toy_municipalities <- data.table(com = toy_codes, municipality = paste("Place", toy_codes),
+                                 abbreviation = sprintf("P%02d", toy_codes))
+toy_tables <- classify_maps(collection$collected(), toy_municipalities, max_values = 3,
+                            classes_target = 4, family_order = "toy")
+few <- toy_tables$values[map == "few"]
+many <- toy_tables$values[map == "many"]
+many_limits <- toy_tables$classes$many$limits
+check("classify_maps: with few different values each value is a class; no value, no class",
+      toy_tables$classes$few$kind == "values" && identical(few$com, toy_codes) &&
+      identical(few$class, c(1L, 1L, 2L, 2L, 3L, 3L, 3L, NA)) &&
+      few$colour[8] == toy_tables$missing_colour && uniqueN(few$colour[1:7]) == 3)
+check("classify_maps: with many values, intervals closed on the left that hold every value as shown",
+      toy_tables$classes$many$kind == "intervals" && identical(many$com, toy_codes) &&
+      isTRUE(all.equal(many$shown, round(seq(0.04, 7.46, length.out = 8), 1))) &&
+      !is.unsorted(many_limits, strictly = TRUE) && min(many$shown) >= many_limits[1] &&
+      max(many$shown) <= many_limits[length(many_limits)] &&
+      identical(many$class, findInterval(many$shown, many_limits, rightmost.closed = TRUE)) &&
+      length(toy_tables$classes$many$colours) == length(many_limits) - 1)
+check("classify_maps: the catalogue names the choices of the reader that show each map",
+      identical(toy_tables$catalogue[map == "many", choices], "b;c") &&
+      identical(toy_tables$catalogue[map == "few", choices], "a"))
+check("new_map_collection refuses a map that lacks a municipality, and a name used twice",
+      stopped(collection$add("short", "toy", "d", "Title", "line", "units", 0, "blue",
+                             data.table(com = 1:7, value = 1))) &&
+      stopped(collection$add("few", "toy", "e", "Title", "line", "units", 0, "blue",
+                             data.table(com = toy_codes, value = 1))))
+
+tracked_settings <- file.path(here::here("config"), c("config.yml", "pipeline.yml", "local.example.yml"))
+check("the configuration files are plain ASCII, so that every computer reads them the same",
+      all(file.exists(tracked_settings)) &&
+      all(vapply(tracked_settings, function(file) {
+        all(readBin(file, "raw", file.size(file)) < as.raw(128))
+      }, logical(1))))
+cut_file <- file.path(tempdir(), "cut.yml")
+writeBin(c(charToRaw("first: 1\nsecond: caf"), as.raw(0xe9), charToRaw("\nthird: 3\n")), cut_file)
+message_cut <- tryCatch(read_config(cut_file), error = function(e) conditionMessage(e))
+check("read_config stops when a character cuts the reading of a file",
+      is.character(message_cut) && grepl("Could not read", message_cut, fixed = TRUE))
+check("the session uses UTF-8, the encoding of the files of the project",
+      isTRUE(l10n_info()[["UTF-8"]]))
+
+# ---- 24. Annex: dates of the emergency files, names of municipalities ---------
+# The epidemiological week against a count of the weeks made by hand: every
+# week from Sunday to Saturday belongs to the year that holds four or more of
+# its days, and the weeks of a year are numbered in order
+week_starts <- seq(as.Date("2007-12-30"), as.Date("2022-01-02"), by = "week")      # Sundays
+stopifnot(all(format(week_starts, "%w") == "0"))
+week_year <- vapply(seq_along(week_starts), function(i) {
+  years <- as.integer(format(week_starts[i] + 0:6, "%Y"))
+  as.integer(names(which.max(table(years))))             # seven days: one year holds four or more
+}, integer(1))
+week_number <- ave(seq_along(week_starts), week_year, FUN = seq_along)
+all_days <- seq(as.Date("2008-01-06"), as.Date("2021-12-31"), by = "day")
+by_hand <- week_number[findInterval(as.integer(all_days), as.integer(week_starts))]
+check("epi_week: the week of every day of 2008 to 2021, against the weeks counted by hand",
+      identical(epi_week(all_days), as.integer(by_hand)))
+check("epi_week: 2008, 2014 and 2020 have 53 weeks, and 4 January 2009 opens week 1",
+      identical(epi_week(as.Date(c("2009-01-03", "2009-01-04", "2015-01-03", "2021-01-02", "2012-01-01"))),
+                c(53L, 1L, 53L, 53L, 1L)))
+# Dates written as the files with the month first write them, read back
+days_2009 <- seq(as.Date("2009-01-01"), as.Date("2009-12-31"), by = "day")
+day_of_month <- as.integer(format(days_2009, "%d"))
+as_those_files <- ifelse(day_of_month <= 12, format(days_2009, "%m/%d/%Y"), format(days_2009, "%d/%m/%Y"))
+read_back <- read_written_dates(as_those_files, TRUE)
+read_as_written <- read_written_dates(as_those_files, FALSE)
+same_either_way <- day_of_month > 12 | day_of_month == as.integer(format(days_2009, "%m"))
+check("read_written_dates: a year written month/day up to day 12 is read back day by day",
+      all(read_back == days_2009))
+check("read_written_dates: read day/month, those dates are wrong exactly when day and month can be exchanged",
+      all((read_as_written == days_2009) == same_either_way))
+check("read_written_dates: day/month dates as they are written",
+      all(read_written_dates(c("07/01/2009", "13/07/2009", "29/02/2012"), FALSE) ==
+            as.Date(c("2009-01-07", "2009-07-13", "2012-02-29"))))
+check("read_written_dates stops at a date that is not a day of the calendar, or not written dd/mm/yyyy",
+      stopped(read_written_dates("31/02/2009", FALSE)) && stopped(read_written_dates("1/2/2009", FALSE)))
+check("plain_upper: capital letters without accents, whatever the source writes",
+      identical(plain_upper(c("\u00d1u\u00f1oa", "\u00d1U\u00d1OA", "Maip\u00fa", "MAIPU", "Pe\u00f1alol\u00e9n",
+                              "Estaci\u00f3n Central", "San Joaqu\u00edn")),
+                c("NUNOA", "NUNOA", "MAIPU", "MAIPU", "PENALOLEN", "ESTACION CENTRAL", "SAN JOAQUIN")) &&
+      !anyDuplicated(plain_upper(study_municipalities()$name)))
+emergency_rules <- get_param("emergency")
+check("the emergency files: one per public file, and those read month/day are among them",
+      length(emergency_files()) == diff(unlist(emergency_rules$file_years)) + 1 &&
+      identical(length(emergency_files()), length(emergency_official_files())) &&
+      all(unlist(emergency_rules$day_month_exchanged_files) %in%
+            seq(emergency_rules$file_years[[1]], emergency_rules$file_years[[2]])))
+
 cat("\nAll checks passed.\n")

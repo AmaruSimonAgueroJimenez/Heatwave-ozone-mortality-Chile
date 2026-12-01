@@ -1,0 +1,80 @@
+cause,rank,category,name_in_the_death_records,admissions,share_pct,categories
+all_admissions,1,K35,Apendicitis aguda,6185,5.70940644327518,1246
+all_admissions,2,K80,Colelitiasis,3270,3.01855441705899,1246
+all_admissions,3,I63,Infarto cerebral,2696,2.48869195975261,1246
+all_admissions,4,I21,Infarto agudo del miocardio,2412,2.22653004707837,1246
+all_admissions,5,N39,Otros trastornos del sistema urinario,1949,1.79913228099326,1246
+all_admissions,6,P59,Ictericia neonatal por otras causas y por las no especificadas,1943,1.79359364903536,1246
+all_admissions,7,N10,Nefritis tubulointersticial aguda,1912,1.76497738391951,1246
+all_admissions,8,E11,Diabetes mellitus no insulinodependiente,1799,1.6606664820456,1246
+all_admissions,9,S72,Fractura del fémur,1737,1.6034339518139,1246
+all_admissions,10,J18,"Neumonía, organismo no especificado",1732,1.59881842518231,1246
+non_accidental,1,K35,Apendicitis aguda,6185,7.00595817947033,1018
+non_accidental,2,K80,Colelitiasis,3270,3.70403932851544,1018
+non_accidental,3,I63,Infarto cerebral,2696,3.05385016198093,1018
+non_accidental,4,I21,Infarto agudo del miocardio,2412,2.73215377993249,1018
+non_accidental,5,N39,Otros trastornos del sistema urinario,1949,2.20769805849437,1018
+non_accidental,6,P59,Ictericia neonatal por otras causas y por las no especificadas,1943,2.20090165605673,1018
+non_accidental,7,N10,Nefritis tubulointersticial aguda,1912,2.16578691012891,1018
+non_accidental,8,E11,Diabetes mellitus no insulinodependiente,1799,2.0377879975533,1018
+non_accidental,9,J18,"Neumonía, organismo no especificado",1732,1.96189483699962,1018
+non_accidental,10,I50,Insuficiencia cardíaca,1704,1.93017829229061,1018
+cardiovascular,1,I63,Infarto cerebral,2696,18.6162132302168,69
+cardiovascular,2,I21,Infarto agudo del miocardio,2412,16.6551581273305,69
+cardiovascular,3,I50,Insuficiencia cardíaca,1704,11.7663306173181,69
+cardiovascular,4,I20,Angina de pecho,810,5.5931501173871,69
+cardiovascular,5,I26,Embolia pulmonar,680,4.69548404916448,69
+cardiovascular,6,I48,Fibrilación y aleteo auricular,638,4.40546885789256,69
+cardiovascular,7,I61,Hemorragia intraencefálica,533,3.68043087971275,69
+cardiovascular,8,I80,Flebitis y tromboflebitis,522,3.60447452009391,69
+cardiovascular,9,I44,Bloqueo auriculoventricular y de rama izquierda del haz,458,3.16254660958431,69
+cardiovascular,10,I77,Otros trastornos arteriales o arteriolares,384,2.65156746305759,69
+ischemic_heart,1,I21,Infarto agudo del miocardio,2412,68.9142857142857,6
+ischemic_heart,2,I20,Angina de pecho,810,23.1428571428571,6
+ischemic_heart,3,I25,Enfermedad isquémica crónica del corazón,235,6.71428571428571,6
+ischemic_heart,4,I24,Otras enfermedades isquémicas agudas del corazón,29,0.828571428571429,6
+ischemic_heart,5,I22,Infarto subsecuente del miocardio,12,0.342857142857143,6
+ischemic_heart,6,I23,"",2,0.0571428571428571,6
+acute_myocardial_infarction,1,I21,Infarto agudo del miocardio,2412,99.5049504950495,2
+acute_myocardial_infarction,2,I22,Infarto subsecuente del miocardio,12,0.495049504950495,2
+hypertensive,1,I10,Hipertensión esencial (primaria),133,44.6308724832215,5
+hypertensive,2,I11,Enfermedad cardíaca hipertensiva,99,33.2214765100671,5
+hypertensive,3,I13,Enfermedad cardiorrenal hipertensiva,39,13.0872483221477,5
+hypertensive,4,I12,Enfermedad renal hipertensiva,21,7.04697986577181,5
+hypertensive,5,I15,"",6,2.01342281879195,5
+cerebrovascular,1,I63,Infarto cerebral,2696,66.5186281766593,9
+cerebrovascular,2,I61,Hemorragia intraencefálica,533,13.1507525289909,9
+cerebrovascular,3,I62,Otras hemorragias intracraneales no traumáticas,250,6.16827041697508,9
+cerebrovascular,4,I67,Otras enfermedades cerebrovasculares,197,4.86059708857636,9
+cerebrovascular,5,I60,Hemorragia subaracnoidea,149,3.67628916851715,9
+cerebrovascular,6,I66,"",94,2.31926967678263,9
+cerebrovascular,7,I64,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",53,1.30767332839872,9
+cerebrovascular,8,I69,Secuelas de enfermedad cerebrovascular,41,1.01159634838391,9
+cerebrovascular,9,I65,"",40,0.986923266716013,9
+ischemic_stroke,1,I63,Infarto cerebral,2696,100,1
+hemorrhagic_stroke,1,I61,Hemorragia intraencefálica,533,78.1524926686217,2
+hemorrhagic_stroke,2,I60,Hemorragia subaracnoidea,149,21.8475073313783,2
+respiratory,1,J18,"Neumonía, organismo no especificado",1732,17.3442819947927,51
+respiratory,2,J44,Otras enfermedades pulmonares obstructivas crónicas,1470,14.7206088523934,51
+respiratory,3,J15,"Neumonía bacteriana, no clasificada en otra parte",1149,11.5061085519728,51
+respiratory,4,J96,"Insuficiencia respiratoria, no clasificada en otra parte",779,7.80092128980573,51
+respiratory,5,J20,Bronquitis aguda,600,6.00841177648708,51
+respiratory,6,J46,Estado asmático,560,5.60785099138794,51
+respiratory,7,J69,Neumonitis debida a sólidos y líquidos,546,5.46765471660325,51
+respiratory,8,J12,"Neumonía viral, no clasificada en otra parte",505,5.05707991187663,51
+respiratory,9,J21,Bronquiolitis aguda,379,3.79531343881434,51
+respiratory,10,J06,"Infecciones agudas de las vías respiratorias superiores, de sitios múltiples o no especificados",249,2.49349088724214,51
+copd,1,J44,Otras enfermedades pulmonares obstructivas crónicas,1470,98.989898989899,4
+copd,2,J43,Enfisema,10,0.673400673400673,4
+copd,3,J41,Bronquitis crónica simple y mucopurulenta,3,0.202020202020202,4
+copd,4,J42,Bronquitis crónica no especificada,2,0.134680134680135,4
+cardiopulmonary,1,I63,Infarto cerebral,2696,11.0184731077325,120
+cardiopulmonary,2,I21,Infarto agudo del miocardio,2412,9.85777341834232,120
+cardiopulmonary,3,J18,"Neumonía, organismo no especificado",1732,7.07863331698545,120
+cardiopulmonary,4,I50,Insuficiencia cardíaca,1704,6.96419813634134,120
+cardiopulmonary,5,J44,Otras enfermedades pulmonares obstructivas crónicas,1470,6.0078469838156,120
+cardiopulmonary,6,J15,"Neumonía bacteriana, no clasificada en otra parte",1149,4.69592937714566,120
+cardiopulmonary,7,I20,Angina de pecho,810,3.31044629720451,120
+cardiopulmonary,8,J96,"Insuficiencia respiratoria, no clasificada en otra parte",779,3.18375020434854,120
+cardiopulmonary,9,I26,Embolia pulmonar,680,2.77914010135687,120
+cardiopulmonary,10,I48,Fibrilación y aleteo auricular,638,2.60748733039071,120

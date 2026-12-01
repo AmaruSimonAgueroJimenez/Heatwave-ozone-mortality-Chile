@@ -1,0 +1,10 @@
+item,value
+"Lag of the exposure, days",0
+Deaths (strata) in the model,135359
+Rows in the model,591719
+Deaths on a day in category E00,95499
+Deaths on a day in category E10,4919
+Deaths on a day in category E01,27597
+Deaths on a day in category E11,7344
+Coefficients estimated,3
+"Largest difference between the two fits, log odds ratio",2.37310171513627e-15

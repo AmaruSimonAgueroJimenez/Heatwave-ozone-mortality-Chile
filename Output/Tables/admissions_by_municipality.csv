@@ -1,0 +1,1189 @@
+cause,age,com,municipality,admissions,population,rate
+all_admissions,All ages,13101,Santiago,7147,989985,721.930130254499
+all_admissions,All ages,13102,Cerrillos,1556,176972,879.235133241417
+all_admissions,All ages,13103,Cerro Navia,2836,283867,999.05941867142
+all_admissions,All ages,13104,Conchalí,2516,276357,910.416598819643
+all_admissions,All ages,13105,El Bosque,4770,343487,1388.69884449775
+all_admissions,All ages,13106,Estación Central,3140,393218,798.539232690263
+all_admissions,All ages,13107,Huechuraba,1344,222158,604.974837728104
+all_admissions,All ages,13108,Independencia,3225,271756,1186.72632802956
+all_admissions,All ages,13109,La Cisterna,1756,199224,881.419909247882
+all_admissions,All ages,13110,La Florida,7621,799214,953.561874541737
+all_admissions,All ages,13111,La Granja,2631,245011,1073.82933827461
+all_admissions,All ages,13112,La Pintana,4155,378083,1098.96504206748
+all_admissions,All ages,13113,La Reina,901,199285,452.116315829089
+all_admissions,All ages,13114,Las Condes,1390,654068,212.516129821364
+all_admissions,All ages,13115,Lo Barnechea,832,243316,341.942165743313
+all_admissions,All ages,13116,Lo Espejo,2963,207508,1427.89675578773
+all_admissions,All ages,13117,Lo Prado,1833,207514,883.313896893704
+all_admissions,All ages,13118,Macul,2589,265102,976.605231194031
+all_admissions,All ages,13119,Maipú,8874,1145269,774.83979746243
+all_admissions,All ages,13120,Ñuñoa,2372,490945,483.149843668843
+all_admissions,All ages,13121,Pedro Aguirre Cerda,2881,215008,1339.95014139009
+all_admissions,All ages,13122,Peñalolén,5733,529066,1083.60771623956
+all_admissions,All ages,13123,Providencia,1255,312195,401.99234452826
+all_admissions,All ages,13124,Pudahuel,3226,501486,643.288147625258
+all_admissions,All ages,13125,Quilicura,2546,497806,511.444217225184
+all_admissions,All ages,13126,Quinta Normal,2240,266652,840.04620254114
+all_admissions,All ages,13127,Recoleta,2860,372163,768.480477640174
+all_admissions,All ages,13128,Renca,2566,319564,802.969045324254
+all_admissions,All ages,13129,San Joaquín,2315,205512,1126.45490287672
+all_admissions,All ages,13130,San Miguel,2139,259147,825.400255453469
+all_admissions,All ages,13131,San Ramón,2069,173031,1195.73949176737
+all_admissions,All ages,13132,Vitacura,235,190794,123.169491703093
+all_admissions,All ages,13201,Puente Alto,14711,1275652,1153.21419948387
+all_admissions,0-64,13101,Santiago,5250,912550,575.310941866199
+all_admissions,0-64,13102,Cerrillos,980,156463,626.346164907997
+all_admissions,0-64,13103,Cerro Navia,2029,247524,819.718491944216
+all_admissions,0-64,13104,Conchalí,1670,237267,703.84840706883
+all_admissions,0-64,13105,El Bosque,3317,300052,1105.47505099116
+all_admissions,0-64,13106,Estación Central,2129,346940,613.650775350205
+all_admissions,0-64,13107,Huechuraba,943,200543,470.223343622066
+all_admissions,0-64,13108,Independencia,2489,241766,1029.5078712474
+all_admissions,0-64,13109,La Cisterna,1085,169928,638.505720069677
+all_admissions,0-64,13110,La Florida,4815,693566,694.238183532641
+all_admissions,0-64,13111,La Granja,1805,214603,841.087962423638
+all_admissions,0-64,13112,La Pintana,3187,341964,931.9694470763
+all_admissions,0-64,13113,La Reina,536,169170,316.841047467045
+all_admissions,0-64,13114,Las Condes,767,550037,139.445164598018
+all_admissions,0-64,13115,Lo Barnechea,609,223919,271.973347505125
+all_admissions,0-64,13116,Lo Espejo,2088,182226,1145.82990352639
+all_admissions,0-64,13117,Lo Prado,1192,176397,675.74845377189
+all_admissions,0-64,13118,Macul,1558,225489,690.942795435698
+all_admissions,0-64,13119,Maipú,5664,1033630,547.971711347387
+all_admissions,0-64,13120,Ñuñoa,1227,419102,292.768824772967
+all_admissions,0-64,13121,Pedro Aguirre Cerda,1915,183506,1043.56260830709
+all_admissions,0-64,13122,Peñalolén,3884,472936,821.252769930815
+all_admissions,0-64,13123,Providencia,644,263771,244.151176588783
+all_admissions,0-64,13124,Pudahuel,2367,457228,517.684831200189
+all_admissions,0-64,13125,Quilicura,2086,469546,444.258922448493
+all_admissions,0-64,13126,Quinta Normal,1588,231291,686.580973751681
+all_admissions,0-64,13127,Recoleta,1989,324035,613.822580894039
+all_admissions,0-64,13128,Renca,1937,286287,676.59376779246
+all_admissions,0-64,13129,San Joaquín,1527,174257,876.291913667744
+all_admissions,0-64,13130,San Miguel,1439,225830,637.204977195235
+all_admissions,0-64,13131,San Ramón,1410,147025,959.020574732188
+all_admissions,0-64,13132,Vitacura,122,156342,78.0340535492702
+all_admissions,0-64,13201,Puente Alto,10748,1173923,915.562605043091
+all_admissions,65+,13101,Santiago,1897,77435,2449.79660360302
+all_admissions,65+,13102,Cerrillos,576,20509,2808.52308742503
+all_admissions,65+,13103,Cerro Navia,807,36343,2220.51013950417
+all_admissions,65+,13104,Conchalí,846,39090,2164.23637759018
+all_admissions,65+,13105,El Bosque,1453,43435,3345.22850235985
+all_admissions,65+,13106,Estación Central,1011,46278,2184.62336315312
+all_admissions,65+,13107,Huechuraba,401,21615,1855.19315290308
+all_admissions,65+,13108,Independencia,736,29990,2454.1513837946
+all_admissions,65+,13109,La Cisterna,671,29296,2290.4150737302
+all_admissions,65+,13110,La Florida,2806,105648,2655.98970165077
+all_admissions,65+,13111,La Granja,826,30408,2716.39042357274
+all_admissions,65+,13112,La Pintana,968,36119,2680.02990116005
+all_admissions,65+,13113,La Reina,365,30115,1212.02058774697
+all_admissions,65+,13114,Las Condes,623,104031,598.85995520566
+all_admissions,65+,13115,Lo Barnechea,223,19397,1149.6623189153
+all_admissions,65+,13116,Lo Espejo,875,25282,3460.96036705957
+all_admissions,65+,13117,Lo Prado,641,31117,2059.96722049041
+all_admissions,65+,13118,Macul,1031,39613,2602.68093807588
+all_admissions,65+,13119,Maipú,3210,111639,2875.33926316072
+all_admissions,65+,13120,Ñuñoa,1145,71843,1593.75304483387
+all_admissions,65+,13121,Pedro Aguirre Cerda,966,31502,3066.47197003365
+all_admissions,65+,13122,Peñalolén,1849,56130,3294.13860680563
+all_admissions,65+,13123,Providencia,611,48424,1261.77102263341
+all_admissions,65+,13124,Pudahuel,859,44258,1940.89204211668
+all_admissions,65+,13125,Quilicura,460,28260,1627.7423920736
+all_admissions,65+,13126,Quinta Normal,652,35361,1843.83925793954
+all_admissions,65+,13127,Recoleta,871,48128,1809.75731382979
+all_admissions,65+,13128,Renca,629,33277,1890.19442858431
+all_admissions,65+,13129,San Joaquín,788,31255,2521.19660854263
+all_admissions,65+,13130,San Miguel,700,33317,2101.02950445718
+all_admissions,65+,13131,San Ramón,659,26006,2534.03060832116
+all_admissions,65+,13132,Vitacura,113,34452,327.99256937188
+all_admissions,65+,13201,Puente Alto,3963,101729,3895.64430988214
+non_accidental,All ages,13101,Santiago,5404,989985,545.866856568534
+non_accidental,All ages,13102,Cerrillos,1258,176972,710.846913636055
+non_accidental,All ages,13103,Cerro Navia,2417,283867,851.45508283809
+non_accidental,All ages,13104,Conchalí,2004,276357,725.148992064612
+non_accidental,All ages,13105,El Bosque,3723,343487,1083.883815108
+non_accidental,All ages,13106,Estación Central,2443,393218,621.283867981629
+non_accidental,All ages,13107,Huechuraba,1053,222158,473.986982237867
+non_accidental,All ages,13108,Independencia,2491,271756,916.631095541589
+non_accidental,All ages,13109,La Cisterna,1387,199224,696.201260892262
+non_accidental,All ages,13110,La Florida,6236,799214,780.266611946237
+non_accidental,All ages,13111,La Granja,2172,245011,886.490810616666
+non_accidental,All ages,13112,La Pintana,3403,378083,900.06691652362
+non_accidental,All ages,13113,La Reina,734,199285,368.316732318037
+non_accidental,All ages,13114,Las Condes,1074,654068,164.203110379961
+non_accidental,All ages,13115,Lo Barnechea,681,243316,279.882950566342
+non_accidental,All ages,13116,Lo Espejo,2383,207508,1148.38945968348
+non_accidental,All ages,13117,Lo Prado,1582,207514,762.358202338156
+non_accidental,All ages,13118,Macul,2096,265102,790.63907477122
+non_accidental,All ages,13119,Maipú,7248,1145269,632.864418752276
+non_accidental,All ages,13120,Ñuñoa,1926,490945,392.304636975629
+non_accidental,All ages,13121,Pedro Aguirre Cerda,2276,215008,1058.5652626879
+non_accidental,All ages,13122,Peñalolén,4621,529066,873.425999780746
+non_accidental,All ages,13123,Providencia,1020,312195,326.718877624562
+non_accidental,All ages,13124,Pudahuel,2761,501486,550.563724610458
+non_accidental,All ages,13125,Quilicura,2027,497806,407.186735394913
+non_accidental,All ages,13126,Quinta Normal,1907,266652,715.164334038372
+non_accidental,All ages,13127,Recoleta,2256,372163,606.185999145536
+non_accidental,All ages,13128,Renca,2189,319564,684.995806786747
+non_accidental,All ages,13129,San Joaquín,1836,205512,893.378488847367
+non_accidental,All ages,13130,San Miguel,1677,259147,647.123061428456
+non_accidental,All ages,13131,San Ramón,1764,173031,1019.47049950587
+non_accidental,All ages,13132,Vitacura,185,190794,96.963216872648
+non_accidental,All ages,13201,Puente Alto,12048,1275652,944.458206470103
+non_accidental,0-64,13101,Santiago,3814,912550,417.949701386225
+non_accidental,0-64,13102,Cerrillos,781,156463,499.159545707292
+non_accidental,0-64,13103,Cerro Navia,1681,247524,679.126064543236
+non_accidental,0-64,13104,Conchalí,1306,237267,550.434742294546
+non_accidental,0-64,13105,El Bosque,2483,300052,827.52322930692
+non_accidental,0-64,13106,Estación Central,1597,346940,460.310140081859
+non_accidental,0-64,13107,Huechuraba,707,200543,352.542846172641
+non_accidental,0-64,13108,Independencia,1887,241766,780.506771009985
+non_accidental,0-64,13109,La Cisterna,822,169928,483.734287462926
+non_accidental,0-64,13110,La Florida,3884,693566,560.004383144503
+non_accidental,0-64,13111,La Granja,1468,214603,684.053810990527
+non_accidental,0-64,13112,La Pintana,2561,341964,748.909241908505
+non_accidental,0-64,13113,La Reina,433,169170,255.955547673937
+non_accidental,0-64,13114,Las Condes,599,550037,108.901764790369
+non_accidental,0-64,13115,Lo Barnechea,484,223919,216.149589807028
+non_accidental,0-64,13116,Lo Espejo,1636,182226,897.786265406693
+non_accidental,0-64,13117,Lo Prado,998,176397,565.769259114384
+non_accidental,0-64,13118,Macul,1224,225489,542.82027061187
+non_accidental,0-64,13119,Maipú,4552,1033630,440.389694571559
+non_accidental,0-64,13120,Ñuñoa,975,419102,232.640264183898
+non_accidental,0-64,13121,Pedro Aguirre Cerda,1448,183506,789.07501662071
+non_accidental,0-64,13122,Peñalolén,3050,472936,644.907556202108
+non_accidental,0-64,13123,Providencia,526,263771,199.415401996429
+non_accidental,0-64,13124,Pudahuel,1996,457228,436.543693737042
+non_accidental,0-64,13125,Quilicura,1631,469546,347.356808491607
+non_accidental,0-64,13126,Quinta Normal,1317,231291,569.412558205897
+non_accidental,0-64,13127,Recoleta,1547,324035,477.417562917586
+non_accidental,0-64,13128,Renca,1619,286287,565.516422331437
+non_accidental,0-64,13129,San Joaquín,1174,174257,673.71755510539
+non_accidental,0-64,13130,San Miguel,1088,225830,481.778328831422
+non_accidental,0-64,13131,San Ramón,1169,147025,795.102873660942
+non_accidental,0-64,13132,Vitacura,106,156342,67.8000793133003
+non_accidental,0-64,13201,Puente Alto,8624,1173923,734.630806279458
+non_accidental,65+,13101,Santiago,1590,77435,2053.33505520759
+non_accidental,65+,13102,Cerrillos,477,20509,2325.80818177386
+non_accidental,65+,13103,Cerro Navia,736,36343,2025.14927221198
+non_accidental,65+,13104,Conchalí,698,39090,1785.62292146329
+non_accidental,65+,13105,El Bosque,1240,43435,2854.84056636353
+non_accidental,65+,13106,Estación Central,846,46278,1828.08245818748
+non_accidental,65+,13107,Huechuraba,346,21615,1600.74022669443
+non_accidental,65+,13108,Independencia,604,29990,2014.00466822274
+non_accidental,65+,13109,La Cisterna,565,29296,1928.59093391589
+non_accidental,65+,13110,La Florida,2352,105648,2226.26079054975
+non_accidental,65+,13111,La Granja,704,30408,2315.1802157327
+non_accidental,65+,13112,La Pintana,842,36119,2331.1830338603
+non_accidental,65+,13113,La Reina,301,30115,999.501909347501
+non_accidental,65+,13114,Las Condes,475,104031,456.594668896771
+non_accidental,65+,13115,Lo Barnechea,197,19397,1015.62097231531
+non_accidental,65+,13116,Lo Espejo,747,25282,2954.67130764971
+non_accidental,65+,13117,Lo Prado,584,31117,1876.7876080599
+non_accidental,65+,13118,Macul,872,39613,2201.29755383334
+non_accidental,65+,13119,Maipú,2696,111639,2414.92668332751
+non_accidental,65+,13120,Ñuñoa,951,71843,1323.71977784892
+non_accidental,65+,13121,Pedro Aguirre Cerda,828,31502,2628.40454574313
+non_accidental,65+,13122,Peñalolén,1571,56130,2798.85978977374
+non_accidental,65+,13123,Providencia,494,48424,1020.15529489509
+non_accidental,65+,13124,Pudahuel,765,44258,1728.5010619549
+non_accidental,65+,13125,Quilicura,396,28260,1401.27388535032
+non_accidental,65+,13126,Quinta Normal,590,35361,1668.50484997596
+non_accidental,65+,13127,Recoleta,709,48128,1473.15492021277
+non_accidental,65+,13128,Renca,570,33277,1712.89479219882
+non_accidental,65+,13129,San Joaquín,662,31255,2118.06111022236
+non_accidental,65+,13130,San Miguel,589,33317,1767.86625446469
+non_accidental,65+,13131,San Ramón,595,26006,2287.93355379528
+non_accidental,65+,13132,Vitacura,79,34452,229.304539649367
+non_accidental,65+,13201,Puente Alto,3424,101729,3365.80522761454
+cardiovascular,All ages,13101,Santiago,869,989985,87.7791077642591
+cardiovascular,All ages,13102,Cerrillos,238,176972,134.484551228443
+cardiovascular,All ages,13103,Cerro Navia,360,283867,126.819954415272
+cardiovascular,All ages,13104,Conchalí,356,276357,128.818882821857
+cardiovascular,All ages,13105,El Bosque,582,343487,169.43872693872
+cardiovascular,All ages,13106,Estación Central,460,393218,116.983454470548
+cardiovascular,All ages,13107,Huechuraba,194,222158,87.3252369934911
+cardiovascular,All ages,13108,Independencia,385,271756,141.67120505159
+cardiovascular,All ages,13109,La Cisterna,259,199224,130.004417138497
+cardiovascular,All ages,13110,La Florida,1007,799214,125.998793814923
+cardiovascular,All ages,13111,La Granja,336,245011,137.136699984899
+cardiovascular,All ages,13112,La Pintana,544,378083,143.883750393432
+cardiovascular,All ages,13113,La Reina,132,199285,66.2367965476579
+cardiovascular,All ages,13114,Las Condes,197,654068,30.1191924998624
+cardiovascular,All ages,13115,Lo Barnechea,115,243316,47.2636406976935
+cardiovascular,All ages,13116,Lo Espejo,390,207508,187.944561173545
+cardiovascular,All ages,13117,Lo Prado,276,207514,133.00307449136
+cardiovascular,All ages,13118,Macul,333,265102,125.61202857768
+cardiovascular,All ages,13119,Maipú,1335,1145269,116.566500970514
+cardiovascular,All ages,13120,Ñuñoa,395,490945,80.4570776767255
+cardiovascular,All ages,13121,Pedro Aguirre Cerda,388,215008,180.458401547849
+cardiovascular,All ages,13122,Peñalolén,704,529066,133.064683801265
+cardiovascular,All ages,13123,Providencia,193,312195,61.820336648569
+cardiovascular,All ages,13124,Pudahuel,414,501486,82.5546475873703
+cardiovascular,All ages,13125,Quilicura,310,497806,62.2732550431293
+cardiovascular,All ages,13126,Quinta Normal,277,266652,103.880713439239
+cardiovascular,All ages,13127,Recoleta,366,372163,98.3440051805258
+cardiovascular,All ages,13128,Renca,340,319564,106.394963137275
+cardiovascular,All ages,13129,San Joaquín,327,205512,159.114796216279
+cardiovascular,All ages,13130,San Miguel,297,259147,114.606767587508
+cardiovascular,All ages,13131,San Ramón,321,173031,185.515890216204
+cardiovascular,All ages,13132,Vitacura,37,190794,19.3926433745296
+cardiovascular,All ages,13201,Puente Alto,1745,1275652,136.792793018786
+cardiovascular,0-64,13101,Santiago,396,912550,43.3948824721933
+cardiovascular,0-64,13102,Cerrillos,78,156463,49.852041696759
+cardiovascular,0-64,13103,Cerro Navia,153,247524,61.8121879090513
+cardiovascular,0-64,13104,Conchalí,145,237267,61.1125862425032
+cardiovascular,0-64,13105,El Bosque,247,300052,82.3190646954528
+cardiovascular,0-64,13106,Estación Central,194,346940,55.9174497031187
+cardiovascular,0-64,13107,Huechuraba,77,200543,38.395755523753
+cardiovascular,0-64,13108,Independencia,199,241766,82.3109949289809
+cardiovascular,0-64,13109,La Cisterna,101,169928,59.4369379972694
+cardiovascular,0-64,13110,La Florida,372,693566,53.6358472012757
+cardiovascular,0-64,13111,La Granja,151,214603,70.3624832830855
+cardiovascular,0-64,13112,La Pintana,250,341964,73.1071106900142
+cardiovascular,0-64,13113,La Reina,37,169170,21.8714902169415
+cardiovascular,0-64,13114,Las Condes,58,550037,10.5447451716885
+cardiovascular,0-64,13115,Lo Barnechea,47,223919,20.9897328944842
+cardiovascular,0-64,13116,Lo Espejo,183,182226,100.424747291824
+cardiovascular,0-64,13117,Lo Prado,94,176397,53.2888881330181
+cardiovascular,0-64,13118,Macul,117,225489,51.8872317496641
+cardiovascular,0-64,13119,Maipú,515,1033630,49.8244052513956
+cardiovascular,0-64,13120,Ñuñoa,114,419102,27.2010155045788
+cardiovascular,0-64,13121,Pedro Aguirre Cerda,155,183506,84.4659030222445
+cardiovascular,0-64,13122,Peñalolén,312,472936,65.9708713229697
+cardiovascular,0-64,13123,Providencia,55,263771,20.8514203608433
+cardiovascular,0-64,13124,Pudahuel,201,457228,43.9605623452632
+cardiovascular,0-64,13125,Quilicura,190,469546,40.4646190149634
+cardiovascular,0-64,13126,Quinta Normal,107,231291,46.2620681306233
+cardiovascular,0-64,13127,Recoleta,142,324035,43.8224265897202
+cardiovascular,0-64,13128,Renca,166,286287,57.9837715299682
+cardiovascular,0-64,13129,San Joaquín,130,174257,74.6024549946344
+cardiovascular,0-64,13130,San Miguel,124,225830,54.9085595359341
+cardiovascular,0-64,13131,San Ramón,123,147025,83.6592416255739
+cardiovascular,0-64,13132,Vitacura,10,156342,6.39623389748116
+cardiovascular,0-64,13201,Puente Alto,819,1173923,69.766074946994
+cardiovascular,65+,13101,Santiago,473,77435,610.834893781882
+cardiovascular,65+,13102,Cerrillos,160,20509,780.145302062509
+cardiovascular,65+,13103,Cerro Navia,207,36343,569.573232809619
+cardiovascular,65+,13104,Conchalí,211,39090,539.779994883602
+cardiovascular,65+,13105,El Bosque,335,43435,771.267411074019
+cardiovascular,65+,13106,Estación Central,266,46278,574.787155884005
+cardiovascular,65+,13107,Huechuraba,117,21615,541.290770298404
+cardiovascular,65+,13108,Independencia,186,29990,620.206735578526
+cardiovascular,65+,13109,La Cisterna,158,29296,539.322774440197
+cardiovascular,65+,13110,La Florida,635,105648,601.052551870362
+cardiovascular,65+,13111,La Granja,185,30408,608.392528282031
+cardiovascular,65+,13112,La Pintana,294,36119,813.976023699438
+cardiovascular,65+,13113,La Reina,95,30115,315.457413249211
+cardiovascular,65+,13114,Las Condes,139,104031,133.614018898213
+cardiovascular,65+,13115,Lo Barnechea,68,19397,350.56967572305
+cardiovascular,65+,13116,Lo Espejo,207,25282,818.764338264378
+cardiovascular,65+,13117,Lo Prado,182,31117,584.889288813189
+cardiovascular,65+,13118,Macul,216,39613,545.275540857799
+cardiovascular,65+,13119,Maipú,820,111639,734.51034136816
+cardiovascular,65+,13120,Ñuñoa,281,71843,391.130659911195
+cardiovascular,65+,13121,Pedro Aguirre Cerda,233,31502,739.635578693416
+cardiovascular,65+,13122,Peñalolén,392,56130,698.378763584536
+cardiovascular,65+,13123,Providencia,138,48424,284.982653229803
+cardiovascular,65+,13124,Pudahuel,213,44258,481.268923132541
+cardiovascular,65+,13125,Quilicura,120,28260,424.628450106157
+cardiovascular,65+,13126,Quinta Normal,170,35361,480.755634738837
+cardiovascular,65+,13127,Recoleta,224,48128,465.425531914894
+cardiovascular,65+,13128,Renca,174,33277,522.88367340806
+cardiovascular,65+,13129,San Joaquín,197,31255,630.299152135658
+cardiovascular,65+,13130,San Miguel,173,33317,519.25443467299
+cardiovascular,65+,13131,San Ramón,198,26006,761.362762439437
+cardiovascular,65+,13132,Vitacura,27,34452,78.3699059561129
+cardiovascular,65+,13201,Puente Alto,926,101729,910.261577327999
+ischemic_heart,All ages,13101,Santiago,245,989985,24.7478497148947
+ischemic_heart,All ages,13102,Cerrillos,45,176972,25.4277512826888
+ischemic_heart,All ages,13103,Cerro Navia,79,283867,27.8299344411291
+ischemic_heart,All ages,13104,Conchalí,84,276357,30.3954667332472
+ischemic_heart,All ages,13105,El Bosque,125,343487,36.3914791535051
+ischemic_heart,All ages,13106,Estación Central,108,393218,27.4656806148244
+ischemic_heart,All ages,13107,Huechuraba,53,222158,23.8568946425517
+ischemic_heart,All ages,13108,Independencia,99,271756,36.4297384418375
+ischemic_heart,All ages,13109,La Cisterna,54,199224,27.1051680520419
+ischemic_heart,All ages,13110,La Florida,261,799214,32.6570855865888
+ischemic_heart,All ages,13111,La Granja,101,245011,41.2226389835558
+ischemic_heart,All ages,13112,La Pintana,150,378083,39.6738282334831
+ischemic_heart,All ages,13113,La Reina,30,199285,15.053817397195
+ischemic_heart,All ages,13114,Las Condes,37,654068,5.65690417510106
+ischemic_heart,All ages,13115,Lo Barnechea,21,243316,8.63075177957882
+ischemic_heart,All ages,13116,Lo Espejo,100,207508,48.1909131214218
+ischemic_heart,All ages,13117,Lo Prado,81,207514,39.0335109920295
+ischemic_heart,All ages,13118,Macul,69,265102,26.0277176332129
+ischemic_heart,All ages,13119,Maipú,270,1145269,23.575247387295
+ischemic_heart,All ages,13120,Ñuñoa,95,490945,19.3504364032631
+ischemic_heart,All ages,13121,Pedro Aguirre Cerda,80,215008,37.2079178449174
+ischemic_heart,All ages,13122,Peñalolén,119,529066,22.4924678584524
+ischemic_heart,All ages,13123,Providencia,45,312195,14.4140681304954
+ischemic_heart,All ages,13124,Pudahuel,102,501486,20.3395508548594
+ischemic_heart,All ages,13125,Quilicura,85,497806,17.0749247698903
+ischemic_heart,All ages,13126,Quinta Normal,59,266652,22.1262169419318
+ischemic_heart,All ages,13127,Recoleta,80,372163,21.4959574165084
+ischemic_heart,All ages,13128,Renca,87,319564,27.2245935086555
+ischemic_heart,All ages,13129,San Joaquín,80,205512,38.9271672700378
+ischemic_heart,All ages,13130,San Miguel,69,259147,26.6258146920474
+ischemic_heart,All ages,13131,San Ramón,84,173031,48.5462142621842
+ischemic_heart,All ages,13132,Vitacura,8,190794,4.19300397287126
+ischemic_heart,All ages,13201,Puente Alto,495,1275652,38.8036862718045
+ischemic_heart,0-64,13101,Santiago,130,912550,14.2457947509726
+ischemic_heart,0-64,13102,Cerrillos,21,156463,13.4217035337428
+ischemic_heart,0-64,13103,Cerro Navia,40,247524,16.1600491265493
+ischemic_heart,0-64,13104,Conchalí,43,237267,18.1230428167423
+ischemic_heart,0-64,13105,El Bosque,62,300052,20.6630850652554
+ischemic_heart,0-64,13106,Estación Central,48,346940,13.8352452873696
+ischemic_heart,0-64,13107,Huechuraba,22,200543,10.9702158639294
+ischemic_heart,0-64,13108,Independencia,65,241766,26.8855008561998
+ischemic_heart,0-64,13109,La Cisterna,30,169928,17.6545360387929
+ischemic_heart,0-64,13110,La Florida,114,693566,16.4367918842619
+ischemic_heart,0-64,13111,La Granja,53,214603,24.6967656556525
+ischemic_heart,0-64,13112,La Pintana,80,341964,23.3942754208045
+ischemic_heart,0-64,13113,La Reina,8,169170,4.72897085771709
+ischemic_heart,0-64,13114,Las Condes,14,550037,2.54528331730411
+ischemic_heart,0-64,13115,Lo Barnechea,9,223919,4.01931055426293
+ischemic_heart,0-64,13116,Lo Espejo,48,182226,26.3409173224458
+ischemic_heart,0-64,13117,Lo Prado,31,176397,17.5739950225911
+ischemic_heart,0-64,13118,Macul,36,225489,15.9653020768197
+ischemic_heart,0-64,13119,Maipú,124,1033630,11.9965558275205
+ischemic_heart,0-64,13120,Ñuñoa,40,419102,9.54421596651889
+ischemic_heart,0-64,13121,Pedro Aguirre Cerda,42,183506,22.8875350124792
+ischemic_heart,0-64,13122,Peñalolén,73,472936,15.4354923287718
+ischemic_heart,0-64,13123,Providencia,15,263771,5.68675100750272
+ischemic_heart,0-64,13124,Pudahuel,62,457228,13.5599744547578
+ischemic_heart,0-64,13125,Quilicura,64,469546,13.6301874576719
+ischemic_heart,0-64,13126,Quinta Normal,36,231291,15.5648079691817
+ischemic_heart,0-64,13127,Recoleta,39,324035,12.0357368802753
+ischemic_heart,0-64,13128,Renca,51,286287,17.814291253183
+ischemic_heart,0-64,13129,San Joaquín,37,174257,21.2330064215498
+ischemic_heart,0-64,13130,San Miguel,39,225830,17.2696275959793
+ischemic_heart,0-64,13131,San Ramón,35,147025,23.8054752593096
+ischemic_heart,0-64,13132,Vitacura,3,156342,1.91887016924435
+ischemic_heart,0-64,13201,Puente Alto,280,1173923,23.8516495545279
+ischemic_heart,65+,13101,Santiago,115,77435,148.511654936398
+ischemic_heart,65+,13102,Cerrillos,24,20509,117.021795309376
+ischemic_heart,65+,13103,Cerro Navia,39,36343,107.310898935146
+ischemic_heart,65+,13104,Conchalí,41,39090,104.886160143259
+ischemic_heart,65+,13105,El Bosque,63,43435,145.044319097502
+ischemic_heart,65+,13106,Estación Central,60,46278,129.651238169325
+ischemic_heart,65+,13107,Huechuraba,31,21615,143.418922044876
+ischemic_heart,65+,13108,Independencia,34,29990,113.371123707903
+ischemic_heart,65+,13109,La Cisterna,24,29296,81.9224467504096
+ischemic_heart,65+,13110,La Florida,147,105648,139.141299409359
+ischemic_heart,65+,13111,La Granja,48,30408,157.85319652723
+ischemic_heart,65+,13112,La Pintana,70,36119,193.803815166533
+ischemic_heart,65+,13113,La Reina,22,30115,73.0532956998174
+ischemic_heart,65+,13114,Las Condes,23,104031,22.1087944939489
+ischemic_heart,65+,13115,Lo Barnechea,12,19397,61.8652368923029
+ischemic_heart,65+,13116,Lo Espejo,52,25282,205.679930385254
+ischemic_heart,65+,13117,Lo Prado,50,31117,160.683870553074
+ischemic_heart,65+,13118,Macul,33,39613,83.3059854088304
+ischemic_heart,65+,13119,Maipú,146,111639,130.778670536282
+ischemic_heart,65+,13120,Ñuñoa,55,71843,76.5558231142909
+ischemic_heart,65+,13121,Pedro Aguirre Cerda,38,31502,120.627261761158
+ischemic_heart,65+,13122,Peñalolén,46,56130,81.9526100124711
+ischemic_heart,65+,13123,Providencia,30,48424,61.9527507021312
+ischemic_heart,65+,13124,Pudahuel,40,44258,90.3791404943739
+ischemic_heart,65+,13125,Quilicura,21,28260,74.3099787685775
+ischemic_heart,65+,13126,Quinta Normal,23,35361,65.0434094058426
+ischemic_heart,65+,13127,Recoleta,41,48128,85.1894946808511
+ischemic_heart,65+,13128,Renca,36,33277,108.182828980978
+ischemic_heart,65+,13129,San Joaquín,43,31255,137.577987521996
+ischemic_heart,65+,13130,San Miguel,30,33317,90.0441216195936
+ischemic_heart,65+,13131,San Ramón,49,26006,188.418057371376
+ischemic_heart,65+,13132,Vitacura,5,34452,14.5129455474283
+ischemic_heart,65+,13201,Puente Alto,215,101729,211.345830589114
+acute_myocardial_infarction,All ages,13101,Santiago,158,989985,15.9598377753198
+acute_myocardial_infarction,All ages,13102,Cerrillos,35,176972,19.7771398865357
+acute_myocardial_infarction,All ages,13103,Cerro Navia,62,283867,21.8412143715191
+acute_myocardial_infarction,All ages,13104,Conchalí,80,276357,28.9480635554735
+acute_myocardial_infarction,All ages,13105,El Bosque,94,343487,27.3663923234358
+acute_myocardial_infarction,All ages,13106,Estación Central,75,393218,19.0733893158502
+acute_myocardial_infarction,All ages,13107,Huechuraba,52,222158,23.4067645549564
+acute_myocardial_infarction,All ages,13108,Independencia,91,271756,33.4859211940123
+acute_myocardial_infarction,All ages,13109,La Cisterna,40,199224,20.0779022607718
+acute_myocardial_infarction,All ages,13110,La Florida,189,799214,23.6482343902885
+acute_myocardial_infarction,All ages,13111,La Granja,64,245011,26.1212761875997
+acute_myocardial_infarction,All ages,13112,La Pintana,87,378083,23.0108203754202
+acute_myocardial_infarction,All ages,13113,La Reina,23,199285,11.5412600045161
+acute_myocardial_infarction,All ages,13114,Las Condes,24,654068,3.6693432487142
+acute_myocardial_infarction,All ages,13115,Lo Barnechea,12,243316,4.93185815975933
+acute_myocardial_infarction,All ages,13116,Lo Espejo,72,207508,34.6974574474237
+acute_myocardial_infarction,All ages,13117,Lo Prado,62,207514,29.8775022408127
+acute_myocardial_infarction,All ages,13118,Macul,42,265102,15.842958559347
+acute_myocardial_infarction,All ages,13119,Maipú,191,1145269,16.6773046332346
+acute_myocardial_infarction,All ages,13120,Ñuñoa,62,490945,12.6287058631822
+acute_myocardial_infarction,All ages,13121,Pedro Aguirre Cerda,61,215008,28.3710373567495
+acute_myocardial_infarction,All ages,13122,Peñalolén,81,529066,15.3099991305433
+acute_myocardial_infarction,All ages,13123,Providencia,29,312195,9.28906612854146
+acute_myocardial_infarction,All ages,13124,Pudahuel,81,501486,16.1519962670942
+acute_myocardial_infarction,All ages,13125,Quilicura,78,497806,15.6687544947228
+acute_myocardial_infarction,All ages,13126,Quinta Normal,50,266652,18.7510313067219
+acute_myocardial_infarction,All ages,13127,Recoleta,70,372163,18.8089627394448
+acute_myocardial_infarction,All ages,13128,Renca,71,319564,22.2177717139603
+acute_myocardial_infarction,All ages,13129,San Joaquín,58,205512,28.2221962707774
+acute_myocardial_infarction,All ages,13130,San Miguel,53,259147,20.4517127344712
+acute_myocardial_infarction,All ages,13131,San Ramón,39,173031,22.5393137645855
+acute_myocardial_infarction,All ages,13132,Vitacura,5,190794,2.62062748304454
+acute_myocardial_infarction,All ages,13201,Puente Alto,233,1275652,18.2651694976373
+acute_myocardial_infarction,0-64,13101,Santiago,88,912550,9.64330721604296
+acute_myocardial_infarction,0-64,13102,Cerrillos,18,156463,11.5043173146367
+acute_myocardial_infarction,0-64,13103,Cerro Navia,32,247524,12.9280393012395
+acute_myocardial_infarction,0-64,13104,Conchalí,41,237267,17.2801105927078
+acute_myocardial_infarction,0-64,13105,El Bosque,47,300052,15.6639515817258
+acute_myocardial_infarction,0-64,13106,Estación Central,36,346940,10.3764339655272
+acute_myocardial_infarction,0-64,13107,Huechuraba,22,200543,10.9702158639294
+acute_myocardial_infarction,0-64,13108,Independencia,61,241766,25.2310084958183
+acute_myocardial_infarction,0-64,13109,La Cisterna,20,169928,11.7696906925286
+acute_myocardial_infarction,0-64,13110,La Florida,88,693566,12.6880498755706
+acute_myocardial_infarction,0-64,13111,La Granja,37,214603,17.2411382879084
+acute_myocardial_infarction,0-64,13112,La Pintana,47,341964,13.7441368097227
+acute_myocardial_infarction,0-64,13113,La Reina,7,169170,4.13784950050245
+acute_myocardial_infarction,0-64,13114,Las Condes,9,550037,1.63625356112407
+acute_myocardial_infarction,0-64,13115,Lo Barnechea,6,223919,2.67954036950862
+acute_myocardial_infarction,0-64,13116,Lo Espejo,37,182226,20.3044571027186
+acute_myocardial_infarction,0-64,13117,Lo Prado,27,176397,15.3063827616116
+acute_myocardial_infarction,0-64,13118,Macul,23,225489,10.2000541046348
+acute_myocardial_infarction,0-64,13119,Maipú,91,1033630,8.80392403471262
+acute_myocardial_infarction,0-64,13120,Ñuñoa,29,419102,6.9195565757262
+acute_myocardial_infarction,0-64,13121,Pedro Aguirre Cerda,36,183506,19.6178871535536
+acute_myocardial_infarction,0-64,13122,Peñalolén,50,472936,10.5722550197067
+acute_myocardial_infarction,0-64,13123,Providencia,10,263771,3.79116733833515
+acute_myocardial_infarction,0-64,13124,Pudahuel,51,457228,11.1541725353653
+acute_myocardial_infarction,0-64,13125,Quilicura,60,469546,12.7783007415674
+acute_myocardial_infarction,0-64,13126,Quinta Normal,32,231291,13.8353848614948
+acute_myocardial_infarction,0-64,13127,Recoleta,34,324035,10.4926936904964
+acute_myocardial_infarction,0-64,13128,Renca,43,286287,15.0198926252327
+acute_myocardial_infarction,0-64,13129,San Joaquín,29,174257,16.6420861141877
+acute_myocardial_infarction,0-64,13130,San Miguel,29,225830,12.8415179559846
+acute_myocardial_infarction,0-64,13131,San Ramón,17,147025,11.5626594116647
+acute_myocardial_infarction,0-64,13132,Vitacura,3,156342,1.91887016924435
+acute_myocardial_infarction,0-64,13201,Puente Alto,136,1173923,11.585086926485
+acute_myocardial_infarction,65+,13101,Santiago,70,77435,90.3983986569381
+acute_myocardial_infarction,65+,13102,Cerrillos,17,20509,82.8904383441416
+acute_myocardial_infarction,65+,13103,Cerro Navia,30,36343,82.5468453347275
+acute_myocardial_infarction,65+,13104,Conchalí,39,39090,99.7697620874904
+acute_myocardial_infarction,65+,13105,El Bosque,47,43435,108.207666628295
+acute_myocardial_infarction,65+,13106,Estación Central,39,46278,84.2733048100609
+acute_myocardial_infarction,65+,13107,Huechuraba,30,21615,138.792505204719
+acute_myocardial_infarction,65+,13108,Independencia,30,29990,100.033344448149
+acute_myocardial_infarction,65+,13109,La Cisterna,20,29296,68.2687056253413
+acute_myocardial_infarction,65+,13110,La Florida,101,105648,95.6004846281993
+acute_myocardial_infarction,65+,13111,La Granja,27,30408,88.7924230465667
+acute_myocardial_infarction,65+,13112,La Pintana,40,36119,110.745037238019
+acute_myocardial_infarction,65+,13113,La Reina,16,30115,53.1296695998672
+acute_myocardial_infarction,65+,13114,Las Condes,15,104031,14.4187790177928
+acute_myocardial_infarction,65+,13115,Lo Barnechea,6,19397,30.9326184461515
+acute_myocardial_infarction,65+,13116,Lo Espejo,35,25282,138.438414682383
+acute_myocardial_infarction,65+,13117,Lo Prado,35,31117,112.478709387152
+acute_myocardial_infarction,65+,13118,Macul,19,39613,47.9640522050842
+acute_myocardial_infarction,65+,13119,Maipú,100,111639,89.5744318741659
+acute_myocardial_infarction,65+,13120,Ñuñoa,33,71843,45.9334938685745
+acute_myocardial_infarction,65+,13121,Pedro Aguirre Cerda,25,31502,79.3600406323408
+acute_myocardial_infarction,65+,13122,Peñalolén,31,56130,55.2289328344914
+acute_myocardial_infarction,65+,13123,Providencia,19,48424,39.2367421113497
+acute_myocardial_infarction,65+,13124,Pudahuel,30,44258,67.7843553707804
+acute_myocardial_infarction,65+,13125,Quilicura,18,28260,63.6942675159236
+acute_myocardial_infarction,65+,13126,Quinta Normal,18,35361,50.9035377958768
+acute_myocardial_infarction,65+,13127,Recoleta,36,48128,74.8005319148936
+acute_myocardial_infarction,65+,13128,Renca,28,33277,84.1422003185383
+acute_myocardial_infarction,65+,13129,San Joaquín,29,31255,92.7851543752999
+acute_myocardial_infarction,65+,13130,San Miguel,24,33317,72.0352972956749
+acute_myocardial_infarction,65+,13131,San Ramón,22,26006,84.5958624932708
+acute_myocardial_infarction,65+,13132,Vitacura,2,34452,5.80517821897132
+acute_myocardial_infarction,65+,13201,Puente Alto,97,101729,95.3513747309027
+hypertensive,All ages,13101,Santiago,14,989985,1.41416284085112
+hypertensive,All ages,13102,Cerrillos,2,176972,1.13012227923061
+hypertensive,All ages,13103,Cerro Navia,4,283867,1.40911060461413
+hypertensive,All ages,13104,Conchalí,3,276357,1.08555238333026
+hypertensive,All ages,13105,El Bosque,15,343487,4.36697749842061
+hypertensive,All ages,13106,Estación Central,17,393218,4.32330157825939
+hypertensive,All ages,13107,Huechuraba,2,222158,0.90026017519063
+hypertensive,All ages,13108,Independencia,1,271756,0.367977155978157
+hypertensive,All ages,13109,La Cisterna,5,199224,2.50973778259647
+hypertensive,All ages,13110,La Florida,7,799214,0.875860532973647
+hypertensive,All ages,13111,La Granja,19,245011,7.75475386819367
+hypertensive,All ages,13112,La Pintana,23,378083,6.08332032913408
+hypertensive,All ages,13113,La Reina,3,199285,1.5053817397195
+hypertensive,All ages,13114,Las Condes,5,654068,0.764446510148792
+hypertensive,All ages,13115,Lo Barnechea,4,243316,1.64395271991978
+hypertensive,All ages,13116,Lo Espejo,3,207508,1.44572739364265
+hypertensive,All ages,13117,Lo Prado,3,207514,1.44568559229739
+hypertensive,All ages,13118,Macul,11,265102,4.14934628935278
+hypertensive,All ages,13119,Maipú,33,1145269,2.88141912511384
+hypertensive,All ages,13120,Ñuñoa,7,490945,1.42582162971412
+hypertensive,All ages,13121,Pedro Aguirre Cerda,4,215008,1.86039589224587
+hypertensive,All ages,13122,Peñalolén,26,529066,4.91432070856944
+hypertensive,All ages,13123,Providencia,3,312195,0.960937875366358
+hypertensive,All ages,13124,Pudahuel,5,501486,0.997036806610753
+hypertensive,All ages,13125,Quilicura,3,497806,0.602644403643186
+hypertensive,All ages,13126,Quinta Normal,3,266652,1.12506187840331
+hypertensive,All ages,13127,Recoleta,1,372163,0.268699467706355
+hypertensive,All ages,13128,Renca,7,319564,2.19048453517918
+hypertensive,All ages,13129,San Joaquín,3,205512,1.45976877262642
+hypertensive,All ages,13130,San Miguel,7,259147,2.70116960643959
+hypertensive,All ages,13131,San Ramón,15,173031,8.6689668325329
+hypertensive,All ages,13132,Vitacura,1,190794,0.524125496608908
+hypertensive,All ages,13201,Puente Alto,39,1275652,3.05726013050581
+hypertensive,0-64,13101,Santiago,6,912550,0.657498219275656
+hypertensive,0-64,13102,Cerrillos,1,156463,0.639128739702038
+hypertensive,0-64,13103,Cerro Navia,1,247524,0.404001228163734
+hypertensive,0-64,13104,Conchalí,2,237267,0.842932224034527
+hypertensive,0-64,13105,El Bosque,5,300052,1.66637782784317
+hypertensive,0-64,13106,Estación Central,6,346940,1.7294056609212
+hypertensive,0-64,13107,Huechuraba,2,200543,0.997292351266312
+hypertensive,0-64,13108,Independencia,1,241766,0.413623090095382
+hypertensive,0-64,13109,La Cisterna,2,169928,1.17696906925286
+hypertensive,0-64,13110,La Florida,0,693566,0
+hypertensive,0-64,13111,La Granja,6,214603,2.79586026290406
+hypertensive,0-64,13112,La Pintana,9,341964,2.63185598484051
+hypertensive,0-64,13113,La Reina,0,169170,0
+hypertensive,0-64,13114,Las Condes,0,550037,0
+hypertensive,0-64,13115,Lo Barnechea,3,223919,1.33977018475431
+hypertensive,0-64,13116,Lo Espejo,1,182226,0.548769110884287
+hypertensive,0-64,13117,Lo Prado,0,176397,0
+hypertensive,0-64,13118,Macul,4,225489,1.77392245297997
+hypertensive,0-64,13119,Maipú,15,1033630,1.45119626945812
+hypertensive,0-64,13120,Ñuñoa,2,419102,0.477210798325945
+hypertensive,0-64,13121,Pedro Aguirre Cerda,3,183506,1.6348239294628
+hypertensive,0-64,13122,Peñalolén,12,472936,2.5373412047296
+hypertensive,0-64,13123,Providencia,0,263771,0
+hypertensive,0-64,13124,Pudahuel,1,457228,0.218709265399319
+hypertensive,0-64,13125,Quilicura,2,469546,0.425943358052246
+hypertensive,0-64,13126,Quinta Normal,2,231291,0.864711553843427
+hypertensive,0-64,13127,Recoleta,0,324035,0
+hypertensive,0-64,13128,Renca,4,286287,1.39719931397514
+hypertensive,0-64,13129,San Joaquín,2,174257,1.14773007684053
+hypertensive,0-64,13130,San Miguel,4,225830,1.77124385599787
+hypertensive,0-64,13131,San Ramón,6,147025,4.08093861588165
+hypertensive,0-64,13132,Vitacura,0,156342,0
+hypertensive,0-64,13201,Puente Alto,18,1173923,1.53332032850536
+hypertensive,65+,13101,Santiago,8,77435,10.3312455607929
+hypertensive,65+,13102,Cerrillos,1,20509,4.87590813789068
+hypertensive,65+,13103,Cerro Navia,3,36343,8.25468453347275
+hypertensive,65+,13104,Conchalí,1,39090,2.55819902788437
+hypertensive,65+,13105,El Bosque,10,43435,23.0229077932543
+hypertensive,65+,13106,Estación Central,11,46278,23.7693936643762
+hypertensive,65+,13107,Huechuraba,0,21615,0
+hypertensive,65+,13108,Independencia,0,29990,0
+hypertensive,65+,13109,La Cisterna,3,29296,10.2403058438012
+hypertensive,65+,13110,La Florida,7,105648,6.62577616235045
+hypertensive,65+,13111,La Granja,13,30408,42.7519073927914
+hypertensive,65+,13112,La Pintana,14,36119,38.7607630333066
+hypertensive,65+,13113,La Reina,3,30115,9.9618130499751
+hypertensive,65+,13114,Las Condes,5,104031,4.80625967259759
+hypertensive,65+,13115,Lo Barnechea,1,19397,5.15543640769191
+hypertensive,65+,13116,Lo Espejo,2,25282,7.91076655327901
+hypertensive,65+,13117,Lo Prado,3,31117,9.64103223318443
+hypertensive,65+,13118,Macul,7,39613,17.6709666018731
+hypertensive,65+,13119,Maipú,18,111639,16.1233977373499
+hypertensive,65+,13120,Ñuñoa,5,71843,6.95962028311735
+hypertensive,65+,13121,Pedro Aguirre Cerda,1,31502,3.17440162529363
+hypertensive,65+,13122,Peñalolén,14,56130,24.9420986994477
+hypertensive,65+,13123,Providencia,3,48424,6.19527507021312
+hypertensive,65+,13124,Pudahuel,4,44258,9.03791404943739
+hypertensive,65+,13125,Quilicura,1,28260,3.53857041755131
+hypertensive,65+,13126,Quinta Normal,1,35361,2.82797432199316
+hypertensive,65+,13127,Recoleta,1,48128,2.07779255319149
+hypertensive,65+,13128,Renca,3,33277,9.01523574841482
+hypertensive,65+,13129,San Joaquín,1,31255,3.19948808190689
+hypertensive,65+,13130,San Miguel,3,33317,9.00441216195936
+hypertensive,65+,13131,San Ramón,9,26006,34.6073982927017
+hypertensive,65+,13132,Vitacura,1,34452,2.90258910948566
+hypertensive,65+,13201,Puente Alto,21,101729,20.6430811273088
+cerebrovascular,All ages,13101,Santiago,218,989985,22.0205356646818
+cerebrovascular,All ages,13102,Cerrillos,72,176972,40.6844020523021
+cerebrovascular,All ages,13103,Cerro Navia,109,283867,38.3982639757351
+cerebrovascular,All ages,13104,Conchalí,121,276357,43.7839461276537
+cerebrovascular,All ages,13105,El Bosque,164,343487,47.7456206493987
+cerebrovascular,All ages,13106,Estación Central,126,393218,32.0432940506284
+cerebrovascular,All ages,13107,Huechuraba,50,222158,22.5065043797658
+cerebrovascular,All ages,13108,Independencia,138,271756,50.7808475249857
+cerebrovascular,All ages,13109,La Cisterna,80,199224,40.1558045215436
+cerebrovascular,All ages,13110,La Florida,268,799214,33.5329461195625
+cerebrovascular,All ages,13111,La Granja,75,245011,30.6108705323434
+cerebrovascular,All ages,13112,La Pintana,159,378083,42.0542579274921
+cerebrovascular,All ages,13113,La Reina,38,199285,19.0681687031136
+cerebrovascular,All ages,13114,Las Condes,53,654068,8.10313300757719
+cerebrovascular,All ages,13115,Lo Barnechea,27,243316,11.0966808594585
+cerebrovascular,All ages,13116,Lo Espejo,106,207508,51.0823679087071
+cerebrovascular,All ages,13117,Lo Prado,81,207514,39.0335109920295
+cerebrovascular,All ages,13118,Macul,81,265102,30.5542772215977
+cerebrovascular,All ages,13119,Maipú,377,1145269,32.918030611149
+cerebrovascular,All ages,13120,Ñuñoa,113,490945,23.0168348796708
+cerebrovascular,All ages,13121,Pedro Aguirre Cerda,88,215008,40.9287096294091
+cerebrovascular,All ages,13122,Peñalolén,201,529066,37.9914793239407
+cerebrovascular,All ages,13123,Providencia,50,312195,16.015631256106
+cerebrovascular,All ages,13124,Pudahuel,118,501486,23.5300686360138
+cerebrovascular,All ages,13125,Quilicura,97,497806,19.485502384463
+cerebrovascular,All ages,13126,Quinta Normal,89,266652,33.3768357259649
+cerebrovascular,All ages,13127,Recoleta,128,372163,34.3935318664134
+cerebrovascular,All ages,13128,Renca,91,319564,28.4762989573294
+cerebrovascular,All ages,13129,San Joaquín,82,205512,39.9003464517887
+cerebrovascular,All ages,13130,San Miguel,87,259147,33.5716793943206
+cerebrovascular,All ages,13131,San Ramón,94,173031,54.3255254838728
+cerebrovascular,All ages,13132,Vitacura,8,190794,4.19300397287126
+cerebrovascular,All ages,13201,Puente Alto,464,1275652,36.3735564244794
+cerebrovascular,0-64,13101,Santiago,87,912550,9.53372417949701
+cerebrovascular,0-64,13102,Cerrillos,26,156463,16.617347232253
+cerebrovascular,0-64,13103,Cerro Navia,45,247524,18.180055267368
+cerebrovascular,0-64,13104,Conchalí,45,237267,18.9659750407768
+cerebrovascular,0-64,13105,El Bosque,67,300052,22.3294628930985
+cerebrovascular,0-64,13106,Estación Central,58,346940,16.7175880555716
+cerebrovascular,0-64,13107,Huechuraba,20,200543,9.97292351266312
+cerebrovascular,0-64,13108,Independencia,68,241766,28.1263701264859
+cerebrovascular,0-64,13109,La Cisterna,30,169928,17.6545360387929
+cerebrovascular,0-64,13110,La Florida,104,693566,14.9949680347653
+cerebrovascular,0-64,13111,La Granja,32,214603,14.9112547354883
+cerebrovascular,0-64,13112,La Pintana,69,341964,20.1775625504439
+cerebrovascular,0-64,13113,La Reina,9,169170,5.32009221493173
+cerebrovascular,0-64,13114,Las Condes,15,550037,2.72708926854012
+cerebrovascular,0-64,13115,Lo Barnechea,15,223919,6.69885092377154
+cerebrovascular,0-64,13116,Lo Espejo,53,182226,29.0847628768672
+cerebrovascular,0-64,13117,Lo Prado,30,176397,17.0070919573462
+cerebrovascular,0-64,13118,Macul,21,225489,9.31309287814483
+cerebrovascular,0-64,13119,Maipú,147,1033630,14.2217234406896
+cerebrovascular,0-64,13120,Ñuñoa,25,419102,5.96513497907431
+cerebrovascular,0-64,13121,Pedro Aguirre Cerda,27,183506,14.7134153651652
+cerebrovascular,0-64,13122,Peñalolén,81,472936,17.1270531319248
+cerebrovascular,0-64,13123,Providencia,9,263771,3.41205060450163
+cerebrovascular,0-64,13124,Pudahuel,56,457228,12.2477188623619
+cerebrovascular,0-64,13125,Quilicura,60,469546,12.7783007415674
+cerebrovascular,0-64,13126,Quinta Normal,28,231291,12.105961753808
+cerebrovascular,0-64,13127,Recoleta,37,324035,11.4185196043637
+cerebrovascular,0-64,13128,Renca,35,286287,12.2254939972824
+cerebrovascular,0-64,13129,San Joaquín,35,174257,20.0852763447093
+cerebrovascular,0-64,13130,San Miguel,29,225830,12.8415179559846
+cerebrovascular,0-64,13131,San Ramón,32,147025,21.7650059513688
+cerebrovascular,0-64,13132,Vitacura,1,156342,0.639623389748116
+cerebrovascular,0-64,13201,Puente Alto,212,1173923,18.0591060912854
+cerebrovascular,65+,13101,Santiago,131,77435,169.174146057984
+cerebrovascular,65+,13102,Cerrillos,46,20509,224.291774342971
+cerebrovascular,65+,13103,Cerro Navia,64,36343,176.099936714085
+cerebrovascular,65+,13104,Conchalí,76,39090,194.423126119212
+cerebrovascular,65+,13105,El Bosque,97,43435,223.322205594567
+cerebrovascular,65+,13106,Estación Central,68,46278,146.938069925234
+cerebrovascular,65+,13107,Huechuraba,30,21615,138.792505204719
+cerebrovascular,65+,13108,Independencia,70,29990,233.411137045682
+cerebrovascular,65+,13109,La Cisterna,50,29296,170.671764063353
+cerebrovascular,65+,13110,La Florida,164,105648,155.232470089353
+cerebrovascular,65+,13111,La Granja,43,30408,141.41015522231
+cerebrovascular,65+,13112,La Pintana,90,36119,249.176333785542
+cerebrovascular,65+,13113,La Reina,29,30115,96.2975261497593
+cerebrovascular,65+,13114,Las Condes,38,104031,36.5275735117417
+cerebrovascular,65+,13115,Lo Barnechea,12,19397,61.8652368923029
+cerebrovascular,65+,13116,Lo Espejo,53,25282,209.635313661894
+cerebrovascular,65+,13117,Lo Prado,51,31117,163.897547964135
+cerebrovascular,65+,13118,Macul,60,39613,151.465428016055
+cerebrovascular,65+,13119,Maipú,230,111639,206.021193310581
+cerebrovascular,65+,13120,Ñuñoa,88,71843,122.489316982865
+cerebrovascular,65+,13121,Pedro Aguirre Cerda,61,31502,193.638499142912
+cerebrovascular,65+,13122,Peñalolén,120,56130,213.789417423838
+cerebrovascular,65+,13123,Providencia,41,48424,84.6687592929126
+cerebrovascular,65+,13124,Pudahuel,62,44258,140.08766776628
+cerebrovascular,65+,13125,Quilicura,37,28260,130.927105449398
+cerebrovascular,65+,13126,Quinta Normal,61,35361,172.506433641583
+cerebrovascular,65+,13127,Recoleta,91,48128,189.079122340426
+cerebrovascular,65+,13128,Renca,56,33277,168.284400637077
+cerebrovascular,65+,13129,San Joaquín,47,31255,150.375939849624
+cerebrovascular,65+,13130,San Miguel,58,33317,174.085301797881
+cerebrovascular,65+,13131,San Ramón,62,26006,238.406521571945
+cerebrovascular,65+,13132,Vitacura,7,34452,20.3181237663996
+cerebrovascular,65+,13201,Puente Alto,252,101729,247.716973527706
+ischemic_stroke,All ages,13101,Santiago,138,989985,13.9396051455325
+ischemic_stroke,All ages,13102,Cerrillos,48,176972,27.1229347015347
+ischemic_stroke,All ages,13103,Cerro Navia,80,283867,28.1822120922827
+ischemic_stroke,All ages,13104,Conchalí,92,276357,33.2902730887946
+ischemic_stroke,All ages,13105,El Bosque,112,343487,32.6067653215406
+ischemic_stroke,All ages,13106,Estación Central,86,393218,21.8708197488416
+ischemic_stroke,All ages,13107,Huechuraba,37,222158,16.6548132410267
+ischemic_stroke,All ages,13108,Independencia,94,271756,34.5898526619467
+ischemic_stroke,All ages,13109,La Cisterna,38,199224,19.0740071477332
+ischemic_stroke,All ages,13110,La Florida,116,799214,14.5142602607061
+ischemic_stroke,All ages,13111,La Granja,48,245011,19.5909571406998
+ischemic_stroke,All ages,13112,La Pintana,107,378083,28.3006641398846
+ischemic_stroke,All ages,13113,La Reina,28,199285,14.0502295707153
+ischemic_stroke,All ages,13114,Las Condes,35,654068,5.35112557104154
+ischemic_stroke,All ages,13115,Lo Barnechea,16,243316,6.5758108796791
+ischemic_stroke,All ages,13116,Lo Espejo,68,207508,32.7698209225668
+ischemic_stroke,All ages,13117,Lo Prado,61,207514,29.3956070433802
+ischemic_stroke,All ages,13118,Macul,46,265102,17.3518117554753
+ischemic_stroke,All ages,13119,Maipú,267,1145269,23.3133001941029
+ischemic_stroke,All ages,13120,Ñuñoa,81,490945,16.4987931438349
+ischemic_stroke,All ages,13121,Pedro Aguirre Cerda,61,215008,28.3710373567495
+ischemic_stroke,All ages,13122,Peñalolén,140,529066,26.461726892297
+ischemic_stroke,All ages,13123,Providencia,34,312195,10.8906292541521
+ischemic_stroke,All ages,13124,Pudahuel,88,501486,17.5478477963493
+ischemic_stroke,All ages,13125,Quilicura,70,497806,14.0617027516743
+ischemic_stroke,All ages,13126,Quinta Normal,64,266652,24.001320072604
+ischemic_stroke,All ages,13127,Recoleta,89,372163,23.9142526258655
+ischemic_stroke,All ages,13128,Renca,69,319564,21.5919189896234
+ischemic_stroke,All ages,13129,San Joaquín,56,205512,27.2490170890264
+ischemic_stroke,All ages,13130,San Miguel,53,259147,20.4517127344712
+ischemic_stroke,All ages,13131,San Ramón,72,173031,41.6110407961579
+ischemic_stroke,All ages,13132,Vitacura,5,190794,2.62062748304454
+ischemic_stroke,All ages,13201,Puente Alto,297,1275652,23.2822117630827
+ischemic_stroke,0-64,13101,Santiago,55,912550,6.02706701002685
+ischemic_stroke,0-64,13102,Cerrillos,14,156463,8.94780235582853
+ischemic_stroke,0-64,13103,Cerro Navia,31,247524,12.5240380730757
+ischemic_stroke,0-64,13104,Conchalí,32,237267,13.4869155845524
+ischemic_stroke,0-64,13105,El Bosque,41,300052,13.664298188314
+ischemic_stroke,0-64,13106,Estación Central,37,346940,10.6646682423474
+ischemic_stroke,0-64,13107,Huechuraba,10,200543,4.98646175633156
+ischemic_stroke,0-64,13108,Independencia,43,241766,17.7857928741014
+ischemic_stroke,0-64,13109,La Cisterna,14,169928,8.23878348477002
+ischemic_stroke,0-64,13110,La Florida,45,693566,6.48820732273497
+ischemic_stroke,0-64,13111,La Granja,23,214603,10.7174643411322
+ischemic_stroke,0-64,13112,La Pintana,47,341964,13.7441368097227
+ischemic_stroke,0-64,13113,La Reina,6,169170,3.54672814328782
+ischemic_stroke,0-64,13114,Las Condes,6,550037,1.09083570741605
+ischemic_stroke,0-64,13115,Lo Barnechea,8,223919,3.57272049267816
+ischemic_stroke,0-64,13116,Lo Espejo,33,182226,18.1093806591815
+ischemic_stroke,0-64,13117,Lo Prado,22,176397,12.4718674353872
+ischemic_stroke,0-64,13118,Macul,13,225489,5.7652479721849
+ischemic_stroke,0-64,13119,Maipú,97,1033630,9.38440254249586
+ischemic_stroke,0-64,13120,Ñuñoa,17,419102,4.05629178577053
+ischemic_stroke,0-64,13121,Pedro Aguirre Cerda,19,183506,10.3538848865977
+ischemic_stroke,0-64,13122,Peñalolén,53,472936,11.2065903208891
+ischemic_stroke,0-64,13123,Providencia,6,263771,2.27470040300109
+ischemic_stroke,0-64,13124,Pudahuel,44,457228,9.62320767757005
+ischemic_stroke,0-64,13125,Quilicura,43,469546,9.15778219812329
+ischemic_stroke,0-64,13126,Quinta Normal,19,231291,8.21475976151255
+ischemic_stroke,0-64,13127,Recoleta,24,324035,7.40660731093863
+ischemic_stroke,0-64,13128,Renca,26,286287,9.08179554083839
+ischemic_stroke,0-64,13129,San Joaquín,25,174257,14.3466259605066
+ischemic_stroke,0-64,13130,San Miguel,15,225830,6.64216445999203
+ischemic_stroke,0-64,13131,San Ramón,22,147025,14.9634415915661
+ischemic_stroke,0-64,13132,Vitacura,0,156342,0
+ischemic_stroke,0-64,13201,Puente Alto,136,1173923,11.585086926485
+ischemic_stroke,65+,13101,Santiago,83,77435,107.186672693227
+ischemic_stroke,65+,13102,Cerrillos,34,20509,165.780876688283
+ischemic_stroke,65+,13103,Cerro Navia,49,36343,134.826514046722
+ischemic_stroke,65+,13104,Conchalí,60,39090,153.491941673062
+ischemic_stroke,65+,13105,El Bosque,71,43435,163.462645332105
+ischemic_stroke,65+,13106,Estación Central,49,46278,105.881844504948
+ischemic_stroke,65+,13107,Huechuraba,27,21615,124.913254684247
+ischemic_stroke,65+,13108,Independencia,51,29990,170.056685561854
+ischemic_stroke,65+,13109,La Cisterna,24,29296,81.9224467504096
+ischemic_stroke,65+,13110,La Florida,71,105648,67.2043010752688
+ischemic_stroke,65+,13111,La Granja,25,30408,82.2152065245988
+ischemic_stroke,65+,13112,La Pintana,60,36119,166.117555857028
+ischemic_stroke,65+,13113,La Reina,22,30115,73.0532956998174
+ischemic_stroke,65+,13114,Las Condes,29,104031,27.876306101066
+ischemic_stroke,65+,13115,Lo Barnechea,8,19397,41.2434912615353
+ischemic_stroke,65+,13116,Lo Espejo,35,25282,138.438414682383
+ischemic_stroke,65+,13117,Lo Prado,39,31117,125.333419031398
+ischemic_stroke,65+,13118,Macul,33,39613,83.3059854088304
+ischemic_stroke,65+,13119,Maipú,170,111639,152.276534186082
+ischemic_stroke,65+,13120,Ñuñoa,64,71843,89.0831396239021
+ischemic_stroke,65+,13121,Pedro Aguirre Cerda,42,31502,133.324868262333
+ischemic_stroke,65+,13122,Peñalolén,87,56130,154.997327632282
+ischemic_stroke,65+,13123,Providencia,28,48424,57.8225673219891
+ischemic_stroke,65+,13124,Pudahuel,44,44258,99.4170545438113
+ischemic_stroke,65+,13125,Quilicura,27,28260,95.5414012738854
+ischemic_stroke,65+,13126,Quinta Normal,45,35361,127.258844489692
+ischemic_stroke,65+,13127,Recoleta,65,48128,135.056515957447
+ischemic_stroke,65+,13128,Renca,43,33277,129.218379060612
+ischemic_stroke,65+,13129,San Joaquín,31,31255,99.1841305391137
+ischemic_stroke,65+,13130,San Miguel,38,33317,114.055887384819
+ischemic_stroke,65+,13131,San Ramón,50,26006,192.263323848343
+ischemic_stroke,65+,13132,Vitacura,5,34452,14.5129455474283
+ischemic_stroke,65+,13201,Puente Alto,161,101729,158.263621976034
+hemorrhagic_stroke,All ages,13101,Santiago,45,989985,4.54552341702147
+hemorrhagic_stroke,All ages,13102,Cerrillos,14,176972,7.91085595461429
+hemorrhagic_stroke,All ages,13103,Cerro Navia,19,283867,6.69327537191713
+hemorrhagic_stroke,All ages,13104,Conchalí,18,276357,6.51331429998155
+hemorrhagic_stroke,All ages,13105,El Bosque,23,343487,6.69603216424494
+hemorrhagic_stroke,All ages,13106,Estación Central,24,393218,6.10348458107208
+hemorrhagic_stroke,All ages,13107,Huechuraba,8,222158,3.60104070076252
+hemorrhagic_stroke,All ages,13108,Independencia,27,271756,9.93538321141023
+hemorrhagic_stroke,All ages,13109,La Cisterna,23,199224,11.5447937999438
+hemorrhagic_stroke,All ages,13110,La Florida,60,799214,7.50737599691697
+hemorrhagic_stroke,All ages,13111,La Granja,12,245011,4.89773928517495
+hemorrhagic_stroke,All ages,13112,La Pintana,17,378083,4.49636719979475
+hemorrhagic_stroke,All ages,13113,La Reina,6,199285,3.01076347943899
+hemorrhagic_stroke,All ages,13114,Las Condes,8,654068,1.22311441623807
+hemorrhagic_stroke,All ages,13115,Lo Barnechea,6,243316,2.46592907987966
+hemorrhagic_stroke,All ages,13116,Lo Espejo,19,207508,9.15627349307015
+hemorrhagic_stroke,All ages,13117,Lo Prado,14,207514,6.74653276405447
+hemorrhagic_stroke,All ages,13118,Macul,15,265102,5.65819948548106
+hemorrhagic_stroke,All ages,13119,Maipú,65,1145269,5.67552251916362
+hemorrhagic_stroke,All ages,13120,Ñuñoa,16,490945,3.259020867918
+hemorrhagic_stroke,All ages,13121,Pedro Aguirre Cerda,17,215008,7.90668254204495
+hemorrhagic_stroke,All ages,13122,Peñalolén,30,529066,5.67037004834936
+hemorrhagic_stroke,All ages,13123,Providencia,5,312195,1.6015631256106
+hemorrhagic_stroke,All ages,13124,Pudahuel,18,501486,3.58933250379871
+hemorrhagic_stroke,All ages,13125,Quilicura,17,497806,3.41498495397806
+hemorrhagic_stroke,All ages,13126,Quinta Normal,11,266652,4.12522688747881
+hemorrhagic_stroke,All ages,13127,Recoleta,26,372163,6.98618616036522
+hemorrhagic_stroke,All ages,13128,Renca,12,319564,3.75511634602145
+hemorrhagic_stroke,All ages,13129,San Joaquín,12,205512,5.83907509050566
+hemorrhagic_stroke,All ages,13130,San Miguel,12,259147,4.63057646818215
+hemorrhagic_stroke,All ages,13131,San Ramón,13,173031,7.51310458819518
+hemorrhagic_stroke,All ages,13132,Vitacura,2,190794,1.04825099321782
+hemorrhagic_stroke,All ages,13201,Puente Alto,68,1275652,5.33060740703578
+hemorrhagic_stroke,0-64,13101,Santiago,18,912550,1.97249465782697
+hemorrhagic_stroke,0-64,13102,Cerrillos,10,156463,6.39128739702038
+hemorrhagic_stroke,0-64,13103,Cerro Navia,10,247524,4.04001228163734
+hemorrhagic_stroke,0-64,13104,Conchalí,8,237267,3.37172889613811
+hemorrhagic_stroke,0-64,13105,El Bosque,14,300052,4.66585791796089
+hemorrhagic_stroke,0-64,13106,Estación Central,14,346940,4.03527987548279
+hemorrhagic_stroke,0-64,13107,Huechuraba,6,200543,2.99187705379894
+hemorrhagic_stroke,0-64,13108,Independencia,15,241766,6.20434635143072
+hemorrhagic_stroke,0-64,13109,La Cisterna,11,169928,6.47332988089073
+hemorrhagic_stroke,0-64,13110,La Florida,28,693566,4.03710677859065
+hemorrhagic_stroke,0-64,13111,La Granja,4,214603,1.86390684193604
+hemorrhagic_stroke,0-64,13112,La Pintana,8,341964,2.33942754208045
+hemorrhagic_stroke,0-64,13113,La Reina,1,169170,0.591121357214636
+hemorrhagic_stroke,0-64,13114,Las Condes,1,550037,0.181805951236008
+hemorrhagic_stroke,0-64,13115,Lo Barnechea,4,223919,1.78636024633908
+hemorrhagic_stroke,0-64,13116,Lo Espejo,10,182226,5.48769110884287
+hemorrhagic_stroke,0-64,13117,Lo Prado,6,176397,3.40141839146924
+hemorrhagic_stroke,0-64,13118,Macul,3,225489,1.33044183973498
+hemorrhagic_stroke,0-64,13119,Maipú,31,1033630,2.99913895688012
+hemorrhagic_stroke,0-64,13120,Ñuñoa,3,419102,0.715816197488917
+hemorrhagic_stroke,0-64,13121,Pedro Aguirre Cerda,4,183506,2.17976523928373
+hemorrhagic_stroke,0-64,13122,Peñalolén,14,472936,2.96023140551787
+hemorrhagic_stroke,0-64,13123,Providencia,1,263771,0.379116733833515
+hemorrhagic_stroke,0-64,13124,Pudahuel,9,457228,1.96838338859387
+hemorrhagic_stroke,0-64,13125,Quilicura,11,469546,2.34268846928735
+hemorrhagic_stroke,0-64,13126,Quinta Normal,4,231291,1.72942310768685
+hemorrhagic_stroke,0-64,13127,Recoleta,7,324035,2.16026046569043
+hemorrhagic_stroke,0-64,13128,Renca,3,286287,1.04789948548135
+hemorrhagic_stroke,0-64,13129,San Joaquín,4,174257,2.29546015368106
+hemorrhagic_stroke,0-64,13130,San Miguel,6,225830,2.65686578399681
+hemorrhagic_stroke,0-64,13131,San Ramón,5,147025,3.40078217990138
+hemorrhagic_stroke,0-64,13132,Vitacura,0,156342,0
+hemorrhagic_stroke,0-64,13201,Puente Alto,41,1173923,3.49256297048444
+hemorrhagic_stroke,65+,13101,Santiago,27,77435,34.8679537676761
+hemorrhagic_stroke,65+,13102,Cerrillos,4,20509,19.5036325515627
+hemorrhagic_stroke,65+,13103,Cerro Navia,9,36343,24.7640536004182
+hemorrhagic_stroke,65+,13104,Conchalí,10,39090,25.5819902788437
+hemorrhagic_stroke,65+,13105,El Bosque,9,43435,20.7206170139289
+hemorrhagic_stroke,65+,13106,Estación Central,10,46278,21.6085396948874
+hemorrhagic_stroke,65+,13107,Huechuraba,2,21615,9.2528336803146
+hemorrhagic_stroke,65+,13108,Independencia,12,29990,40.0133377792598
+hemorrhagic_stroke,65+,13109,La Cisterna,12,29296,40.9612233752048
+hemorrhagic_stroke,65+,13110,La Florida,32,105648,30.2892624564592
+hemorrhagic_stroke,65+,13111,La Granja,8,30408,26.3088660878716
+hemorrhagic_stroke,65+,13112,La Pintana,9,36119,24.9176333785542
+hemorrhagic_stroke,65+,13113,La Reina,5,30115,16.6030217499585
+hemorrhagic_stroke,65+,13114,Las Condes,7,104031,6.72876354163663
+hemorrhagic_stroke,65+,13115,Lo Barnechea,2,19397,10.3108728153838
+hemorrhagic_stroke,65+,13116,Lo Espejo,9,25282,35.5984494897556
+hemorrhagic_stroke,65+,13117,Lo Prado,8,31117,25.7094192884918
+hemorrhagic_stroke,65+,13118,Macul,12,39613,30.2930856032111
+hemorrhagic_stroke,65+,13119,Maipú,34,111639,30.4553068372164
+hemorrhagic_stroke,65+,13120,Ñuñoa,13,71843,18.0950127361051
+hemorrhagic_stroke,65+,13121,Pedro Aguirre Cerda,13,31502,41.2672211288172
+hemorrhagic_stroke,65+,13122,Peñalolén,16,56130,28.5052556565117
+hemorrhagic_stroke,65+,13123,Providencia,4,48424,8.26036676028416
+hemorrhagic_stroke,65+,13124,Pudahuel,9,44258,20.3353066112341
+hemorrhagic_stroke,65+,13125,Quilicura,6,28260,21.2314225053079
+hemorrhagic_stroke,65+,13126,Quinta Normal,7,35361,19.7958202539521
+hemorrhagic_stroke,65+,13127,Recoleta,19,48128,39.4780585106383
+hemorrhagic_stroke,65+,13128,Renca,9,33277,27.0457072452445
+hemorrhagic_stroke,65+,13129,San Joaquín,8,31255,25.5959046552552
+hemorrhagic_stroke,65+,13130,San Miguel,6,33317,18.0088243239187
+hemorrhagic_stroke,65+,13131,San Ramón,8,26006,30.7621318157348
+hemorrhagic_stroke,65+,13132,Vitacura,2,34452,5.80517821897132
+hemorrhagic_stroke,65+,13201,Puente Alto,27,101729,26.5411043065399
+respiratory,All ages,13101,Santiago,578,989985,58.3847230008536
+respiratory,All ages,13102,Cerrillos,201,176972,113.577289062677
+respiratory,All ages,13103,Cerro Navia,243,283867,85.6034692303086
+respiratory,All ages,13104,Conchalí,217,276357,78.521622394222
+respiratory,All ages,13105,El Bosque,441,343487,128.389138453566
+respiratory,All ages,13106,Estación Central,291,393218,74.0047505454989
+respiratory,All ages,13107,Huechuraba,117,222158,52.6652202486519
+respiratory,All ages,13108,Independencia,249,271756,91.6263118385611
+respiratory,All ages,13109,La Cisterna,139,199224,69.770710356182
+respiratory,All ages,13110,La Florida,713,799214,89.21265143003
+respiratory,All ages,13111,La Granja,241,245011,98.3629306439303
+respiratory,All ages,13112,La Pintana,367,378083,97.068633077922
+respiratory,All ages,13113,La Reina,74,199285,37.1327495797476
+respiratory,All ages,13114,Las Condes,110,654068,16.8178232232734
+respiratory,All ages,13115,Lo Barnechea,65,243316,26.7142316986963
+respiratory,All ages,13116,Lo Espejo,291,207508,140.235557183338
+respiratory,All ages,13117,Lo Prado,167,207514,80.4764979712212
+respiratory,All ages,13118,Macul,246,265102,92.7944715618894
+respiratory,All ages,13119,Maipú,849,1145269,74.1310556733833
+respiratory,All ages,13120,Ñuñoa,199,490945,40.5340720447301
+respiratory,All ages,13121,Pedro Aguirre Cerda,283,215008,131.623009376395
+respiratory,All ages,13122,Peñalolén,508,529066,96.0182661520491
+respiratory,All ages,13123,Providencia,99,312195,31.7109498870898
+respiratory,All ages,13124,Pudahuel,282,501486,56.2328758928465
+respiratory,All ages,13125,Quilicura,187,497806,37.5648344937586
+respiratory,All ages,13126,Quinta Normal,200,266652,75.0041252268875
+respiratory,All ages,13127,Recoleta,231,372163,62.0695770401679
+respiratory,All ages,13128,Renca,237,319564,74.1635478339237
+respiratory,All ages,13129,San Joaquín,206,205512,100.237455720347
+respiratory,All ages,13130,San Miguel,158,259147,60.969256831065
+respiratory,All ages,13131,San Ramón,220,173031,127.144846877149
+respiratory,All ages,13132,Vitacura,12,190794,6.2895059593069
+respiratory,All ages,13201,Puente Alto,1565,1275652,122.68236164722
+respiratory,0-64,13101,Santiago,342,912550,37.4773984987124
+respiratory,0-64,13102,Cerrillos,116,156463,74.1389338054364
+respiratory,0-64,13103,Cerro Navia,146,247524,58.9841793119051
+respiratory,0-64,13104,Conchalí,99,237267,41.7251450897091
+respiratory,0-64,13105,El Bosque,246,300052,81.9857891298842
+respiratory,0-64,13106,Estación Central,150,346940,43.2351415230299
+respiratory,0-64,13107,Huechuraba,61,200543,30.4174167136225
+respiratory,0-64,13108,Independencia,153,241766,63.2843327845934
+respiratory,0-64,13109,La Cisterna,63,169928,37.0745256814651
+respiratory,0-64,13110,La Florida,326,693566,47.0034574935911
+respiratory,0-64,13111,La Granja,140,214603,65.2367394677614
+respiratory,0-64,13112,La Pintana,265,341964,77.493537331415
+respiratory,0-64,13113,La Reina,40,169170,23.6448542885855
+respiratory,0-64,13114,Las Condes,51,550037,9.2721035130364
+respiratory,0-64,13115,Lo Barnechea,47,223919,20.9897328944842
+respiratory,0-64,13116,Lo Espejo,157,182226,86.156750408833
+respiratory,0-64,13117,Lo Prado,86,176397,48.7536636110592
+respiratory,0-64,13118,Macul,125,225489,55.435076655624
+respiratory,0-64,13119,Maipú,438,1033630,42.3749310681772
+respiratory,0-64,13120,Ñuñoa,85,419102,20.2814589288526
+respiratory,0-64,13121,Pedro Aguirre Cerda,128,183506,69.7524876570793
+respiratory,0-64,13122,Peñalolén,246,472936,52.0154946969569
+respiratory,0-64,13123,Providencia,34,263771,12.8899689503395
+respiratory,0-64,13124,Pudahuel,180,457228,39.3676677718775
+respiratory,0-64,13125,Quilicura,138,469546,29.390091705605
+respiratory,0-64,13126,Quinta Normal,121,231291,52.3150490075273
+respiratory,0-64,13127,Recoleta,132,324035,40.7363402101625
+respiratory,0-64,13128,Renca,167,286287,58.333071358462
+respiratory,0-64,13129,San Joaquín,110,174257,63.1251542262291
+respiratory,0-64,13130,San Miguel,79,225830,34.982066155958
+respiratory,0-64,13131,San Ramón,135,147025,91.8211188573372
+respiratory,0-64,13132,Vitacura,2,156342,1.27924677949623
+respiratory,0-64,13201,Puente Alto,952,1173923,81.0956084853947
+respiratory,65+,13101,Santiago,236,77435,304.771744043391
+respiratory,65+,13102,Cerrillos,85,20509,414.452191720708
+respiratory,65+,13103,Cerro Navia,97,36343,266.901466582285
+respiratory,65+,13104,Conchalí,118,39090,301.867485290356
+respiratory,65+,13105,El Bosque,195,43435,448.946701968459
+respiratory,65+,13106,Estación Central,141,46278,304.680409697913
+respiratory,65+,13107,Huechuraba,56,21615,259.079343048809
+respiratory,65+,13108,Independencia,96,29990,320.106702234078
+respiratory,65+,13109,La Cisterna,76,29296,259.421081376297
+respiratory,65+,13110,La Florida,387,105648,366.310767832803
+respiratory,65+,13111,La Granja,101,30408,332.149434359379
+respiratory,65+,13112,La Pintana,102,36119,282.399844956948
+respiratory,65+,13113,La Reina,34,30115,112.900547899718
+respiratory,65+,13114,Las Condes,59,104031,56.7138641366516
+respiratory,65+,13115,Lo Barnechea,18,19397,92.7978553384544
+respiratory,65+,13116,Lo Espejo,134,25282,530.021359069694
+respiratory,65+,13117,Lo Prado,81,31117,260.30787029598
+respiratory,65+,13118,Macul,121,39613,305.455279832378
+respiratory,65+,13119,Maipú,411,111639,368.150915002822
+respiratory,65+,13120,Ñuñoa,114,71843,158.679342455076
+respiratory,65+,13121,Pedro Aguirre Cerda,155,31502,492.032251920513
+respiratory,65+,13122,Peñalolén,262,56130,466.773561375379
+respiratory,65+,13123,Providencia,65,48424,134.230959854618
+respiratory,65+,13124,Pudahuel,102,44258,230.466808260653
+respiratory,65+,13125,Quilicura,49,28260,173.389950460014
+respiratory,65+,13126,Quinta Normal,79,35361,223.409971437459
+respiratory,65+,13127,Recoleta,99,48128,205.701462765957
+respiratory,65+,13128,Renca,70,33277,210.355500796346
+respiratory,65+,13129,San Joaquín,96,31255,307.150855863062
+respiratory,65+,13130,San Miguel,79,33317,237.116186931597
+respiratory,65+,13131,San Ramón,85,26006,326.847650542183
+respiratory,65+,13132,Vitacura,10,34452,29.0258910948566
+respiratory,65+,13201,Puente Alto,613,101729,602.581368144777
+copd,All ages,13101,Santiago,67,989985,6.76777930978752
+copd,All ages,13102,Cerrillos,21,176972,11.8662839319214
+copd,All ages,13103,Cerro Navia,29,283867,10.2160518834525
+copd,All ages,13104,Conchalí,29,276357,10.4936730388592
+copd,All ages,13105,El Bosque,37,343487,10.7718778294375
+copd,All ages,13106,Estación Central,31,393218,7.88366758388477
+copd,All ages,13107,Huechuraba,18,222158,8.10234157671567
+copd,All ages,13108,Independencia,38,271756,13.98313192717
+copd,All ages,13109,La Cisterna,21,199224,10.5408986869052
+copd,All ages,13110,La Florida,119,799214,14.889629060552
+copd,All ages,13111,La Granja,43,245011,17.5502324385436
+copd,All ages,13112,La Pintana,56,378083,14.8115625405004
+copd,All ages,13113,La Reina,21,199285,10.5376721780365
+copd,All ages,13114,Las Condes,16,654068,2.44622883247613
+copd,All ages,13115,Lo Barnechea,4,243316,1.64395271991978
+copd,All ages,13116,Lo Espejo,44,207508,21.2040017734256
+copd,All ages,13117,Lo Prado,21,207514,10.1197991460817
+copd,All ages,13118,Macul,57,265102,21.501158044828
+copd,All ages,13119,Maipú,124,1145269,10.8271506519429
+copd,All ages,13120,Ñuñoa,28,490945,5.70328651885649
+copd,All ages,13121,Pedro Aguirre Cerda,27,215008,12.5576722726596
+copd,All ages,13122,Peñalolén,125,529066,23.6265418681223
+copd,All ages,13123,Providencia,17,312195,5.44531462707603
+copd,All ages,13124,Pudahuel,24,501486,4.78577667173161
+copd,All ages,13125,Quilicura,12,497806,2.41057761457275
+copd,All ages,13126,Quinta Normal,15,266652,5.62530939201656
+copd,All ages,13127,Recoleta,22,372163,5.9113882895398
+copd,All ages,13128,Renca,31,319564,9.70071722722209
+copd,All ages,13129,San Joaquín,21,205512,10.2183814083849
+copd,All ages,13130,San Miguel,11,259147,4.24469509583364
+copd,All ages,13131,San Ramón,45,173031,26.0069004975987
+copd,All ages,13132,Vitacura,0,190794,0
+copd,All ages,13201,Puente Alto,311,1275652,24.3796897586489
+copd,0-64,13101,Santiago,13,912550,1.42457947509726
+copd,0-64,13102,Cerrillos,5,156463,3.19564369851019
+copd,0-64,13103,Cerro Navia,8,247524,3.23200982530987
+copd,0-64,13104,Conchalí,5,237267,2.10733056008632
+copd,0-64,13105,El Bosque,8,300052,2.66620452454908
+copd,0-64,13106,Estación Central,4,346940,1.1529371072808
+copd,0-64,13107,Huechuraba,5,200543,2.49323087816578
+copd,0-64,13108,Independencia,11,241766,4.5498539910492
+copd,0-64,13109,La Cisterna,4,169928,2.35393813850572
+copd,0-64,13110,La Florida,22,693566,3.17201246889265
+copd,0-64,13111,La Granja,15,214603,6.98965065726015
+copd,0-64,13112,La Pintana,20,341964,5.84856885520113
+copd,0-64,13113,La Reina,3,169170,1.77336407164391
+copd,0-64,13114,Las Condes,3,550037,0.545417853708023
+copd,0-64,13115,Lo Barnechea,0,223919,0
+copd,0-64,13116,Lo Espejo,16,182226,8.78030577414859
+copd,0-64,13117,Lo Prado,1,176397,0.566903065244874
+copd,0-64,13118,Macul,13,225489,5.7652479721849
+copd,0-64,13119,Maipú,31,1033630,2.99913895688012
+copd,0-64,13120,Ñuñoa,2,419102,0.477210798325945
+copd,0-64,13121,Pedro Aguirre Cerda,3,183506,1.6348239294628
+copd,0-64,13122,Peñalolén,30,472936,6.34335301182401
+copd,0-64,13123,Providencia,3,263771,1.13735020150054
+copd,0-64,13124,Pudahuel,4,457228,0.874837061597278
+copd,0-64,13125,Quilicura,6,469546,1.27783007415674
+copd,0-64,13126,Quinta Normal,2,231291,0.864711553843427
+copd,0-64,13127,Recoleta,8,324035,2.46886910364621
+copd,0-64,13128,Renca,11,286287,3.84229811343163
+copd,0-64,13129,San Joaquín,6,174257,3.44319023052159
+copd,0-64,13130,San Miguel,2,225830,0.885621927998937
+copd,0-64,13131,San Ramón,15,147025,10.2023465397041
+copd,0-64,13132,Vitacura,0,156342,0
+copd,0-64,13201,Puente Alto,89,1173923,7.58141717983207
+copd,65+,13101,Santiago,54,77435,69.7359075353522
+copd,65+,13102,Cerrillos,16,20509,78.0145302062509
+copd,65+,13103,Cerro Navia,21,36343,57.7827917343092
+copd,65+,13104,Conchalí,24,39090,61.3967766692249
+copd,65+,13105,El Bosque,29,43435,66.7664326004374
+copd,65+,13106,Estación Central,27,46278,58.343057176196
+copd,65+,13107,Huechuraba,13,21615,60.1434189220449
+copd,65+,13108,Independencia,27,29990,90.0300100033345
+copd,65+,13109,La Cisterna,17,29296,58.0283997815402
+copd,65+,13110,La Florida,97,105648,91.8143268211419
+copd,65+,13111,La Granja,28,30408,92.0810313075506
+copd,65+,13112,La Pintana,36,36119,99.6705335142169
+copd,65+,13113,La Reina,18,30115,59.7708782998506
+copd,65+,13114,Las Condes,13,104031,12.4962751487537
+copd,65+,13115,Lo Barnechea,4,19397,20.6217456307676
+copd,65+,13116,Lo Espejo,28,25282,110.750731745906
+copd,65+,13117,Lo Prado,20,31117,64.2735482212296
+copd,65+,13118,Macul,44,39613,111.074647211774
+copd,65+,13119,Maipú,93,111639,83.3042216429742
+copd,65+,13120,Ñuñoa,26,71843,36.1900254722102
+copd,65+,13121,Pedro Aguirre Cerda,24,31502,76.1856390070472
+copd,65+,13122,Peñalolén,95,56130,169.249955460538
+copd,65+,13123,Providencia,14,48424,28.9112836609946
+copd,65+,13124,Pudahuel,20,44258,45.189570247187
+copd,65+,13125,Quilicura,6,28260,21.2314225053079
+copd,65+,13126,Quinta Normal,13,35361,36.763666185911
+copd,65+,13127,Recoleta,14,48128,29.0890957446809
+copd,65+,13128,Renca,20,33277,60.1015716560988
+copd,65+,13129,San Joaquín,15,31255,47.9923212286034
+copd,65+,13130,San Miguel,9,33317,27.0132364858781
+copd,65+,13131,San Ramón,30,26006,115.357994309006
+copd,65+,13132,Vitacura,0,34452,0
+copd,65+,13201,Puente Alto,222,101729,218.226857631551
+cardiopulmonary,All ages,13101,Santiago,1447,989985,146.163830765113
+cardiopulmonary,All ages,13102,Cerrillos,439,176972,248.06184029112
+cardiopulmonary,All ages,13103,Cerro Navia,603,283867,212.423423645581
+cardiopulmonary,All ages,13104,Conchalí,573,276357,207.340505216079
+cardiopulmonary,All ages,13105,El Bosque,1023,343487,297.827865392286
+cardiopulmonary,All ages,13106,Estación Central,751,393218,190.988205016047
+cardiopulmonary,All ages,13107,Huechuraba,311,222158,139.990457242143
+cardiopulmonary,All ages,13108,Independencia,634,271756,233.297516890152
+cardiopulmonary,All ages,13109,La Cisterna,398,199224,199.775127494679
+cardiopulmonary,All ages,13110,La Florida,1720,799214,215.211445244953
+cardiopulmonary,All ages,13111,La Granja,577,245011,235.499630628829
+cardiopulmonary,All ages,13112,La Pintana,911,378083,240.952383471354
+cardiopulmonary,All ages,13113,La Reina,206,199285,103.369546127405
+cardiopulmonary,All ages,13114,Las Condes,307,654068,46.9370157231358
+cardiopulmonary,All ages,13115,Lo Barnechea,180,243316,73.9778723963899
+cardiopulmonary,All ages,13116,Lo Espejo,681,207508,328.180118356883
+cardiopulmonary,All ages,13117,Lo Prado,443,207514,213.479572462581
+cardiopulmonary,All ages,13118,Macul,579,265102,218.406500139569
+cardiopulmonary,All ages,13119,Maipú,2184,1145269,190.697556643898
+cardiopulmonary,All ages,13120,Ñuñoa,594,490945,120.991149721456
+cardiopulmonary,All ages,13121,Pedro Aguirre Cerda,671,215008,312.081410924245
+cardiopulmonary,All ages,13122,Peñalolén,1212,529066,229.082949953314
+cardiopulmonary,All ages,13123,Providencia,292,312195,93.5312865356588
+cardiopulmonary,All ages,13124,Pudahuel,696,501486,138.787523480217
+cardiopulmonary,All ages,13125,Quilicura,497,497806,99.8380895368879
+cardiopulmonary,All ages,13126,Quinta Normal,477,266652,178.884838666127
+cardiopulmonary,All ages,13127,Recoleta,597,372163,160.413582220694
+cardiopulmonary,All ages,13128,Renca,577,319564,180.558510971198
+cardiopulmonary,All ages,13129,San Joaquín,533,205512,259.352251936627
+cardiopulmonary,All ages,13130,San Miguel,455,259147,175.576024418573
+cardiopulmonary,All ages,13131,San Ramón,541,173031,312.660737093353
+cardiopulmonary,All ages,13132,Vitacura,49,190794,25.6821493338365
+cardiopulmonary,All ages,13201,Puente Alto,3310,1275652,259.475154666006
+cardiopulmonary,0-64,13101,Santiago,738,912550,80.8722809709057
+cardiopulmonary,0-64,13102,Cerrillos,194,156463,123.990975502195
+cardiopulmonary,0-64,13103,Cerro Navia,299,247524,120.796367220956
+cardiopulmonary,0-64,13104,Conchalí,244,237267,102.837731332212
+cardiopulmonary,0-64,13105,El Bosque,493,300052,164.304853825337
+cardiopulmonary,0-64,13106,Estación Central,344,346940,99.1525912261486
+cardiopulmonary,0-64,13107,Huechuraba,138,200543,68.8131722373755
+cardiopulmonary,0-64,13108,Independencia,352,241766,145.595327713574
+cardiopulmonary,0-64,13109,La Cisterna,164,169928,96.5114636787345
+cardiopulmonary,0-64,13110,La Florida,698,693566,100.639304694867
+cardiopulmonary,0-64,13111,La Granja,291,214603,135.599222750847
+cardiopulmonary,0-64,13112,La Pintana,515,341964,150.600648021429
+cardiopulmonary,0-64,13113,La Reina,77,169170,45.516344505527
+cardiopulmonary,0-64,13114,Las Condes,109,550037,19.8168486847248
+cardiopulmonary,0-64,13115,Lo Barnechea,94,223919,41.9794657889683
+cardiopulmonary,0-64,13116,Lo Espejo,340,182226,186.581497700657
+cardiopulmonary,0-64,13117,Lo Prado,180,176397,102.042551744077
+cardiopulmonary,0-64,13118,Macul,242,225489,107.322308405288
+cardiopulmonary,0-64,13119,Maipú,953,1033630,92.1993363195728
+cardiopulmonary,0-64,13120,Ñuñoa,199,419102,47.4824744334315
+cardiopulmonary,0-64,13121,Pedro Aguirre Cerda,283,183506,154.218390679324
+cardiopulmonary,0-64,13122,Peñalolén,558,472936,117.986366019927
+cardiopulmonary,0-64,13123,Providencia,89,263771,33.7413893111828
+cardiopulmonary,0-64,13124,Pudahuel,381,457228,83.3282301171407
+cardiopulmonary,0-64,13125,Quilicura,328,469546,69.8547107205684
+cardiopulmonary,0-64,13126,Quinta Normal,228,231291,98.5771171381506
+cardiopulmonary,0-64,13127,Recoleta,274,324035,84.5587667998827
+cardiopulmonary,0-64,13128,Renca,333,286287,116.31684288843
+cardiopulmonary,0-64,13129,San Joaquín,240,174257,137.727609220863
+cardiopulmonary,0-64,13130,San Miguel,203,225830,89.8906256918921
+cardiopulmonary,0-64,13131,San Ramón,258,147025,175.480360482911
+cardiopulmonary,0-64,13132,Vitacura,12,156342,7.6754806769774
+cardiopulmonary,0-64,13201,Puente Alto,1771,1173923,150.861683432389
+cardiopulmonary,65+,13101,Santiago,709,77435,915.606637825273
+cardiopulmonary,65+,13102,Cerrillos,245,20509,1194.59749378322
+cardiopulmonary,65+,13103,Cerro Navia,304,36343,836.474699391905
+cardiopulmonary,65+,13104,Conchalí,329,39090,841.647480173958
+cardiopulmonary,65+,13105,El Bosque,530,43435,1220.21411304248
+cardiopulmonary,65+,13106,Estación Central,407,46278,879.467565581918
+cardiopulmonary,65+,13107,Huechuraba,173,21615,800.370113347213
+cardiopulmonary,65+,13108,Independencia,282,29990,940.313437812604
+cardiopulmonary,65+,13109,La Cisterna,234,29296,798.743855816494
+cardiopulmonary,65+,13110,La Florida,1022,105648,967.363319703165
+cardiopulmonary,65+,13111,La Granja,286,30408,940.54196264141
+cardiopulmonary,65+,13112,La Pintana,396,36119,1096.37586865639
+cardiopulmonary,65+,13113,La Reina,129,30115,428.357961148929
+cardiopulmonary,65+,13114,Las Condes,198,104031,190.327883034865
+cardiopulmonary,65+,13115,Lo Barnechea,86,19397,443.367531061504
+cardiopulmonary,65+,13116,Lo Espejo,341,25282,1348.78569733407
+cardiopulmonary,65+,13117,Lo Prado,263,31117,845.197159109169
+cardiopulmonary,65+,13118,Macul,337,39613,850.730820690177
+cardiopulmonary,65+,13119,Maipú,1231,111639,1102.66125637098
+cardiopulmonary,65+,13120,Ñuñoa,395,71843,549.810002366271
+cardiopulmonary,65+,13121,Pedro Aguirre Cerda,388,31502,1231.66783061393
+cardiopulmonary,65+,13122,Peñalolén,654,56130,1165.15232495991
+cardiopulmonary,65+,13123,Providencia,203,48424,419.213613084421
+cardiopulmonary,65+,13124,Pudahuel,315,44258,711.735731393195
+cardiopulmonary,65+,13125,Quilicura,169,28260,598.018400566171
+cardiopulmonary,65+,13126,Quinta Normal,249,35361,704.165606176296
+cardiopulmonary,65+,13127,Recoleta,323,48128,671.126994680851
+cardiopulmonary,65+,13128,Renca,244,33277,733.239174204406
+cardiopulmonary,65+,13129,San Joaquín,293,31255,937.45000799872
+cardiopulmonary,65+,13130,San Miguel,252,33317,756.370621604586
+cardiopulmonary,65+,13131,San Ramón,283,26006,1088.21041298162
+cardiopulmonary,65+,13132,Vitacura,37,34452,107.395797050969
+cardiopulmonary,65+,13201,Puente Alto,1539,101729,1512.84294547278

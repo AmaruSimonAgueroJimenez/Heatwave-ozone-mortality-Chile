@@ -1,0 +1,33 @@
+variable,description,values,missing
+id,Number of the record in this dataset,1 to 241140,0
+date,Day of admission,2019-01-01 to 2020-12-31,0
+year,Year of admission,2019 to 2020,0
+com,"Municipality of residence, code (INE)",13101 to 13201,0
+municipality,Municipality of residence,33 different values,0
+hospital,Code of the hospital (DEIS),63 different values,0
+sex,"Sex: female, male or undetermined",female; male; undetermined,0
+age_years,Age in completed years on the day of admission,0 to 119,0
+age_group,Age group of the analysis plan,0-64; 65-84; 85+,0
+age_group_emergency,Age group as the emergency visits count them,1-4; 15-64; 5-14; 65+; Under 1,0
+type,"Type of admission: Urgent, Scheduled, Obstetric, or Other or not identified",Obstetric; Other or not identified; Scheduled; Urgent,0
+urgent,TRUE for an urgent admission,"TRUE in 115,719 rows",0
+transfer,TRUE when the patient comes from another hospital,"TRUE in 8,469 rows",0
+outcome,TRUE for an urgent admission that does not come from another hospital: the admissions that are described and linked to the exposure,"TRUE in 109,227 rows",0
+origin,"Where the patient came from, as the record names it",15 different values,0
+discharge_date,Day of discharge,2019-01-01 to 2022-12-30,0
+stay_days,Days from the admission to the discharge; empty when the discharge is dated before the admission,0 to 730,3
+died,TRUE when the patient died in the hospital,"TRUE in 6,540 rows",0
+icd10,"Principal diagnosis, code of the ICD-10; empty when the record has none","5,853 different values",1367
+icd3,Three-character category of the principal diagnosis,"1,397 different values",1367
+chapter,"Chapter of the ICD-10 of the principal diagnosis, by its range of codes",22 different values,1367
+non_accidental,TRUE when the principal diagnosis is in the group Non-accidental (A00-R99),"TRUE in 200,915 rows",0
+cardiovascular,TRUE when the principal diagnosis is in the group Cardiovascular (I00-I99),"TRUE in 20,291 rows",0
+ischemic_heart,TRUE when the principal diagnosis is in the group Ischemic heart disease (I20-I25),"TRUE in 4,887 rows",0
+acute_myocardial_infarction,TRUE when the principal diagnosis is in the group Acute myocardial infarction (I21-I22),"TRUE in 2,948 rows",0
+hypertensive,TRUE when the principal diagnosis is in the group Hypertensive diseases (I10-I15),TRUE in 353 rows,0
+cerebrovascular,TRUE when the principal diagnosis is in the group Cerebrovascular (I60-I69),"TRUE in 4,886 rows",0
+ischemic_stroke,TRUE when the principal diagnosis is in the group Ischemic stroke (I63),"TRUE in 2,952 rows",0
+hemorrhagic_stroke,TRUE when the principal diagnosis is in the group Hemorrhagic stroke (I60-I61),TRUE in 849 rows,0
+respiratory,TRUE when the principal diagnosis is in the group Respiratory (J00-J99),"TRUE in 13,163 rows",0
+copd,TRUE when the principal diagnosis is in the group COPD (J41-J44),"TRUE in 1,592 rows",0
+cardiopulmonary,"TRUE when the principal diagnosis is in the group Cardiopulmonary (I00-I99, J00-J99)","TRUE in 33,454 rows",0

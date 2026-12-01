@@ -10,8 +10,14 @@ number-sections: false
 #| label: setup
 #| include: false
 source(here::here("Code", "00_setup.R"))
+source(here::here("Code", "01_functions.R"))
 library(knitr)
 options(knitr.kable.NA = "")
+# A script this page reads from that has not been run is run now, after the
+# scripts it needs: see run_missing_scripts() in Code/01_functions.R
+run_missing_scripts(c("13_exposure_merge_qc.R", "18_exposure_time_series.R",
+  "20_mortality_deis.R", "22_mortality_description.R", "24_emergency_visits.R", "30_models_main.R",
+  "31_attributable_burden.R", "40_sensitivity_analyses.R", "41_distributed_lag_models.R"))
 read_table <- function(file) fread(file.path(dir_tables, file), encoding = "UTF-8")
 fmt <- function(x, digits = 0) formatC(x, format = "f", digits = digits, big.mark = ",")
 flow <- read_table("mortality_flow.csv")
@@ -45,6 +51,58 @@ burden <- read_table("burden_estimates.csv")[
 # Heatwave days of each municipality over the study period, working definition
 heatwave_days <- read_table("series_annual_by_municipality.csv")[
   !is.na(com), .(days = sum(heatwave_days)), by = municipality][order(-days)]
+# Checks of the death records (deliverable 2)
+calendar <- read_table("mortality_calendar.csv")
+deficit_days <- calendar[deficit == TRUE]
+deficit_profile <- read_table("mortality_deficit_profile.csv")
+profile_pct <- function(group) {
+  pct <- deficit_profile[attribute == "Kind of cause" & grepl(group, value), pct_of_around]
+  stopifnot(length(pct) == 1)
+  pct
+}
+stroke <- read_table("mortality_top_categories.csv")[cause == "cerebrovascular"]
+stroke_deaths <- function(code) {
+  deaths <- stroke[category == code, deaths]
+  stopifnot(length(deaths) == 1)
+  deaths
+}
+quality <- read_table("mortality_quality_by_year.csv")
+ill_defined_share <- function(years) {
+  quality[year %in% years, 100 * sum(ill_defined) / sum(non_accidental)]
+}
+# Deaths of a chapter of the ICD-10 in the warm-season months of a calendar year
+chapters <- read_table("mortality_chapters.csv")
+chapter_year <- function(codes_id, year_id) {
+  deaths <- chapters[codes == codes_id & year == year_id, deaths]
+  stopifnot(length(deaths) == 1)
+  deaths
+}
+# Deaths of a category of a cause group in the first and in the last three years
+categories_by_year <- read_table("mortality_top_categories_by_year.csv")
+category_ends <- function(cause_id, category_id) {
+  rows <- categories_by_year[cause == cause_id & category == category_id]
+  stopifnot(nrow(rows) == uniqueN(quality$year))
+  c(first = rows[year <= min(year) + 2, sum(deaths)], last = rows[year >= max(year) - 2, sum(deaths)])
+}
+pneumonia <- category_ends("respiratory", "J18")
+essential_hypertension <- category_ends("hypertensive", "I10")
+# The yearly files of emergency visits whose dates are read with the month first (annex of
+# deliverable 2), and the rows whose week agrees with their date under the other reading
+emergency_reading <- read_table("emergency_date_reading.csv")
+emergency_reading[, `:=`(file_year = sub("^.*_([0-9]{4})_.*$", "\\1", file),
+                         other_reading_pct = pmin(week_agrees_day_month_pct, week_agrees_month_day_pct))]
+month_first_years <- emergency_reading[reading != "day/month", file_year]
+stopifnot(length(month_first_years) > 1,
+          emergency_reading[, all(pmax(week_agrees_day_month_pct, week_agrees_month_day_pct) == 100)],
+          all(emergency_reading$other_reading_pct < 200 / 3))
+# The statements of the text about these days, and about the series of the causes
+stopifnot(nrow(deficit_days) > 0, all(month(as.Date(deficit_days$date)) == 12),
+          profile_pct("^Injuries") > profile_pct("^Non-accidental"),
+          stroke_deaths("I64") > stroke_deaths("I63"),
+          chapter_year("E00-E90", 2018) < 0.7 * chapter_year("E00-E90", 2016),
+          chapter_year("R00-R99", 2018) > 1.3 * chapter_year("R00-R99", 2016),
+          pneumonia[["last"]] > 1.3 * pneumonia[["first"]],
+          essential_hypertension[["last"]] > 2 * essential_hypertension[["first"]])
 ```
 
 ## The study
@@ -68,8 +126,9 @@ product that was requested.
 
 | | Deliverable | Content | State |
 |---|---|---|---|
-| 1 | [Data verification, quality control and maps of spatio-temporal trends](deliverable_1_exposure.html) | Methodology: sources of the data and definition of every variable; coverage and calendars of the sources, temperature thresholds, the 15 heatwave indicators, quality rules of the air pollution series; validation of the ozone exposure against the hourly SINCA records, by leave-one-station-out cross-validation of IDW and kriging and against the CAMS reanalysis; the exposure dataset for 2009-2020 with its codebook; municipal maps and time series of temperature, heatwaves, ozone and compound exposure, for every municipality and for their mean, and across the grid of definitions | Done |
-| 2 | [Deaths dataset, case-crossover dataset and mortality summary](deliverable_2_mortality.html) | Methodology: design, source of the death records, selection of the deaths, cause groups and construction of the case-crossover dataset; selection of deaths, mortality by cause, age, sex, municipality and year, structure of the analytic dataset, exposure at lags 0 to 3, method checks | Done |
+| 1 | [Data verification, quality control and maps of spatio-temporal trends](deliverable_1_exposure.html) | Methodology: sources of the data and definition of every variable; coverage and calendars of the sources, temperature thresholds, the 15 heatwave indicators, quality rules of the air pollution series; validation of the ozone exposure against the hourly SINCA records, by leave-one-station-out cross-validation of IDW and kriging and against the CAMS reanalysis; the exposure dataset for 2009-2020 with its codebook; municipal maps of the exposures for every definition (percentile, threshold, duration, ozone series, interpolation method and cut-off), over the municipalities of the Metropolitan Region; time series of temperature, heatwaves, ozone and compound exposure, for every municipality and for their mean, and across the grid of definitions | Done |
+| 2 | [Deaths dataset, case-crossover dataset and mortality summary](deliverable_2_mortality.html) | Methodology: design, source of the death records, selection of the deaths, cause groups, checks of the records, rates and construction of the case-crossover dataset; verification of the death records (fields, cause coding, days with too few records); the clean deaths dataset with its codebook; mortality by cause, age, sex, municipality and year; deaths in time (per day, month, day of the week, rates by year, and the series of every cause group and of every chapter of the ICD-10) and in space (crude and age-standardised rates, maps for every cause, group and measure); the case-crossover dataset with its checks, the exposure at lags 0 to 3, the informative deaths and the analytic dataset ready for the models | Done |
+| | [Annex of deliverable 2: emergency visits and hospital admissions](deliverable_2_annex_morbidity.html) | Two sources of morbidity that are not outcomes of the analysis plan, prepared as the deaths were: the emergency visits of the public network (DEIS, 2009 to 2020) and the admissions to the public hospitals that code their discharges with diagnosis-related groups (GRD, 2019 and 2020). Sources and definitions, verification of the records, clean datasets, counts by cause, age, place and time, and the analytic datasets linked to the exposure | Done; not in the analysis plan |
 | 3 | [Main models, additive interaction and mortality burden](deliverable_3_models.html) | Methodology: the models, the measures of additive interaction and the attributable burden, with their formulas; odds ratios and additive interaction with the working definitions, by cause, age and sex, and across the grid of definitions; excess deaths by exposure category, age group, year and municipality | Done with the working definitions; to be rerun once they are confirmed |
 | 4 | [Sensitivity analyses and publication figures](deliverable_4_sensitivity.html) | Methodology: what each sensitivity analysis changes, the models with all the lags and how the figures are drawn; adjustment for PM2.5, nitrogen dioxide, humidity and temperature, three ozone levels, alternative ozone series; all the lags in one model, across the grid of definitions, distributed lag non-linear model of temperature; publication figures | Analyses and figures done with the working definitions; final report pending |
 
@@ -141,7 +200,46 @@ Each is documented in the deliverable named.
    hot days come in longer spells.
    ([Deliverable 1](deliverable_1_exposure.html#sec-heatwave-municipalities))
 8. **COVID-19 deaths fall outside non-accidental mortality as defined in the
-   plan** (A00-R99). ([Deliverable 2](deliverable_2_mortality.html#sec-deaths))
+   plan** (A00-R99). ([Deliverable 2](deliverable_2_mortality.html#sec-records-exclusions))
+9. **`r nrow(deficit_days)` days at the end of December lack most of their
+   death records.** They have between
+   `r fmt(100 * min(deficit_days$ratio))`% and
+   `r fmt(100 * max(deficit_days$ratio))`% of the deaths expected. What is
+   missing are deaths from disease (`r fmt(profile_pct("^Non-accidental"))`%
+   of those of the days around them; injuries,
+   `r fmt(profile_pct("^Injuries"))`%), and other days of the last week of
+   December have smaller losses.
+   ([Deliverable 2](deliverable_2_mortality.html#sec-records-calendar))
+10. **Few strokes are coded as ischemic.** Ischemic stroke as the plan
+    defines it (I63) has `r fmt(stroke_deaths("I63"))` deaths, against
+    `r fmt(stroke_deaths("I64"))` coded as stroke not specified as
+    hemorrhagic or ischemic (I64).
+    ([Deliverable 2](deliverable_2_mortality.html#sec-records-causes))
+11. **Ill-defined causes of death grow during the period:** from
+    `r fmt(ill_defined_share(min(quality$year) + 0:3), 1)`% of the
+    non-accidental deaths in the first four years to
+    `r fmt(ill_defined_share(max(quality$year) - 0:3), 1)`% in the last four.
+    ([Deliverable 2](deliverable_2_mortality.html#sec-records-causes))
+12. **The series of several causes of death break from one year to the
+    next.** The deaths of the endocrine, nutritional and metabolic diseases
+    go from `r fmt(chapter_year("E00-E90", 2016))` in the warm-season months
+    of 2016 to `r fmt(chapter_year("E00-E90", 2018))` in those of 2018, and
+    the ill-defined causes from `r fmt(chapter_year("R00-R99", 2016))` to
+    `r fmt(chapter_year("R00-R99", 2018))`; among the groups of the plan, the
+    respiratory deaths rise with pneumonia and the hypertensive diseases with
+    essential hypertension. Changes like these are what a change in the
+    certification or in the coding of the cause produces. Non-accidental
+    mortality as a whole does not show them; the specific causes can.
+    ([Deliverable 2](deliverable_2_mortality.html#sec-time-chapters))
+13. **`r length(month_first_years)` yearly files of emergency visits write
+    the day and the month exchanged.** In the public files of emergency
+    visits of `r paste(paste(month_first_years[-length(month_first_years)], collapse = ", "), "and", month_first_years[length(month_first_years)])`,
+    the dates whose day is 12 or less are written month/day/year. The
+    epidemiological week that every row carries shows it: in each file one
+    reading of the dates gives every row its week, and the other fails in
+    more than a third of the rows. Emergency visits are not an outcome of
+    the plan; the finding concerns whoever uses those files.
+    ([Annex of deliverable 2](deliverable_2_annex_morbidity.html#sec-emergency-dates))
 
 ## Preliminary results
 
@@ -188,9 +286,8 @@ everything.
 
 | Decision | Working value | Alternatives |
 |---|---|---|
-| Season of the temperature percentiles | All days of the year | Warm season only |
 | 29 February | Interpolated | Left missing |
-| Temperature of the municipalities that reach into the Andes | The CR2MET series of the whole territory, as delivered | Temperature of the populated area from the CR2MET grid; models without the municipality as a sensitivity analysis |
+| Temperature of the municipalities that reach into the Andes | The CR2MET series of the whole territory, as delivered | Temperature at the municipal building or over the urban area, requested from the author of CR2MET (pending); models without the municipality as a sensitivity analysis |
 | Ozone series of the main analysis | Delivered 24-hour mean (`o3`) | Rebuilt 24-hour mean (`o3obs`), MDA8 (`o3mda8`) |
 | Status of the hourly records | Validated only | Also preliminary and not validated |
 | Interpolation method of the main analysis | IDW | Ordinary kriging |
@@ -201,7 +298,26 @@ everything.
 | Reference category | Every non-heatwave day at or below the ozone cut-off | Ozone at or below the 50th percentile, as worded in the plan |
 | Temperature in the continuous models | Percentile within the municipality, warm season | Degrees Celsius |
 | Age groups of the rates per 100,000 | 0-64 and 65 or more (INE gives one group for 80 or more) | Another population source for 65-84 and 85 or more |
-| Months of the pandemic | Kept, COVID-19 deaths outside the outcome | Excluded |
+| COVID-19 (codes U07, not an external cause and outside A00-R99) and the months of the pandemic | Deaths outside the outcome, months kept | Deaths in the outcome; months excluded |
+| Days at the end of December with too few death records | Kept | Models without the deaths whose referent days include one of them, as a sensitivity analysis; ask DEIS about those days |
+| Ischemic stroke | I63, as in the plan | I63 and I64 (stroke not specified); acute stroke as one group, I60 to I64 |
+| Standard population of the age-standardised rates | The 33 municipalities over the study years | A national or an international standard |
+| Breaks in the series of the specific causes (endocrine, ill-defined, pneumonia, essential hypertension) | Deaths counted by the code of the records, as they are | Ask DEIS whether the certification or the coding of the underlying cause changed, and in which years |
+| Abbreviations of the municipalities on the maps | Three letters, in `config/municipality_abbreviations.csv` | Others |
+| Emergency visits and hospital admissions ([annex of deliverable 2](deliverable_2_annex_morbidity.html#sec-points-to-settle)), which are not in the analysis plan | Verified, described and linked to the exposure; not modelled | Model them as further outcomes, with their own section of the plan |
+
+Settled: the calculation of the temperature percentiles. The principal
+investigator refers it to the article of the reference study and to its code;
+the percentiles are computed as in that code, over all the days of the year,
+and over the years of that study they return its published thresholds
+([Deliverable 1](deliverable_1_exposure.html#sec-thresholds-reference)). The
+principal investigator confirmed on 27 November 2026 that the percentiles are
+computed over the whole period, not over the warm season only.
+
+Settled as well: the outcome is mortality from all causes except the external
+ones. It is what the aims of the plan call all-cause mortality and what its
+list of outcomes defines as non-accidental mortality (A00-R99)
+([Deliverable 2](deliverable_2_mortality.html#sec-methods-causes)).
 
 ## Reproducing the work
 
@@ -218,9 +334,11 @@ inputs, runs the checks of the methods, the scripts in order and the R
 reports, and then compares every table with its copy from before the run. The
 second renders the reports written in Python, which compare their own results
 with those of R; it prepares its Python packages by itself and is not needed
-by the first. The whole project runs from its own folder: the scripts find it
-through the RStudio project file, and no path of a particular computer appears
-in the code. Three files make a run repeatable on another computer:
+by the first. A report that is rendered on its own first runs the scripts it
+reads from that have not been run. The whole project runs from its own folder:
+the scripts find it through the RStudio project file, and no path of a
+particular computer appears in the code. Three files make a run repeatable on
+another computer:
 
 - `Data/input_manifest.csv` gives the size and checksum of every input file.
   Each script stops if an input is missing or is not the listed file. The

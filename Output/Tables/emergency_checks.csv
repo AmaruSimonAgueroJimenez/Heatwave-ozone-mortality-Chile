@@ -1,0 +1,14 @@
+check,passed,cases
+"Every row carries the epidemiological week of its date, with the dates of each file read as the configuration says (files read month/day when the day is 12 or less)",TRUE,6
+Every date is a warm-season day of the study years,TRUE,0
+Every warm-season day of the study years has the report of at least one establishment (days without),TRUE,0
+"Every count of all the ages is a whole number, zero or more",TRUE,0
+"Counts of an age group below zero, left empty",,1
+Every establishment of the extract is in the catalogue or placed by hand in the configuration (placed by hand),TRUE,1
+"Every cause read carries the name that the configuration gives for it, in every year",TRUE,0
+"Rows repeated for the same establishment, day and cause carry the same counts (rows repeated)",TRUE,8159
+Establishment-days with rows but without the row of all the visits,TRUE,0
+"Establishment-days whose count of all the visits is zero, taken as days without a report",,1907
+Visits of any cause on the establishment-days taken as days without a report,TRUE,0
+Establishment-days with a report that lack the row of one of the main causes: that count stays empty,,1
+Rows in which the count is not the sum of its age groups,,8

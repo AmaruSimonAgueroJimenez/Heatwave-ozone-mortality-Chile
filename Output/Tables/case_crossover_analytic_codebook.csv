@@ -1,0 +1,31 @@
+variable,description,values,missing
+id,Stratum: the number of the death in the deaths dataset,1 to 147275,0
+com,"Municipality of residence, code (INE)",13101 to 13201,0
+case_date,Date of death,2009-01-01 to 2020-12-31,0
+date,Referent day: the day of death or a control day,2009-01-01 to 2020-12-31,0
+case,"1 on the day of death, 0 on a control day",0 to 1,0
+sex,"Sex: female, male, or undetermined",female; male; undetermined,0
+age_group,"Age group of the analysis plan: 0-64, 65-84, 85+",0-64; 65-84; 85+,0
+non_accidental,TRUE when the underlying cause is in the group Non-accidental (ICD-10 A00-R99),"TRUE in 591,719 rows",0
+cardiovascular,TRUE when the underlying cause is in the group Cardiovascular (ICD-10 I00-I99),"TRUE in 168,496 rows",0
+ischemic_heart,TRUE when the underlying cause is in the group Ischemic heart disease (ICD-10 I20-I25),"TRUE in 48,907 rows",0
+acute_myocardial_infarction,TRUE when the underlying cause is in the group Acute myocardial infarction (ICD-10 I21-I22),"TRUE in 36,750 rows",0
+hypertensive,TRUE when the underlying cause is in the group Hypertensive diseases (ICD-10 I10-I15),"TRUE in 33,818 rows",0
+cerebrovascular,TRUE when the underlying cause is in the group Cerebrovascular (ICD-10 I60-I69),"TRUE in 49,872 rows",0
+ischemic_stroke,TRUE when the underlying cause is in the group Ischemic stroke (ICD-10 I63),"TRUE in 2,506 rows",0
+hemorrhagic_stroke,TRUE when the underlying cause is in the group Hemorrhagic stroke (ICD-10 I60-I61),"TRUE in 13,192 rows",0
+respiratory,TRUE when the underlying cause is in the group Respiratory (ICD-10 J00-J99),"TRUE in 58,839 rows",0
+copd,TRUE when the underlying cause is in the group COPD (ICD-10 J41-J44),"TRUE in 17,165 rows",0
+cardiopulmonary,"TRUE when the underlying cause is in the group Cardiopulmonary (ICD-10 I00-I99, J00-J99)","TRUE in 227,335 rows",0
+heatwave_lag0,Heatwave day (1/0) on the same day: working definition hw_p95_2d,0 to 1,0
+high_ozone_lag0,High-ozone day (1/0) on the same day: working definition o3_idw_gt_p75,0 to 1,0
+compound_lag0,"Compound exposure on the same day: E00 neither, E10 heatwave only, E01 high ozone only, E11 both",E00; E01; E10; E11,0
+heatwave_lag1,Heatwave day (1/0) 1 day before: working definition hw_p95_2d,0 to 1,0
+high_ozone_lag1,High-ozone day (1/0) 1 day before: working definition o3_idw_gt_p75,0 to 1,0
+compound_lag1,"Compound exposure 1 day before: E00 neither, E10 heatwave only, E01 high ozone only, E11 both",E00; E01; E10; E11,0
+heatwave_lag2,Heatwave day (1/0) 2 days before: working definition hw_p95_2d,0 to 1,0
+high_ozone_lag2,High-ozone day (1/0) 2 days before: working definition o3_idw_gt_p75,0 to 1,0
+compound_lag2,"Compound exposure 2 days before: E00 neither, E10 heatwave only, E01 high ozone only, E11 both",E00; E01; E10; E11,0
+heatwave_lag3,Heatwave day (1/0) 3 days before: working definition hw_p95_2d,0 to 1,0
+high_ozone_lag3,High-ozone day (1/0) 3 days before: working definition o3_idw_gt_p75,0 to 1,0
+compound_lag3,"Compound exposure 3 days before: E00 neither, E10 heatwave only, E01 high ozone only, E11 both",E00; E01; E10; E11,0

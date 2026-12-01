@@ -1,0 +1,64 @@
+hospital,hospital_name,hospital_com,hospital_municipality,hospital_region,in_study_municipality,records_2019,records_2020,admissions_2019,admissions_2020,records,admissions,share_pct
+114101,"Complejo Hospitalario Dr. Sótero del Río (Santiago, Puente Alto)",13201,Puente Alto,Metropolitana de Santiago,TRUE,19815,16506,8426,7607,36321,16033,14.6786051067959
+113100,"Hospital Barros Luco Trudeau (Santiago, San Miguel)",13130,San Miguel,Metropolitana de Santiago,TRUE,10936,10676,5911,6151,21612,12062,11.0430571195767
+111101,Hospital Clínico Metropolitano El Carmen Doctor Luis Valentín Ferrada,13119,Maipú,Metropolitana de Santiago,TRUE,9893,7043,5324,4187,16936,9511,8.70755399306033
+109100,"Complejo Hospitalario San José (Santiago, Independencia)",13108,Independencia,Metropolitana de Santiago,TRUE,12258,9512,5254,4197,21770,9451,8.65262252007288
+110100,Hospital San Juan de Dios (Santiago),13101,Santiago,Metropolitana de Santiago,TRUE,9849,7279,4712,2788,17128,7500,6.86643412343102
+112100,Hospital Del Salvador de Santiago,13123,Providencia,Metropolitana de Santiago,TRUE,8119,6713,4041,3400,14832,7441,6.81241817499336
+111195,Hospital de Urgencia Asistencia Pública Dr. Alejandro del Río,13101,Santiago,Metropolitana de Santiago,TRUE,4378,3699,3953,3300,8077,7253,6.64029955963269
+114105,Hospital Clínico Metropolitano La Florida Dra. Eloísa Díaz Insunza,13110,La Florida,Metropolitana de Santiago,TRUE,8369,7202,3624,3387,15571,7011,6.41874261858332
+114103,Hospital Padre Alberto Hurtado (San Ramón),13131,San Ramón,Metropolitana de Santiago,TRUE,7723,6386,3998,2661,14109,6659,6.09647797705696
+112101,"Hospital Dr. Luis Tisné B. (Santiago, Peñalolén)",13122,Peñalolén,Metropolitana de Santiago,TRUE,7442,6706,2797,3035,14148,5832,5.33933917437996
+110120,Hospital  Félix Bulnes Cerda,13103,Cerro Navia,Metropolitana de Santiago,TRUE,6875,6178,2035,2608,13053,4643,4.2507804846787
+113180,"Hospital El Pino (Santiago, San Bernardo)",13401,San Bernardo,Metropolitana de Santiago,FALSE,3071,2740,1626,1575,5811,3201,2.93059408388036
+111100,Hospital Clínico San Borja Arriarán,13101,Santiago,Metropolitana de Santiago,TRUE,10226,9054,1803,1288,19280,3091,2.82988638340337
+109101,"Hospital Clínico de Niños Dr. Roberto del Río (Santiago, Independencia)",13108,Independencia,Metropolitana de Santiago,TRUE,2464,1968,1431,1132,4432,2563,2.34648942111383
+113130,"Hospital Dr. Exequiel González Cortés (Santiago, San Miguel)",13130,San Miguel,Metropolitana de Santiago,TRUE,2144,1606,1231,992,3750,2223,2.03521107418495
+112102,Hospital de Niños Dr. Luis Calvo Mackenna,13123,Providencia,Metropolitana de Santiago,TRUE,3470,2337,1313,908,5807,2221,2.03338002508537
+112104,Instituto de Neurocirugía Dr. Alfonso Asenjo,13123,Providencia,Metropolitana de Santiago,TRUE,1094,927,180,162,2021,342,0.313109396028455
+106103,Hospital Claudio Vicuña (San Antonio),05601,San Antonio,Valparaíso,FALSE,139,131,122,113,270,235,0.215148269200839
+112103,Instituto Nacional de Enfermedades Respiratorias y Cirugía Torácica,13123,Providencia,Metropolitana de Santiago,TRUE,2079,1025,182,44,3104,226,0.206908548252721
+115100,Hospital Dr. Franco Ravera Zunino,06101,Rancagua,Libertador Gral. B. O'Higgins,FALSE,70,217,37,118,287,155,0.141906305217574
+106100,Hospital Carlos Van Buren (Valparaíso),05101,Valparaíso,Valparaíso,FALSE,136,81,92,45,217,137,0.12542686332134
+124105,Hospital de Puerto Montt,10101,Puerto Montt,Los Lagos,FALSE,111,102,83,49,213,132,0.120849240572386
+107100,Hospital Dr. Gustavo Fricke (Viña del Mar),05109,Viña del Mar,Valparaíso,FALSE,108,119,54,52,227,106,0.0970456022778251
+105101,Hospital San Pablo (Coquimbo),04102,Coquimbo,Coquimbo,FALSE,49,65,38,49,114,87,0.0796506358317998
+120101,Complejo Asistencial Dr. Víctor Ríos Ruiz (Los Ángeles),08301,Los Ángeles,Biobío,FALSE,69,65,44,38,134,82,0.0750730130828458
+116105,Hospital Dr. César Garavagno Burotto (Talca),07101,Talca,Maule,FALSE,67,62,43,38,129,81,0.074157488533055
+121109,Hospital Dr. Hernán Henríquez Aravena (Temuco),09101,Temuco,La Araucanía,FALSE,103,77,42,29,180,71,0.065002243035147
+116100,Hospital San Juan de Dios (Curicó),07301,Curicó,Maule,FALSE,40,53,28,35,93,63,0.0576780466368206
+105100,Hospital San Juan de Dios (La Serena),04101,La Serena,Coquimbo,FALSE,54,51,35,27,105,62,0.0567625220870298
+117101,Hospital Clínico Herminda Martín (Chillán),16101,Chillán,Ñuble,FALSE,46,41,37,25,87,62,0.0567625220870298
+116108,Hospital Presidente Carlos Ibáñez del Campo (Linares),07401,Linares,Maule,FALSE,55,29,34,17,84,51,0.0466917520393309
+133150,Hospital de Castro,10201,Castro,Los Lagos,FALSE,26,35,18,31,61,49,0.0448607029397493
+122100,Hospital Base Valdivia,14101,Valdivia,Los Ríos,FALSE,37,47,20,26,84,46,0.0421141292903769
+119100,Hospital Las Higueras (Talcahuano),08110,Talcahuano,Biobío,FALSE,48,33,24,17,81,41,0.0375365065414229
+117102,Hospital de San Carlos,16301,San Carlos,Ñuble,FALSE,23,28,20,19,51,39,0.0357054574418413
+121121,Hospital de Villarrica,09120,Villarrica,La Araucanía,FALSE,34,30,19,17,64,36,0.0329588837924689
+113150,Hospital San Luis (Buin),13402,Buin,Metropolitana de Santiago,FALSE,63,52,15,18,115,33,0.0302123101430965
+123100,Hospital Base San José de Osorno,10301,Osorno,Los Lagos,FALSE,25,15,20,12,40,32,0.0292967855933057
+110150,Hospital San José (Melipilla),13501,Melipilla,Metropolitana de Santiago,FALSE,37,31,14,15,68,29,0.0265502119439333
+110130,Hospital Adalberto Steeger (Talagante),13601,Talagante,Metropolitana de Santiago,FALSE,53,45,11,17,98,28,0.0256346873941425
+107101,Hospital Biprovincial Quillota Petorca,05501,Quillota,Valparaíso,FALSE,41,19,20,7,60,27,0.0247191628443517
+121114,Hospital Intercultural de Nueva Imperial,09111,Nueva Imperial,La Araucanía,FALSE,11,32,6,20,43,26,0.0238036382945609
+102100,Hospital Dr. Ernesto Torres Galdames (Iquique),01101,Iquique,Tarapacá,FALSE,16,11,14,11,27,25,0.0228881137447701
+103100,Hospital Dr. Leonardo Guzmán (Antofagasta),02101,Antofagasta,Antofagasta,FALSE,15,13,13,12,28,25,0.0228881137447701
+104100,Hospital San José del Carmen (Copiapó),03101,Copiapó,Atacama,FALSE,18,13,13,11,31,24,0.0219725891949793
+116110,Hospital San José (Parral),07404,Parral,Maule,FALSE,15,17,11,13,32,24,0.0219725891949793
+118100,Hospital Clínico Regional Dr. Guillermo Grant Benavente (Concepción),08101,Concepción,Biobío,FALSE,26,32,10,14,58,24,0.0219725891949793
+115110,Hospital de Santa Cruz,06310,Santa Cruz,Libertador Gral. B. O'Higgins,FALSE,29,28,12,9,57,21,0.0192260155456069
+108100,Hospital San Camilo de San Felipe,05701,San Felipe,Valparaíso,FALSE,16,23,6,13,39,19,0.0173949664460252
+108101,Hospital San Juan de Dios (Los Andes),05301,Los Andes,Valparaíso,FALSE,17,17,8,10,34,18,0.0164794418962344
+115107,Hospital San Juan de Dios de San Fernando,06301,San Fernando,Libertador Gral. B. O'Higgins,FALSE,15,6,13,3,21,16,0.0146483927966528
+128109,Hospital Provincial Dr. Rafael Avaría (Curanilahue),08205,Curanilahue,Biobío,FALSE,11,17,6,6,28,12,0.0109862945974896
+105102,Hospital Dr. Antonio Tirado Lanas de Ovalle,04301,Ovalle,Coquimbo,FALSE,4,8,4,7,12,11,0.0100707700476988
+121117,Hospital de Pitrufquén,09114,Pitrufquén,La Araucanía,FALSE,10,8,4,5,18,9,0.00823972094811722
+107102,Hospital de Quilpué,05801,Quilpué,Valparaíso,FALSE,12,6,5,1,18,6,0.00549314729874482
+104103,Hospital Provincial del Huasco Monseñor Fernando Ariztía Ruiz (Vallenar),03301,Vallenar,Atacama,FALSE,3,8,2,3,11,5,0.00457762274895401
+121110,Hospital Dr. Abraham Godoy Peña (Lautaro),09108,Lautaro,La Araucanía,FALSE,5,5,4,1,10,5,0.00457762274895401
+118105,Hospital San José de Coronel,08102,Coronel,Biobío,FALSE,2,5,1,3,7,4,0.00366209819916321
+103101,Hospital Dr. Carlos Cisternas (Calama),02201,Calama,Antofagasta,FALSE,2,2,1,2,4,3,0.00274657364937241
+125100,Hospital Regional de Coyhaique,11101,Coyhaique,Aysén del General Carlos Ibañez del Campo,FALSE,7,0,2,0,7,2,0.00183104909958161
+129106,Hospital San José de Victoria,09211,Victoria,La Araucanía,FALSE,1,1,0,1,2,1,0.000915524549790803
+106102,Hospital Dr. Eduardo Pereira Ramírez (Valparaíso),05101,Valparaíso,Valparaíso,FALSE,7,15,0,0,22,0,0
+126100,Hospital Clínico de Magallanes Dr. Lautaro Navarro Avaria,12101,Punta Arenas,Magallanes y de la Antártica Chilena,FALSE,7,0,0,0,7,0,0

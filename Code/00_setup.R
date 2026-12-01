@@ -19,6 +19,18 @@ library(data.table)
 
 # ---- Session settings -------------------------------------------------------
 
+# The files of the project are written in UTF-8: the names of the
+# municipalities, the units of the figures and the death records hold accented
+# letters and symbols. In a session that does not use UTF-8 (the "C" locale of
+# some servers and scheduled jobs, R before 4.2 on Windows) those characters
+# are read or compared wrongly, some of them without an error. Nothing is run
+# there.
+if (!isTRUE(l10n_info()[["UTF-8"]])) {
+  stop("This R session does not use UTF-8 (LC_CTYPE is \"", Sys.getlocale("LC_CTYPE"), "\"). ",
+       "Start R with a UTF-8 locale, for example with LC_ALL=en_US.UTF-8; ",
+       "on Windows, use R 4.2 or later.", call. = FALSE)
+}
+
 # Character values are sorted by the language settings of the computer unless
 # the collation is fixed. With the C collation the order of rows and of factor
 # levels is the same on every machine (accented letters sort after the others).
@@ -33,13 +45,26 @@ dir_models  <- here::here("Output", "Models")
 
 # ---- Parameters -------------------------------------------------------------
 
-cfg <- yaml::read_yaml(here::here("config", "config.yml"))
+# Reads one of the YAML files of config/. A warning while the file is read
+# means that part of it was not read: a character that the session cannot read
+# cuts the file at that line, and what comes after it would be missing without
+# an error. It stops instead.
+read_config <- function(file) {
+  withCallingHandlers(
+    yaml::read_yaml(file, readLines.warn = FALSE),   # a missing last line break is harmless
+    warning = function(w) {
+      stop("Could not read ", file, " completely: ", conditionMessage(w), call. = FALSE)
+    }
+  )
+}
+
+cfg <- read_config(here::here("config", "config.yml"))
 
 # Machine-specific overrides (paths only, by convention). The file is not
 # tracked; when it exists its entries replace those of config.yml.
 local_config_file <- here::here("config", "local.yml")
 if (file.exists(local_config_file)) {
-  cfg <- utils::modifyList(cfg, yaml::read_yaml(local_config_file))
+  cfg <- utils::modifyList(cfg, read_config(local_config_file))
   message("Using local overrides from config/local.yml")
 }
 

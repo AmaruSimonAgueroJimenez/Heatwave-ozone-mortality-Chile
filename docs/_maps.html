@@ -1,0 +1,382 @@
+<!--
+  Maps by definition, for the pages that include the files maps_*.html written
+  by Code/19_exposure_maps.R.
+
+  Each of those files holds one picture of the map (SVG), without colours, and
+  the values of every map of its group. This script adds the rows of buttons,
+  paints the municipalities with the map the reader chooses and writes its
+  title, its legend and the labels: the abbreviation of each study
+  municipality, its value, or nothing, in white on the dark colours. The
+  classes and the colours come from the script in R; here each value is only
+  put in its class.
+
+  The map on screen is saved as a PNG at the resolution of the project (the
+  picture is drawn again at that size, with the fonts of the browser) or as
+  SVG. Its values are listed in a table folded under it, which gets the Excel
+  button of every table of the page (docs/_downloads.html, which runs after
+  this script). Nothing is sent over the network and no library is needed.
+-->
+<style>
+  .map-explorer { margin: 0.4rem 0 1rem; }
+  .mx-controls { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 0.8rem;
+                 align-items: center; margin-bottom: 0.7rem; }
+  .mx-row-label { font-size: 0.82rem; color: #52514e; }
+  .mx-options { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .mx-option { padding: 0.1rem 0.65rem; font-size: 0.82rem; line-height: 1.5; color: #0d366b;
+               background: #ffffff; border: 1px solid #b8c7da; border-radius: 0.9rem; cursor: pointer; }
+  .mx-option:hover, .mx-option:focus-visible { border-color: #0d366b; }
+  .mx-option[aria-pressed="true"] { color: #ffffff; background: #0d366b; border-color: #0d366b; }
+  .mx-row-unused .mx-row-label, .mx-row-unused .mx-option { opacity: 0.45; }
+  .mx-figure svg { display: block; width: 100%; height: auto; }
+  .mx-downloads { display: flex; justify-content: flex-end; gap: 0.4rem; margin: 0.2rem 0 0.4rem; }
+  .mx-message { font-size: 0.82rem; color: #983b13; margin: 0.2rem 0; }
+  .mx-values { margin: 0.2rem 0 0.9rem; font-size: 0.9rem; }
+  .mx-values summary { color: #0d366b; cursor: pointer; }
+  .mx-table caption { caption-side: top; color: #52514e; }
+  .mx-table th:last-child, .mx-table td:last-child { text-align: right; }
+  @media (max-width: 600px) { .mx-controls { grid-template-columns: 1fr; } }
+  @media print { .mx-controls, .mx-downloads { display: none; } }
+</style>
+<script>
+(function () {
+  "use strict";
+
+  var SVG = "http://www.w3.org/2000/svg";
+  var ICON = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
+    '<path d="M8 1.5v8M4.6 6.4 8 9.8l3.4-3.4M2.2 11.6v2.2h11.6v-2.2" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var LABELS = [
+    { id: "abbreviation", label: "Abbreviations" },
+    { id: "value", label: "Values" },
+    { id: "none", label: "No labels" }
+  ];
+
+  function element(name, attributes, text) {
+    var node = document.createElementNS(SVG, name);
+    Object.keys(attributes || {}).forEach(function (key) { node.setAttribute(key, attributes[key]); });
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  // ---- Class of a value -------------------------------------------------------
+
+  // Position of the class of `value` in map.colours: the value itself when the
+  // map has one class per value, otherwise the interval that holds it (closed
+  // on the left, the last one closed on both sides). -1 for a missing value.
+  function classOf(map, value) {
+    if (value === null) return -1;
+    var limits = map.limits;
+    var position;
+    if (map.kind === "values") {
+      position = limits.indexOf(value);
+    } else {
+      position = -1;
+      for (var i = 0; i < limits.length; i++) if (limits[i] <= value) position = i;
+      if (position === limits.length - 1) position = limits.length - 2;
+    }
+    if (position < 0 || position >= map.colours.length) {
+      throw new Error("Value " + value + " has no class in the map");
+    }
+    return position;
+  }
+
+  // Whether white text reads better than black text on a colour (#rrggbb): the
+  // relative luminance of the colour, as the accessibility guidelines define it
+  function isDark(colour) {
+    var channels = [1, 3, 5].map(function (at) {
+      var c = parseInt(colour.substr(at, 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    var luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+    return 1.05 / (luminance + 0.05) > (luminance + 0.05) / 0.05;
+  }
+
+  // ---- One group of maps ------------------------------------------------------
+
+  function setUp(root) {
+    var data = JSON.parse(root.querySelector(".mx-data").textContent);
+    var picture = root.querySelector("svg.mx-svg");
+    var controls = root.querySelector(".mx-controls");
+    var choice = data.default.slice();
+    var labels = LABELS[0].id;
+    var rows = [];
+
+    // The table of the map on screen: one row per study municipality, in the
+    // order of their codes. It is built once and only its last column, its
+    // heading and its caption change with the map.
+    var table = document.createElement("table");
+    table.className = "table table-sm table-striped";
+    var caption = table.createCaption();
+    var heading = table.createTHead().insertRow();
+    ["Code", "Municipality", "Abbreviation", ""].forEach(function (text) {
+      var cell = document.createElement("th");
+      cell.textContent = text;
+      heading.appendChild(cell);
+    });
+    var body = table.createTBody();
+    data.municipalities.forEach(function (municipality) {
+      var row = body.insertRow();
+      [municipality.com, municipality.name, municipality.abbreviation, ""].forEach(function (text) {
+        row.insertCell().textContent = text;
+      });
+    });
+    root.querySelector(".mx-table").appendChild(table);
+
+    function mapId(candidate) { return data.keys[candidate.join("|")]; }
+
+    // A choice that shows no map (the excess heat factor has no hot days) is
+    // moved to the first option of each later row, then of each earlier row,
+    // that shows one
+    function repair(changed) {
+      if (mapId(choice)) return;
+      var order = [];
+      for (var i = 0; i < data.dimensions.length; i++) if (i !== changed) order.push(i);
+      for (var k = 0; k < order.length; k++) {
+        var options = data.dimensions[order[k]].options;
+        for (var j = 0; j < options.length; j++) {
+          var candidate = choice.slice();
+          candidate[order[k]] = options[j].id;
+          if (mapId(candidate)) { choice = candidate; return; }
+        }
+      }
+      throw new Error("No map for " + choice.join(", "));
+    }
+
+    function addRow(label, options, isChosen, choose) {
+      var title = document.createElement("div");
+      title.className = "mx-row-label";
+      title.textContent = label;
+      var group = document.createElement("div");
+      group.className = "mx-options";
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", label);
+      var buttons = options.map(function (option) {
+        var control = document.createElement("button");
+        control.type = "button";
+        control.className = "mx-option";
+        control.textContent = option.label;
+        control.setAttribute("data-option", option.id);
+        control.addEventListener("click", function () { choose(option.id); draw(); });
+        group.appendChild(control);
+        return control;
+      });
+      controls.appendChild(title);
+      controls.appendChild(group);
+      var row = { title: title, group: group, buttons: buttons, options: options, isChosen: isChosen };
+      rows.push(row);
+      return row;
+    }
+
+    data.dimensions.forEach(function (dimension, index) {
+      var row = addRow(dimension.label, dimension.options,
+        function (id) { return choice[index] === id; },
+        function (id) { choice[index] = id; repair(index); });
+      row.dimension = index;
+    });
+    addRow("Labels", LABELS, function (id) { return labels === id; }, function (id) { labels = id; });
+
+    function drawLegend(map) {
+      var legend = picture.querySelector(".mx-legend");
+      while (legend.firstChild) legend.removeChild(legend.firstChild);
+      var width = 110, height = 30, top = 52;
+      legend.appendChild(element("text", { "class": "mx-legend-title", x: 0, y: 36 }, map.unit));
+      map.colours.forEach(function (colour, k) {
+        legend.appendChild(element("rect", { x: k * width, y: top, width: width, height: height,
+                                             fill: colour, stroke: "#ffffff", "stroke-width": 1.5 }));
+      });
+      map.labels.forEach(function (text, k) {
+        // The value of the class under its colour, or a limit between two colours
+        var x = map.kind === "values" ? (k + 0.5) * width : k * width;
+        var anchor = map.kind === "values" ? "middle" : (k === 0 ? "start" : "middle");
+        legend.appendChild(element("text", { "class": "mx-legend-text", x: x, y: top + height + 26,
+                                             style: "text-anchor:" + anchor }, text));
+      });
+      if (map.missing) {
+        var left = (map.colours.length + 0.6) * width;
+        legend.appendChild(element("rect", { x: left, y: top, width: height * 1.4, height: height,
+                                             fill: data.missing_colour, stroke: "#898781", "stroke-width": 1.5 }));
+        legend.appendChild(element("text", { "class": "mx-legend-text", x: left + height * 1.4 + 12,
+                                             y: top + height - 8, style: "text-anchor:start" }, map.missing));
+      }
+    }
+
+    function draw() {
+      var id = mapId(choice);
+      var map = data.maps[id];
+      root.setAttribute("data-map", id);
+      root.setAttribute("data-labels", labels);
+      rows.forEach(function (row) {
+        row.buttons.forEach(function (control, k) {
+          control.setAttribute("aria-pressed", row.isChosen(row.options[k].id) ? "true" : "false");
+        });
+        // A row whose options all lead to the same map does not apply to it
+        var unused = false;
+        if (row.dimension !== undefined) {
+          unused = row.options.every(function (option) {
+            var candidate = choice.slice();
+            candidate[row.dimension] = option.id;
+            return mapId(candidate) === id;
+          });
+        }
+        row.title.classList.toggle("mx-row-unused", unused);
+        row.group.classList.toggle("mx-row-unused", unused);
+      });
+
+      picture.querySelector(".mx-title").textContent = map.title;
+      Array.prototype.forEach.call(picture.querySelectorAll(".mx-subtitle"), function (line) {
+        line.textContent = map.subtitle[Number(line.getAttribute("data-line")) - 1] || "";
+      });
+      picture.setAttribute("aria-label", map.title + ". " + map.subtitle.join(". "));
+      caption.textContent = [map.title].concat(map.subtitle).join(". ") + ".";
+      heading.lastChild.textContent = map.unit;
+
+      data.municipalities.forEach(function (municipality, i) {
+        var value = map.values[i];
+        var position = classOf(map, value);
+        var shown = value === null ? map.missing : value.toFixed(map.digits);
+        var shape = picture.querySelector('.mx-mun[data-com="' + municipality.com + '"]');
+        var colour = position < 0 ? data.missing_colour : map.colours[position];
+        shape.setAttribute("fill", colour);
+        shape.querySelector("title").textContent = municipality.name + " (" + municipality.abbreviation +
+          "): " + shown + (value === null ? "" : " " + map.unit);
+        var text = picture.querySelector('.mx-label[data-com="' + municipality.com + '"]');
+        text.textContent = labels === "abbreviation" ? municipality.abbreviation
+          : (labels === "value" && value !== null ? value.toFixed(map.digits) : "");
+        text.setAttribute("class", isDark(colour) ? "mx-label mx-label-light" : "mx-label");
+        body.rows[i].cells[3].textContent = shown;
+      });
+      drawLegend(map);
+    }
+
+    // ---- Saving the map on screen ---------------------------------------------
+
+    function fileName(extension) {
+      return data.file_prefix + "_" + root.getAttribute("data-map") +
+        (labels === "none" ? "" : "_" + labels + "s") + "." + extension;
+    }
+    function pictureText(widthPixels, heightPixels) {
+      var copy = picture.cloneNode(true);
+      copy.setAttribute("width", widthPixels);
+      copy.setAttribute("height", heightPixels);
+      return new XMLSerializer().serializeToString(copy);
+    }
+    function report(text) {
+      var message = root.querySelector(".mx-message");
+      if (!message) {
+        message = document.createElement("p");
+        message.className = "mx-message";
+        root.appendChild(message);
+      }
+      message.textContent = text;
+    }
+    function savePng() {
+      var box = picture.viewBox.baseVal;
+      var widthPixels = Math.round(Number(picture.getAttribute("data-width-mm")) / 25.4 * data.png_dpi);
+      var heightPixels = Math.round(widthPixels * box.height / box.width);
+      var image = new Image();
+      image.onload = function () {
+        var canvas = document.createElement("canvas");
+        canvas.width = widthPixels;
+        canvas.height = heightPixels;
+        var context = canvas.getContext("2d");
+        if (!context) { report("This browser cannot draw a picture of that size."); return; }
+        context.drawImage(image, 0, 0, widthPixels, heightPixels);
+        canvas.toBlob(function (blob) {
+          if (!blob) { report("This browser cannot save a picture of that size: use the SVG file."); return; }
+          var reader = new FileReader();
+          reader.onload = function () {
+            var bytes = withResolution(new Uint8Array(reader.result), data.png_dpi);
+            save(new Blob([bytes], { type: "image/png" }), fileName("png"));
+          };
+          reader.readAsArrayBuffer(blob);
+        }, "image/png");
+      };
+      image.onerror = function () { report("The map could not be drawn for the PNG file: use the SVG file."); };
+      image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(pictureText(widthPixels, heightPixels));
+    }
+    function saveSvg() {
+      var box = picture.viewBox.baseVal;
+      var text = '<?xml version="1.0" encoding="UTF-8"?>\n' + pictureText(box.width, box.height);
+      save(new Blob([text], { type: "image/svg+xml;charset=utf-8" }), fileName("svg"));
+    }
+    function downloadButton(label, description, action) {
+      var control = document.createElement("button");
+      control.type = "button";
+      control.className = "dl-button";
+      control.title = description;
+      control.setAttribute("aria-label", description);
+      control.innerHTML = ICON + "<span></span>";
+      control.lastChild.textContent = label;
+      control.addEventListener("click", action);
+      root.querySelector(".mx-downloads").appendChild(control);
+    }
+    downloadButton("PNG, " + data.png_dpi + " dpi", "Download the map on screen as a PNG file at " +
+                   data.png_dpi + " dpi", savePng);
+    downloadButton("SVG", "Download the map on screen as an SVG file", saveSvg);
+
+    draw();
+  }
+
+  // ---- Files ------------------------------------------------------------------
+
+  function save(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  var crcTable = null;
+  function crc32(bytes) {
+    if (!crcTable) {
+      crcTable = [];
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+        crcTable[n] = c >>> 0;
+      }
+    }
+    var crc = 0xffffffff;
+    for (var i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+  // A PNG drawn by the browser does not say its resolution. This writes it (a
+  // pHYs chunk, in pixels per metre) after the header, where the format puts it.
+  function withResolution(png, dpi) {
+    var headerEnd = 8 + 25;                      // signature and the IHDR chunk
+    var isPng = png.length > headerEnd && png[1] === 0x50 && png[2] === 0x4e && png[3] === 0x47 &&
+      String.fromCharCode(png[12], png[13], png[14], png[15]) === "IHDR";
+    if (!isPng) throw new Error("Not a PNG file");
+    for (var at = 8; at + 8 <= png.length;) {    // leave a file that already says it
+      var length = ((png[at] << 24) | (png[at + 1] << 16) | (png[at + 2] << 8) | png[at + 3]) >>> 0;
+      if (String.fromCharCode(png[at + 4], png[at + 5], png[at + 6], png[at + 7]) === "pHYs") return png;
+      at += 12 + length;
+    }
+    var perMetre = Math.round(dpi / 0.0254);
+    var chunk = new Uint8Array(21);
+    var view = new DataView(chunk.buffer);
+    view.setUint32(0, 9);
+    chunk.set([0x70, 0x48, 0x59, 0x73], 4);      // "pHYs"
+    view.setUint32(8, perMetre);
+    view.setUint32(12, perMetre);
+    chunk[16] = 1;                               // the unit is the metre
+    view.setUint32(17, crc32(chunk.subarray(4, 17)));
+    var out = new Uint8Array(png.length + chunk.length);
+    out.set(png.subarray(0, headerEnd), 0);
+    out.set(chunk, headerEnd);
+    out.set(png.subarray(headerEnd), headerEnd + chunk.length);
+    return out;
+  }
+
+  function start() {
+    Array.prototype.forEach.call(document.querySelectorAll(".map-explorer"), setUp);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>

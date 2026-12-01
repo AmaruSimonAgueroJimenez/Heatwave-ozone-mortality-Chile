@@ -1,0 +1,16 @@
+check,found,expected,passed
+Emergency: establishment-days of the dataset of visits that are in the analytic dataset,163715,163715,TRUE
+Emergency: rows that repeat an establishment and a day,0,0,TRUE
+"Emergency: visits of all the causes, against the dataset of visits",22447310,22447310,TRUE
+Emergency: rows with the count of all the visits and of the respiratory and circulatory causes,163715,163715,TRUE
+Emergency: rows of an establishment in a study municipality,163715,163715,TRUE
+Emergency: rows whose day is a warm-season day,163715,163715,TRUE
+Emergency: rows with the exposure at every lag,163715,163715,TRUE
+Emergency: strata with one to five days,38358,38358,TRUE
+Admissions: urgent admissions that do not come from another hospital in the analytic dataset,109227,109227,TRUE
+Admissions with exactly one day of admission among their referent days,109227,109227,TRUE
+Admissions with three or four control days,109227,109227,TRUE
+"Admissions: rows whose day has the year, the month and the day of the week of the day of admission",477501,477501,TRUE
+Admissions: rows that repeat an admission and a day,0,0,TRUE
+Admissions: rows of a resident of a study municipality,477501,477501,TRUE
+Admissions: rows with the exposure at every lag,477501,477501,TRUE

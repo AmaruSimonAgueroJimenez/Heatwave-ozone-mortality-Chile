@@ -1,0 +1,10 @@
+field,content,counted,input_records,study_records
+FECHA_DEF,Date of death,No date,0,0
+AÑO,Year of death,Not the year of the date of death,0,0
+COD_COMUNA,Municipality of residence (code),No code,0,0
+SEXO_NOMBRE,Sex,Neither male nor female,62,16
+EDAD_TIPO,"Unit of the age (years, months, days, hours)","No unit, or one that is not known",3,0
+EDAD_CANT,"Age, in that unit",No age,3,0
+DIAG1,Underlying cause (ICD-10),Not written as an ICD-10 code,0,0
+DIAG2,"External cause, for injuries (ICD-10)","An injury without external cause, or an external cause without injury",0,0
+LUGAR_DEFUNCION,Place of death,No place,0,0

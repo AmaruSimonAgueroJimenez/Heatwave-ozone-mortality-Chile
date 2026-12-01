@@ -1,0 +1,12 @@
+check,found,expected,passed
+Deaths in the dataset: the non-accidental deaths of the deaths dataset,135359,135359,TRUE
+Deaths with exactly one day of death among their referent days,135359,135359,TRUE
+Deaths with three or four control days,135359,135359,TRUE
+"Deaths whose referent days are all the days of their year, month and day of the week",135359,135359,TRUE
+"Rows whose day has the year, the month and the day of the week of the day of death",591719,591719,TRUE
+Rows whose day is a whole number of weeks from the day of death,591719,591719,TRUE
+Rows whose day is a warm-season day of the study years,591719,591719,TRUE
+Rows that repeat a death and a day,0,0,TRUE
+"Deaths with the same municipality, sex, age and cause on all their rows",135359,135359,TRUE
+Rows whose municipality and day are in the table of lagged exposures,591719,591719,TRUE
+Municipality-days of the table of lagged exposures that are a referent day,59754,59754,TRUE

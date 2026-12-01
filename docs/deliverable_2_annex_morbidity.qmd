@@ -1,0 +1,1844 @@
+---
+title: "Annex of deliverable 2: emergency visits and hospital admissions"
+subtitle: "Heatwaves, ozone and mortality in Santiago, 2009-2020"
+author: "Amaru Agüero Jiménez"
+date: today
+---
+
+```{r}
+#| label: setup
+#| include: false
+source(here::here("Code", "00_setup.R"))
+source(here::here("Code", "01_functions.R"))
+source(here::here("Code", "02_plot_style.R"))
+library(knitr)
+# A script this page reads from that has not been run is run now, after the
+# scripts it needs: see run_missing_scripts() in Code/01_functions.R
+run_missing_scripts(c("24_emergency_visits.R", "25_hospital_admissions.R", "26_morbidity_exposure.R"))
+theme_set(theme_report())
+options(knitr.kable.NA = "")
+
+read_table <- function(file) fread(file.path(dir_tables, file), encoding = "UTF-8")
+fmt <- function(x, digits = 0) formatC(x, format = "f", digits = digits, big.mark = ",")
+# A table inside a box: it scrolls sideways when it is wider than the text
+# and, when `height` is given, down
+scroll_table <- function(table, height = "380px", ...) {
+  kableExtra::scroll_box(
+    kableExtra::kable_styling(
+      kable(table, format = "html", format.args = list(big.mark = ","), ...),
+      bootstrap_options = c("striped", "condensed"), font_size = 12
+    ),
+    height = height, width = "100%"
+  )
+}
+# One number of a table of steps or checks, found by its label
+pick_value <- function(table, label_column, value_column, pattern) {
+  value <- table[grepl(pattern, get(label_column)), get(value_column)]
+  stopifnot(length(value) == 1)
+  value
+}
+# "a", "a and b", "a, b and c"
+in_list <- function(x) {
+  if (length(x) <= 1) return(paste(x))
+  paste(paste(x[-length(x)], collapse = ", "), "and", x[length(x)])
+}
+# Date in words, with the month written here: date formats follow the
+# language of the computer
+in_words <- function(date) sprintf("%d %s %d", mday(date), month.name[month(date)], year(date))
+passed_text <- function(passed) fifelse(is.na(passed), "", fifelse(passed, "Yes", "No"))
+
+study <- list(
+  municipalities = study_municipalities(),
+  years = unlist(get_param("study", "years")),
+  season_months = unlist(get_param("study", "warm_season_months")),
+  lags = unlist(get_param("design", "lags_days")),
+  heatwave_main = get_param("models", "heatwave_main"),
+  ozone_main = sprintf("%s_%s_gt_p%d", get_param("air_pollution", "ozone_series_main"),
+                       get_param("air_pollution", "interpolation_method_main"),
+                       get_param("models", "ozone_cutoff_main")),
+  lag_main = get_param("models", "lag_main")
+)
+month_labels <- c("1" = "Jan", "2" = "Feb", "3" = "Mar", "11" = "Nov", "12" = "Dec")
+season_month_labels <- unname(month_labels[as.character(study$season_months)])
+day_names <- c("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
+week_order <- day_names[c(2:7, 1)]
+# Warm season of a day, and its position on a calendar that runs from 1 November
+season_of <- function(date) {
+  first <- year(date) - as.integer(month(date) <= 3)
+  sprintf("%d/%02d", first, (first + 1L) %% 100L)
+}
+season_day <- function(date) {
+  as.Date(sprintf("%d-%s", ifelse(month(date) >= 11, 1999L, 2000L), format(date, "%m-%d")))
+}
+month_starts <- as.Date(c("1999-11-01", "1999-12-01", "2000-01-01", "2000-02-01", "2000-03-01"))
+category_labels <- c(E00 = "Neither", E10 = "Heatwave only", E01 = "High ozone only",
+                     E11 = "Heatwave and high ozone")
+
+# ---- Emergency visits: the tables of Code/24 ---------------------------------
+em <- list(rules = get_param("emergency"))
+em$flow <- read_table("emergency_flow.csv")
+em$checks <- read_table("emergency_checks.csv")
+em$reading <- read_table("emergency_date_reading.csv")
+em$consistency <- read_table("emergency_consistency.csv")
+em$in_source <- read_table("emergency_causes_in_source.csv")
+em$establishments <- read_table("emergency_establishments.csv")
+em$network <- read_table("emergency_network_by_year.csv")
+em$by_cause_year <- read_table("emergency_by_cause_year.csv")
+em$by_age <- read_table("emergency_by_age.csv")
+em$by_kind <- read_table("emergency_by_kind.csv")
+em$by_municipality <- read_table("emergency_by_municipality_year.csv")
+em$daily <- read_table("emergency_series_daily.csv")
+em$daily[, date := as.Date(date)]
+em$daily_summary <- read_table("emergency_daily_summary.csv")
+em$monthly <- read_table("emergency_series_monthly.csv")
+em$weekday <- read_table("emergency_by_weekday.csv")
+em$profile <- read_table("emergency_month_profile.csv")
+em$causes <- fread(here::here(em$rules$causes_file), encoding = "UTF-8")
+em$main <- unlist(em$rules$main_causes)
+em$names <- c(setNames(em$causes$name, em$causes$key), cardiopulmonary = "Respiratory and circulatory systems")
+em$years <- unlist(em$rules$years)
+em$panel_years <- unlist(em$rules$panel_years)
+em$age_labels <- unlist(em$rules$age_labels)
+stopifnot(all(em$main %in% names(em$names)), all(em$checks$passed, na.rm = TRUE))
+em_step <- function(pattern) pick_value(em$flow, "step", "value", pattern)
+em_check <- function(pattern) pick_value(em$checks, "check", "cases", pattern)
+em$visits <- em_step("^Emergency visits$")
+em$establishment_days <- em_step("^Establishment-days with a report")
+em$n_establishments <- em_step("^Establishments in the study municipalities")
+em$days <- em_step("^Warm-season days")
+em$panel_n <- em_step("^Establishments that report all through")
+em$panel_visits <- em_step("^Emergency visits in those")
+em$without_establishment <- setdiff(study$municipalities$name, em$establishments$municipality)
+# Visits of each cause in the whole period, with those of the young and of the old
+em$cause_total <- em$by_cause_year[, .(visits = sum(visits),
+                                       under_15 = sum(age_under_1 + age_1_4 + age_5_14),
+                                       age_65_plus = sum(age_65_plus)), by = cause]
+em_visits <- function(key) em$cause_total[cause == key, visits]
+em_share <- function(key, column) em$cause_total[cause == key, 100 * get(column) / visits]
+stopifnot(em_visits("total") == em$visits)
+# The files read with the month first, and the reading that the week bears out
+em$file_year <- as.integer(sub("^.*_([0-9]{4})_.*$", "\\1", em$reading$file))
+em$month_first <- em$reading$reading != "day/month"
+em$other_reading_pct <- with(em$reading, pmin(week_agrees_day_month_pct, week_agrees_month_day_pct))
+# Rows of the files written month first whose date is another day when read as written
+em$wrong_as_written_pct <- with(em$reading, 100 * sum(rows_read_two_ways[em$month_first]) / sum(rows[em$month_first]))
+stopifnot(
+  with(em$reading, all(pmax(week_agrees_day_month_pct, week_agrees_month_day_pct) == 100)),
+  all(em$other_reading_pct < 100),
+  all(em$reading$week_agrees_month_day_pct[em$month_first] == 100),
+  all(em$reading$week_agrees_day_month_pct[!em$month_first] == 100)
+)
+# The network by year
+em$all_by_year <- em$network[kind == "All"][order(year)]
+em$panel_by_year <- em$network[grepl("^Establishments that report", kind)][order(year)]
+em$per_day <- function(yr, key) {
+  em$by_cause_year[cause == key & year == yr, visits] / em$all_by_year[year == yr, days]
+}
+em$change_last_year <- function(key) {
+  100 * (em$per_day(em$years[2], key) / em$per_day(em$years[2] - 1, key) - 1)
+}
+em$kind_share <- function(kind_name, key = "total") em$by_kind[cause == key & kind == kind_name, share_pct]
+em$profile_of <- function(key) em$profile[cause == key]
+em$weekday_panel <- em$weekday[set == "panel"]
+em$summary_of <- function(key, column, which_set = "all") {
+  em$daily_summary[set == which_set & cause == key, get(column)]
+}
+
+# ---- Hospital admissions: the tables of Code/25 -------------------------------
+ad <- list(rules = get_param("hospital_admissions"))
+ad$years <- unlist(ad$rules$years)
+ad$flow <- read_table("admissions_flow.csv")
+ad$checks <- read_table("admissions_checks.csv")
+ad$by_type <- read_table("admissions_by_type.csv")
+ad$by_origin <- read_table("admissions_by_origin.csv")
+ad$by_cause_year <- read_table("admissions_by_cause_year.csv")
+ad$by_cause_year[, year := as.character(year)]
+ad$by_chapter <- read_table("admissions_by_chapter.csv")
+ad$top <- read_table("admissions_top_categories.csv")
+ad$by_age_sex <- read_table("admissions_by_age_sex.csv")
+ad$by_hospital <- read_table("admissions_by_hospital.csv")
+ad$by_municipality <- read_table("admissions_by_municipality.csv")
+ad$daily <- read_table("admissions_series_daily.csv")
+ad$daily[, date := as.Date(date)]
+ad$daily_summary <- read_table("admissions_daily_summary.csv")
+ad$monthly <- read_table("admissions_series_monthly.csv")
+ad$weekday <- read_table("admissions_by_weekday.csv")
+ad$cause_groups <- get_param("mortality", "cause_groups")
+ad$causes <- c("all_admissions", names(ad$cause_groups))
+ad$names <- c(all_admissions = "All causes", cause_labels[names(ad$cause_groups)])
+ad$codes <- c(all_admissions = "every diagnosis", vapply(ad$cause_groups, icd10_ranges_text, ""))
+ad$full <- setNames(sprintf("%s (%s)", ad$names[ad$causes], ad$codes[ad$causes]), ad$causes)
+ad$age_labels <- unlist(get_param("mortality", "age_labels"))
+ad$rate_per <- get_param("mortality_description", "rate_per")
+ad$rate_labels <- unlist(get_param("population", "rate_age_labels"))
+stopifnot(all(ad$checks$passed, na.rm = TRUE), setequal(ad$by_cause_year$cause, ad$causes))
+ad_step <- function(pattern) pick_value(ad$flow, "step", "value", pattern)
+ad_check <- function(pattern) pick_value(ad$checks, "check", "cases", pattern)
+ad$records <- ad_step("^Discharge records of the extract")
+ad$hospitals <- ad_step("^Hospitals$")
+ad$urgent <- ad_step("^Urgent admissions$")
+ad$transfers <- ad_step("^Urgent admissions that come from another hospital")
+ad$outcome <- ad_step("^Urgent admissions that do not come")
+ad$days <- ad_step("^Warm-season days")
+ad_cause <- function(key, column, yr = "All") ad$by_cause_year[cause == key & year == yr, get(column)]
+ad_share <- function(key) 100 * ad_cause(key, "admissions") / ad$outcome
+ad$type_total <- ad$by_type[, .(records = sum(records)), by = type][order(-records)]
+ad$type_share <- function(name) ad$type_total[type == name, 100 * records / ad$records]
+stopifnot(sum(ad$type_total$records) == ad$records, ad_cause("all_admissions", "admissions") == ad$outcome)
+ad$per_day <- function(key, yr, months) {
+  ad$monthly[cause == key & year == yr & month %in% months, sum(admissions) / sum(days)]
+}
+ad$rates <- ad$by_municipality[cause == "all_admissions" & age == "All ages"][order(-rate)]
+ad$in_region <- ad$by_hospital[grepl("^Metropolitana", hospital_region)]
+
+# ---- Linked to the exposure: the tables of Code/26 -----------------------------
+ex <- list()
+ex$checks <- read_table("morbidity_exposure_checks.csv")
+ex$strata <- read_table("emergency_strata.csv")
+ex$by_exposure <- read_table("emergency_by_exposure.csv")
+ex$informative <- read_table("admissions_informative.csv")
+ex$admissions_by_exposure <- read_table("admissions_by_exposure.csv")
+ex$compound_name <- paste(study$heatwave_main, study$ozone_main, sep = " + ")
+stopifnot(all(ex$checks$passed), ex$compound_name %in% ex$strata$exposure)
+ex$strata_pct <- function(exposure_name, k = study$lag_main) {
+  ex$strata[exposure == exposure_name & lag == k, strata_informative_pct]
+}
+ex$admissions_pct <- function(exposure_name, key = "all_admissions", k = study$lag_main) {
+  ex$informative[exposure == exposure_name & outcome == key & lag == k, informative_pct]
+}
+```
+
+Annex of the [second deliverable](deliverable_2_mortality.html). It gives,
+for two sources of morbidity, the description that deliverable 2 gives for
+the deaths: the **emergency visits** of the public network (DEIS) and the
+**admissions to the public hospitals** that code their discharges with
+diagnosis-related groups (GRD, FONASA). For each source: where the records
+come from, their verification, the clean dataset, the counts by cause, age,
+place and time, and an analytic dataset linked to the exposure of
+[deliverable 1](deliverable_1_exposure.html).
+
+**These are not outcomes of the analysis plan.** The outcome of the plan is
+mortality; hospital admissions appear only in its background. Nothing here
+changes deliverables 1 to 4, and no model is fitted: the annex leaves the two
+sources verified, described and ready, for the principal investigator to
+decide whether they enter the study.
+
+::: {.no-download}
+
+| Content | Where |
+|---|---|
+| Sources, definitions and formulas | [Methodology](#sec-methodology) |
+| Emergency visits: selection, the dates of the files, checks, establishments, causes, age groups, visits in time and by municipality, dataset | [Emergency visits](#sec-emergency) |
+| Hospital admissions: selection, checks, type of admission, causes, age and sex, hospitals, admissions in time and by municipality of residence, dataset | [Hospital admissions](#sec-admissions) |
+| The two analytic datasets with the exposure at lags `r min(study$lags)` to `r max(study$lags)` | [Linked to the exposure](#sec-exposure) |
+| Decisions left to the principal investigator | [Points to settle](#sec-points-to-settle) |
+| R scripts | [R scripts](#sec-scripts) |
+
+:::
+
+**In short.** The emergency records hold `r fmt(em$visits)` visits to
+`r em$n_establishments` public establishments of the study area on the
+`r fmt(em$days)` warm-season days of `r em$years[1]` to `r em$years[2]`;
+`r sum(em$month_first)` of the `r nrow(em$reading)` yearly files write some
+dates with the day and the month exchanged, which the records themselves
+allow to correct ([The dates of the files](#sec-emergency-dates)). The
+hospital records exist only from `r ad$years[1]`: `r fmt(ad$outcome)` urgent
+admissions of residents of the study area in the warm-season months of
+`r ad$years[1]` and `r ad$years[2]`, the second year under the pandemic.
+
+**How to read this page.** The list on the left goes to the parts of the
+page. The long parts are divided into tabs, under their title: one tab per
+section, so that only one section is on screen at a time. A link to a section
+opens its tab. The tables and the figures can be downloaded: each table has an
+**Excel** button above it, and each figure a **PNG, 600 dpi** button below it.
+
+# Methodology {#sec-methodology}
+
+*Scripts of this annex: `Code/24_emergency_visits.R`,
+`Code/25_hospital_admissions.R` and `Code/26_morbidity_exposure.R`, with
+`Code/07_emergency_extract.R` and `Code/08_grd_extract.R` for the extracts.
+[Workflow and scripts](#sec-methods-workflow) lists what each one reads and
+writes, and every part of the page names the scripts and the files behind its
+tables and figures.*
+
+::::: {.panel-tabset .nav-pills}
+
+## Aim and scope
+
+[]{#sec-methods-aim .tab-anchor}
+
+The study estimates the effect of heatwaves and ozone on mortality. Deaths
+are the last step of a chain that passes through emergency visits and
+hospital admissions, which are many more and can show an effect that the
+deaths are too few to show. Two public sources give them day by day for
+Santiago, and this annex prepares both to the same standard as the deaths of
+[deliverable 2](deliverable_2_mortality.html):
+
+1. cut from the public files the records of the study area and of the warm
+   seasons, keeping how it was done (`Code/07` and `Code/08`);
+2. verify the records and describe them: fields, causes, age, place and time
+   (`Code/24` for the emergency visits, `Code/25` for the admissions);
+3. link them to the exposure and leave an analytic dataset of each
+   (`Code/26`).
+
+The two sources do not measure the same thing, and neither measures what the
+deaths dataset measures:
+
+::: {.wide-table}
+
+| | Deaths (deliverable 2) | Emergency visits | Hospital admissions |
+|:--|:--|:--|:--|
+| Unit of the records | The death, one row per person | A count of visits by establishment, day, cause and age group | The discharge, one row per stay |
+| Place | Municipality of residence | Municipality of the establishment that gave the care | Municipality of residence |
+| Coverage | Every death | Emergency units of the public network | Public hospitals that report to the GRD system |
+| Years | `r study$years[1]` to `r study$years[2]` | `r em$years[1]` to `r em$years[2]`, with a network that grows | `r ad$years[1]` and `r ad$years[2]` |
+| Cause | Underlying cause, ICD-10 | Groups of causes fixed by the source | Principal diagnosis, ICD-10 |
+| Age | Years | Five groups fixed by the source | Years |
+
+: What each source records. {#tbl-sources-compared}
+
+:::
+
+## Data sources
+
+[]{#sec-methods-sources .tab-anchor}
+
+::: {.wide-table}
+
+| Source | Producer | Content | Period of the files | How it reached the project | Used for |
+|:-----|:------|:-----------|:-----|:------|:-----|
+| Emergency visits ("Atenciones de urgencia") | Department of Health Statistics and Information (DEIS), Ministry of Health of Chile; open data, <https://deis.minsal.cl> | Daily counts of the emergency visits of each establishment of the public network, by cause and age group; one file per year, the whole country | Files of `r min(em$file_year)` to `r max(em$file_year)`. Extract used here: establishments of the six health services of the Metropolitan Region, warm-season days of `r em$years[1]` to `r em$years[2]`, `r fmt(em_step("^Rows of the extract"))` rows | Extract cut from the public files by `Code/07_emergency_extract.R` | Emergency visits |
+| Establishments | DEIS; catalogue of health establishments | Code, name, kind and municipality of every health establishment | Current catalogue | Copy in `Data/Input/DEIS` | Municipality of each establishment; name of each hospital |
+| Hospital discharges with diagnosis-related groups (GRD) | National Health Fund (FONASA); open data | One row per discharge of the public hospitals that code their activity with GRD: hospital, dates of admission and discharge, sex, date of birth, municipality of residence, type and origin of the admission, principal diagnosis (ICD-10), type of discharge | Files by year of discharge, from `r ad$years[1]`. Extract used here: residents of the study municipalities admitted in the warm-season months of `r ad$years[1]` and `r ad$years[2]`, `r fmt(ad$records)` records | Extract cut from the public files by `Code/08_grd_extract.R` | Hospital admissions |
+| Death records | DEIS, as in [deliverable 2](deliverable_2_mortality.html#sec-methods-sources) | Name of each three-character category of the ICD-10, in Spanish | | The extract of deliverable 2 | Names in the table of the most frequent diagnoses |
+| Population projections | National Statistics Institute (INE), as in deliverable 2 | Population by municipality, year and age | | Copy in `Data/Input/INE` | Rates of admission |
+| Exposure dataset | [Deliverable 1](deliverable_1_exposure.html#sec-exposure-dataset), `Data/Derived/exposure_2009_2020.csv` | Heatwave indicators and ozone by municipality and day | | Written by `Code/13_exposure_merge_qc.R` | Exposure of each day at lags `r min(study$lags)` to `r max(study$lags)` |
+
+: Sources of the data of this annex. {#tbl-sources}
+
+:::
+
+Both sources are public and anonymous. The emergency files hold counts, not
+people. The discharge records carry an encrypted identifier of the patient,
+which is used only in the checks and is not written to any dataset of this
+project. The extracts are kept as cut in `Data/Input`, are listed with their
+size and checksum in `Data/input_manifest.csv`, and the scripts stop if a
+file they read is not the listed one.
+
+The other public source of hospital discharges, the yearly files of
+discharges of DEIS, covers every hospital, public and private, but gives no
+date of admission in its public version: it cannot be linked to a daily
+exposure, and it is not used.
+
+## Emergency visits
+
+[]{#sec-methods-emergency .tab-anchor}
+
+*Script: `Code/24_emergency_visits.R`.*
+
+- **Unit.** The source has one row per establishment, day and cause, with the
+  visits of every age and of five age groups
+  (`r in_list(em$age_labels)`). It counts visits, not people: a person who
+  comes twice counts twice.
+- **Establishments.** Those of the public network with an emergency unit:
+  hospitals, primary-care emergency services (SAPU) and their
+  high-resolution version (SAR). An establishment belongs to the study when
+  the catalogue of establishments places it in one of the
+  `r nrow(study$municipalities)` study municipalities. The visits are
+  counted where the care is given, whatever the municipality in which the
+  patient lives.
+- **Period.** The warm-season days (1 November to 31 March) of
+  `r em$years[1]` to `r em$years[2]`.
+- **The dates.** Some yearly files write the month before the day when the
+  day is 12 or less. Every row carries the epidemiological week of its day,
+  which says how each file must be read
+  ([The dates of the files](#sec-emergency-dates)).
+- **Report.** An establishment has its rows written, all zero, for the days
+  on which it does not report. $v_{e,c,t}$ is the number of visits for cause
+  $c$ in establishment $e$ on day $t$. The establishment *reports* on day $t$
+  when its count of all the visits is above zero; a count of zero is a day
+  without a report, not a day without visits, and its rows are left out.
+- **Causes.** The source fixes them: the visits of all the causes, and under
+  them the causes of the respiratory system with six parts, those of the
+  circulatory system with five, injuries and poisoning with two, and others
+  ([Causes](#sec-emergency-causes)). A second section counts the
+  hospitalisations decided in the emergency unit. `Code/24` checks, in every
+  establishment and day, that each total is the sum of its parts
+  ([Checks of the records](#sec-emergency-checks)). One group is added here:
+  the respiratory and circulatory causes together.
+- **Establishments that report all through the period.** The network grows
+  during the study years, so the visits of all the establishments rise for
+  that reason alone. The series are also given for the establishments with a
+  report on at least `r round(100 * em$rules$panel_min_share)`% of the
+  warm-season days of every year from `r em$panel_years[1]` to
+  `r em$panel_years[2]`: `r em$panel_n` of the `r em$n_establishments`.
+
+**Counts in time.** With $R_t$ the establishments that report on day $t$
+(all of them, or those that report all through the period), the visits of
+cause $c$ on day $t$ are
+
+$$V_{c,t} = \sum_{e \in R_t} v_{e,c,t},$$
+
+and the visits per day of a month $m$ with $D_m$ days are
+$\bar V_{c,m} = \sum_{t \in m} V_{c,t} / D_m$.
+
+**Profile within the warm season.** For the establishments that report all
+through the period, and the years `r em$panel_years[1]` to
+`r em$panel_years[2]` added together, the index of calendar month $m$ is the
+visits per day of that month against those of the whole warm season:
+
+$$I_{c,m} = 100 \times \frac{V_{c,m} / D_m}{V_c / D},$$
+
+where $V_{c,m}$ and $D_m$ are the visits and the days of month $m$ in those
+years, and $V_c$ and $D$ those of the five months. An index of 100 means as
+many visits per day as in the season as a whole. No interval is given: the
+visits of a day are not independent events.
+
+## Hospital admissions
+
+[]{#sec-methods-admissions .tab-anchor}
+
+*Script: `Code/25_hospital_admissions.R`.*
+
+- **Unit.** The discharge record: one row per stay in a hospital. Each record
+  counts as one admission. Records are not merged by patient, because the
+  identifier is not always personal: several newborns, or several
+  unidentified patients, share one
+  ([Checks of the records](#sec-admissions-checks)).
+- **Population and period.** Residents of the `r nrow(study$municipalities)`
+  study municipalities, by the municipality written in the record, admitted
+  in the warm-season months of `r ad$years[1]` and `r ad$years[2]`: the public
+  files start in `r ad$years[1]`. The files are organised by year of
+  discharge, so the admissions of the end of `r ad$years[2]` are looked for in
+  the files of the two following years as well.
+- **The admissions that are described.** The urgent admissions (type of
+  admission `r ad$rules$urgent_type`) that do not come from another hospital
+  (origin starting with "`r ad$rules$transfer_origin_prefix`"). Scheduled and
+  obstetric admissions do not answer to the weather of the day, and a patient
+  moved between hospitals would otherwise count twice, the second time on
+  another day.
+- **Cause groups.** Those of the analysis plan for mortality
+  ([deliverable 2](deliverable_2_mortality.html#sec-methods-causes)), read on
+  the principal diagnosis: the three-character category of its ICD-10 code. A
+  record without a code is in no group.
+- **Age.** In completed years on the day of admission, from the date of
+  birth; in the age groups of the plan
+  (`r paste(ad$age_labels, collapse = ", ")`) and, to read the two sources
+  side by side, in those of the emergency visits.
+
+**Rates.** For municipality $i$, with $A_i$ its admissions in the warm-season
+months of the two years and $P_i$ the sum of its population of the two years
+(INE projections),
+
+$$r_i = `r fmt(ad$rate_per)` \times \frac{A_i}{P_i},$$
+
+admissions per `r fmt(ad$rate_per)` inhabitants and warm season (five
+months). No interval is given: an admission is not an independent event, and
+the differences between municipalities are, first of all, differences in who
+uses the public hospitals.
+
+## Linking to the exposure
+
+[]{#sec-methods-exposure .tab-anchor}
+
+*Script: `Code/26_morbidity_exposure.R`.*
+
+The exposure is that of [deliverable 1](deliverable_1_exposure.html), with
+the working definitions of the models: heatwave `r study$heatwave_main` and
+high ozone `r study$ozone_main`, and their compound exposure (neither,
+heatwave only, high ozone only, both), each at lags `r min(study$lags)` to
+`r max(study$lags)`.
+
+- **Emergency visits** are counts by establishment and day. Each
+  establishment-day takes the exposure of the municipality in which the
+  establishment is. A *stratum* is the set of days of the same establishment,
+  year, month and day of the week: the time-stratified design of the plan,
+  written for counts. Within a stratum the days are compared with each other,
+  which controls the trend, the season, the weekly cycle and everything that
+  makes one establishment differ from another. On such strata a conditional
+  Poisson model estimates the same quantity as the case-crossover analysis of
+  individual events (Armstrong and others, 2014).
+- **Hospital admissions** are records of people. Each admission is a case
+  with its referent days: all the days of the same municipality of residence,
+  year, month and day of the week, as for the deaths
+  ([deliverable 2](deliverable_2_mortality.html#sec-methods-case-crossover)).
+- **Informative.** A stratum, or an admission, tells something about an
+  exposure only when the exposure is not the same on all its days. The tables
+  count how many do.
+
+## Workflow and scripts
+
+[]{#sec-methods-workflow .tab-anchor}
+
+`Code/run_all.R` runs the scripts in order and then renders the pages. A page
+rendered on its own first runs the scripts it reads from whose files are
+missing ([deliverable 2](deliverable_2_mortality.html#sec-methods-workflow)).
+
+::: {.wide-table}
+
+| Script | Reads | Writes | Parts of this page |
+|:-------|:------|:--------------|:------|
+| `Code/07_emergency_extract.R` (run once, outside `Code/run_all.R`) | Public yearly files of emergency visits | The emergency extract of `Data/Input`, one file per public file | Data sources; the dates of the files |
+| `Code/08_grd_extract.R` (run once, outside `Code/run_all.R`) | Public yearly files of discharges (GRD) | The discharges extract of `Data/Input` | Data sources |
+| `Code/24_emergency_visits.R` | The emergency extract; the catalogue of establishments; `config/emergency_causes.csv` | `Data/Derived/emergency_visits.csv`. In `Output/Tables`: `emergency_date_reading.csv`, `emergency_flow.csv`, `emergency_checks.csv`, `emergency_consistency.csv`, `emergency_causes_in_source.csv`, `emergency_establishments.csv`, `emergency_network_by_year.csv`, `emergency_by_cause_year.csv`, `emergency_by_age.csv`, `emergency_by_kind.csv`, `emergency_by_municipality_year.csv`, `emergency_series_daily.csv`, `emergency_daily_summary.csv`, `emergency_series_monthly.csv`, `emergency_by_weekday.csv`, `emergency_month_profile.csv`, `emergency_codebook.csv` | Emergency visits |
+| `Code/25_hospital_admissions.R` | The discharges extract; the catalogue of establishments; the extract of the death records; the population projections; `config/icd10_chapters.csv` | `Data/Derived/hospital_admissions.csv`. In `Output/Tables`: `admissions_flow.csv`, `admissions_checks.csv`, `admissions_by_type.csv`, `admissions_by_origin.csv`, `admissions_by_cause_year.csv`, `admissions_by_chapter.csv`, `admissions_top_categories.csv`, `admissions_by_age_sex.csv`, `admissions_by_hospital.csv`, `admissions_by_municipality.csv`, `admissions_series_daily.csv`, `admissions_daily_summary.csv`, `admissions_series_monthly.csv`, `admissions_by_weekday.csv`, `admissions_codebook.csv` | Hospital admissions |
+| `Code/26_morbidity_exposure.R` | `emergency_visits.csv`, `hospital_admissions.csv`; `Data/Derived/exposure_2009_2020.csv` of deliverable 1 | `Data/Derived/emergency_analytic.csv`, `admissions_analytic.csv`. In `Output/Tables`: `morbidity_exposure_checks.csv`, `emergency_strata.csv`, `emergency_by_exposure.csv`, `admissions_informative.csv`, `admissions_by_exposure.csv`, `emergency_analytic_codebook.csv`, `admissions_analytic_codebook.csv` | Linked to the exposure |
+| `tests/test_methods.R` | Nothing: small examples built in the script | Checks of the epidemiological week, of the reading of the dates and of the names of the municipalities | The dates of the files |
+
+: Scripts of this annex, with what each one reads and writes. {#tbl-workflow}
+
+:::
+
+All the parameters are in `config/config.yml`, under `emergency` and
+`hospital_admissions`. The code of every script is in
+[R scripts](#sec-scripts).
+
+## Limits
+
+[]{#sec-methods-limits .tab-anchor}
+
+- **Not in the analysis plan.** Neither source is an outcome of the plan, and
+  no model is fitted here.
+- **Public network only.** The emergency files cover the emergency units of
+  the public network, and the discharge records the public hospitals that
+  report to the GRD system. People who use private clinics are not in either,
+  and the rates of admission suggest that their share differs much between
+  municipalities ([By municipality of residence](#sec-admissions-municipality)).
+- **Emergency visits are counted where the care is given.** The exposure is
+  that of the municipality of the establishment. A hospital receives patients
+  of several municipalities, and
+  `r if (length(em$without_establishment) == 0) "every study municipality has an establishment" else paste(in_list(em$without_establishment), "has no establishment in the records")`.
+- **A network that grows.** New establishments, and establishments that
+  start to report, raise the visits of the area from one year to the next;
+  in the first months of `r em$years[1]` few establishments besides the
+  hospitals report ([Establishments and reporting](#sec-emergency-network)). A comparison
+  within strata of the same establishment and month is not affected; a trend
+  of the whole area is.
+- **Visits, not people, and causes fixed by the source.** The groups of
+  causes of the emergency files are not those of the plan, and the age groups
+  are five: the groups 65 to 84 and 85 or more of the plan cannot be told
+  apart.
+- **Hospital admissions: two years, one of them the first of the pandemic.**
+  The records start in `r ad$years[1]`. From March `r ad$years[2]` the
+  admissions fall and their causes change
+  ([In time](#sec-admissions-time)).
+- **Holidays.** Emergency visits and admissions change on holidays, and the
+  warm season holds Christmas, the New Year and the summer holidays. The
+  strata do not control a holiday that falls on one of their days.
+- **The dates of the emergency files** are read with a correction that the
+  records support in every row, but that the producer of the data has not
+  confirmed ([The dates of the files](#sec-emergency-dates)).
+
+## References
+
+[]{#sec-methods-references .tab-anchor}
+
+- Armstrong, B. G., Gasparrini, A., and Tobias, A. (2014). Conditional
+  Poisson models: a flexible alternative to conditional logistic case
+  cross-over analysis. *BMC Medical Research Methodology*, 14, 122.
+  <https://doi.org/10.1186/1471-2288-14-122>.
+- Janes, H., Sheppard, L., and Lumley, T. (2005). Case-crossover analyses of
+  air pollution exposure data: referent selection strategies and their
+  implications for bias. *Epidemiology*, 16(6), 717-726.
+- Maclure, M. (1991). The case-crossover design: a method for studying
+  transient effects on the risk of acute events. *American Journal of
+  Epidemiology*, 133(2), 144-153.
+- Department of Health Statistics and Information (DEIS), Ministry of Health
+  of Chile. Emergency visits ("Atenciones de urgencia") and catalogue of
+  health establishments, open data. <https://deis.minsal.cl>.
+- National Health Fund (FONASA), Chile. Hospital discharges with
+  diagnosis-related groups (GRD), public files.
+- National Statistics Institute (INE), Chile. Estimates and projections of
+  population by municipality, base 2017. <https://www.ine.gob.cl>.
+- World Health Organization. *International Statistical Classification of
+  Diseases and Related Health Problems, 10th Revision* (ICD-10).
+
+:::::
+
+# Emergency visits {#sec-emergency}
+
+*Script: `Code/24_emergency_visits.R`. Dataset:
+`Data/Derived/emergency_visits.csv`. Tables: the files `emergency_*.csv` of
+`Output/Tables` named in each tab.*
+
+::::: {.panel-tabset .nav-pills}
+
+## Source and selection
+
+[]{#sec-emergency-selection .tab-anchor}
+
+*Table: `Output/Tables/emergency_flow.csv`.*
+
+```{r}
+#| label: tbl-em-flow
+#| tbl-cap: "From the rows of the emergency extract to the visits that are described."
+kable(em$flow, format.args = list(big.mark = ","), col.names = c("Step", "Count"))
+```
+
+The extract holds the `r em_step("^Establishments of the extract")`
+establishments of the six health services of the Metropolitan Region;
+`r em$n_establishments` of them are in the study municipalities, by the
+municipality that the catalogue of establishments gives them. One
+establishment of the records is not in the catalogue and is placed by hand
+([Points to settle](#sec-points-to-settle)).
+`r if (length(em$without_establishment) > 0) paste0(in_list(em$without_establishment), " has no establishment in the records: the visits of its residents to the public network are counted in other municipalities.")`
+
+The `r fmt(em$visits)` visits come from `r fmt(em$establishment_days)`
+establishment-days with a report, on each of the `r fmt(em$days)` warm-season
+days of the period. The `r em$panel_n` establishments that report all through
+the period hold `r fmt(em$panel_visits)` visits,
+`r fmt(100 * em$panel_visits / em$visits, 0)`% of all.
+
+## The dates of the files
+
+[]{#sec-emergency-dates .tab-anchor}
+
+*Table: `Output/Tables/emergency_date_reading.csv`. Functions: `epi_week()`
+and `read_written_dates()` of `Code/01_functions.R`, checked in
+`tests/test_methods.R`.*
+
+The files write the date of each row as day/month/year. In
+`r sum(em$month_first)` of the `r nrow(em$reading)` yearly files, those of
+`r in_list(em$file_year[em$month_first])`, **the dates whose day is 12 or
+less are written month/day/year**: "07/01/2009" is 1 July 2009 there, and
+"13/07/2009" is 13 July 2009. It is what happens when dates kept as text are
+read by a program set for month/day/year: the days up to 12 are taken for
+months, and the others, which cannot be months, are left as they were. Read
+as they are written, those files put the visits of the first twelve days of
+each month in other months: the first days of July appear in January.
+
+The files themselves say how to read them. Every row carries the
+epidemiological week of its day (column `semana`: weeks from Sunday to
+Saturday, the first week of a year being the first with four or more of its
+days in that year). In each file, **one of the two readings gives every row
+the week it carries, and the other fails in more than a third of the rows**:
+
+```{r}
+#| label: tbl-em-reading
+#| tbl-cap: "How the dates of each file of the extract are read. Rows that can be read two ways: day and month both 12 or less, and different. The two columns of percentages give the rows whose epidemiological week agrees with their date under each reading."
+shown <- copy(em$reading)
+shown[, `:=`(first_day = as.character(as.Date(first_day)), last_day = as.character(as.Date(last_day)))]
+scroll_table(shown[, .(file, rows, first_day, last_day, rows_read_two_ways, week_agrees_day_month_pct,
+                       week_agrees_month_day_pct, reading)],
+             height = NULL, digits = c(0, 0, 0, 0, 0, 1, 1, 0),
+             col.names = c("File of the extract", "Rows", "First day", "Last day", "Rows that can be read two ways",
+                           "Week agrees, read day/month (%)", "Week agrees, read month/day (%)", "Reading used"))
+```
+
+The reading of each file is set in `config/config.yml`
+(`emergency: day_month_exchanged_files`). `Code/24` stops unless that reading
+gives every row of the extract its week, and `Code/07` makes the same check
+on every row of the public files, the whole country and the whole year, when
+it cuts the extract. With the dates read this way, the files of
+`r min(em$file_year)` to 2011 turn out to hold the days of the
+epidemiological year, not of the calendar year (first and last day in the
+table): the first three days of January 2009 are in the file of 2008, which
+is why the extract has a file of that year.
+
+The other reading agrees in `r fmt(min(em$other_reading_pct[em$reading$rows > 10000]), 0)`%
+to `r fmt(max(em$other_reading_pct[em$reading$rows > 10000]), 0)`% of the rows
+of each file, those that read the same both ways. This was found while the
+series of this annex were being built, and it matters beyond this study: read
+as they are written, the `r sum(em$month_first)` files give another day to
+`r fmt(em$wrong_as_written_pct, 0)`% of their rows.
+
+## Checks of the records
+
+[]{#sec-emergency-checks .tab-anchor}
+
+*Tables: `Output/Tables/emergency_checks.csv` and
+`emergency_consistency.csv`.*
+
+```{r}
+#| label: tbl-em-checks
+#| tbl-cap: "Checks of the emergency records. A check without an answer is a count: the cases are dealt with as the check says."
+shown <- copy(em$checks)
+shown[, passed := passed_text(passed)]
+kable(shown, format.args = list(big.mark = ","), col.names = c("Check", "Passed", "Cases"))
+```
+
+`r fmt(em_check("^Establishment-days whose count of all the visits is zero"))`
+establishment-days have their rows written with a count of all the visits of
+zero: they are taken as days without a report.
+`r fmt(100 * em$all_by_year[year == em$years[1], written_as_zero] / sum(em$all_by_year$written_as_zero), 0)`%
+of them are of `r em$years[1]`, when the primary-care emergency services have
+their rows in the file, with no visits in them, before they start to report.
+No visit of any cause is lost with those rows. A row written twice for the
+same establishment, day and cause is counted once
+(`r fmt(em_check("^Rows repeated"))` rows, each with the same counts as its
+copy).
+
+```{r}
+#| label: tbl-em-consistency
+#| tbl-cap: "Establishment-days in which a total equals the sum of its parts, in percent, by year. All the visits against the respiratory, circulatory, injury and other causes; each of those totals against its parts; the hospitalisations against theirs."
+consistent <- dcast(em$consistency, year ~ total_of, value.var = "equal_pct")
+consistent[, year := as.character(year)]
+totals <- unique(em$consistency$total_of)
+kable(consistent[, c("year", totals), with = FALSE], digits = 2,
+      col.names = c("Year", unname(em$names[totals])))
+```
+
+```{r}
+#| label: setup-em-consistency
+#| include: false
+# Statements of the text that the table must bear out
+em$inside <- em$consistency[year > em$years[1] & year < em$years[2]]
+stopifnot(all(em$inside[total_of != "total", equal_pct] == 100),
+          all(em$inside[total_of == "total" & year > em$years[1] + 1, equal_pct] == 100))
+```
+
+From `r em$years[1] + 2` to `r em$years[2] - 1` every total is the sum of its
+parts in every establishment and day. The first and the last year have small
+departures in the visits of all the causes: the parts add up to the total in
+`r fmt(em$consistency[total_of == "total" & year == em$years[1], equal_pct], 1)`%
+of the establishment-days of `r em$years[1]` and in
+`r fmt(em$consistency[total_of == "total" & year == em$years[2], equal_pct], 1)`%
+of those of `r em$years[2]`, the year in which the source adds causes
+(COVID-19 and mental disorders). The parts are never used to rebuild a total:
+every series of this page is the count that the source gives for that cause.
+
+## Establishments and reporting
+
+[]{#sec-emergency-network .tab-anchor}
+
+*Tables: `Output/Tables/emergency_network_by_year.csv` and
+`emergency_establishments.csv`.*
+
+```{r}
+#| label: setup-em-network
+#| include: false
+em$first <- em$all_by_year[1]
+em$last <- em$all_by_year[.N]
+# Establishments that report on a day, in the first and in the last months of the first year
+em$first_year_days <- em$daily[set == "all" & year == em$years[1]]
+em$reporting_start <- em$first_year_days[month <= 3, range(establishments)]
+em$reporting_end <- em$first_year_days[month >= 11, range(establishments)]
+# The visits per day of the last year of the definition against the first, in percent
+em$trend <- function(rows) {
+  per_day <- setNames(rows$visits / rows$days, rows$year)
+  100 * (per_day[[as.character(em$panel_years[2])]] / per_day[[as.character(em$panel_years[1])]] - 1)
+}
+em$trend_panel <- em$trend(em$panel_by_year)
+em$trend_all <- em$trend(em$all_by_year)
+with_sign <- function(x, digits = 0) paste0(if (x > 0) "+" else "", fmt(x, digits))
+# Statements of the text that the tables must bear out
+stopifnot(em$first$establishments < em$last$establishments, em$first$reported_pct < 60,
+          all(em$all_by_year[year >= em$panel_years[1], reported_pct] > 90),
+          em$kind_share("SAPU") > em$kind_share("Hospital"),
+          em$reporting_start[2] < em$reporting_end[1], em$trend_panel < 0, em$trend_panel < em$trend_all,
+          em$all_by_year[year == em$years[1], written_as_zero] > sum(em$all_by_year$written_as_zero) / 2)
+```
+
+```{r}
+#| label: fig-em-network
+#| fig-cap: "Establishments of the study municipalities with at least one report in the warm-season months of each year, by kind as the records name it: hospitals, primary-care emergency services (SAPU) and high-resolution primary-care emergency services (SAR)."
+#| fig-height: 3.6
+kinds <- em$network[kind %in% names(colour_kind)]
+ggplot(kinds, aes(year, establishments, colour = kind)) +
+  geom_line(linewidth = 0.8) +
+  geom_point(size = 1.8) +
+  scale_colour_manual(values = colour_kind, name = NULL) +
+  scale_x_continuous(breaks = seq(em$years[1], em$years[2], 1)) +
+  expand_limits(y = 0) +
+  labs(x = NULL, y = "Establishments that report")
+```
+
+```{r}
+#| label: tbl-em-network
+#| tbl-cap: "The network by year: establishments with at least one report, by kind; share of the establishment-days of the year with a report; and visits. The last three columns are of the establishments that report all through the period."
+network <- dcast(em$network[kind %in% c(names(colour_kind), "All")], year ~ kind, value.var = "establishments")
+network <- merge(network, em$all_by_year[, .(year, reported_pct, visits)], by = "year")
+network <- merge(network, em$panel_by_year[, .(year, panel = establishments, panel_pct = reported_pct,
+                                                panel_visits = visits)], by = "year")
+network[, year := as.character(year)]
+scroll_table(network[, .(year, Hospital, SAPU, SAR, All, reported_pct, visits, panel, panel_pct, panel_visits)],
+             height = NULL, digits = c(0, 0, 0, 0, 0, 1, 0, 0, 1, 0),
+             col.names = c("Year", "Hospitals", "SAPU", "SAR", "All", "Days reported (%)", "Visits",
+                           "That report all through: establishments", "Days reported (%)", "Visits"))
+```
+
+In `r em$years[1]`, `r em$first$establishments` establishments report, on
+`r fmt(em$first$reported_pct, 0)`% of the days of the year between them:
+from January to March `r em$reporting_start[1]` to `r em$reporting_start[2]`
+establishments report on a day, and in November and December
+`r em$reporting_end[1]` to `r em$reporting_end[2]`. In
+`r em$years[2]`, `r em$last$establishments` establishments report.
+`r em$establishments[grepl(",", kinds), .N]` change of kind on the way: a
+SAPU that becomes a SAR keeps its code. Over the whole period, the
+primary-care services give
+`r fmt(em$kind_share("SAPU") + em$kind_share("SAR"), 0)`% of the visits and
+the hospitals `r fmt(em$kind_share("Hospital"), 0)`%.
+
+The `r em$panel_n` establishments that report all through the period are
+those with a report on at least `r round(100 * em$rules$panel_min_share)`% of
+the warm-season days of every year from `r em$panel_years[1]` to
+`r em$panel_years[2]`. In `r em$years[2]`, which is outside the definition,
+`r em$panel_by_year[year == em$years[2], establishments]` of them report.
+Between `r em$panel_years[1]` and `r em$panel_years[2]` their visits per day
+change by `r with_sign(em$trend_panel)`%, and those of all the establishments
+by `r with_sign(em$trend_all)`%, which is what is expected if part of the
+visits moves to the establishments that open. Neither series measures the
+trend of the area; a comparison within the strata of one establishment and
+month does not depend on it.
+
+```{r}
+#| label: tbl-em-establishments
+#| tbl-cap: "The establishments of the study municipalities: kind in the records (every kind it has had), first and last day with a report, days with a report and their share of the warm-season days between the two, visits, and whether it reports all through the period."
+shown <- em$establishments[order(municipality, establishment)]
+shown[, `:=`(first_day = as.character(as.Date(first_day)), last_day = as.character(as.Date(last_day)),
+             panel = fifelse(panel, "Yes", ""))]
+scroll_table(shown[, .(establishment, name, municipality, kinds, first_day, last_day, days_reported,
+                       reported_pct, visits, panel)],
+             digits = c(0, 0, 0, 0, 0, 0, 0, 1, 0, 0),
+             col.names = c("Code", "Establishment", "Municipality", "Kind", "First day", "Last day",
+                           "Days reported", "Of the days between (%)", "Visits", "Reports all through"))
+```
+
+## Causes
+
+[]{#sec-emergency-causes .tab-anchor}
+
+*Tables: `Output/Tables/emergency_by_cause_year.csv` and
+`emergency_causes_in_source.csv`. The causes that are read, with the name the
+source gives them: `config/emergency_causes.csv`.*
+
+```{r}
+#| label: tbl-em-causes
+#| tbl-cap: "Emergency visits by cause, warm-season days of the whole period. The codes are those that the source writes in the name of the cause. The last rows are the hospitalisations decided in the emergency unit, which the source counts apart: their share is per 100 visits."
+causes <- merge(em$cause_total, em$causes[, .(cause = key, codes, part_of)], by = "cause", all.x = TRUE)
+causes <- causes[match(c(em$causes$key, "cardiopulmonary"), cause)]
+causes[, `:=`(name = unname(em$names[cause]), share = 100 * visits / em$visits,
+              young = 100 * under_15 / visits, old = 100 * age_65_plus / visits)]
+causes[, name := fifelse(!is.na(part_of) & part_of %in% c("respiratory", "circulatory", "trauma", "hospitalised"),
+                         paste0(" ", name), name)]
+scroll_table(causes[, .(name, codes, visits, share, young, old)], height = "460px", digits = c(0, 0, 0, 1, 1, 1),
+             col.names = c("Cause", "Codes", "Visits", "Of all the visits (%)", "Under 15 years (%)",
+                           "65 years or more (%)"))
+```
+
+The causes of the respiratory system are
+`r fmt(100 * em_visits("respiratory") / em$visits, 0)`% of the visits, and
+`r fmt(em_share("respiratory", "under_15"), 0)`% of them are of children
+under 15. Those of the circulatory system are
+`r fmt(100 * em_visits("circulatory") / em$visits, 1)`%, with
+`r fmt(em_share("circulatory", "age_65_plus"), 0)`% aged 65 or more. Injuries
+and poisoning are `r fmt(100 * em_visits("trauma") / em$visits, 0)`%. The
+specific circulatory causes that the source singles out are few per day:
+`r fmt(em$summary_of("myocardial_infarction", "mean"), 1)` visits a day for
+acute myocardial infarction and `r fmt(em$summary_of("stroke", "mean"), 1)`
+for stroke, in the whole area.
+
+```{r}
+#| label: tbl-em-causes-year
+#| tbl-cap: "Emergency visits by cause and calendar year (warm-season months), all the establishments. The rise of the first years is, in part, the network that grows."
+by_year <- dcast(em$by_cause_year, cause ~ year, value.var = "visits")[match(c(em$causes$key, "cardiopulmonary"), cause)]
+by_year[, cause := unname(em$names[cause])]
+scroll_table(by_year, col.names = c("Cause", names(by_year)[-1]))
+```
+
+The files have other causes that are not read: counts that are not visits by
+cause, and the breakdowns that the source adds in `r em$years[2]`.
+
+```{r}
+#| label: tbl-em-not-read
+#| tbl-cap: "Causes of the emergency files that this annex does not read, with their visits in the establishments of the study municipalities."
+not_read <- em$in_source[read == FALSE]
+not_read[, `:=`(first_day = as.character(as.Date(first_day)), last_day = as.character(as.Date(last_day)))]
+scroll_table(not_read[, .(cause_id, name_in_records, visits, first_day, last_day)], height = NULL,
+             col.names = c("Number in the source", "Name in the records", "Count", "First day", "Last day"))
+```
+
+## Age and kind of establishment
+
+[]{#sec-emergency-age .tab-anchor}
+
+*Tables: `Output/Tables/emergency_by_age.csv` and `emergency_by_kind.csv`.*
+
+```{r}
+#| label: tbl-em-age
+#| tbl-cap: "Emergency visits of the main causes by age group, in percent of the visits of each cause. The age groups are those of the source."
+by_age <- dcast(em$by_age[cause %in% em$main], cause ~ age_group, value.var = "share_pct")[match(em$main, cause)]
+by_age <- merge(by_age, em$cause_total[, .(cause, visits)], by = "cause", sort = FALSE)
+by_age[, cause := unname(em$names[cause])]
+kable(by_age[, c("cause", "visits", em$age_labels), with = FALSE], digits = 1, format.args = list(big.mark = ","),
+      col.names = c("Cause", "Visits", em$age_labels))
+```
+
+```{r}
+#| label: tbl-em-kind
+#| tbl-cap: "Emergency visits of the main causes by kind of establishment, in percent of the visits of each cause."
+by_kind <- dcast(em$by_kind[cause %in% em$main & kind %in% names(colour_kind)], cause ~ kind,
+                 value.var = "share_pct")[match(em$main, cause)]
+by_kind[, cause := unname(em$names[cause])]
+kable(by_kind[, c("cause", names(colour_kind)), with = FALSE], digits = 1,
+      col.names = c("Cause", "Hospitals", "SAPU", "SAR"))
+```
+
+The age groups of the source are five, and the last one starts at 65: the
+groups 65 to 84 and 85 or more of the analysis plan cannot be told apart.
+The visits for the specific circulatory causes, and the hospitalisations,
+are mostly of the hospitals; the respiratory visits are mostly of the
+primary-care services.
+
+## In time
+
+[]{#sec-emergency-time .tab-anchor}
+
+*Tables: `Output/Tables/emergency_series_daily.csv`,
+`emergency_daily_summary.csv`, `emergency_series_monthly.csv`,
+`emergency_by_weekday.csv` and `emergency_month_profile.csv`.*
+
+```{r}
+#| label: setup-em-time
+#| include: false
+em$respiratory_profile <- em$profile_of("respiratory")
+em$circulatory_profile <- em$profile_of("circulatory")
+em$total_weekday <- em$weekday_panel[cause == "total"]
+# The eve of Christmas and of the New Year against the mean day of their December, in the
+# establishments that report all through the period and the years of its definition
+em$december <- em$daily[set == "panel" & year >= em$panel_years[1] & year <= em$panel_years[2] & month == 12]
+em$eves <- merge(em$december[mday(date) %in% c(24, 31), .(year, date, total)],
+                 em$december[, .(december = mean(total)), by = year], by = "year")
+em$eves[, pct := 100 * total / december]
+# March of the last year: the day with the most respiratory visits of the period, and the
+# visits of the last week of that month against those of its first week
+em$all_daily <- em$daily[set == "all"]
+em$respiratory_peak <- em$all_daily[which.max(respiratory)]
+em$last_march <- em$all_daily[year == em$years[2] & month == 3]
+em$march_pct <- 100 * em$last_march[mday(date) >= 25, mean(total)] / em$last_march[mday(date) <= 7, mean(total)]
+# Statements of the text that the tables must bear out
+stopifnot(
+  nrow(em$eves) == 2 * (diff(em$panel_years) + 1), all(em$eves$pct < 100),
+  year(em$respiratory_peak$date) == em$years[2], month(em$respiratory_peak$date) == 3, em$march_pct < 70,
+  diff(range(em$respiratory_profile$index)) > 3 * diff(range(em$circulatory_profile$index)),
+  em$respiratory_profile[which.min(index), month] %in% c(1, 2),
+  em$change_last_year("total") < 0, em$change_last_year("respiratory") < em$change_last_year("total")
+)
+```
+
+:::: {.panel-tabset .nav-pills}
+
+### Visits per day
+
+*How it is computed.* $V_{c,t}$, the visits of cause $c$ on day $t$ in the
+establishments that report that day ([Emergency visits](#sec-methods-emergency)).
+
+```{r}
+#| label: tbl-em-daily
+#| tbl-cap: "Emergency visits per day on the warm-season days of the whole period, by cause: in all the establishments, and in those that report all through the period."
+shown <- em$daily_summary[order(match(set, c("all", "panel")), match(cause, em$main))]
+shown[, `:=`(set = fifelse(set == "all", "All", "Report all through"), cause = unname(em$names[cause]))]
+scroll_table(shown[, .(set, cause, visits, days, mean, sd, min, p25, median, p75, max)],
+             digits = c(0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0),
+             col.names = c("Establishments", "Cause", "Visits", "Days", "Mean per day", "Standard deviation",
+                           "Minimum", "P25", "Median", "P75", "Maximum"))
+```
+
+```{r}
+#| label: fig-em-daily
+#| fig-cap: "Emergency visits per day for all the causes in the establishments that report all through the period, one panel per warm season (1 November to 31 March). Grey: each day. Blue: mean of the seven days centred on the day. In 2009 and 2010 not all of those establishments report yet, and in 2020 some of them stop; the seasons 2008/09 and 2020/21 are covered in part."
+#| fig-height: 6.5
+#| fig-width: 9
+series <- em$daily[set == "panel", .(date, season, visits = total)]
+series[, season_day := season_day(date)]
+setorder(series, date)
+series[, smooth := frollmean(visits, 7, align = "center"), by = season]
+ggplot(series, aes(season_day, visits)) +
+  geom_point(colour = ink$neutral, size = 0.35) +
+  geom_line(aes(y = smooth), colour = ramp_blue[6], linewidth = 0.5, na.rm = TRUE) +
+  facet_wrap(~season, ncol = 4) +
+  scale_x_date(breaks = month_starts, labels = season_month_labels) +
+  scale_y_continuous(labels = function(x) fmt(x)) +
+  expand_limits(y = 0) +
+  labs(x = NULL, y = "Visits per day")
+```
+
+On an average warm-season day the establishments of the study area give
+`r fmt(em$summary_of("total", "mean"))` emergency visits,
+`r fmt(em$summary_of("respiratory", "mean"))` of them for respiratory causes
+and `r fmt(em$summary_of("circulatory", "mean"))` for circulatory causes.
+
+Two things stand out in the series. The visits drop on the eve of Christmas
+and of the New Year: in the establishments that report all through the
+period, 24 and 31 December have between `r fmt(min(em$eves$pct), 0)`% and
+`r fmt(max(em$eves$pct), 0)`% of the visits of the mean day of their
+December, every year. And the day with the most respiratory visits of the
+whole period is `r in_words(em$respiratory_peak$date)`, with
+`r fmt(em$respiratory_peak$respiratory)`, in the first weeks of the pandemic
+in Chile; in the last week of that month the visits for all the causes are
+`r fmt(em$march_pct, 0)`% of those of its first week.
+
+### Month and year
+
+```{r}
+#| label: fig-em-monthly
+#| fig-cap: "Emergency visits per day for respiratory and for circulatory causes, by month of the warm season and calendar year, in the establishments that report all through the period, from 2011, the first year in which all of them report."
+#| fig-height: 4.6
+#| fig-width: 9
+month_series <- em$monthly[set == "panel" & year >= em$panel_years[1] & cause %in% c("respiratory", "circulatory")]
+month_series[, `:=`(month_label = factor(month_labels[as.character(month)], levels = c("Jan", "Feb", "Mar", "Nov", "Dec")),
+                    cause_label = factor(unname(em$names[cause]), levels = unname(em$names[c("respiratory", "circulatory")])))]
+ggplot(month_series, aes(year, per_day)) +
+  geom_line(colour = ramp_blue[6], linewidth = 0.8) +
+  geom_point(colour = ramp_blue[6], size = 1.5) +
+  facet_grid(cause_label ~ month_label, scales = "free_y") +
+  scale_x_continuous(breaks = c(2012, 2016, 2020)) +
+  scale_y_continuous(labels = function(x) fmt(x)) +
+  expand_limits(y = 0) +
+  labs(x = NULL, y = "Visits per day")
+```
+
+```{r}
+#| label: tbl-em-monthly
+#| tbl-cap: "Emergency visits per day for all the causes and for respiratory causes, by calendar year and month of the warm season, in the establishments that report all through the period, from 2011."
+month_table <- dcast(em$monthly[set == "panel" & year >= em$panel_years[1] & cause %in% c("total", "respiratory")],
+                     year ~ cause + month, value.var = "per_day")
+month_columns <- as.vector(outer(c(1, 2, 3, 11, 12), c("total", "respiratory"),
+                                 function(m, cause) paste(cause, m, sep = "_")))
+month_table[, year := as.character(year)]
+scroll_table(month_table[, c("year", month_columns), with = FALSE], height = NULL, digits = 0,
+             col.names = c("Year", paste("All causes,", c("Jan", "Feb", "Mar", "Nov", "Dec")),
+                           paste("Respiratory,", c("Jan", "Feb", "Mar", "Nov", "Dec"))))
+```
+
+In `r em$years[2]` the visits per day of all the establishments are
+`r fmt(abs(em$change_last_year("total")), 0)`% below those of
+`r em$years[2] - 1`, and the respiratory visits
+`r fmt(abs(em$change_last_year("respiratory")), 0)`% below.
+
+### Within the warm season
+
+*How it is computed.* The index $I_{c,m}$ of
+[Emergency visits](#sec-methods-emergency): the visits per day of each month
+against those of the whole warm season, in the establishments that report
+all through the period and the years `r em$panel_years[1]` to
+`r em$panel_years[2]`.
+
+```{r}
+#| label: fig-em-profile
+#| fig-cap: "Emergency visits per day of each month of the warm season against those of the whole season (100: as many visits per day as in the season as a whole), by cause. Establishments that report all through the period, 2011 to 2019."
+#| fig-height: 5.6
+#| fig-width: 9
+profile <- copy(em$profile)
+profile[, `:=`(month_label = factor(month_labels[as.character(month)], levels = season_month_labels),
+               cause_label = factor(unname(em$names[cause]), levels = unname(em$names[em$main])))]
+ggplot(profile, aes(month_label, index, group = 1)) +
+  geom_hline(yintercept = 100, colour = ink$axis, linewidth = 0.4) +
+  geom_line(colour = ramp_blue[6], linewidth = 0.8) +
+  geom_point(colour = ramp_blue[6], size = 1.8) +
+  facet_wrap(~cause_label, ncol = 4, labeller = label_wrap_gen(26)) +
+  labs(x = NULL, y = "Index (whole warm season = 100)")
+```
+
+```{r}
+#| label: tbl-em-profile
+#| tbl-cap: "Index of the visits per day of each month of the warm season (whole warm season = 100), by cause. Establishments that report all through the period, 2011 to 2019."
+index <- dcast(em$profile, cause ~ month, value.var = "index")[match(em$main, cause)]
+index[, cause := unname(em$names[cause])]
+kable(index[, c("cause", as.character(study$season_months)), with = FALSE], digits = 0,
+      col.names = c("Cause", season_month_labels))
+```
+
+The respiratory visits change the most within the season: from an index of
+`r fmt(max(em$respiratory_profile$index), 0)` in
+`r month.name[em$respiratory_profile[which.max(index), month]]` to
+`r fmt(min(em$respiratory_profile$index), 0)` in
+`r month.name[em$respiratory_profile[which.min(index), month]]`, the middle
+of the summer holidays. The circulatory visits stay between
+`r fmt(min(em$circulatory_profile$index), 0)` and
+`r fmt(max(em$circulatory_profile$index), 0)`. Heatwaves fall mostly in the
+months with the fewest respiratory visits: a comparison of days that does
+not hold the month fixed would be confounded by the season.
+
+### Day of the week
+
+```{r}
+#| label: tbl-em-weekday
+#| tbl-cap: "Emergency visits per day by day of the week, in the establishments that report all through the period, warm seasons of the whole period."
+weekday_wide <- dcast(em$weekday_panel, cause ~ weekday, value.var = "per_day")[match(em$main, cause)]
+weekday_wide[, cause := unname(em$names[cause])]
+kable(weekday_wide[, c("cause", week_order), with = FALSE], digits = 0, format.args = list(big.mark = ","),
+      col.names = c("Cause", week_order))
+```
+
+The visits depend on the day of the week: for all the causes,
+`r fmt(max(em$total_weekday$per_day))` a day on
+`r em$total_weekday[which.max(per_day), weekday]`s against
+`r fmt(min(em$total_weekday$per_day))` on
+`r em$total_weekday[which.min(per_day), weekday]`s. The strata of the
+analytic dataset compare days of the same day of the week.
+
+::::
+
+## By municipality
+
+[]{#sec-emergency-municipality .tab-anchor}
+
+*Table: `Output/Tables/emergency_by_municipality_year.csv`.*
+
+```{r}
+#| label: tbl-em-municipality
+#| tbl-cap: "Emergency visits by municipality of the establishment, warm-season days of the whole period: establishments with a report at any time, visits for all the causes and their share of the visits of the area, and visits for respiratory and for circulatory causes."
+by_place <- dcast(em$by_municipality[cause %in% c("total", "respiratory", "circulatory"),
+                                     .(visits = sum(visits)), by = .(com, cause)], com ~ cause, value.var = "visits")
+by_place <- merge(study$municipalities[, .(com = code, municipality = name)], by_place, by = "com", all.x = TRUE)
+by_place <- merge(by_place, em$establishments[, .(establishments = .N), by = com], by = "com", all.x = TRUE)
+for (column in c("total", "respiratory", "circulatory", "establishments")) {
+  set(by_place, which(is.na(by_place[[column]])), column, 0L)
+}
+stopifnot(sum(by_place$total) == em$visits)
+by_place[, share := 100 * total / sum(total)]
+scroll_table(by_place[order(com), .(municipality, establishments, total, share, respiratory, circulatory)],
+             digits = c(0, 0, 0, 1, 0, 0),
+             col.names = c("Municipality", "Establishments", "Visits, all causes", "Of the area (%)",
+                           "Respiratory", "Circulatory"))
+```
+
+These are the visits given in each municipality, not those of its residents:
+a municipality with a large hospital receives patients of its neighbours. No
+rate per inhabitant is computed for that reason. The table with every year
+and every main cause is `Output/Tables/emergency_by_municipality_year.csv`.
+
+## Dataset
+
+[]{#sec-emergency-dataset .tab-anchor}
+
+*Table: `Output/Tables/emergency_codebook.csv`.*
+
+`Data/Derived/emergency_visits.csv` has one row per establishment, day with a
+report and cause: `r fmt(em_step("^Rows of the establishment-days with a report"))`
+rows of the causes that are read, plus those of the respiratory and
+circulatory causes together.
+
+```{r}
+#| label: tbl-em-codebook
+#| tbl-cap: "Codebook of `Data/Derived/emergency_visits.csv`."
+scroll_table(read_table("emergency_codebook.csv"), height = NULL,
+             col.names = c("Variable", "Description", "Values", "Missing"))
+```
+
+:::::
+
+# Hospital admissions {#sec-admissions}
+
+*Script: `Code/25_hospital_admissions.R`. Dataset:
+`Data/Derived/hospital_admissions.csv`. Tables: the files `admissions_*.csv`
+of `Output/Tables` named in each tab.*
+
+::::: {.panel-tabset .nav-pills}
+
+## Source and selection
+
+[]{#sec-admissions-selection .tab-anchor}
+
+*Table: `Output/Tables/admissions_flow.csv`.*
+
+```{r}
+#| label: tbl-ad-flow
+#| tbl-cap: "From the discharge records of the extract to the admissions that are described."
+kable(ad$flow, format.args = list(big.mark = ","), col.names = c("Step", "Count"))
+```
+
+The extract holds the `r fmt(ad$records)` discharges of residents of the
+study municipalities admitted in the warm-season months of `r ad$years[1]`
+and `r ad$years[2]`, in `r ad$hospitals` hospitals. The
+`r nrow(ad$in_region)` hospitals of the Metropolitan Region hold
+`r fmt(100 * sum(ad$in_region$records) / ad$records, 1)`% of them; the rest
+are residents of Santiago admitted in other regions.
+`r fmt(ad$urgent)` are urgent admissions, and `r fmt(ad$outcome)` of those do
+not come from another hospital: these are the admissions described from
+[Causes](#sec-admissions-causes) on.
+
+## Checks of the records
+
+[]{#sec-admissions-checks .tab-anchor}
+
+*Table: `Output/Tables/admissions_checks.csv`.*
+
+```{r}
+#| label: tbl-ad-checks
+#| tbl-cap: "Checks of the discharge records. A check without an answer is a count: the cases are dealt with as the check says."
+shown <- copy(ad$checks)
+shown[, passed := passed_text(passed)]
+kable(shown, format.args = list(big.mark = ","), col.names = c("Check", "Passed", "Cases"))
+```
+
+The fields are complete: every record has its dates, its municipality and
+its type of admission, and
+`r fmt(ad_check("^Records without a code of the ICD-10"))` of the
+`r fmt(ad$records)` lack a code as principal diagnosis. Two things are
+counted and left as they are:
+
+- **Records that repeat.** `r fmt(ad_check("^Records that say the same"))`
+  records say the same as another in every column of the extract,
+  `r fmt(ad_check("^The same among the admissions"))` of them among the
+  admissions that are described. They are kept: with an identifier that is
+  not always personal, two newborns of the same day and hospital can have
+  identical records.
+- **The identifier of the patient.**
+  `r fmt(ad_check("^Admissions that are described without a personal identifier"))`
+  of the admissions that are described have no personal identifier, and some
+  identifiers are shared by many patients. Among those with one, an
+  identified patient has more than one urgent admission on the same day on
+  `r fmt(ad_check("^Days on which an identified patient"))` occasions, out of
+  `r fmt(ad$outcome)` admissions. Records are therefore not merged by
+  patient, and a readmission counts as an admission.
+
+## Type and origin
+
+[]{#sec-admissions-type .tab-anchor}
+
+*Tables: `Output/Tables/admissions_by_type.csv` and
+`admissions_by_origin.csv`.*
+
+```{r}
+#| label: tbl-ad-type
+#| tbl-cap: "Discharge records by type of admission and year of admission (warm-season months): records, share of the year, those that come from another hospital, those discharged on the day of admission and those who died in the hospital."
+shown <- copy(ad$by_type)
+shown[, year := as.character(year)]
+kable(shown[, .(year, type, type_in_records, records, share_pct, from_another_hospital, same_day_discharge, died)],
+      digits = c(0, 0, 0, 0, 1, 0, 0, 0), format.args = list(big.mark = ","),
+      col.names = c("Year", "Type of admission", "As the records name it", "Records", "Of the year (%)",
+                    "From another hospital", "Discharged the same day", "Died in the hospital"))
+```
+
+`r fmt(ad$type_share("Urgent"), 0)`% of the records are urgent admissions,
+`r fmt(ad$type_share("Scheduled"), 0)`% scheduled and
+`r fmt(ad$type_share("Obstetric"), 0)`% obstetric.
+`r fmt(100 * ad$by_type[type == "Scheduled", sum(same_day_discharge) / sum(records)], 0)`%
+of the scheduled admissions leave on the day they come. Scheduled and
+obstetric admissions are not described further.
+
+```{r}
+#| label: tbl-ad-origin
+#| tbl-cap: "Urgent admissions by where the patient came from, as the records name it, and whether it is taken as an admission from another hospital."
+shown <- copy(ad$by_origin)
+shown[, transfer := fifelse(transfer, "Yes", "")]
+kable(shown[, c("origin", "transfer", paste0("admissions_", ad$years), "admissions", "share_pct"), with = FALSE],
+      digits = c(0, 0, 0, 0, 0, 1), format.args = list(big.mark = ","),
+      col.names = c("Origin", "From another hospital", paste("Admissions,", ad$years[1]),
+                    paste("Admissions,", ad$years[2]), "Admissions", "Of the urgent admissions (%)"))
+```
+
+`r fmt(ad$transfers)` urgent admissions,
+`r fmt(100 * ad$transfers / ad$urgent, 1)`%, come from another hospital and
+are left out: a patient moved from one hospital of the records to another has
+the first stay as its own record, with the day on which the patient first
+came.
+
+## Causes
+
+[]{#sec-admissions-causes .tab-anchor}
+
+*Tables: `Output/Tables/admissions_by_cause_year.csv`,
+`admissions_by_chapter.csv` and `admissions_top_categories.csv`.*
+
+```{r}
+#| label: setup-ad-causes
+#| include: false
+ad$chapters_ranked <- ad$by_chapter[!is.na(codes) & codes != ""][order(-admissions)]
+ad$first_categories <- ad$top[cause == "all_admissions"][order(rank)][1:3]
+category_text <- function(rows) sprintf("%s (%s admissions)", rows$category, fmt(rows$admissions))
+ad$died_by_cause <- ad$by_cause_year[year == "All" & cause != "all_admissions"][order(-died_pct)]
+# Statements of the text that the tables must bear out
+stopifnot(nrow(ad$first_categories) == 3, !anyNA(ad$first_categories$category),
+          ad_cause("cardiovascular", "admissions") > ad_cause("respiratory", "admissions"),
+          ad_cause("cardiopulmonary", "admissions") ==
+            ad_cause("cardiovascular", "admissions") + ad_cause("respiratory", "admissions"))
+```
+
+```{r}
+#| label: tbl-ad-causes
+#| tbl-cap: "Urgent admissions that do not come from another hospital, by cause group of the analysis plan (principal diagnosis) and year: admissions, women, age, stay and deaths in the hospital."
+shown <- ad$by_cause_year[order(match(cause, ad$causes), year)]
+shown[, cause := ad$full[cause]]
+scroll_table(shown[, .(cause, year, admissions, female_pct, median_age, under_15_pct, age_65_plus_pct,
+                       median_stay_days, died, died_pct)],
+             digits = c(0, 0, 0, 1, 0, 1, 1, 1, 0, 1),
+             col.names = c("Cause group", "Year", "Admissions", "Women (%)", "Median age", "Under 15 years (%)",
+                           "65 years or more (%)", "Median stay, days", "Died in the hospital", "Died (%)"))
+```
+
+Of the `r fmt(ad$outcome)` admissions, `r fmt(ad_cause("cardiovascular", "admissions"))`
+(`r fmt(ad_share("cardiovascular"), 1)`%) have a cardiovascular principal
+diagnosis and `r fmt(ad_cause("respiratory", "admissions"))`
+(`r fmt(ad_share("respiratory"), 1)`%) a respiratory one: together, the
+cardiopulmonary group, `r fmt(ad_cause("cardiopulmonary", "admissions"))`.
+The range A00 to R99 that defines non-accidental mortality holds
+`r fmt(ad_share("non_accidental"), 0)`% of the admissions; for admissions it
+is a wide and mixed group, with the digestive, urinary and perinatal
+diagnoses in it. `r fmt(ad_cause("all_admissions", "died_pct"), 1)`% of the
+patients die in the hospital, and
+`r fmt(ad$died_by_cause$died_pct[1], 0)`% of those admitted for
+`r tolower(ad$died_by_cause$cause_name[1])`.
+
+```{r}
+#| label: tbl-ad-chapters
+#| tbl-cap: "Discharge records, urgent admissions and admissions that are described, by chapter of the ICD-10 of the principal diagnosis."
+shown <- copy(ad$by_chapter)
+kable(shown[, .(chapter, codes, label, records, urgent, admissions, share_pct)],
+      digits = c(0, 0, 0, 0, 0, 0, 1), format.args = list(big.mark = ","),
+      col.names = c("Chapter", "Codes", "Title", "Records", "Urgent admissions",
+                    "Urgent, not from another hospital", "Of those (%)"))
+```
+
+The chapters with the most admissions are
+`r in_list(sprintf("%s (%s%%)", tolower(ad$chapters_ranked$label[1:3]), fmt(ad$chapters_ranked$share_pct[1:3], 0)))`.
+The most frequent categories are
+`r in_list(category_text(ad$first_categories))`; the next table gives the
+name of each.
+
+```{r}
+#| label: tbl-ad-top
+#| tbl-cap: "The most frequent three-character categories of the principal diagnosis in each cause group, among the admissions that are described. The name is the one that the death records of DEIS give to the category, in Spanish; it is empty for a category without deaths in those records. Categories: how many different ones the group has."
+shown <- ad$top[order(match(cause, ad$causes), rank)]
+shown[, cause := ad$full[cause]]
+scroll_table(shown[, .(cause, rank, category, name_in_the_death_records, admissions, share_pct, categories)],
+             digits = c(0, 0, 0, 0, 0, 1, 0),
+             col.names = c("Cause group", "Rank", "Category", "Name in the death records", "Admissions",
+                           "Of the group (%)", "Categories"))
+```
+
+## Age and sex
+
+[]{#sec-admissions-age .tab-anchor}
+
+*Table: `Output/Tables/admissions_by_age_sex.csv`.*
+
+```{r}
+#| label: tbl-ad-age
+#| tbl-cap: "Admissions that are described by cause group and age group of the analysis plan, women and men, with the share of each age group in the cause group."
+plan <- ad$by_age_sex[grouping == "plan" & sex != "undetermined"]
+plan_wide <- dcast(plan, cause + age_group ~ sex, value.var = "admissions", fill = 0L)
+plan_wide[, both := female + male]
+plan_wide[, share := 100 * both / sum(both), by = cause]
+plan_wide <- plan_wide[order(match(cause, ad$causes), match(age_group, ad$age_labels))]
+plan_wide[, cause := ad$full[cause]]
+scroll_table(plan_wide[, .(cause, age_group, female, male, both, share)], digits = c(0, 0, 0, 0, 0, 1),
+             col.names = c("Cause group", "Age group", "Women", "Men", "Both", "Of the group (%)"))
+```
+
+```{r}
+#| label: tbl-ad-age-emergency
+#| tbl-cap: "Admissions that are described by cause group and age group as the emergency visits count them, in percent of the admissions of each cause group."
+young <- ad$by_age_sex[grouping == "emergency", .(share = sum(share_pct)), by = .(cause, age_group)]
+young_wide <- dcast(young, cause ~ age_group, value.var = "share", fill = 0)[match(ad$causes, cause)]
+young_wide[, cause := ad$full[cause]]
+kable(young_wide[, c("cause", em$age_labels), with = FALSE], digits = 1, col.names = c("Cause group", em$age_labels))
+```
+
+`r fmt(ad_cause("all_admissions", "age_65_plus_pct"), 0)`% of the admissions
+are of people aged 65 or more, against
+`r fmt(em_share("total", "age_65_plus"), 0)`% of the emergency visits.
+`r fmt(ad_check("^Records of undetermined sex"))` records have no sex.
+
+## Hospitals
+
+[]{#sec-admissions-hospitals .tab-anchor}
+
+*Table: `Output/Tables/admissions_by_hospital.csv`.*
+
+```{r}
+#| label: tbl-ad-hospitals
+#| tbl-cap: "The hospitals with the most admissions that are described, with their records and admissions by year. The last row adds the other hospitals."
+listed <- ad$rules$hospitals_listed
+hospital_columns <- c(paste0("records_", ad$years), "records", paste0("admissions_", ad$years), "admissions",
+                      "share_pct")
+shown <- ad$by_hospital[order(-admissions)]
+top <- shown[seq_len(min(listed, .N)), c("hospital_name", "hospital_municipality", hospital_columns), with = FALSE]
+rest <- shown[-seq_len(min(listed, .N))]
+if (nrow(rest) > 0) {
+  top <- rbind(top, cbind(data.table(hospital_name = sprintf("Other hospitals (%d)", nrow(rest)),
+                                     hospital_municipality = ""),
+                          rest[, lapply(.SD, sum), .SDcols = hospital_columns]))
+}
+scroll_table(top, height = "460px", digits = c(0, 0, 0, 0, 0, 0, 0, 0, 1),
+             col.names = c("Hospital", "Municipality of the hospital", paste("Records,", ad$years),
+                           "Records", paste("Admissions,", ad$years), "Admissions", "Of the admissions (%)"))
+```
+
+`r ad$by_hospital[order(-admissions)][1, hospital_name]` holds the most
+admissions, `r fmt(ad$by_hospital[order(-admissions)][1, share_pct], 0)`% of
+them. `r sum(ad$by_hospital[[paste0("records_", ad$years[1])]] > 0)` hospitals
+have records in `r ad$years[1]` and
+`r sum(ad$by_hospital[[paste0("records_", ad$years[2])]] > 0)` in
+`r ad$years[2]`.
+
+## In time
+
+[]{#sec-admissions-time .tab-anchor}
+
+*Tables: `Output/Tables/admissions_series_daily.csv`,
+`admissions_daily_summary.csv`, `admissions_series_monthly.csv` and
+`admissions_by_weekday.csv`.*
+
+```{r}
+#| label: setup-ad-time
+#| include: false
+ad$summary_of <- function(key, column) ad$daily_summary[cause == key, get(column)]
+ad$end_of_year <- c(11, 12)
+ad$fall <- function(key) {
+  100 * (ad$per_day(key, ad$years[2], ad$end_of_year) / ad$per_day(key, ad$years[1], ad$end_of_year) - 1)
+}
+ad$all_weekday <- ad$weekday[cause == "all_admissions"]
+# Statements of the text that the tables must bear out
+stopifnot(ad$fall("all_admissions") < 0, ad$fall("respiratory") < ad$fall("cardiovascular"),
+          ad$fall("respiratory") < -30,
+          ad$all_weekday[which.min(per_day), weekday] %in% c("Saturday", "Sunday"))
+```
+
+```{r}
+#| label: tbl-ad-daily
+#| tbl-cap: "Admissions per day on the warm-season days of 2019 and 2020, by cause group: urgent admissions that do not come from another hospital, residents of the study municipalities."
+shown <- copy(ad$daily_summary)
+shown[, cause := ad$full[cause]]
+kable(shown[, .(cause, admissions, days, mean, sd, min, p25, median, p75, max, days_without_admissions)],
+      digits = c(0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0), format.args = list(big.mark = ","),
+      col.names = c("Cause group", "Admissions", "Days", "Mean per day", "Standard deviation", "Minimum", "P25",
+                    "Median", "P75", "Maximum", "Days without an admission"))
+```
+
+```{r}
+#| label: fig-ad-daily
+#| fig-cap: "Urgent admissions per day that do not come from another hospital, residents of the study municipalities, in the three stretches of warm season with records: January to March 2019, November 2019 to March 2020, and November and December 2020. Grey: each day. Blue: mean of the seven days centred on the day."
+#| fig-height: 3.4
+#| fig-width: 9
+series <- ad$daily[, .(date, season = season_of(date), admissions = all_admissions)]
+series[, season_day := season_day(date)]
+setorder(series, date)
+series[, smooth := frollmean(admissions, 7, align = "center"), by = season]
+ggplot(series, aes(season_day, admissions)) +
+  geom_point(colour = ink$neutral, size = 0.5) +
+  geom_line(aes(y = smooth), colour = ramp_blue[6], linewidth = 0.6, na.rm = TRUE) +
+  facet_wrap(~season, nrow = 1) +
+  scale_x_date(breaks = month_starts, labels = season_month_labels, limits = range(month_starts) + c(0, 30)) +
+  expand_limits(y = 0) +
+  labs(x = NULL, y = "Admissions per day")
+```
+
+```{r}
+#| label: fig-ad-monthly
+#| fig-cap: "Urgent admissions per day with a cardiovascular and with a respiratory principal diagnosis, by month of the warm-season months of 2019 and 2020."
+#| fig-height: 3.6
+pair <- ad$monthly[cause %in% c("cardiovascular", "respiratory")]
+pair[, `:=`(period = factor(sprintf("%s %d", month_labels[as.character(month)], year),
+                            levels = unique(sprintf("%s %d", month_labels[as.character(month)], year)[order(year, month)])),
+            cause_label = unname(ad$names[cause]),
+            stretch = paste(cause, season_of(as.Date(sprintf("%d-%02d-01", year, month)))))]
+ggplot(pair, aes(period, per_day, colour = cause_label, group = stretch)) +
+  geom_line(linewidth = 0.8) +
+  geom_point(size = 1.8) +
+  scale_colour_manual(values = colour_cause_pair, name = NULL) +
+  expand_limits(y = 0) +
+  labs(x = NULL, y = "Admissions per day") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+```{r}
+#| label: tbl-ad-monthly
+#| tbl-cap: "Admissions per day by cause group and month of the warm-season months of 2019 and 2020."
+month_wide <- dcast(ad$monthly, cause ~ year + month, value.var = "per_day")[match(ad$causes, cause)]
+month_order <- ad$monthly[, unique(paste(year, month, sep = "_")[order(year, month)])]
+month_names <- ad$monthly[, unique(sprintf("%s %d", month_labels[as.character(month)], year)[order(year, month)])]
+month_wide[, cause := ad$full[cause]]
+scroll_table(month_wide[, c("cause", month_order), with = FALSE], height = NULL, digits = 1,
+             col.names = c("Cause group", month_names))
+```
+
+On an average day `r fmt(ad$summary_of("all_admissions", "mean"))` residents
+of the study area are admitted urgently to a public hospital,
+`r fmt(ad$summary_of("cardiovascular", "mean"), 1)` of them with a
+cardiovascular diagnosis and `r fmt(ad$summary_of("respiratory", "mean"), 1)`
+with a respiratory one. The specific groups are small:
+`r fmt(ad$summary_of("acute_myocardial_infarction", "mean"), 1)` admissions a
+day for acute myocardial infarction, and hypertensive diseases have no
+admission on `r fmt(ad$summary_of("hypertensive", "days_without_admissions"))`
+of the `r fmt(ad$days)` days.
+
+**The pandemic.** In November and December `r ad$years[2]` the admissions per
+day are `r fmt(abs(ad$fall("all_admissions")), 0)`% below those of the same
+months of `r ad$years[1]`; the respiratory admissions are
+`r fmt(abs(ad$fall("respiratory")), 0)`% below, and the cardiovascular ones
+`r fmt(abs(ad$fall("cardiovascular")), 0)`% below.
+`r fmt(ad$by_chapter[codes == "U00-U99", admissions])` admissions carry a
+code for special purposes, the chapter of COVID-19, which is outside the
+respiratory group. The months of `r ad$years[1]` and the first two of
+`r ad$years[2]` are the only ones before the pandemic.
+
+```{r}
+#| label: tbl-ad-weekday
+#| tbl-cap: "Admissions per day by day of the week, warm-season days of 2019 and 2020."
+weekday_wide <- dcast(ad$weekday, cause ~ weekday, value.var = "per_day")[match(ad$causes, cause)]
+weekday_wide[, cause := ad$full[cause]]
+kable(weekday_wide[, c("cause", week_order), with = FALSE], digits = 1, col.names = c("Cause group", week_order))
+```
+
+Urgent admissions are fewer at the weekend:
+`r fmt(min(ad$all_weekday$per_day))` a day on
+`r ad$all_weekday[which.min(per_day), weekday]`s against
+`r fmt(max(ad$all_weekday$per_day))` on
+`r ad$all_weekday[which.max(per_day), weekday]`s. The referent days of each
+admission are of its same day of the week.
+
+## By municipality of residence
+
+[]{#sec-admissions-municipality .tab-anchor}
+
+*Table: `Output/Tables/admissions_by_municipality.csv`.*
+
+```{r}
+#| label: setup-ad-municipality
+#| include: false
+ad$highest <- ad$rates[1]
+ad$lowest <- ad$rates[.N]
+stopifnot(ad$highest$rate > 3 * ad$lowest$rate)
+```
+
+```{r}
+#| label: fig-ad-municipality
+#| fig-cap: "Urgent admissions to the public hospitals with records, per 100,000 inhabitants and warm season, by municipality of residence: all the causes, all ages, 2019 and 2020 together."
+#| fig-height: 6.8
+#| fig-width: 7
+bars <- copy(ad$rates)
+bars[, municipality := factor(municipality, levels = rev(municipality))]
+ggplot(bars, aes(rate, municipality)) +
+  geom_col(fill = ramp_blue[5], width = 0.72) +
+  geom_text(aes(label = fmt(rate)), hjust = 0, nudge_x = max(bars$rate) * 0.01, size = 3, colour = ink$secondary) +
+  scale_x_continuous(labels = function(x) fmt(x), expand = expansion(mult = c(0, 0.1))) +
+  labs(x = paste("Admissions per", fmt(ad$rate_per), "inhabitants and warm season"), y = NULL) +
+  theme(panel.grid.major.y = element_blank())
+```
+
+```{r}
+#| label: tbl-ad-municipality
+#| tbl-cap: "Admissions that are described by municipality of residence, 2019 and 2020 together: admissions for all the causes, population of the two years added, rate per 100,000 inhabitants and warm season for all ages and for 65 years or more, and admissions with a cardiovascular and with a respiratory diagnosis."
+all_ages <- ad$by_municipality[age == "All ages"]
+by_home <- dcast(all_ages[cause %in% c("all_admissions", "cardiovascular", "respiratory")], com + municipality ~ cause,
+                 value.var = "admissions")
+by_home <- merge(by_home, all_ages[cause == "all_admissions", .(com, population, rate)], by = "com")
+by_home <- merge(by_home, ad$by_municipality[cause == "all_admissions" & age == ad$rate_labels[2],
+                                             .(com, rate_65 = rate)], by = "com")
+stopifnot(nrow(by_home) == nrow(study$municipalities))
+scroll_table(by_home[order(com), .(municipality, all_admissions, population, rate, rate_65, cardiovascular,
+                                   respiratory)],
+             digits = c(0, 0, 0, 0, 0, 0, 0),
+             col.names = c("Municipality", "Admissions", "Population, two years added", "Rate, all ages",
+                           "Rate, 65 years or more", "Cardiovascular", "Respiratory"))
+```
+
+The rate goes from `r fmt(ad$lowest$rate)` per `r fmt(ad$rate_per)`
+inhabitants in `r ad$lowest$municipality` to `r fmt(ad$highest$rate)` in
+`r ad$highest$municipality`,
+`r fmt(ad$highest$rate / ad$lowest$rate, 0)` times as much; the lowest rates
+are those of `r in_list(rev(ad$rates[(.N - 4):.N, municipality]))`. The
+records are of the public hospitals, so the rate of a municipality depends
+on how many of its residents use them: it does not measure how often they
+are admitted to any hospital. Within a municipality the coverage does not
+change from one day to the next, which is what the case-crossover comparison
+needs; between municipalities, and for the area as a whole, the admissions
+described here are those of the users of the public hospitals.
+
+## Dataset
+
+[]{#sec-admissions-dataset .tab-anchor}
+
+*Table: `Output/Tables/admissions_codebook.csv`.*
+
+`Data/Derived/hospital_admissions.csv` has one row per discharge record of
+the extract, `r fmt(ad$records)` rows: every type of admission is in it, and
+the column `outcome` marks the `r fmt(ad$outcome)` admissions that are
+described. It has no identifier of the patient.
+
+```{r}
+#| label: tbl-ad-codebook
+#| tbl-cap: "Codebook of `Data/Derived/hospital_admissions.csv`."
+scroll_table(read_table("admissions_codebook.csv"),
+             col.names = c("Variable", "Description", "Values", "Missing"))
+```
+
+:::::
+
+# Linked to the exposure {#sec-exposure}
+
+*Script: `Code/26_morbidity_exposure.R`. Datasets:
+`Data/Derived/emergency_analytic.csv` and `admissions_analytic.csv`.*
+
+```{r}
+#| label: setup-exposure
+#| include: false
+ex$heatwave_days_emergency <- ex$strata[exposure == study$heatwave_main & lag == study$lag_main, days_exposed_pct]
+ex$heatwave_days_admissions <- ex$informative[exposure == study$heatwave_main & outcome == "all_admissions" &
+                                                lag == study$lag_main, referent_days_exposed_pct]
+ex$emergency_rows <- pick_value(ex$checks, "check", "found", "^Emergency: establishment-days of the dataset")
+ex$admission_rows <- pick_value(ex$checks, "check", "expected", "^Admissions: rows with the exposure")
+ex$strata_n <- ex$strata$strata[1]
+# Statements of the text that the tables must bear out
+stopifnot(
+  ex$strata_pct(study$heatwave_main) < ex$strata_pct(study$ozone_main),
+  ex$strata_pct(study$ozone_main) < ex$strata_pct(ex$compound_name),
+  ex$admissions_pct(study$heatwave_main) < ex$admissions_pct(study$ozone_main),
+  ex$admissions_pct(study$heatwave_main) > ex$strata_pct(study$heatwave_main),
+  ex$heatwave_days_admissions > ex$heatwave_days_emergency,
+  uniqueN(ex$strata$strata) == 1
+)
+```
+
+::::: {.panel-tabset .nav-pills}
+
+## The two datasets
+
+[]{#sec-exposure-datasets .tab-anchor}
+
+*Table: `Output/Tables/morbidity_exposure_checks.csv`.*
+
+- `Data/Derived/emergency_analytic.csv`: one row per establishment and day
+  with a report, `r fmt(ex$emergency_rows)` rows in `r fmt(ex$strata_n)`
+  strata (establishment, year, month and day of the week). Each row has the
+  visits of the main causes, every age, and the exposure of the municipality
+  of the establishment at lags `r min(study$lags)` to `r max(study$lags)`.
+  The counts by age group are in `Data/Derived/emergency_visits.csv`, and
+  join by establishment and day.
+- `Data/Derived/admissions_analytic.csv`: one row per admission and referent
+  day, `r fmt(ex$admission_rows)` rows for `r fmt(ad$outcome)` admissions,
+  with the sex, the age group and the cause groups of the admission and the
+  exposure of the municipality of residence at the same lags. It has the
+  form of the analytic dataset of the deaths
+  ([deliverable 2](deliverable_2_mortality.html#sec-analytic-dataset)).
+
+The exposure is that of the working definitions, heatwave
+`r study$heatwave_main` and high ozone `r study$ozone_main`. Any other
+definition is joined in the same way from
+`Data/Derived/exposure_2009_2020.csv`.
+
+```{r}
+#| label: tbl-ex-checks
+#| tbl-cap: "Checks of the two analytic datasets: the count found and the count expected."
+shown <- copy(ex$checks)
+shown[, passed := passed_text(passed)]
+kable(shown, format.args = list(big.mark = ","), col.names = c("Check", "Found", "Expected", "Passed"))
+```
+
+## Emergency visits
+
+[]{#sec-exposure-emergency .tab-anchor}
+
+*Tables: `Output/Tables/emergency_strata.csv` and
+`emergency_by_exposure.csv`.*
+
+*How it is computed.* A stratum is informative for an exposure at a lag when
+the exposure is not the same on all its days. The table gives the informative
+strata and the visits that fall in them.
+
+```{r}
+#| label: tbl-ex-strata
+#| tbl-cap: "Strata of the emergency analytic dataset whose days differ in exposure, for the heatwave, the high ozone and the compound exposure of the working definitions at each lag: share of the strata, share of the establishment-days that are exposed, and share of the visits that fall in informative strata."
+shown <- copy(ex$strata)
+kable(shown[, .(kind, exposure, lag, strata_informative, strata_informative_pct, days_exposed_pct,
+                total_informative_pct, respiratory_informative_pct, circulatory_informative_pct)],
+      digits = c(0, 0, 0, 0, 1, 1, 1, 1, 1), format.args = list(big.mark = ","),
+      col.names = c("Exposure", "Definition", "Lag", "Informative strata", "Of the strata (%)",
+                    "Establishment-days exposed (%)", "Visits in informative strata, all causes (%)",
+                    "Respiratory (%)", "Circulatory (%)"))
+```
+
+At lag `r study$lag_main`, `r fmt(ex$strata_pct(study$heatwave_main), 0)`% of
+the `r fmt(ex$strata_n)` strata have days with and without a heatwave,
+`r fmt(ex$strata_pct(study$ozone_main), 0)`% days with and without high
+ozone, and `r fmt(ex$strata_pct(ex$compound_name), 0)`% differ in the
+compound exposure. The shares hardly change with the lag.
+
+```{r}
+#| label: tbl-ex-emergency-categories
+#| tbl-cap: "Establishment-days and emergency visits by category of the compound exposure of the working definitions, at each lag."
+shown <- copy(ex$by_exposure)
+shown[, category := sprintf("%s: %s", category, category_labels[category])]
+scroll_table(shown[, .(lag, category, establishment_days, days_pct, total, respiratory, circulatory)],
+             height = NULL, digits = c(0, 0, 0, 1, 0, 0, 0),
+             col.names = c("Lag", "Category", "Establishment-days", "Of the establishment-days (%)",
+                           "Visits, all causes", "Respiratory", "Circulatory"))
+```
+
+This table says how much of the data is exposed, not what the exposure does:
+the visits of the categories are not compared here. Heatwaves fall in the
+months with the fewest respiratory visits
+([Within the warm season](#sec-emergency-time)), so a comparison that does
+not stay inside the strata would be confounded by the season.
+
+## Hospital admissions
+
+[]{#sec-exposure-admissions .tab-anchor}
+
+*Tables: `Output/Tables/admissions_informative.csv` and
+`admissions_by_exposure.csv`.*
+
+```{r}
+#| label: tbl-ex-informative
+#| tbl-cap: "Admissions whose referent days differ in exposure, by cause group, for the heatwave, the high ozone and the compound exposure of the working definitions at each lag, with the share of their referent days that are exposed."
+shown <- ex$informative[order(match(outcome, ad$causes), match(kind, unique(kind)), lag)]
+shown[, outcome := ad$full[outcome]]
+scroll_table(shown[, .(outcome, kind, lag, admissions, admissions_informative, informative_pct,
+                       referent_days_exposed_pct)],
+             digits = c(0, 0, 0, 0, 0, 1, 1),
+             col.names = c("Cause group", "Exposure", "Lag", "Admissions", "Informative", "Informative (%)",
+                           "Referent days exposed (%)"))
+```
+
+At lag `r study$lag_main`,
+`r fmt(ex$admissions_pct(study$heatwave_main), 0)`% of the admissions have
+referent days with and without a heatwave,
+`r fmt(ex$admissions_pct(study$ozone_main), 0)`% with and without high ozone,
+and `r fmt(ex$admissions_pct(ex$compound_name), 0)`% differ in the compound
+exposure. These shares are higher than those of the emergency strata. One
+reason is that the two years with records have more heatwave days:
+`r fmt(ex$heatwave_days_admissions, 0)`% of the referent days are heatwave
+days, against `r fmt(ex$heatwave_days_emergency, 0)`% of the establishment-days
+of `r em$years[1]` to `r em$years[2]`.
+
+```{r}
+#| label: tbl-ex-admission-categories
+#| tbl-cap: "Days of admission and control days by category of the compound exposure of the working definitions, at each lag, for all the causes and for the cardiopulmonary group."
+shown <- ex$admissions_by_exposure[outcome %in% c("all_admissions", "cardiopulmonary")]
+shown[, `:=`(category = sprintf("%s: %s", category, category_labels[category]), outcome = ad$full[outcome])]
+scroll_table(shown[, .(outcome, lag, category, days_of_admission, admission_pct, control_days, control_pct)],
+             digits = c(0, 0, 0, 0, 1, 0, 1),
+             col.names = c("Cause group", "Lag", "Category", "Days of admission", "Of the days of admission (%)",
+                           "Control days", "Of the control days (%)"))
+```
+
+The two columns of percentages are close by construction of the design, and
+their difference is not an estimate: an estimate needs the conditional
+model, which compares each admission with its own referent days.
+
+## Codebooks
+
+[]{#sec-exposure-codebooks .tab-anchor}
+
+*Tables: `Output/Tables/emergency_analytic_codebook.csv` and
+`admissions_analytic_codebook.csv`.*
+
+```{r}
+#| label: tbl-ex-codebook-emergency
+#| tbl-cap: "Codebook of `Data/Derived/emergency_analytic.csv`: one row per establishment and day with a report."
+scroll_table(read_table("emergency_analytic_codebook.csv"),
+             col.names = c("Variable", "Description", "Values", "Missing"))
+```
+
+```{r}
+#| label: tbl-ex-codebook-admissions
+#| tbl-cap: "Codebook of `Data/Derived/admissions_analytic.csv`: one row per admission and referent day."
+scroll_table(read_table("admissions_analytic_codebook.csv"),
+             col.names = c("Variable", "Description", "Values", "Missing"))
+```
+
+:::::
+
+# Points to settle {#sec-points-to-settle}
+
+1. **Whether these sources enter the study.** They are not outcomes of the
+   analysis plan. The annex leaves them described and linked to the exposure;
+   to model them is a decision of the principal investigator, and it would
+   need its own section of the plan.
+2. **The dates of the emergency files.** `r sum(em$month_first)` of the
+   `r nrow(em$reading)` yearly files are read with the month before the day
+   when the day is 12 or less, because that is the only reading that gives
+   every row its epidemiological week
+   ([The dates of the files](#sec-emergency-dates)). The evidence is in the
+   records and leaves little room for doubt; to ask DEIS would settle it, and
+   would tell the other users of those files.
+3. **A count of zero as a day without a report.**
+   `r fmt(em_check("^Establishment-days whose count of all the visits is zero"))`
+   establishment-days with their rows written and no visit in them are taken
+   as days on which the establishment did not report
+   ([Checks of the records](#sec-emergency-checks)).
+4. **An establishment placed by hand.** `r em$establishments[in_catalogue == FALSE, paste(establishment, collapse = ", ")]`
+   (`r em$establishments[in_catalogue == FALSE, paste(name, collapse = ", ")]`)
+   is not in the catalogue of establishments and is placed in
+   `r em$establishments[in_catalogue == FALSE, paste(municipality, collapse = ", ")]`,
+   where the catalogue lists an emergency service of that name under another
+   code (`emergency: establishments_not_in_catalogue` in
+   `config/config.yml`).
+5. **Which establishments.** The series are given for all the establishments
+   and for the `r em$panel_n` that report all through
+   `r em$panel_years[1]` to `r em$panel_years[2]`. The analytic dataset has
+   all of them, with a column that marks those. Open: whether an analysis
+   would use all of them, only those, or only the hospitals.
+6. **The exposure of an emergency visit.** It is that of the municipality of
+   the establishment, not of the residence of the patient, which the source
+   does not have. For a hospital that serves a whole health service, the
+   exposure of its municipality is a rough measure. The alternative is the
+   mean exposure of the area, or of the municipalities of the health service.
+7. **Hospital admissions: two years, and the pandemic.** The records start
+   in `r ad$years[1]`, and from March `r ad$years[2]` the admissions fall and
+   their causes change ([In time](#sec-admissions-time)). Open: whether the
+   months from March `r ad$years[2]` on stay, which leaves
+   `r ad$monthly[cause == "all_admissions" & (year == ad$years[1] | month < 3), .N]`
+   months if they do not.
+8. **Which admissions.** The urgent ones that do not come from another
+   hospital, with each record as one admission
+   ([Hospital admissions](#sec-methods-admissions)). Open: whether transfers
+   are left out, and whether readmissions within a few days should count.
+9. **Cause groups of the admissions.** Those of the plan for mortality, on
+   the principal diagnosis. The range A00 to R99 is a mixed group for
+   admissions ([Causes](#sec-admissions-causes)); the cardiovascular, the
+   respiratory and the cardiopulmonary groups carry over better.
+10. **Coverage.** Both sources are of the public network. The results would
+    speak of its users, whose share of the population differs between
+    municipalities ([By municipality of residence](#sec-admissions-municipality)).
+11. **Holidays.** If these sources are modelled, the holidays of the warm
+    season need a term of their own: the strata do not control them.
+
+# R scripts {#sec-scripts}
+
+The scripts are in [`Code/`](https://github.com/AmaruSimonAgueroJimenez/Heatwave-ozone-mortality-Chile/tree/main/Code) of the repository.
+`Code/run_all.R` runs them in order and this page reads their outputs; a
+script that has not been run is run when the page is rendered
+([Workflow and scripts](#sec-methods-workflow)). The code of each one is
+folded below.
+
+::: {.no-download}
+
+| Script | Purpose |
+|---|---|
+| `Code/07_emergency_extract.R` | Cuts the emergency extract from the public yearly files, with the dates of each file read as its epidemiological weeks require. Run once, outside `Code/run_all.R`. |
+| `Code/08_grd_extract.R` | Cuts the discharges extract from the public yearly files. Run once, outside `Code/run_all.R`. |
+| `Code/24_emergency_visits.R` | Checks of the emergency records, the dataset of visits and its description by establishment, cause, age group, municipality and time. |
+| `Code/25_hospital_admissions.R` | Checks of the discharge records, the admissions dataset and its description by type, cause, age, sex, hospital, municipality of residence and time. |
+| `Code/26_morbidity_exposure.R` | The two analytic datasets linked to the exposure at lags 0 to 3, their checks and codebooks. |
+
+:::
+
+```{r}
+#| eval: false
+#| file: ../Code/07_emergency_extract.R
+#| code-summary: "Code/07_emergency_extract.R"
+```
+
+```{r}
+#| eval: false
+#| file: ../Code/08_grd_extract.R
+#| code-summary: "Code/08_grd_extract.R"
+```
+
+```{r}
+#| eval: false
+#| file: ../Code/24_emergency_visits.R
+#| code-summary: "Code/24_emergency_visits.R"
+```
+
+```{r}
+#| eval: false
+#| file: ../Code/25_hospital_admissions.R
+#| code-summary: "Code/25_hospital_admissions.R"
+```
+
+```{r}
+#| eval: false
+#| file: ../Code/26_morbidity_exposure.R
+#| code-summary: "Code/26_morbidity_exposure.R"
+```
+
+```{r}
+#| label: session
+#| code-summary: "Session information"
+sessionInfo()
+```

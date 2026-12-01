@@ -1,0 +1,41 @@
+cause_id,name_in_records,cause,name,read,rows,visits,first_day,last_day
+1,SECCIÓN 1. TOTAL ATENCIONES DE URGENCIA,total,All emergency visits,TRUE,165622,22447310,2009-01-01,2020-12-31
+2,TOTAL CAUSAS SISTEMA RESPIRATORIO,respiratory,Respiratory system,TRUE,165622,4993392,2009-01-01,2020-12-31
+3,Bronquitis/bronquiolitis aguda (J20-J21),bronchitis,Acute bronchitis or bronchiolitis,TRUE,165622,538223,2009-01-01,2020-12-31
+4,Influenza (J09-J11),influenza,Influenza,TRUE,165622,24456,2009-01-01,2020-12-31
+5,Neumonía (J12-J18),pneumonia,Pneumonia,TRUE,165622,155228,2009-01-01,2020-12-31
+6,"Otra causa respiratoria (J22, J30-J39, J47, J60-J98)",other_respiratory,Other respiratory causes,TRUE,165622,807803,2009-01-01,2020-12-31
+7,CAUSAS SISTEMA RESPIRATORIO,hospitalised_respiratory,"Hospitalised, respiratory system",TRUE,165621,62387,2009-01-01,2020-12-31
+8,LAS DEMÁS CAUSAS,hospitalised_other,"Hospitalised, all other causes",TRUE,165621,351467,2009-01-01,2020-12-31
+10,IRA Alta (J00-J06),upper_respiratory,Acute upper respiratory infection,TRUE,165622,3206353,2009-01-01,2020-12-31
+11,Crisis obstructiva bronquial (J40-J46),obstructive_crisis,Bronchial obstructive crisis,TRUE,165622,261318,2009-01-01,2020-12-31
+12,TOTAL CAUSAS SISTEMA CIRCULATORIO,circulatory,Circulatory system,TRUE,165622,484846,2009-01-01,2020-12-31
+13,Infarto agudo miocardio,myocardial_infarction,Acute myocardial infarction,TRUE,165622,16107,2009-01-01,2020-12-31
+14,Accidente vascular encefálico,stroke,Stroke,TRUE,165622,41723,2009-01-01,2020-12-31
+15,Crisis hipertensiva,hypertensive_crisis,Hypertensive crisis,TRUE,165622,221816,2009-01-01,2020-12-31
+16,Arritmia grave,arrhythmia,Severe arrhythmia,TRUE,165622,33132,2009-01-01,2020-12-31
+17,Otras causas circulatorias,other_circulatory,Other circulatory causes,TRUE,165622,172066,2009-01-01,2020-12-31
+18,TOTAL TRAUMATISMOS Y ENVENENAMIENTO,trauma,Injuries and poisoning,TRUE,165622,2816028,2009-01-01,2020-12-31
+19,Accidentes del tránsito,traffic_accidents,Traffic accidents,TRUE,165622,110613,2009-01-01,2020-12-31
+20,Otras causas externas,other_external,Other external causes,TRUE,165622,2705183,2009-01-01,2020-12-31
+21,TOTAL DEMÁS CAUSAS,other_causes,All other causes,TRUE,165622,13288762,2009-01-01,2020-12-31
+22,CAUSAS SISTEMA CIRCULATORIO,hospitalised_circulatory,"Hospitalised, circulatory system",TRUE,165621,58804,2009-01-01,2020-12-31
+23,TRAUMATISMOS Y ENVENENAMIENTOS,hospitalised_trauma,"Hospitalised, injuries and poisoning",TRUE,165621,72510,2009-01-01,2020-12-31
+24,CIRUGÍAS DE URGENCIA,,,FALSE,165621,120084,2009-01-01,2020-12-31
+25,SECCIÓN 2. TOTAL DE HOSPITALIZACIONES,hospitalised,Hospitalised from the emergency unit,TRUE,165622,546894,2009-01-01,2020-12-31
+27,Pacientes en espera de hospitalización,,,FALSE,165621,0,2009-01-01,2020-12-31
+28,Pacientes en espera de hospitalización que esperan menos de 12 horas para ser trasladados a cama hospitalaria,,,FALSE,165621,0,2009-01-01,2020-12-31
+29,DIARREA AGUDA (A00-A09),diarrhoea,Acute diarrhoea,TRUE,151161,802853,2010-11-04,2020-12-31
+30,COVID 19 Confirmado (U07.1),covid_confirmed,"COVID-19, confirmed",TRUE,13761,3464,2020-01-01,2020-12-31
+31,COVID 19 Sospechoso (U07.2),covid_suspected,"COVID-19, suspected",TRUE,13756,54646,2020-01-01,2020-12-31
+32,COVID 19 CONFIRMADO (U07.1),,,FALSE,13756,366,2020-01-01,2020-12-31
+33,COVID 19 SOSPECHOSO (U07.2),,,FALSE,11656,1414,2020-01-01,2020-12-31
+34,TOTAL DEMANDA,,,FALSE,10956,1025601,2020-01-01,2020-12-31
+35,Lesiones autoinfligidas intencionalmente (X60-X84),,,FALSE,5321,232,2020-01-01,2020-12-31
+36,TOTAL CAUSAS DE TRASTORNOS MENTALES (F00-F99),mental,Mental disorders,TRUE,5321,709,2020-01-01,2020-12-31
+37,Ideación Suicida (R45.8),,,FALSE,5321,5,2020-01-01,2020-12-31
+38,Trastornos mentales y del comportamiento debidos al uso de sustancias psicoactivas (F10-F19),,,FALSE,5321,62,2020-01-01,2020-12-31
+39,Trastornos del Humor (Afectivos) (F30-F39),,,FALSE,5321,35,2020-01-01,2020-12-31
+40,"Trastornos neuróticos, trastornos relacionados con el estrés y trastornos somatomorfos (F40-F48) Incluído el trastorno de pánico (F41.0)",,,FALSE,5321,467,2020-01-01,2020-12-31
+41,Otros trastornos mentales no contenidos en las categorías anteriores,,,FALSE,5321,140,2020-01-01,2020-12-31
+42,CAUSAS POR TRASTORNOS MENTALES (F00-F99),,,FALSE,5321,12,2020-01-01,2020-12-31

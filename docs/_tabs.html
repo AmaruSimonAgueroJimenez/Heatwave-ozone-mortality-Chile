@@ -1,0 +1,96 @@
+<!--
+  Tabs, on every page of the project (include-after-body in _quarto.yml).
+
+  A section shown as a tab is not on screen until its tab is chosen, so a link
+  to it, or to anything inside it, would lead nowhere. This script opens the
+  tab, and the tabs that contain it, of the place a link points to: when the
+  page is opened with an address that names a place (page.html#place), when
+  that part of the address changes, and when a link of the page is followed.
+  It then moves the page there: to the row of tabs when the place is the
+  beginning of a tab, otherwise to the place itself.
+
+  In a page, the beginning of a tab is marked with an empty span that carries
+  the name of the section and the class "tab-anchor", on the first line under
+  the title of the tab:   []{#sec-name .tab-anchor}
+  The sets of tabs of the reports are written with the class "nav-pills"
+  (::: {.panel-tabset .nav-pills}): the chosen tab is filled with colour, so
+  that it stands out when the tabs take several rows.
+
+  On paper every tab is printed, one after the other, under its title.
+-->
+<style>
+  /* The mark of the beginning of a tab takes no room */
+  .tab-anchor { display: block; height: 0; margin: 0 0 -1rem; padding: 0; }
+  /* Tabs inside a tab are smaller and have no frame of their own, so that
+     their content keeps the width: the line under the tabs is enough */
+  .tab-pane .panel-tabset > .nav .nav-link { padding: 0.2rem 0.75rem; font-size: 0.93em; }
+  .tab-pane .panel-tabset > .tab-content { border: 0; padding: 0.9rem 0 0; }
+  /* On paper every tab is shown under its title, without the row of tabs.
+     Quarto shows that row and hides the tabs that are not chosen with rules
+     marked as important, so these two are marked too. */
+  @media print {
+    .panel-tabset > .nav { display: none !important; }
+    .panel-tabset > .tab-content { border: 0; padding: 0; }
+    .panel-tabset > .tab-content > .tab-pane { display: block !important; opacity: 1; }
+    .panel-tabset > .tab-content > .tab-pane::before {
+      content: attr(data-tab-title); display: block; margin: 1.2rem 0 0.6rem; font-size: 1.25rem; font-weight: 600;
+    }
+  }
+</style>
+<script>
+(function () {
+  "use strict";
+
+  function placeOf(hash) {
+    if (!hash || hash.length < 2) return null;
+    var id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch (error) { return null; }
+    return document.getElementById(id);
+  }
+  function tabOf(pane) { return document.getElementById(pane.id + "-tab"); }
+  // The tabs that hold the place, the outermost first
+  function panesOf(place) {
+    var panes = [];
+    for (var pane = place.closest(".tab-pane"); pane; pane = pane.parentElement.closest(".tab-pane")) {
+      panes.unshift(pane);
+    }
+    return panes;
+  }
+  function show(hash) {
+    var place = placeOf(hash);
+    if (!place) return;
+    var panes = panesOf(place);
+    if (!panes.length) return;                  // not in a tab: the browser goes there by itself
+    panes.forEach(function (pane) {
+      var tab = tabOf(pane);
+      if (tab && !pane.classList.contains("active")) tab.click();
+    });
+    // The beginning of a tab: its row of tabs is shown too
+    var where = place;
+    if (place.classList.contains("tab-anchor")) {
+      where = panes[panes.length - 1].closest(".panel-tabset") || place;
+    }
+    where.scrollIntoView({ block: "start" });
+  }
+
+  function start() {
+    // The title of each tab, for the page on paper
+    Array.prototype.forEach.call(document.querySelectorAll(".tab-pane"), function (pane) {
+      var tab = tabOf(pane);
+      if (tab) pane.setAttribute("data-tab-title", tab.textContent.trim());
+    });
+    show(window.location.hash);
+    window.addEventListener("hashchange", function () { show(window.location.hash); });
+    // The pictures above the place may still be taking their room
+    window.addEventListener("load", function () { show(window.location.hash); });
+    // A link to the place that the address already names does not change the address
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest ? event.target.closest('a[href^="#"]') : null;
+      if (!link || link.hasAttribute("data-bs-toggle")) return;
+      if (link.getAttribute("href") === window.location.hash) show(window.location.hash);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>

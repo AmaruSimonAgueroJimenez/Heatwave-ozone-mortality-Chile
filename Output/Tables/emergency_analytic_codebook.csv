@@ -1,0 +1,34 @@
+variable,description,values,missing
+establishment,Code of the establishment in the source (health service and number),130 different values,0
+com,Code of the municipality in which the establishment is (INE): the exposure is that of this municipality,13101 to 13201,0
+kind,"Kind of establishment, as the record names it",CEAR; Hospital; SAPU; SAR,0
+panel,TRUE when the establishment reports all through the period,"TRUE in 97,658 rows",0
+date,Day of the visits,2009-01-01 to 2020-12-31,0
+year,Year of the day,2009 to 2020,0
+month,Month of the day,1 to 12,0
+weekday,Day of the week,7 different values,0
+stratum,"Stratum: the days of the same establishment, year, month and day of the week",1 to 38358,0
+total,"Visits, every age: All emergency visits",1 to 961,0
+respiratory,"Visits, every age: Respiratory system",0 to 493,0
+circulatory,"Visits, every age: Circulatory system",0 to 272,0
+cardiopulmonary,"Visits for causes of the respiratory and circulatory systems together, every age",0 to 506,0
+myocardial_infarction,"Visits, every age: Acute myocardial infarction",0 to 34,0
+stroke,"Visits, every age: Stroke",0 to 65,0
+hypertensive_crisis,"Visits, every age: Hypertensive crisis",0 to 70,0
+arrhythmia,"Visits, every age: Severe arrhythmia",0 to 82,0
+trauma,"Visits, every age: Injuries and poisoning",0 to 715,0
+hospitalised,"Visits, every age: Hospitalised from the emergency unit",0 to 173,0
+hospitalised_respiratory,"Visits, every age: Hospitalised, respiratory system",0 to 86,1
+hospitalised_circulatory,"Visits, every age: Hospitalised, circulatory system",0 to 44,1
+heatwave_lag0,Heatwave day (1/0) on the same day: working definition hw_p95_2d,0 to 1,0
+high_ozone_lag0,High-ozone day (1/0) on the same day: working definition o3_idw_gt_p75,0 to 1,0
+compound_lag0,"Compound exposure on the same day: E00 neither, E10 heatwave only, E01 high ozone only, E11 both",E00; E01; E10; E11,0
+heatwave_lag1,Heatwave day (1/0) 1 day before: working definition hw_p95_2d,0 to 1,0
+high_ozone_lag1,High-ozone day (1/0) 1 day before: working definition o3_idw_gt_p75,0 to 1,0
+compound_lag1,"Compound exposure 1 day before: E00 neither, E10 heatwave only, E01 high ozone only, E11 both",E00; E01; E10; E11,0
+heatwave_lag2,Heatwave day (1/0) 2 days before: working definition hw_p95_2d,0 to 1,0
+high_ozone_lag2,High-ozone day (1/0) 2 days before: working definition o3_idw_gt_p75,0 to 1,0
+compound_lag2,"Compound exposure 2 days before: E00 neither, E10 heatwave only, E01 high ozone only, E11 both",E00; E01; E10; E11,0
+heatwave_lag3,Heatwave day (1/0) 3 days before: working definition hw_p95_2d,0 to 1,0
+high_ozone_lag3,High-ozone day (1/0) 3 days before: working definition o3_idw_gt_p75,0 to 1,0
+compound_lag3,"Compound exposure 3 days before: E00 neither, E10 heatwave only, E01 high ozone only, E11 both",E00; E01; E10; E11,0

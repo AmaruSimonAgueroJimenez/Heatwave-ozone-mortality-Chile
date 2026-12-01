@@ -1,0 +1,37 @@
+cause,place,deaths,share_pct
+all_causes,home,68511,46.5187810641245
+all_causes,hospital or clinic,60197,40.8735978706646
+all_causes,other,18568,12.6076210652109
+non_accidental,home,67991,50.2301287686818
+non_accidental,hospital or clinic,57575,42.5350364586027
+non_accidental,other,9793,7.23483477271552
+cardiovascular,home,18087,46.9243741081852
+cardiovascular,hospital or clinic,15652,40.6070826306914
+cardiovascular,other,4806,12.4685432611234
+ischemic_heart,home,4829,43.1970659271849
+ischemic_heart,hospital or clinic,3825,34.2159406029162
+ischemic_heart,other,2525,22.5869934698989
+acute_myocardial_infarction,home,3953,47.042722837082
+acute_myocardial_infarction,hospital or clinic,2615,31.1198381530406
+acute_myocardial_infarction,other,1835,21.8374390098774
+hypertensive,home,5932,76.670544138555
+hypertensive,hospital or clinic,1154,14.9153418637715
+hypertensive,other,651,8.41411399767352
+cerebrovascular,home,4380,38.3504071447334
+cerebrovascular,hospital or clinic,6457,56.5362052359688
+cerebrovascular,other,584,5.11338761929779
+ischemic_stroke,home,139,24.3432574430823
+ischemic_stroke,hospital or clinic,405,70.9281961471103
+ischemic_stroke,other,27,4.72854640980736
+hemorrhagic_stroke,home,200,6.63790242283438
+hemorrhagic_stroke,hospital or clinic,2553,84.7328244274809
+hemorrhagic_stroke,other,260,8.6292731496847
+respiratory,home,6141,45.6003564268211
+respiratory,hospital or clinic,6258,46.469146803297
+respiratory,other,1068,7.93049676988193
+copd,home,2174,55.3885350318471
+copd,hospital or clinic,1603,40.8407643312102
+copd,other,148,3.77070063694268
+cardiopulmonary,home,24228,46.5815581019765
+cardiopulmonary,hospital or clinic,21910,42.1248942551719
+cardiopulmonary,other,5874,11.2935476428517

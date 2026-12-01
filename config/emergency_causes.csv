@@ -1,0 +1,28 @@
+id,key,name,codes,name_in_source,section,part_of
+1,total,All emergency visits,,SECCIÓN 1. TOTAL ATENCIONES DE URGENCIA,visits,
+2,respiratory,Respiratory system,J00-J98,TOTAL CAUSAS SISTEMA RESPIRATORIO,visits,total
+10,upper_respiratory,Acute upper respiratory infection,J00-J06,IRA Alta (J00-J06),visits,respiratory
+4,influenza,Influenza,J09-J11,Influenza (J09-J11),visits,respiratory
+5,pneumonia,Pneumonia,J12-J18,Neumonía (J12-J18),visits,respiratory
+3,bronchitis,Acute bronchitis or bronchiolitis,J20-J21,Bronquitis/bronquiolitis aguda (J20-J21),visits,respiratory
+11,obstructive_crisis,Bronchial obstructive crisis,J40-J46,Crisis obstructiva bronquial (J40-J46),visits,respiratory
+6,other_respiratory,Other respiratory causes,"J22, J30-J39, J47, J60-J98","Otra causa respiratoria (J22, J30-J39, J47, J60-J98)",visits,respiratory
+12,circulatory,Circulatory system,,TOTAL CAUSAS SISTEMA CIRCULATORIO,visits,total
+13,myocardial_infarction,Acute myocardial infarction,,Infarto agudo miocardio,visits,circulatory
+14,stroke,Stroke,,Accidente vascular encefálico,visits,circulatory
+15,hypertensive_crisis,Hypertensive crisis,,Crisis hipertensiva,visits,circulatory
+16,arrhythmia,Severe arrhythmia,,Arritmia grave,visits,circulatory
+17,other_circulatory,Other circulatory causes,,Otras causas circulatorias,visits,circulatory
+18,trauma,Injuries and poisoning,,TOTAL TRAUMATISMOS Y ENVENENAMIENTO,visits,total
+19,traffic_accidents,Traffic accidents,,Accidentes del tránsito,visits,trauma
+20,other_external,Other external causes,,Otras causas externas,visits,trauma
+29,diarrhoea,Acute diarrhoea,A00-A09,DIARREA AGUDA (A00-A09),visits,total
+30,covid_confirmed,"COVID-19, confirmed",U07.1,COVID 19 Confirmado (U07.1),visits,total
+31,covid_suspected,"COVID-19, suspected",U07.2,COVID 19 Sospechoso (U07.2),visits,total
+36,mental,Mental disorders,F00-F99,TOTAL CAUSAS DE TRASTORNOS MENTALES (F00-F99),visits,total
+21,other_causes,All other causes,,TOTAL DEMÁS CAUSAS,visits,total
+25,hospitalised,Hospitalised from the emergency unit,,SECCIÓN 2. TOTAL DE HOSPITALIZACIONES,hospitalisations,
+7,hospitalised_respiratory,"Hospitalised, respiratory system",,CAUSAS SISTEMA RESPIRATORIO,hospitalisations,hospitalised
+22,hospitalised_circulatory,"Hospitalised, circulatory system",, - CAUSAS SISTEMA CIRCULATORIO,hospitalisations,hospitalised
+23,hospitalised_trauma,"Hospitalised, injuries and poisoning",, - TRAUMATISMOS Y ENVENENAMIENTOS,hospitalisations,hospitalised
+8,hospitalised_other,"Hospitalised, all other causes",, - LAS DEMÁS CAUSAS,hospitalisations,hospitalised

@@ -13,7 +13,7 @@ project_packages <- c(
   "survival", "dlnm", "msm", "mvtnorm",         # models and checks of the methods
   "ggplot2", "patchwork", "ragg", "scales",     # figures
   "knitr", "rmarkdown", "kableExtra",           # reports
-  "jsonlite"                                    # reads renv.lock
+  "jsonlite"                                    # reads renv.lock; values of the maps
 )
 
 # Install the packages of `packages` that are missing, from CRAN, as binaries

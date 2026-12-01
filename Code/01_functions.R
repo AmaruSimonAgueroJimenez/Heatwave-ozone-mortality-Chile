@@ -287,6 +287,107 @@ classification_agreement <- function(reference, test) {
   )
 }
 
+# ---- Maps -------------------------------------------------------------------
+
+# Polygons of the maps, in a coordinate system in metres: the study
+# municipalities, the other municipalities of the region, the outline of the
+# region and the frame of the maps, which is the study municipalities and a
+# margin. Every polygon comes from one file (config/metropolitan_region.geojson,
+# see Code/06_region_polygons.R): with one source for all the municipalities,
+# the borders of neighbours coincide.
+#   file: polygons of the region, with the code of each municipality in `com`
+#   n_region: number of municipalities the file must hold
+#   study_codes: codes of the study municipalities
+#   margin_km: margin of the frame around the study municipalities
+#   crs: EPSG code of the coordinate system of the result, in metres
+read_map_shapes <- function(file, n_region, study_codes, margin_km, crs) {
+  region <- sf::st_transform(sf::st_read(file, quiet = TRUE), crs)
+  stopifnot(
+    "com" %in% names(region), nrow(region) == n_region, !anyDuplicated(region$com),
+    !anyDuplicated(study_codes), all(study_codes %in% region$com),
+    all(sf::st_is_valid(region)), margin_km >= 0
+  )
+  region <- region[order(region$com), "com"]
+  study <- region[region$com %in% study_codes, ]
+  box <- sf::st_bbox(study)
+  margin_m <- margin_km * 1000
+  list(
+    study = study,
+    others = region[!region$com %in% study_codes, ],
+    outline = sf::st_union(sf::st_geometry(region)),
+    frame = c(xmin = box[["xmin"]] - margin_m, ymin = box[["ymin"]] - margin_m,
+              xmax = box[["xmax"]] + margin_m, ymax = box[["ymax"]] + margin_m),
+    crs = crs
+  )
+}
+
+# The study municipalities as the maps need them, and the polygons of the maps.
+#   rules: the block `maps` of config/config.yml
+#   crs: EPSG code of a coordinate system in metres
+# Returns `municipalities` (com, municipality, abbreviation, the shift of the
+# label in kilometres, and label_x and label_y, where the label is written,
+# in metres), sorted by code, and `shapes`, what read_map_shapes() returns.
+read_map_municipalities <- function(rules, crs) {
+  municipalities <- merge(study_municipalities(),
+                          data.table::fread(here::here(rules$abbreviations_file), encoding = "UTF-8"),
+                          by = "code")
+  stopifnot(
+    identical(names(municipalities),
+              c("code", "name", "abbreviation", "label_east_km", "label_north_km")),
+    nrow(municipalities) == get_param("study", "n_municipalities"),
+    !anyNA(municipalities), !anyDuplicated(municipalities$abbreviation)
+  )
+  data.table::setnames(municipalities, c("code", "name"), c("com", "municipality"))
+  data.table::setorder(municipalities, com)
+  shapes <- read_map_shapes(here::here(rules$region_polygons_file), rules$region_municipalities,
+                            municipalities$com, rules$margin_km, crs)
+  stopifnot(identical(shapes$study$com, municipalities$com))
+  # The label goes at the centre of the polygon when the centre lies inside it,
+  # otherwise at a point on its surface; then it is moved by the shift, if any,
+  # that the file of abbreviations gives to the municipality
+  centres <- sf::st_centroid(sf::st_geometry(shapes$study))
+  inside <- lengths(sf::st_within(centres, sf::st_geometry(shapes$study))) > 0
+  centres[!inside] <- sf::st_point_on_surface(sf::st_geometry(shapes$study))[!inside]
+  label_xy <- sf::st_coordinates(centres)
+  municipalities[, label_x := label_xy[, 1] + label_east_km * 1000]
+  municipalities[, label_y := label_xy[, 2] + label_north_km * 1000]
+  list(municipalities = municipalities[], shapes = shapes)
+}
+
+# The maps that a script describes, one value per study municipality each.
+# `add()` takes one map: its name, the group of maps it belongs to (`family`),
+# the choices of the reader that show it (`keys`: one option of each row of
+# buttons, joined by "|"; several keys when several choices show the same
+# map), what the map says of itself and its values. `collected()` returns the
+# three tables: catalogue, values and selection.
+#   codes: the codes of the study municipalities
+new_map_collection <- function(codes) {
+  catalogue <- list()
+  values <- list()
+  selection <- list()
+  add <- function(map, family, keys, title, subtitle, unit, digits, hue, by_municipality,
+                  missing_label = "") {
+    stopifnot(
+      !map %in% names(catalogue), identical(names(by_municipality), c("com", "value")),
+      setequal(by_municipality$com, codes), !anyDuplicated(by_municipality$com),
+      length(subtitle) %in% 1:2, hue %in% c("orange", "blue"),
+      nzchar(missing_label) || !anyNA(by_municipality$value)
+    )
+    catalogue[[map]] <<- data.table::data.table(
+      map = map, family = family, title = title, subtitle_1 = subtitle[1],
+      subtitle_2 = if (length(subtitle) == 2) subtitle[2] else "",
+      unit = unit, digits = digits, hue = hue, missing_label = missing_label
+    )
+    values[[map]] <<- data.table::data.table(map = map, by_municipality[order(com)])
+    selection[[map]] <<- data.table::data.table(family = family, choice = keys, map = map)
+  }
+  collected <- function() {
+    list(catalogue = data.table::rbindlist(catalogue), values = data.table::rbindlist(values),
+         selection = data.table::rbindlist(selection))
+  }
+  list(add = add, collected = collected)
+}
+
 # ---- Causes of death (ICD-10) -----------------------------------------------
 
 # Numeric key of a three-character ICD-10 category ("I21" -> 821).
@@ -305,6 +406,131 @@ icd10_in_ranges <- function(code3, ranges) {
     hit <- hit | (key >= icd10_key(bounds[1]) & key <= icd10_key(bounds[2]))
   }
   hit
+}
+
+# The ranges of a cause group as they are written in a text: "I00-I99, J00-J99",
+# and "I63" for the range "I63-I63".
+icd10_ranges_text <- function(ranges) {
+  paste(sub("^(.{3})-\\1$", "\\1", unlist(ranges)), collapse = ", ")
+}
+
+# ---- Names written in different ways ------------------------------------------
+
+# A name in capital letters and without accents, so that the name of a
+# municipality is the same however a source writes it: "Ñuñoa" and "ÑUÑOA"
+# give "NUNOA", "Maipú" and "MAIPU" give "MAIPU". The accented letters are
+# replaced one by one, so the result does not depend on the language settings
+# of the computer.
+plain_upper <- function(x) {
+  toupper(chartr("\u00e1\u00e9\u00ed\u00f3\u00fa\u00fc\u00f1\u00c1\u00c9\u00cd\u00d3\u00da\u00dc\u00d1",
+                 "aeiouunAEIOUUN", enc2utf8(x)))
+}
+
+# ---- Dates of the emergency files ---------------------------------------------
+
+# Epidemiological week of each date, as the health surveillance numbers it:
+# the weeks run from Sunday to Saturday, and the first week of a year is the
+# first one with four or more of its days in that year (so the last days of
+# December can belong to week 1 of the next year, and the first days of
+# January to the last week of the year before).
+epi_week <- function(date) {
+  stopifnot(inherits(date, "Date"), !anyNA(date))
+  sunday <- date - as.POSIXlt(date)$wday             # the Sunday that opens the week
+  wednesday <- sunday + 3                            # its fourth day says which year the week belongs to
+  as.integer(as.POSIXlt(wednesday)$yday %/% 7L + 1L)
+}
+
+# Dates that a file writes as "dd/mm/yyyy". Some files write the month before
+# the day when the day is 12 or less, and the day before the month otherwise,
+# as when dates kept as text are read by a program set for month/day/year: the
+# days up to 12 are taken for months and the others are left as they were.
+#   written: the dates as text; exchanged: TRUE for a file of that kind
+read_written_dates <- function(written, exchanged) {
+  stopifnot(is.character(written), is.logical(exchanged), length(exchanged) == 1, !is.na(exchanged),
+            all(grepl("^[0-9]{2}/[0-9]{2}/[0-9]{4}$", written)))
+  first <- as.integer(substr(written, 1, 2))
+  second <- as.integer(substr(written, 4, 5))
+  month_first <- exchanged & first <= 12L
+  date <- as.Date(sprintf("%s-%02d-%02d", substr(written, 7, 10),
+                          ifelse(month_first, first, second), ifelse(month_first, second, first)),
+                  format = "%Y-%m-%d")
+  if (anyNA(date)) stop("Dates that are not days of the calendar: ",
+                        paste(utils::head(written[is.na(date)], 5), collapse = ", "), call. = FALSE)
+  date
+}
+
+# ---- Daily counts and rates of deaths ----------------------------------------
+
+# Days with far fewer events than the days around them, as when part of the
+# records of a day is missing from a file.
+#   n: the counts of consecutive days, one per day
+#   window: odd number of days of the window centred on each day
+#   level: probability of flagging at least one day by chance when the counts
+#          follow a Poisson distribution
+# The count expected on a day is the median of the other days of its window
+# (the window is shorter at both ends of the series). Returns one row per day:
+# `expected`, `ratio` (n / expected), `p_low` (probability of n or fewer events
+# for a Poisson variable with mean `expected`) and `deficit`, TRUE when p_low
+# is below level / number of days (Bonferroni).
+flag_deficit_days <- function(n, window, level) {
+  stopifnot(is.numeric(n), !anyNA(n), all(n >= 0), window %% 2 == 1, window >= 3,
+            length(n) > window, level > 0, level < 1)
+  half <- (window - 1) / 2
+  expected <- vapply(seq_along(n), function(i) {
+    around <- setdiff(max(1, i - half):min(length(n), i + half), i)
+    stats::median(n[around])
+  }, numeric(1))
+  stopifnot(all(expected > 0))
+  p_low <- stats::ppois(n, expected)
+  data.table::data.table(expected = expected, ratio = n / expected, p_low = p_low,
+                         deficit = p_low < level / length(n))
+}
+
+# Rate of a count that follows a Poisson distribution, per person, with its
+# exact interval (Garwood, 1936): c(rate, lower, upper).
+poisson_rate <- function(deaths, population, conf_level) {
+  stopifnot(length(deaths) == 1, length(population) == 1, !is.na(deaths), deaths >= 0,
+            !is.na(population), population > 0, conf_level > 0, conf_level < 1)
+  alpha <- 1 - conf_level
+  c(rate = deaths / population,
+    lower = if (deaths == 0) 0 else stats::qchisq(alpha / 2, 2 * deaths) / (2 * population),
+    upper = stats::qchisq(1 - alpha / 2, 2 * (deaths + 1)) / (2 * population))
+}
+
+# Directly standardised rate, per person, with the interval of Fay and Feuer
+# (1997), which is the exact Poisson interval when there is one age band:
+# c(rate, lower, upper).
+#   deaths, population: of the group, by age band
+#   standard: the standard population, by the same age bands
+# The rate is the sum over the bands of weight x deaths / population, where
+# the weights are the shares of the standard population.
+standardised_rate <- function(deaths, population, standard, conf_level) {
+  stopifnot(length(deaths) == length(population), length(deaths) == length(standard),
+            length(deaths) > 0, !anyNA(deaths), !anyNA(population), !anyNA(standard),
+            all(deaths >= 0), all(population > 0), all(standard > 0),
+            conf_level > 0, conf_level < 1)
+  alpha <- 1 - conf_level
+  weight <- standard / sum(standard) / population        # of one death of each band
+  rate <- sum(weight * deaths)
+  variance <- sum(weight^2 * deaths)
+  largest <- max(weight)
+  lower <- if (rate == 0) 0 else {
+    variance / (2 * rate) * stats::qchisq(alpha / 2, 2 * rate^2 / variance)
+  }
+  upper <- (variance + largest^2) / (2 * (rate + largest)) *
+    stats::qchisq(1 - alpha / 2, 2 * (rate + largest)^2 / (variance + largest^2))
+  c(rate = rate, lower = lower, upper = upper)
+}
+
+# Share of a count in a total, with its exact interval (Clopper and Pearson,
+# 1934): c(share, lower, upper).
+exact_share <- function(part, total, conf_level) {
+  stopifnot(length(part) == 1, length(total) == 1, !is.na(part), !is.na(total), total > 0,
+            part >= 0, part <= total, conf_level > 0, conf_level < 1)
+  alpha <- 1 - conf_level
+  c(share = part / total,
+    lower = if (part == 0) 0 else stats::qbeta(alpha / 2, part, total - part + 1),
+    upper = if (part == total) 1 else stats::qbeta(1 - alpha / 2, part + 1, total - part))
 }
 
 # ---- Case-crossover design --------------------------------------------------
@@ -344,6 +570,19 @@ lagged_exposure <- function(exposure, variables, lags) {
     out <- merge(out, shifted, by = c("com", "date"), all.x = TRUE)
   }
   out[]
+}
+
+# Whether a value differs between the days of each set. A death tells
+# something about an exposure only when the exposure is not the same on all
+# its referent days: the conditional likelihood of a set of days with one
+# value does not depend on the coefficient.
+#   value: one value per day; set: the set of referent days each day belongs to
+# Returns one row per set, sorted: `set`, `days`, and `varies` (TRUE or FALSE;
+# NA when a day of the set has no value).
+varies_within <- function(value, set) {
+  stopifnot(length(value) == length(set), length(set) > 0, !anyNA(set))
+  d <- data.table::data.table(value = value, set = set)
+  d[, .(days = .N, varies = if (anyNA(value)) NA else data.table::uniqueN(value) > 1), keyby = set]
 }
 
 # ---- Conditional logistic regression ----------------------------------------
@@ -635,6 +874,62 @@ attributable_deaths <- function(cells, models, by, conf_level) {
   }))
 }
 
+# ---- Codebooks ----------------------------------------------------------------
+
+# Description of a variable of the deaths dataset (Code/20), which the
+# case-crossover dataset carries too.
+#   cause_groups: mortality$cause_groups of config/config.yml
+#   cause_names: the name of each cause group, in words
+#   age_labels: mortality$age_labels
+describe_death_variable <- function(name, cause_groups, cause_names, age_labels) {
+  stopifnot(length(name) == 1, all(names(cause_groups) %in% names(cause_names)))
+  if (name %in% names(cause_groups)) {
+    return(sprintf("TRUE when the underlying cause is in the group %s (ICD-10 %s)",
+                   cause_names[[name]], icd10_ranges_text(cause_groups[[name]])))
+  }
+  texts <- c(
+    id = "Number of the death in the deaths dataset; the stratum of the case-crossover dataset",
+    date = "Date of death",
+    year = "Calendar year of death",
+    com = "Municipality of residence, code (INE)",
+    municipality = "Municipality of residence, name",
+    sex = "Sex: female, male, or undetermined",
+    age_years = "Age in completed years; 0 for an age recorded in months, days or hours",
+    age_group = paste0("Age group of the analysis plan: ", paste(age_labels, collapse = ", ")),
+    place = "Place of death: home, hospital or clinic, or other",
+    icd10 = "Underlying cause of death, ICD-10 code of four characters",
+    icd3 = "Underlying cause of death, ICD-10 category of three characters"
+  )
+  if (!name %in% names(texts)) stop("No codebook entry for column: ", name, call. = FALSE)
+  texts[[name]]
+}
+
+# The values of a variable, as a codebook lists them: the range of a number or
+# of a date, the rows that are TRUE, or the different values of a text
+describe_values <- function(x) {
+  if (all(is.na(x))) return("no value")
+  if (is.logical(x)) return(sprintf("TRUE in %s rows", format(sum(x, na.rm = TRUE), big.mark = ",")))
+  if (inherits(x, "Date")) return(paste(as.character(range(x, na.rm = TRUE)), collapse = " to "))
+  if (is.numeric(x)) {
+    return(paste(format(range(x, na.rm = TRUE), trim = TRUE, digits = 6), collapse = " to "))
+  }
+  present <- sort(unique(x[!is.na(x)]))
+  if (length(present) <= 6) paste(present, collapse = "; ") else {
+    sprintf("%s different values", format(length(present), big.mark = ","))
+  }
+}
+
+# ---- Reports ----------------------------------------------------------------
+
+# Puts a file of HTML into a report as it is. For a chunk with
+# `results: asis`: the maps that a script wrote (Output/Figures/maps_*.html)
+# and the code that paints them (docs/_maps.html).
+raw_html <- function(file) {
+  stopifnot(file.exists(file))
+  cat("\n```{=html}\n", paste(readLines(file, encoding = "UTF-8", warn = FALSE), collapse = "\n"),
+      "\n```\n", sep = "")
+}
+
 # ---- Housekeeping -----------------------------------------------------------
 
 # Evaluate an expression and return its value together with the warning
@@ -722,6 +1017,105 @@ cams_month_files <- function() {
   months <- seq(as.Date(format(first_utc, "%Y-%m-01", tz = "UTC")),
                 as.Date(format(last_utc, "%Y-%m-01", tz = "UTC")), by = "month")
   sprintf(rules$file_pattern, format(months, "%Y%m"))
+}
+
+# Yearly files of the emergency visits, relative to inputs$deis_emergency_dir
+# (the extract the analysis reads), and the public yearly files it was cut
+# from, relative to inputs$deis_emergency_official_dir.
+emergency_files <- function() {
+  rules <- get_param("emergency")
+  sprintf(rules$file_pattern, seq(rules$file_years[1], rules$file_years[2]))
+}
+emergency_official_files <- function() {
+  rules <- get_param("emergency")
+  sprintf(rules$official_file_pattern, seq(rules$file_years[1], rules$file_years[2]))
+}
+# Public yearly files of hospital discharges the extract of the admissions was
+# cut from, relative to inputs$grd_official_dir.
+grd_official_files <- function() {
+  rules <- get_param("hospital_admissions")
+  sprintf(rules$official_file_pattern, seq(rules$discharge_years[1], rules$discharge_years[2]))
+}
+
+# ---- Scripts of the pipeline ---------------------------------------------------
+
+# config/pipeline.yml: the scripts in the order of the pipeline, each with the
+# scripts whose files it reads (needs) and the files it writes (writes).
+read_pipeline <- function(file = here::here("config", "pipeline.yml")) {
+  pipeline <- read_config(file)                  # of Code/00_setup.R
+  scripts <- names(pipeline)
+  files <- unlist(lapply(pipeline, `[[`, "writes"), use.names = FALSE)
+  stopifnot(
+    length(scripts) > 0, !anyDuplicated(scripts),
+    all(vapply(pipeline, function(step) setequal(names(step), c("needs", "writes")), logical(1))),
+    all(vapply(pipeline, function(step) length(step$writes) > 0, logical(1))),
+    !anyDuplicated(files),                       # a file is written by one script
+    !any(is_absolute_path(files))
+  )
+  for (i in seq_along(scripts)) {
+    if (!all(unlist(pipeline[[i]]$needs) %in% scripts[seq_len(i - 1)])) {
+      stop("config/pipeline.yml: ", scripts[i], " needs a script that is not before it.",
+           call. = FALSE)
+    }
+  }
+  pipeline
+}
+
+# Run one script of Code/ in a new R session, from the project folder, as
+# Code/run_all.R does. Stops with the last lines the script printed if it fails.
+run_script_alone <- function(script) {
+  started <- Sys.time()
+  cat("Running Code/", script, ": a file it writes is missing\n", sep = "", file = stderr())
+  old_folder <- setwd(here::here())
+  on.exit(setwd(old_folder))
+  output <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
+                                     shQuote(file.path("Code", script)),
+                                     stdout = TRUE, stderr = TRUE))
+  status <- attr(output, "status")
+  if (!is.null(status) && status != 0) {
+    stop("Code/", script, " failed. Its last messages:\n",
+         paste(utils::tail(output, 30), collapse = "\n"), call. = FALSE)
+  }
+  cat(sprintf("Code/%s finished in %.1f minutes\n", script,
+              as.numeric(difftime(Sys.time(), started, units = "mins"))), file = stderr())
+  invisible(output)
+}
+
+# The reports call this with the scripts they read from. A script with a
+# missing file is run, after the scripts it needs that have a missing file
+# too, in the order of the pipeline; a script whose files all exist is not run
+# again. This only fills in what has not been run: after a change in the code,
+# the inputs or config/config.yml, run Code/run_all.R, which runs everything.
+# Returns the names of the scripts it ran.
+#   run: the function that runs one script; root: the project folder (both are
+#   arguments so that the checks of the methods can try the rule on a copy)
+run_missing_scripts <- function(scripts, pipeline = read_pipeline(), run = run_script_alone,
+                                root = here::here()) {
+  unknown <- setdiff(scripts, names(pipeline))
+  if (length(unknown) > 0) {
+    stop("Not in config/pipeline.yml: ", paste(unknown, collapse = ", "), call. = FALSE)
+  }
+  missing_files <- function(script) {
+    files <- unlist(pipeline[[script]]$writes)
+    files[!file.exists(file.path(root, files))]
+  }
+  to_run <- character(0)
+  add <- function(script) {
+    if (script %in% to_run || length(missing_files(script)) == 0) return(invisible(NULL))
+    for (needed in unlist(pipeline[[script]]$needs)) add(needed)
+    to_run <<- c(to_run, script)
+  }
+  for (script in scripts) add(script)
+  to_run <- intersect(names(pipeline), to_run)         # in the order of the pipeline
+  for (script in to_run) {
+    run(script)
+    left <- missing_files(script)
+    if (length(left) > 0) {
+      stop("Code/", script, " ran but did not write:\n  ", paste(left, collapse = "\n  "),
+           "\nconfig/pipeline.yml lists the files of each script.", call. = FALSE)
+    }
+  }
+  invisible(to_run)
 }
 
 # ---- Parallel runs ----------------------------------------------------------

@@ -19,3 +19,13 @@ inputs:
   cams_eac4_dir: /path/to/cams_eac4
   deis_deaths: DEIS/defunciones_RM_2009_2020_extracto.csv
   population: /path/to/censo_proyecciones_ano_edad_genero.parquet
+  # Annex of deliverable 2: emergency visits, catalogue of establishments, hospital discharges
+  deis_emergency_dir: DEIS/urgencias_RM_2009_2020_extracto
+  deis_establishments: DEIS/establecimientos_deis.csv
+  grd_discharges: GRD/grd_santiago_2019_2020_extracto.csv
+  # Not needed to run the analysis: only Code/07_emergency_extract.R and
+  # Code/08_grd_extract.R read these folders of public files
+  deis_emergency_official_dir: /path/to/AtencionesUrgencia
+  grd_official_dir: /path/to/GRD
+  # Not needed to run the analysis: only Code/06_region_polygons.R reads it
+  chilemapas_comunas: /path/to/chilemapas/data/mapa_comunas.rda

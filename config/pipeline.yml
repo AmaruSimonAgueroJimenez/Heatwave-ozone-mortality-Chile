@@ -1,0 +1,289 @@
+# Scripts of the pipeline, in the order in which Code/run_all.R runs them.
+#   needs    the scripts whose files this one reads
+#   writes   the files this one writes, relative to the project folder
+#
+# The reports use this list to run a script that has not been run: when a file
+# a report reads is missing, run_missing_scripts() (Code/01_functions.R) runs
+# the script that writes it, after the scripts it needs whose files are missing
+# too. Code/run_all.R stops if its own list of scripts is not this one, and
+# tests/test_methods.R checks that the list is consistent with the scripts.
+#
+# A script added to Code/ is added here, with every file it writes.
+
+10_exposure_temperature.R:
+  needs: []
+  writes:
+    - Output/Tables/temperature_thresholds.csv
+    - Data/Derived/exposure_temperature.csv
+    - Output/Tables/temperature_thresholds_reference.csv
+
+11_exposure_air_pollution.R:
+  needs: []
+  writes:
+    - Data/Derived/exposure_air_pollution.csv
+    - Data/Derived/exposure_air_pollution_all.csv
+    - Output/Tables/air_pollution_qc.csv
+
+12_ozone_station_series.R:
+  needs: []
+  writes:
+    - Data/Derived/ozone_station_daily.csv
+    - Output/Tables/ozone_station_hourly_status.csv
+    - Output/Tables/ozone_rebuilt_qc.csv
+    - Data/Derived/ozone_rebuilt_municipal.csv
+
+13_exposure_merge_qc.R:
+  needs: [10_exposure_temperature.R, 11_exposure_air_pollution.R, 12_ozone_station_series.R]
+  writes:
+    - Output/Tables/exposure_alignment.csv
+    - Output/Tables/temporal_alignment_lags.csv
+    - Output/Tables/ozone_cutoffs.csv
+    - Output/Tables/compound_frequency_by_municipality.csv
+    - Output/Tables/compound_frequency_by_year.csv
+    - Data/Derived/exposure_2009_2020.csv
+    - Output/Tables/exposure_codebook.csv
+
+14_interpolation_validation.R:
+  needs: [12_ozone_station_series.R]
+  writes:
+    - Data/Derived/validation_loso_predictions.csv
+
+15_export_geodata.R:
+  needs: []
+  writes:
+    - Data/Derived/municipality_polygons.geojson
+    - Data/Derived/interpolation_points.csv
+    - Data/Derived/ozone_station_points.csv
+
+16_reanalysis_comparison.R:
+  needs: [13_exposure_merge_qc.R, 15_export_geodata.R]
+  writes:
+    - Output/Tables/validation_cams_cells.csv
+    - Data/Derived/cams_ozone_daily.csv
+    - Output/Tables/validation_cams_correlation.csv
+    - Data/Derived/cams_city_daily.csv
+
+17_validation_summary.R:
+  needs: [12_ozone_station_series.R, 13_exposure_merge_qc.R, 14_interpolation_validation.R]
+  writes:
+    - Output/Tables/validation_inputs_by_station.csv
+    - Output/Tables/validation_inputs_by_level.csv
+    - Output/Tables/validation_loso_overall.csv
+    - Output/Tables/validation_loso_common.csv
+    - Output/Tables/validation_loso_by_station.csv
+    - Output/Tables/validation_loso_high_ozone.csv
+    - Output/Tables/validation_reproduction.csv
+    - Output/Tables/validation_municipal_by_level.csv
+    - Output/Tables/validation_municipal_flags.csv
+
+18_exposure_time_series.R:
+  needs: [13_exposure_merge_qc.R]
+  writes:
+    - Output/Tables/series_daily_all_municipalities.csv
+    - Output/Tables/series_monthly_by_municipality.csv
+    - Output/Tables/series_annual_by_municipality.csv
+    - Output/Figures/series_1_daily_temperature_ozone.pdf
+    - Output/Figures/series_1_daily_temperature_ozone.png
+    - Output/Figures/series_2_daily_compound_exposure.pdf
+    - Output/Figures/series_2_daily_compound_exposure.png
+    - Output/Figures/series_3_monthly_by_municipality.pdf
+    - Output/Figures/series_3_monthly_by_municipality.png
+    - Output/Figures/series_4_annual_by_municipality.pdf
+    - Output/Figures/series_4_annual_by_municipality.png
+    - Output/Figures/series_5_municipalities_temperature.pdf
+    - Output/Figures/series_5_municipalities_temperature.png
+    - Output/Figures/series_6_municipalities_ozone.pdf
+    - Output/Figures/series_6_municipalities_ozone.png
+    - Output/Figures/series_7_municipalities_heatwave_days.pdf
+    - Output/Figures/series_7_municipalities_heatwave_days.png
+
+19_exposure_maps.R:
+  needs: [10_exposure_temperature.R, 13_exposure_merge_qc.R]
+  writes:
+    - Output/Tables/map_catalogue.csv
+    - Output/Tables/map_values.csv
+    - Output/Figures/map_study_area.pdf
+    - Output/Figures/map_study_area.png
+    - Output/Figures/maps_temperature.html
+    - Output/Figures/maps_heatwave.html
+    - Output/Figures/maps_ozone.html
+    - Output/Figures/maps_compound.html
+
+20_mortality_deis.R:
+  needs: []
+  writes:
+    - Output/Tables/mortality_flow.csv
+    - Output/Tables/mortality_excluded_causes.csv
+    - Data/Derived/deaths_clean.csv
+    - Output/Tables/mortality_by_cause_year.csv
+    - Output/Tables/mortality_by_municipality_year.csv
+
+21_case_crossover_dataset.R:
+  needs: [13_exposure_merge_qc.R, 20_mortality_deis.R]
+  writes:
+    - Data/Derived/case_crossover.csv
+    - Data/Derived/exposure_lagged.csv
+    - Output/Tables/case_crossover_summary.csv
+
+22_mortality_description.R:
+  needs: [18_exposure_time_series.R, 20_mortality_deis.R]
+  writes:
+    - Output/Tables/mortality_fields.csv
+    - Output/Tables/mortality_chapters.csv
+    - Output/Tables/mortality_quality_by_year.csv
+    - Output/Tables/mortality_top_categories.csv
+    - Output/Tables/mortality_top_categories_by_year.csv
+    - Output/Tables/mortality_calendar.csv
+    - Output/Tables/mortality_deficit_days.csv
+    - Output/Tables/mortality_deficit_profile.csv
+    - Output/Tables/mortality_busiest_days.csv
+    - Output/Tables/mortality_series_daily.csv
+    - Output/Tables/mortality_daily_summary.csv
+    - Output/Tables/mortality_series_monthly.csv
+    - Output/Tables/mortality_by_weekday.csv
+    - Output/Tables/mortality_month_profile.csv
+    - Output/Tables/mortality_chapters_monthly.csv
+    - Output/Tables/mortality_by_age_sex.csv
+    - Output/Tables/mortality_age_distribution.csv
+    - Output/Tables/mortality_by_place.csv
+    - Output/Tables/mortality_summary_full.csv
+    - Output/Tables/mortality_rates_by_municipality.csv
+    - Output/Tables/mortality_rates_by_year.csv
+    - Output/Tables/mortality_rates_by_period.csv
+    - Output/Tables/mortality_chapters_rates_by_year.csv
+    - Output/Tables/mortality_chapters_rates_by_period.csv
+    - Output/Tables/mortality_standard_population.csv
+    - Output/Tables/mortality_rates_by_age.csv
+    - Output/Tables/mortality_maps_catalogue.csv
+    - Output/Tables/mortality_maps_values.csv
+    - Output/Figures/maps_mortality.html
+    - Output/Tables/deaths_codebook.csv
+
+23_case_crossover_checks.R:
+  needs: [13_exposure_merge_qc.R, 20_mortality_deis.R, 21_case_crossover_dataset.R]
+  writes:
+    - Output/Tables/case_crossover_checks.csv
+    - Output/Tables/case_crossover_controls.csv
+    - Output/Tables/case_crossover_position.csv
+    - Output/Tables/case_crossover_missing_exposure.csv
+    - Output/Tables/case_crossover_informative.csv
+    - Data/Derived/case_crossover_analytic.csv
+    - Output/Tables/case_crossover_codebook.csv
+    - Output/Tables/exposure_lagged_codebook.csv
+    - Output/Tables/case_crossover_analytic_codebook.csv
+    - Output/Tables/case_crossover_analytic_fit.csv
+
+24_emergency_visits.R:
+  needs: []
+  writes:
+    - Data/Derived/emergency_visits.csv
+    - Output/Tables/emergency_date_reading.csv
+    - Output/Tables/emergency_flow.csv
+    - Output/Tables/emergency_checks.csv
+    - Output/Tables/emergency_consistency.csv
+    - Output/Tables/emergency_causes_in_source.csv
+    - Output/Tables/emergency_establishments.csv
+    - Output/Tables/emergency_network_by_year.csv
+    - Output/Tables/emergency_by_cause_year.csv
+    - Output/Tables/emergency_by_age.csv
+    - Output/Tables/emergency_by_kind.csv
+    - Output/Tables/emergency_by_municipality_year.csv
+    - Output/Tables/emergency_series_daily.csv
+    - Output/Tables/emergency_daily_summary.csv
+    - Output/Tables/emergency_series_monthly.csv
+    - Output/Tables/emergency_by_weekday.csv
+    - Output/Tables/emergency_month_profile.csv
+    - Output/Tables/emergency_codebook.csv
+
+25_hospital_admissions.R:
+  needs: []
+  writes:
+    - Data/Derived/hospital_admissions.csv
+    - Output/Tables/admissions_flow.csv
+    - Output/Tables/admissions_checks.csv
+    - Output/Tables/admissions_by_type.csv
+    - Output/Tables/admissions_by_origin.csv
+    - Output/Tables/admissions_by_cause_year.csv
+    - Output/Tables/admissions_by_chapter.csv
+    - Output/Tables/admissions_top_categories.csv
+    - Output/Tables/admissions_by_age_sex.csv
+    - Output/Tables/admissions_by_hospital.csv
+    - Output/Tables/admissions_by_municipality.csv
+    - Output/Tables/admissions_series_daily.csv
+    - Output/Tables/admissions_daily_summary.csv
+    - Output/Tables/admissions_series_monthly.csv
+    - Output/Tables/admissions_by_weekday.csv
+    - Output/Tables/admissions_codebook.csv
+
+26_morbidity_exposure.R:
+  needs: [13_exposure_merge_qc.R, 24_emergency_visits.R, 25_hospital_admissions.R]
+  writes:
+    - Data/Derived/emergency_analytic.csv
+    - Data/Derived/admissions_analytic.csv
+    - Output/Tables/morbidity_exposure_checks.csv
+    - Output/Tables/emergency_strata.csv
+    - Output/Tables/emergency_by_exposure.csv
+    - Output/Tables/admissions_informative.csv
+    - Output/Tables/admissions_by_exposure.csv
+    - Output/Tables/emergency_analytic_codebook.csv
+    - Output/Tables/admissions_analytic_codebook.csv
+
+30_models_main.R:
+  needs: [21_case_crossover_dataset.R]
+  writes:
+    - Output/Tables/models_main_or.csv
+    - Output/Tables/models_main_interaction.csv
+    - Output/Tables/models_grid.csv
+    - Output/Tables/models_ozone_continuous.csv
+
+31_attributable_burden.R:
+  needs: [13_exposure_merge_qc.R, 21_case_crossover_dataset.R, 30_models_main.R]
+  writes:
+    - Output/Tables/burden_odds_ratios.csv
+    - Output/Tables/burden_population.csv
+    - Output/Tables/burden_estimates.csv
+    - Output/Tables/burden_baseline_rates.csv
+
+40_sensitivity_analyses.R:
+  needs: [11_exposure_air_pollution.R, 13_exposure_merge_qc.R, 21_case_crossover_dataset.R, 30_models_main.R]
+  writes:
+    - Output/Tables/sensitivity_adjustment_or.csv
+    - Output/Tables/sensitivity_adjustment_interaction.csv
+    - Output/Tables/sensitivity_reference_or.csv
+    - Output/Tables/sensitivity_reference_interaction.csv
+    - Output/Tables/sensitivity_ozone_series.csv
+
+41_distributed_lag_models.R:
+  needs: [13_exposure_merge_qc.R, 21_case_crossover_dataset.R]
+  writes:
+    - Output/Tables/lags_compound_or.csv
+    - Output/Tables/lags_compound_interaction.csv
+    - Output/Tables/lags_grid.csv
+    - Output/Tables/lags_temperature_or.csv
+    - Output/Tables/lags_temperature_curve.csv
+    - Output/Tables/lags_ozone_or.csv
+
+50_figures_publication.R:
+  needs: [15_export_geodata.R, 30_models_main.R, 31_attributable_burden.R, 40_sensitivity_analyses.R, 41_distributed_lag_models.R]
+  writes:
+    - Output/Figures/figure_1_odds_ratios_by_lag.pdf
+    - Output/Figures/figure_1_odds_ratios_by_lag.png
+    - Output/Figures/figure_2_reoi_by_cause.pdf
+    - Output/Figures/figure_2_reoi_by_cause.png
+    - Output/Figures/figure_3_interaction_matrix.pdf
+    - Output/Figures/figure_3_interaction_matrix.png
+    - Output/Figures/figure_4_subgroups.pdf
+    - Output/Figures/figure_4_subgroups.png
+    - Output/Figures/figure_5_attributable_deaths.pdf
+    - Output/Figures/figure_5_attributable_deaths.png
+    - Output/Figures/figure_6_lag_structure.pdf
+    - Output/Figures/figure_6_lag_structure.png
+    - Output/Figures/figure_7_adjustment.pdf
+    - Output/Figures/figure_7_adjustment.png
+    - Output/Figures/figure_s1_interaction_matrix_cardiopulmonary.pdf
+    - Output/Figures/figure_s1_interaction_matrix_cardiopulmonary.png
+    - Output/Figures/figure_s2_interaction_matrix_all_lags.pdf
+    - Output/Figures/figure_s2_interaction_matrix_all_lags.png
+    - Output/Figures/figure_s3_interaction_matrix_all_lags_temperature.pdf
+    - Output/Figures/figure_s3_interaction_matrix_all_lags_temperature.png
+    - Output/Figures/figures_session_info.txt

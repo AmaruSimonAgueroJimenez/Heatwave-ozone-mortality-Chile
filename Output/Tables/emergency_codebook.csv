@@ -1,0 +1,13 @@
+variable,description,values,missing
+establishment,Code of the establishment in the source (health service and number),130 different values,0
+com,Code of the municipality in which the establishment is (INE),13101 to 13201,0
+kind,"Kind of establishment, as the record names it: Hospital, SAPU, SAR, SUR or CEAR",CEAR; Hospital; SAPU; SAR,0
+panel,TRUE when the establishment reports all through the period,"TRUE in 2,447,018 rows",0
+date,Day of the visits,2009-01-01 to 2020-12-31,0
+cause,"Cause of the visits (key of config/emergency_causes.csv, or cardiopulmonary)",28 different values,0
+total,Visits of every age,0 to 961,0
+age_under_1,Visits of the age group Under 1,0 to 430,1
+age_1_4,Visits of the age group 1-4,0 to 231,0
+age_5_14,Visits of the age group 5-14,0 to 301,0
+age_15_64,Visits of the age group 15-64,0 to 782,0
+age_65_plus,Visits of the age group 65+,0 to 261,0

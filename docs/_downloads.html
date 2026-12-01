@@ -38,8 +38,11 @@
     var file = decodeURIComponent(window.location.pathname.split("/").pop() || "");
     return file.replace(/\.html?$/i, "") || "page";
   }
-  // The identifier of the figure or table (fig-..., tbl-...), or its position on the page
+  // The name given to the element in the page (data-download-name), the
+  // identifier of the figure or table (fig-..., tbl-...), or its position on the page
   function elementName(element, prefix, position) {
+    var named = element.closest("[data-download-name]");
+    if (named) return named.getAttribute("data-download-name");
     var float = element.closest('[id^="' + prefix + '-"]');
     return float ? float.id : (prefix === "fig" ? "figure-" : "table-") + (position < 10 ? "0" : "") + position;
   }

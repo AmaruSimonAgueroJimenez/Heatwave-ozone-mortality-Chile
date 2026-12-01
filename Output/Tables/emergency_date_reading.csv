@@ -1,0 +1,14 @@
+file,rows,first_day,last_day,rows_read_two_ways,week_agrees_day_month_pct,week_agrees_month_day_pct,reading
+urgencias_RM_2008_extracto.csv,2262,2009-01-01,2009-01-03,1508,33.3333333333333,100,month/day when the day is 12 or less
+urgencias_RM_2009_extracto.csv,215722,2009-01-04,2010-01-02,78260,63.7218271664457,100,month/day when the day is 12 or less
+urgencias_RM_2010_extracto.csv,403709,2010-01-03,2011-01-01,144667,64.1655251678808,100,month/day when the day is 12 or less
+urgencias_RM_2011_extracto.csv,449901,2011-01-02,2011-12-31,165024,63.3199303846846,100,month/day when the day is 12 or less
+urgencias_RM_2012_extracto.csv,479930,2012-01-01,2012-12-31,173912,100,63.7630487779468,day/month
+urgencias_RM_2013_extracto.csv,522072,2013-01-01,2013-12-31,190404,63.5291683905668,100,month/day when the day is 12 or less
+urgencias_RM_2014_extracto.csv,531630,2014-01-01,2014-12-31,193671,63.5703402742509,100,month/day when the day is 12 or less
+urgencias_RM_2015_extracto.csv,542133,2015-01-01,2015-12-31,197181,100,63.6286667662732,day/month
+urgencias_RM_2016_extracto.csv,552366,2016-01-01,2016-12-31,199854,100,63.818555088474,day/month
+urgencias_RM_2017_extracto.csv,552609,2017-01-01,2017-12-31,201366,100,63.5608540577515,day/month
+urgencias_RM_2018_extracto.csv,556531,2018-01-01,2018-12-31,202750,100,63.5689656101816,day/month
+urgencias_RM_2019_extracto.csv,573669,2019-01-01,2019-12-31,209250,100,63.5242622487881,day/month
+urgencias_RM_2020_extracto.csv,717738,2020-01-01,2020-12-31,257048,100,64.1863744151766,day/month

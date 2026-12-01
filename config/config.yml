@@ -10,6 +10,10 @@
 #
 # Machine-specific paths go in config/local.yml (not tracked), which overrides
 # the entries of this file. See config/local.example.yml.
+#
+# The files of config/ that end in .yml are written without accented letters
+# or other special characters (plain ASCII), so that they are read the same on
+# every computer; tests/test_methods.R checks it.
 
 paths:
   input_root: Data/Input        # relative to the project root, or absolute
@@ -28,10 +32,26 @@ temperature:
   include_ehf: true
   ehf_reference_percentile: 95              # of the daily mean temperature (TAD)
   ehf_acclimatisation_days: 30
-  # "all_year" is what the reference code does (HeatWave_PretermBirth_Chile,
-  # 2.0 HW_process_data.R, warm-season filter commented out). The alternative
-  # is "warm_season".                                              TO CONFIRM
+  # The principal investigator refers the calculation of the percentiles to
+  # the reference article (Blanco and others, 2026) and to its code. They
+  # follow that code (HeatWave_PretermBirth_Chile, Code/2.0 HW_process_data.R):
+  # within each municipality, over all the days of the year ("all_year"; the
+  # code has its warm-season filter commented out). "warm_season" is tabulated
+  # next to it for comparison and is not used. That code takes the years
+  # 1980-2021; the analysis plan of this study sets percentile_reference_years.
+  # Confirmed by the principal investigator on 27 November 2026: the
+  # percentiles are computed over the whole period, not over the warm season
+  # only.
   percentile_season: all_year
+  # The thresholds published in the reference repository, for the check of
+  # Code/10: 90th, 95th and 99th percentiles of the daily maximum temperature
+  # of the 33 municipalities over all the days of the years below. Copied from
+  # Output/Descriptives/Ref_tmin_tmax_com_1980_2021.xlsx of
+  # HeatWave_PretermBirth_Chile (commit 09fb489; MIT License; README.md names
+  # the holder of the copyright).
+  reference_thresholds_file: config/heatwave_thresholds_reference.csv
+  reference_thresholds_years: [1980, 2021]
+  reference_thresholds_tolerance: 1.0e-09   # degrees Celsius
   # The CR2MET municipal series have no 29 February. "interpolate" fills that
   # day with the mean of 28 February and 1 March and flags it; "missing"
   # leaves it empty, which also empties the heatwave indicators whose window
@@ -118,6 +138,122 @@ mortality:
   age_breaks: [0, 65, 85]                   # groups 0-64, 65-84 and 85 or more
   age_labels: ["0-64", "65-84", "85+"]
 
+mortality_description:
+  # Checks of the death records and description of the deaths in time and
+  # space (Code/22_mortality_description.R).
+  #
+  # ICD-10 chapters: range of codes, number and English title of each one.
+  icd10_chapters_file: config/icd10_chapters.csv
+  # Causes that say little about what the person died of: chapter XVIII,
+  # symptoms, signs and ill-defined conditions. They are part of
+  # non-accidental mortality; their share measures the quality of the
+  # certification.
+  ill_defined_causes: ["R00-R99"]
+  top_categories: 10                        # most frequent three-character categories listed for each cause group
+  chapters_charted: 12                      # chapters with the most deaths, drawn in the figures of the series by chapter
+  # Days with too few records. Each day of the study years, in the warm season
+  # or not, is compared with the median of the other days of a window centred
+  # on it (deaths from every cause among the residents of the study
+  # municipalities). A day is flagged when a count that low or lower has, for
+  # a Poisson variable with that median as its mean, a probability below
+  # calendar_level divided by the number of days compared.          TO CONFIRM
+  calendar_window_days: 29
+  calendar_level: 0.01
+  busiest_days_listed: 10                   # days with the most non-accidental deaths, shown with their exposure
+  # Rates: deaths in the warm-season months of a calendar year per rate_per
+  # inhabitants of that year. Standardised rates use the direct method on age
+  # bands of standard_age_band_years, the last band open at
+  # population$open_age, with this standard population:
+  #   study   the 33 municipalities together, added over the study years
+  #                                                                TO CONFIRM
+  rate_per: 100000
+  standard_age_band_years: 5
+  standard_population: study
+  conf_level: 0.95
+  # Rates by period: the study years in consecutive periods of this many
+  # years (2009-2011, 2012-2014, 2015-2017 and 2018-2020), each with the
+  # deaths and the population of its years added.
+  rate_period_years: 3
+
+emergency:
+  # Emergency visits of the public network (DEIS, "Atenciones de urgencia"):
+  # daily counts by establishment, cause and age group. Annex of deliverable 2
+  # (Code/24_emergency_visits.R and Code/26_morbidity_exposure.R). Not an
+  # outcome of the analysis plan.
+  years: [2009, 2020]
+  # The source is one public file per year. The files of 2008 to 2011 hold the
+  # days of the epidemiological year (whole weeks, from Sunday to Saturday)
+  # and not those of the calendar year: 1 to 3 January 2009 are in the file of
+  # 2008, 1 and 2 January 2010 in that of 2009 and 1 January 2011 in that of
+  # 2010. The extract has one file for each public file of these years.
+  file_years: [2008, 2020]
+  file_pattern: "urgencias_RM_%d_extracto.csv"      # in inputs: deis_emergency_dir
+  # How the extract was cut from the public yearly files (Code/07): the rows
+  # of the establishments of the six health services of the Metropolitan
+  # Region, whose codes start with these numbers, dated in the warm-season
+  # months (study: warm_season_months) of the years above.
+  official_file_pattern: "AtencionesUrgencia%d.csv"
+  health_service_codes: ["09", "10", "11", "12", "13", "14"]
+  # Files that write the month before the day when the day is 12 or less
+  # ("07/01/2009" is 1 July 2009 there, and "13/07/2009" is 13 July 2009).
+  # Every row carries its epidemiological week (column semana), and in each
+  # file only one reading of the dates gives every row the week it carries:
+  # Code/07 and Code/24 stop if that reading is not the one set here.
+  day_month_exchanged_files: [2008, 2009, 2010, 2011, 2013, 2014]
+  # The causes that the analysis reads, with the name the source gives them
+  causes_file: config/emergency_causes.csv
+  # Cause groups described and carried to the analytic dataset. cardiopulmonary
+  # is the sum of respiratory and circulatory.
+  main_causes: [total, respiratory, circulatory, cardiopulmonary, myocardial_infarction,
+                stroke, hypertensive_crisis, arrhythmia, trauma, hospitalised,
+                hospitalised_respiratory, hospitalised_circulatory]
+  # Columns of the age groups in the source, youngest first, and their labels
+  age_columns: [Menores_1, De_1_a_4, De_5_a_14, De_15_a_64, De_65_y_mas]
+  age_labels: ["Under 1", "1-4", "5-14", "15-64", "65+"]
+  # An establishment of the extract that the catalogue of establishments does
+  # not list is placed in a municipality here. 10-852 carries the name of the
+  # emergency unit that the catalogue lists in Pudahuel under another code
+  # (10-906).                                                      TO CONFIRM
+  establishments_not_in_catalogue:
+    - {code: "10-852", municipality: 13124}
+  # Establishments that report all through the period: those with a report on
+  # at least panel_min_share of the warm-season days of every year of
+  # panel_years. Their series are not moved by establishments that open, close
+  # or start to report.                                            TO CONFIRM
+  panel_years: [2011, 2019]
+  panel_min_share: 0.95
+
+hospital_admissions:
+  # Discharges of the public hospitals that code their activity with
+  # diagnosis-related groups (GRD, FONASA), which have the dates of admission.
+  # Annex of deliverable 2 (Code/25_hospital_admissions.R and
+  # Code/26_morbidity_exposure.R). Not an outcome of the analysis plan. The
+  # public files start in 2019: the study years with records are these.
+  years: [2019, 2020]
+  # How the extract was cut from the public yearly files (Code/08): the rows
+  # of the residents of the study municipalities admitted in the warm-season
+  # months of these years, from the files of the years of discharge below,
+  # with the columns listed.
+  official_file_pattern: "GRD_PUBLICO_%d.csv"
+  discharge_years: [2019, 2022]
+  columns: [COD_HOSPITAL, CIP_ENCRIPTADO, SEXO, FECHA_NACIMIENTO, PROVINCIA, COMUNA, PREVISION,
+            TIPO_PROCEDENCIA, TIPO_INGRESO, TIPO_ACTIVIDAD, FECHA_INGRESO, FECHAALTA, TIPOALTA,
+            DIAGNOSTICO1, IR_29301_COD_GRD, IR_29301_SEVERIDAD, IR_29301_MORTALIDAD,
+            HOSPPROCEDENCIA]
+  # The outcome: admissions of this type (column TIPO_INGRESO) that do not
+  # come from another hospital (column TIPO_PROCEDENCIA starting with the text
+  # below), so that a patient moved between hospitals counts once, on the day
+  # of the first admission.                                        TO CONFIRM
+  urgent_type: "URGENCIA"
+  transfer_origin_prefix: "OTROS HOSPITALES"
+  # The cause groups are those of mortality: cause_groups, read on the
+  # principal diagnosis, and the age groups those of mortality: age_breaks.
+  # The admissions are also counted by the age groups of the emergency visits
+  # (emergency: age_labels), so that the two sources can be read side by side.
+  age_breaks_emergency: [0, 1, 5, 15, 65]
+  top_categories: 10                        # most frequent categories listed for each cause group
+  hospitals_listed: 20                      # hospitals with the most admissions, listed by name
+
 design:
   control_strata: [municipality, year, month, day_of_week]
   lags_days: [0, 1, 2, 3]
@@ -193,6 +329,34 @@ figures:
   png_dpi: 600
   width_double_mm: 180                      # two-column width of most journals
 
+maps:
+  # Maps of Code/19_exposure_maps.R and of the reports: the study
+  # municipalities, coloured, over the other municipalities of the
+  # Metropolitan Region in grey. In the report the reader chooses the
+  # definition a map shows and whether the study municipalities are labelled
+  # with their abbreviation, with their value or not at all; the other
+  # municipalities are never labelled.
+  #
+  # Polygons of the region, cut by Code/06_region_polygons.R from the data file
+  # of the R package chilemapas (simplified outlines, for reference only).
+  region_polygons_file: config/metropolitan_region.geojson
+  region_code: "13"                         # Metropolitan Region of Santiago
+  region_municipalities: 52
+  coordinate_decimals: 5                    # of a degree: about one metre
+  # Abbreviation of each study municipality, and the shift of its label from
+  # the centre of its polygon, in kilometres to the east and to the north.
+  # Working values: the first three letters of a one-word name, the initial
+  # and the first two letters of the second word of a two-word name, the
+  # initials of a longer one; Santiago is STG.                     TO CONFIRM
+  abbreviations_file: config/municipality_abbreviations.csv
+  margin_km: 3                              # around the study municipalities
+  label_size_pt: 6.5                        # at the width of a two-column figure
+  # Classes of a map: one per value when the map has up to this many different
+  # values (as it shows them), otherwise intervals with round limits, about
+  # as many as the target
+  classes_of_single_values: 7
+  classes_target: 6
+
 inputs:                                     # relative to paths: input_root
   cr2met_tmax: CR2MET/CR2MET_tmax_v2.5_day_COM_TS_1980_2021.csv
   cr2met_tmin: CR2MET/CR2MET_tmin_v2.5_day_COM_TS_1980_2021.csv
@@ -205,12 +369,23 @@ inputs:                                     # relative to paths: input_root
   cams_eac4_dir: CAMS_EAC4
   deis_deaths: DEIS/defunciones_RM_2009_2020_extracto.csv
   population: INE/censo_proyecciones_ano_edad_genero.parquet
+  # Annex of deliverable 2: emergency visits (one file per year), the DEIS
+  # catalogue of health establishments and the hospital discharges (GRD)
+  deis_emergency_dir: DEIS/urgencias_RM_2009_2020_extracto
+  deis_establishments: DEIS/establecimientos_deis.csv
+  grd_discharges: GRD/grd_santiago_2019_2020_extracto.csv
   # The public file the deaths extract was cut from. Only Code/05 reads it.
   deis_official: DEIS/DEFUNCIONES_FUENTE_DEIS_1990_2023_CIFRAS_OFICIALES.csv
+  # The data file the polygons of the region were cut from. Only Code/06 reads it.
+  chilemapas_comunas: chilemapas/mapa_comunas.rda
+  # The public yearly files the emergency extract and the discharges extract
+  # were cut from. Only Code/07 and Code/08 read them.
+  deis_emergency_official_dir: DEIS/AtencionesUrgencia
+  grd_official_dir: GRD/publico
 
 # Inputs that the analysis itself does not read: their absence stops nothing
 # but the script that needs them.
-optional_inputs: [deis_official]
+optional_inputs: [deis_official, chilemapas_comunas, deis_emergency_official_dir, grd_official_dir]
 
 deis_extract:                               # how deis_deaths was cut from deis_official
   region: "Metropolitana de Santiago"       # column NOMBRE_REGION, region of residence

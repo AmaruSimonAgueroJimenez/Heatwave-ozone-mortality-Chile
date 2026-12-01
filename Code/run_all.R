@@ -22,6 +22,11 @@
 # CRAN, and Quarto is looked for where it is usually installed. The reports
 # written in Python are a separate step with its own runner, Code/run_python.py.
 #
+# The scripts and the files each one writes are also listed in
+# config/pipeline.yml. A report rendered on its own uses that list to run the
+# scripts it reads from that have not been run; this script runs all of them,
+# which is what brings every file up to date after a change.
+#
 # Approximate run times on two cores: script 12 about 20 minutes, script 14
 # about 70 minutes (one variogram fit per day and station) and script 30 about
 # 15 minutes; every other script takes seconds to a few minutes. The three use
@@ -128,14 +133,27 @@ scripts <- c(
   "16_reanalysis_comparison.R",     # ozone against the CAMS reanalysis
   "17_validation_summary.R",        # tables of the ozone validation
   "18_exposure_time_series.R",      # series of every municipality and of their mean
+  "19_exposure_maps.R",             # maps of the exposure for every definition
   "20_mortality_deis.R",            # deaths by cause, age and sex
   "21_case_crossover_dataset.R",    # case-crossover dataset
+  "22_mortality_description.R",     # checks of the death records, deaths in time and space
+  "23_case_crossover_checks.R",     # checks of the case-crossover dataset, analytic dataset
+  "24_emergency_visits.R",          # annex: emergency visits of the public network
+  "25_hospital_admissions.R",       # annex: admissions to the public hospitals (GRD)
+  "26_morbidity_exposure.R",        # annex: visits and admissions linked to the exposure
   "30_models_main.R",               # conditional logistic regression
   "31_attributable_burden.R",       # excess deaths by municipality, year and age
   "40_sensitivity_analyses.R",      # adjustment, reference category, ozone series
   "41_distributed_lag_models.R",    # all the lags in one model
   "50_figures_publication.R"        # publication figures from the tables
 )
+# The same list, with what each script needs and writes, is config/pipeline.yml
+pipeline <- read_pipeline()
+if (!identical(scripts, names(pipeline))) {
+  stop("The scripts of Code/run_all.R and of config/pipeline.yml are not the same, in the same ",
+       "order: ", paste(union(setdiff(scripts, names(pipeline)), setdiff(names(pipeline), scripts)),
+                        collapse = ", "), call. = FALSE)
+}
 script_number <- as.integer(substr(scripts, 1, 2))
 complete_run <- from <= min(script_number)
 if (!complete_run) {
@@ -198,22 +216,39 @@ if (!all(rendered)) {
 # After a complete run, a table, figure, dataset or report older than the
 # start of the run is one that no step of the pipeline writes any more.
 if (complete_run && all(rendered)) {
-  outputs <- c(
+  from_scripts <- c(
     list.files(dir_tables, pattern = "\\.csv$", full.names = TRUE),
-    list.files(dir_figures, pattern = "\\.(pdf|png|txt)$", full.names = TRUE),
-    list.files(dir_derived, pattern = "\\.(csv|geojson|txt)$", full.names = TRUE),
-    list.files(here::here("docs"), pattern = "\\.html$", full.names = TRUE),
-    here::here("Output", "run_environment.txt")
+    list.files(dir_figures, pattern = "\\.(pdf|png|txt|html)$", full.names = TRUE),
+    list.files(dir_derived, pattern = "\\.(csv|geojson|txt)$", full.names = TRUE)
   )
+  outputs <- c(from_scripts,
+               list.files(here::here("docs"), pattern = "\\.html$", full.names = TRUE),
+               here::here("Output", "run_environment.txt"))
   # Written by the comparison above, by hand (the files that the reports
   # include, whose names start with "_"), or by the Python runner
-  other_origin <- basename(outputs) == "reproduction_check.csv" |
-    grepl("^(_|py_|run_python_)", basename(outputs))
-  outputs <- outputs[!other_origin]
+  other_origin <- function(files) {
+    basename(files) == "reproduction_check.csv" | grepl("^(_|py_|run_python_)", basename(files))
+  }
+  outputs <- outputs[!other_origin(outputs)]
   left_over <- outputs[file.mtime(outputs) < run_started]
   if (length(left_over) > 0) {
     problems <- c(problems, paste0("Files that no step of this run wrote:\n  ",
                                    paste(left_over, collapse = "\n  ")))
+  }
+  # The files of the scripts are those of config/pipeline.yml, no more and no
+  # fewer: the reports rely on that list to know whether a script has been run
+  registered <- here::here(unlist(lapply(pipeline, `[[`, "writes"), use.names = FALSE))
+  same_file <- function(files) normalizePath(files, winslash = "/", mustWork = FALSE)
+  not_written <- registered[!file.exists(registered)]
+  not_listed <- from_scripts[!other_origin(from_scripts) &
+                               !same_file(from_scripts) %in% same_file(c(registered, log_file))]
+  if (length(not_written) > 0) {
+    problems <- c(problems, paste0("Files of config/pipeline.yml that do not exist after the run:\n  ",
+                                   paste(not_written, collapse = "\n  ")))
+  }
+  if (length(not_listed) > 0) {
+    problems <- c(problems, paste0("Files that config/pipeline.yml does not list:\n  ",
+                                   paste(not_listed, collapse = "\n  ")))
   }
 }
 if (length(problems) > 0) {

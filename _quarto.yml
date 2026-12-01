@@ -26,8 +26,11 @@ format:
     fig-width: 8
     fig-height: 4.6
     include-before-body: docs/_nav.html
-    # Download buttons of the tables (Excel) and of the figures (PNG)
-    include-after-body: docs/_downloads.html
+    include-after-body:
+      # Download buttons of the tables (Excel) and of the figures (PNG)
+      - docs/_downloads.html
+      # A link to a section that is shown as a tab opens the tab
+      - docs/_tabs.html
 
 # R reports: figures drawn by ragg, the same on every system, with
 # 96 x 6.25 = 600 pixels per inch

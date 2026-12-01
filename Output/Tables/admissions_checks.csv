@@ -1,0 +1,16 @@
+check,passed,cases
+"Every record has the columns of the configuration, and its dates are days of the calendar",TRUE,0
+Every record is of a resident of a study municipality,TRUE,0
+Every admission is in the warm-season months of the years with records,TRUE,0
+"Records whose province is not that of their municipality, kept",,368
+Records with the date of birth after the admission,TRUE,0
+Records discharged before the admission: their stay is left empty,,3
+Records without a code of the ICD-10 as principal diagnosis: in no cause group,,1367
+Records with a code that is in no chapter of the ICD-10,TRUE,0
+Records of undetermined sex,,14
+"Records with an age of 110 years or more, kept",,2
+"Records that say the same as another in every column of the extract, kept",,342
+The same among the admissions that are described,,12
+Admissions that are described without a personal identifier of the patient,,1195
+Days on which an identified patient has more than one of the admissions that are described,,164
+Every warm-season day of the years with records has admissions (days without),TRUE,0

@@ -39,6 +39,10 @@ source(here::here("Code", "01_functions.R"))
 source(here::here("Code", "02_plot_style.R"))
 library(knitr)
 options(knitr.kable.NA = "")
+# A script this page reads from that has not been run is run now, after the
+# scripts it needs: see run_missing_scripts() in Code/01_functions.R
+run_missing_scripts(c("13_exposure_merge_qc.R", "15_export_geodata.R",
+  "21_case_crossover_dataset.R", "30_models_main.R", "31_attributable_burden.R"))
 # Every number quoted in the methodology is computed here, from the
 # configuration and the outputs of the scripts
 whole <- function(x) formatC(x, format = "f", digits = 0, big.mark = ",")
@@ -283,7 +287,12 @@ not estimable and not as zero.
 ## Workflow and scripts {#sec-methods-workflow}
 
 `Code/run_all.R` runs the scripts in order, each in a new R session, and then
-renders the pages. The scripts are not run when a page is rendered.
+renders the pages. A page that is rendered on its own first runs the scripts
+it reads from whose files are missing, after the scripts they need
+(`run_missing_scripts()` of `Code/01_functions.R`, with the list of
+`config/pipeline.yml`); a script whose files exist is not run again. After a
+change in the code, in the inputs or in `config/config.yml`, it is
+`Code/run_all.R` that brings every file up to date.
 
 ::: {.wide-table}
 
@@ -1091,9 +1100,11 @@ which belong to the principal investigator.
 
 # R scripts {#sec-scripts}
 
-The scripts are in [`Code/`](https://github.com/AmaruSimonAgueroJimenez/Heatwave-ozone-mortality-Chile/tree/main/Code) of the repository. They are
-not executed when this page is rendered: `Code/run_all.R` runs them in order
-and this page reads their outputs. The code of each one is folded below.
+The scripts are in [`Code/`](https://github.com/AmaruSimonAgueroJimenez/Heatwave-ozone-mortality-Chile/tree/main/Code) of the repository.
+`Code/run_all.R` runs them in order and this page reads their outputs; a
+script that has not been run is run when the page is rendered
+([Workflow and scripts](#sec-methods-workflow)). The code of each one is
+folded below.
 
 ::: {.no-download}
 
