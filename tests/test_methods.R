@@ -61,6 +61,24 @@ check("icd10_in_ranges: non-accidental A00-R99",
 check("icd10_in_ranges: several ranges",
       identical(icd10_in_ranges(codes, c("I20-I25", "J41-J44")),
                 c(FALSE, FALSE, FALSE, FALSE, TRUE, TRUE, FALSE, TRUE, FALSE)))
+# COVID-19 is named by codes of four characters, and the warm season by its months
+check("icd10_codes_text, all_causes_codes: the codes of COVID-19 as the ICD-10 writes them",
+      identical(icd10_codes_text(c("U071", "U072")), "U07.1 and U07.2") &&
+      identical(icd10_codes_text("U071"), "U07.1") &&
+      identical(icd10_codes_text(c("A000", "B011", "C022")), "A00.0, B01.1 and C02.2") &&
+      identical(all_causes_codes(c("U071", "U072")), "every code except U07.1 and U07.2") &&
+      inherits(try(icd10_codes_text("U07"), silent = TRUE), "try-error"))
+covid_configured <- unlist(get_param("mortality_description", "covid19_codes"))
+check("the codes of COVID-19 of the configuration lie outside every cause group of the plan",
+      length(covid_configured) >= 1 &&
+      !any(vapply(get_param("mortality", "cause_groups"),
+                  function(ranges) any(icd10_in_ranges(substr(covid_configured, 1, 3), unlist(ranges))),
+                  logical(1))))
+check("warm_season_span: the season in words; months that do not follow one another stop it",
+      identical(warm_season_span(c(11, 12, 1, 2, 3)), "November to March") &&
+      identical(warm_season_span(c(1, 2)), "January to February") &&
+      identical(warm_season_span(get_param("study", "warm_season_months")), "November to March") &&
+      inherits(try(warm_season_span(c(11, 1, 2)), silent = TRUE), "try-error"))
 
 # ---- 5. Referent days and lagged exposures ----------------------------------
 toy_deaths <- data.table(id = 1:3, com = c(1L, 1L, 2L),
@@ -878,5 +896,46 @@ check("compound_day_parts: delta-method intervals of the single parts equal msm:
       isTRUE(all.equal(part_row("heatwave")$attributable_high - part_row("heatwave")$attributable,
                        z * se_heatwave)) &&
       isTRUE(all.equal(part_row("ozone")$excess_high - part_row("ozone")$excess, z * se_ozone)))
+
+# ---- 26. Every figure of a report has its table --------------------------------
+# A figure has its table when a table chunk follows it before the next figure
+# or heading, or when its chunk names the tables with its values in a comment:
+#   # Values of this figure: tbl-a, tbl-b
+figures_without_table <- function(path) {
+  lines <- readLines(path, encoding = "UTF-8", warn = FALSE)
+  in_chunk <- cumsum(grepl("^```", lines)) %% 2 == 1
+  labelled <- in_chunk & grepl("^#\\| label: (fig|tbl)-", lines)
+  label <- ifelse(labelled, trimws(sub("^#\\| label: ", "", lines)), NA_character_)
+  heading <- !in_chunk & grepl("^#{1,6} ", lines)
+  events <- which(labelled | heading)
+  kind <- ifelse(heading[events], "heading", substr(label[events], 1, 3))
+  tables <- label[labelled & startsWith(ifelse(is.na(label), "", label), "tbl-")]
+  missing <- character(0)
+  for (k in which(kind == "fig")) {
+    followed <- k < length(events) && kind[k + 1] == "tbl"
+    after <- lines[seq(events[k], length(lines))]
+    chunk <- after[seq_len(which(grepl("^```", after))[1])]
+    named <- grep("^# Values of this figure: ", chunk, value = TRUE)
+    named <- trimws(unlist(strsplit(sub("^# Values of this figure: ", "", named), ",")))
+    declared <- length(named) > 0 && all(named %in% tables)
+    if (!followed && !declared) missing <- c(missing, label[events[k]])
+  }
+  missing
+}
+toy_page <- tempfile(fileext = ".qmd")
+writeLines(c("## One", "```{r}", "#| label: fig-a", "plot(1)", "```", "```{r}", "#| label: tbl-a",
+             "1", "```", "```{r}", "#| label: fig-b", "# Values of this figure: tbl-a", "plot(1)",
+             "```", "## Two", "```{r}", "#| label: fig-c", "plot(1)", "```", "## Three", "```{r}",
+             "#| label: tbl-c", "1", "```"), toy_page)
+check("figures_without_table: a table after the figure or one named in its chunk counts; a table under another heading does not",
+      identical(figures_without_table(toy_page), "fig-c"))
+report_pages <- list.files(here::here("docs"), pattern = "^[^p_].*\\.qmd$", full.names = TRUE)
+without_table <- unlist(lapply(report_pages, function(path) {
+  missing <- figures_without_table(path)
+  if (length(missing) > 0) paste(basename(path), missing)
+}))
+check(paste0("every figure of the reports has its table",
+             if (length(without_table) > 0) paste0(": missing for ", paste(without_table, collapse = "; "))),
+      length(report_pages) > 0 && length(without_table) == 0)
 
 cat("\nAll checks passed.\n")

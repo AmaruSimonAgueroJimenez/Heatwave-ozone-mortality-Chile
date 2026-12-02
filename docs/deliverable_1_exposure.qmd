@@ -1051,6 +1051,7 @@ kable(hw_table, digits = c(0, 0, 1, 1, 0, 0), format.args = list(big.mark = ",")
 #| label: fig-heatwaves
 #| fig-cap: "Heatwave days per municipality and year, by threshold and minimum duration."
 #| fig-height: 3.6
+# Values of this figure: tbl-heatwaves
 hw_table[, threshold := factor(sub("^hw_(.*)_[0-9]d$", "\\1", indicator),
                                levels = c("p90", "p95", "p99", "30c", "ehf"),
                                labels = c("> P90", "> P95", "> P99", "> 30 °C", "EHF > 0"))]
@@ -1235,6 +1236,7 @@ kableExtra::scroll_box(
 #| label: fig-heatwave-municipalities
 #| fig-cap: "Heatwave days of each municipality against the mean length of its hot spells, warm seasons 2009-2020. One point per municipality."
 #| fig-height: 3.8
+# Values of this figure: tbl-heatwave-municipalities
 labelled <- by_municipality[com %in% c(most$com, fewest$com)]
 ggplot(by_municipality, aes(mean_length, hw_2d)) +
   geom_point(shape = 21, size = 2.8, fill = ramp_orange[4], colour = ink$surface, stroke = 0.6) +
@@ -1338,6 +1340,7 @@ kable(pollution_summary, digits = 2, format.args = list(big.mark = ","),
 #| fig-cap: "Ozone by ordinary kriging against ozone by IDW, delivered series, municipality-days of the warm seasons 2009-2020."
 #| fig-height: 4.4
 #| fig-width: 5.2
+# Values of this figure: tbl-pollution-summary
 ggplot(analysis[!is.na(o3_ok)], aes(o3_idw, o3_ok)) +
   geom_bin2d(bins = 70) +
   geom_abline(colour = ink$primary, linewidth = 0.4) +
@@ -1602,6 +1605,7 @@ exposure that the study is about.
 #| fig-cap: "Author's station series against the observed 24-hour mean, warm-season station-days 2009-2020. The line is equality."
 #| fig-height: 4.4
 #| fig-width: 5.4
+# Values of this figure: tbl-level
 both <- inputs[warm_season == TRUE & !is.na(author_o3) & !is.na(mean24)]
 ggplot(both, aes(mean24, author_o3)) +
   geom_bin2d(bins = 80) +
@@ -1656,6 +1660,16 @@ ggplot(monthly_long) +
                                  "Other stations, author's series" = ink$muted)) +
   labs(x = NULL, y = "Ozone, 24-hour mean (ppb)", colour = NULL) +
   guides(colour = guide_legend(nrow = 3))
+```
+
+```{r}
+#| label: tbl-independencia
+#| tbl-cap: "Values of @fig-independencia: monthly mean of the 24-hour ozone (ppb) of each series, and days of the month with a validated daily mean at Independencia."
+figure_values(monthly[order(month_start)], setNames(
+  c("Month", "Independencia, records of any status", "Independencia, author's series",
+    "Other stations, author's series", "Days with a validated mean at Independencia"),
+  c("month_start", "Independencia, records of any status", "Independencia, author's series",
+    "Other stations, author's series", "validated_days")))
 ```
 
 From February 2016 the hourly records of the Independencia monitor fall far
@@ -2250,6 +2264,14 @@ ggplot(bands, aes(year)) +
 ```
 
 ```{r}
+#| label: tbl-annual
+#| tbl-cap: "Values of @fig-annual: median, lowest and highest municipality of the warm-season means of each calendar year."
+figure_values(bands[order(variable, year)],
+              c(variable = "Series", year = "Year", median = "Median of the municipalities",
+                low = "Lowest municipality", high = "Highest municipality"))
+```
+
+```{r}
 #| label: fig-heatwave-years
 #| fig-cap: "Heatwave days per municipality by calendar year, percentile definitions with two or more consecutive days."
 #| fig-height: 3.8
@@ -2265,6 +2287,13 @@ ggplot(hw_years, aes(year, days, colour = indicator)) +
                                  "> P99, 2 days" = "#1baf7a")) +
   scale_x_continuous(breaks = 2009:2020) +
   labs(x = NULL, y = "Heatwave days per municipality", colour = NULL)
+```
+
+```{r}
+#| label: tbl-heatwave-years
+#| tbl-cap: "Values of @fig-heatwave-years: heatwave days per municipality by calendar year."
+hw_years_wide <- dcast(hw_years, year ~ indicator, value.var = "days")
+figure_values(hw_years_wide, values_headers(hw_years_wide, "Year"))
 ```
 
 ```{r}
@@ -2285,6 +2314,13 @@ ggplot(monthly_long, aes(month, value, group = 1)) +
   geom_point(colour = ramp_blue[6], size = 1.8) +
   facet_wrap(~variable, nrow = 1, scales = "free_y") +
   labs(x = NULL, y = NULL)
+```
+
+```{r}
+#| label: tbl-months
+#| tbl-cap: "Values of @fig-months: mean of the 33 municipalities by month of the warm season."
+months_wide <- dcast(monthly_long, month ~ variable, value.var = "value")
+figure_values(months_wide, values_headers(months_wide, "Month"))
 ```
 
 ## Compound exposure
@@ -2342,6 +2378,15 @@ patchwork::wrap_plots(
              digits = 0),
   ncol = 2
 )
+```
+
+```{r}
+#| label: tbl-map-compound
+#| tbl-cap: "Values of @fig-map-compound: compound days per year and share of the heatwave days that have high ozone, by municipality."
+figure_values(merge(study_municipalities()[, .(com = code, municipality = name)], compound_mun,
+                    by = "com")[order(-compound_days)],
+              c(municipality = "Municipality", compound_days = "Compound days per year",
+                share_of_heatwave = "Heatwave days with high ozone, %"))
 ```
 
 ### By year {#sec-compound-years .unnumbered}
@@ -2537,10 +2582,28 @@ knitr::include_graphics(series_figure("series_1_daily_temperature_ozone"))
 ```
 
 ```{r}
+#| label: tbl-series-daily
+#| tbl-cap: "Values of @fig-series-daily: mean, lowest and highest municipality of the daily maximum temperature (°C) and of the ozone (24-hour mean, ppb) on each day."
+figure_values(series_daily[order(date)],
+              c(date = "Day", season = "Warm season", tmax_mean = "Temperature, mean",
+                tmax_lowest = "Temperature, lowest", tmax_highest = "Temperature, highest",
+                o3_mean = "Ozone, mean", o3_lowest = "Ozone, lowest", o3_highest = "Ozone, highest"))
+```
+
+```{r}
 #| label: fig-series-compound
 #| fig-cap: "Municipalities with a heatwave, with high ozone or with both, day by day, in each warm season of the study period (working definitions). File `series_2_daily_compound_exposure.png`."
 #| out-width: "100%"
 knitr::include_graphics(series_figure("series_2_daily_compound_exposure"))
+```
+
+```{r}
+#| label: tbl-series-compound
+#| tbl-cap: "Values of @fig-series-compound: municipalities with a heatwave, with high ozone and with both on each day (working definitions)."
+figure_values(series_daily[order(date)],
+              c(date = "Day", season = "Warm season", with_heatwave = "With a heatwave",
+                with_high_ozone = "With high ozone", heatwave_and_high_ozone = "With both"),
+              digits = 0)
 ```
 
 ```{r}
@@ -2675,6 +2738,13 @@ knitr::include_graphics(series_figure("series_5_municipalities_temperature"))
 ```
 
 ```{r}
+#| label: tbl-series-temperature
+#| tbl-cap: "Values of @fig-series-temperature: monthly mean of the daily maximum temperature (°C) of each municipality in the warm-season months."
+figure_values(series_monthly[order(municipality, month_start)],
+              c(municipality = "Municipality", month_start = "Month", tmax = "Maximum temperature, °C"))
+```
+
+```{r}
 #| label: fig-series-ozone
 #| fig-cap: "Ozone of each municipality (24-hour mean, delivered series), monthly means of the warm-season months. Coloured line: the municipality. Grey line: mean of the 33 municipalities. File `series_6_municipalities_ozone.png`."
 #| out-width: "100%"
@@ -2682,10 +2752,26 @@ knitr::include_graphics(series_figure("series_6_municipalities_ozone"))
 ```
 
 ```{r}
+#| label: tbl-series-ozone
+#| tbl-cap: "Values of @fig-series-ozone: monthly mean of the ozone (24-hour mean, delivered series, ppb) of each municipality in the warm-season months."
+figure_values(series_monthly[order(municipality, month_start)],
+              c(municipality = "Municipality", month_start = "Month", o3 = "Ozone, ppb"))
+```
+
+```{r}
 #| label: fig-series-heatwave-days
 #| fig-cap: "Heatwave days by calendar year in each municipality, split by ozone (working definitions). Bars: the municipality. Line: mean of the 33 municipalities. File `series_7_municipalities_heatwave_days.png`."
 #| out-width: "100%"
 knitr::include_graphics(series_figure("series_7_municipalities_heatwave_days"))
+```
+
+```{r}
+#| label: tbl-series-heatwave-split
+#| tbl-cap: "Values of @fig-series-heatwave-days: heatwave days of each municipality by calendar year, without and with high ozone (working definitions)."
+figure_values(series_annual[order(municipality, year)],
+              c(municipality = "Municipality", year = "Year",
+                heatwave_only_days = "Heatwave days without high ozone",
+                compound_days = "Heatwave days with high ozone"), digits = 0)
 ```
 
 ### What the series show

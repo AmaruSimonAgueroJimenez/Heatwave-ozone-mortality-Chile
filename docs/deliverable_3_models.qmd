@@ -728,6 +728,7 @@ kable(counts, format.args = list(big.mark = ","),
 #| label: fig-main
 #| fig-cap: "Odds ratios of non-accidental death by exposure category and lag, compound model. Bars are 95% confidence intervals."
 #| fig-height: 3.6
+# Values of this figure: tbl-main
 compound <- headline[model == "compound"]
 compound[, category := factor(c(e10 = "Heatwave only", e01 = "High ozone only",
                                 e11 = "Heatwave and high ozone")[term],
@@ -788,6 +789,15 @@ ggplot(causes, aes(or, cause, colour = category)) +
   scale_colour_manual(values = colour_compound[levels(causes$category)]) +
   scale_x_log10() +
   labs(x = "Odds ratio (log scale)", y = NULL, colour = NULL)
+```
+
+```{r}
+#| label: tbl-causes-or
+#| tbl-cap: "Values of @fig-causes: odds ratios (95% confidence interval) by cause of death, lag and exposure category, compound model."
+causes_wide <- dcast(copy(causes)[, value := ci(or, or_low, or_high)], cause + lag ~ category,
+                     value.var = "value")
+figure_values(causes_wide[order(-as.integer(cause), lag)],
+              values_headers(causes_wide, c("Cause", "Lag")))
 ```
 
 ```{r}
@@ -1801,6 +1811,13 @@ ggplot(my, aes(factor(year), municipality, fill = excess_per_100k)) +
         legend.justification = "center")
 ```
 
+```{r}
+#| label: tbl-municipality-year
+#| tbl-cap: "Values of @fig-municipality-year: excess non-accidental deaths per 100,000 inhabitants by municipality and year."
+my_wide <- dcast(my, municipality ~ year, value.var = "excess_per_100k")
+figure_values(my_wide[order(-as.integer(municipality))], values_headers(my_wide, "Municipality"))
+```
+
 The table by municipality, year, category and age group is
 `Output/Tables/burden_estimates.csv` (`level` is `municipality_year`).
 
@@ -2242,6 +2259,13 @@ ggplot(year_both, aes(factor(year), definition, fill = excess)) +
 ```
 
 ```{r}
+#| label: tbl-scenario-year
+#| tbl-cap: "Values of @fig-scenario-year: excess non-accidental deaths attributed to the days with both exposures, by scenario and calendar year."
+year_wide <- dcast(year_both, definition + cutoff ~ year, value.var = "excess")
+figure_values(year_wide, values_headers(year_wide, c("Heatwave", "Ozone cut-off")), digits = 0)
+```
+
+```{r}
 #| label: scenario-year-text
 years <- sort(unique(year_both$year))
 second_half <- years[years > mean(range(years))]
@@ -2281,6 +2305,13 @@ ggplot(map_shapes) +
   facet_wrap(~cutoff, nrow = 1) +
   fill_for(map_both$excess_per_100k, "Excess deaths per 100,000 inhabitants and year") +
   theme_map()
+```
+
+```{r}
+#| label: tbl-scenario-map
+#| tbl-cap: "Values of @fig-scenario-map: excess non-accidental deaths attributed to the days with both exposures per 100,000 inhabitants and year, by municipality and ozone cut-off."
+map_wide <- dcast(map_both, municipality ~ cutoff, value.var = "excess_per_100k")
+figure_values(map_wide, values_headers(map_wide, "Municipality"), digits = 2)
 ```
 
 The three maps share the reading of the [map of the working definitions](#sec-burden):

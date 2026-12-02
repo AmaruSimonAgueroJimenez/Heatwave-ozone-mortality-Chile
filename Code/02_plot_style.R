@@ -118,10 +118,11 @@ cause_labels <- c(
   ischemic_stroke = "Ischemic stroke", hemorrhagic_stroke = "Hemorrhagic stroke",
   respiratory = "Respiratory", copd = "COPD"
 )
-# Every death of the records, whatever its cause. The outcome of the study is
-# non-accidental mortality, that is, all causes except the external ones; this
-# wider group is only described, in deliverable 2, and its name says what it adds
-all_causes_label <- "All causes, external included"
+# Every death of the records except those coded as COVID-19: the outcome of
+# the study, which is non-accidental mortality (all causes except the external
+# ones), and the external causes. This wider group is only described, in
+# deliverable 2, and its name says what it leaves out
+all_causes_label <- "All causes except COVID-19"
 
 # Short names of the chapters of the ICD-10, by their range of codes, for the
 # panels of the figures and the columns of the tables. The titles of the
@@ -508,4 +509,37 @@ write_map_explorer <- function(file, family_name, dimensions, default, tables, p
   )
   writeLines(enc2utf8(html), file, useBytes = TRUE)
   length(maps)
+}
+
+# ---- The table of a figure ----------------------------------------------------
+
+# The values drawn in a figure, as the table that goes with it: every figure of
+# a report has its table (tests/test_methods.R checks it). A long table gets a
+# box with its own scroll.
+#   data      one row per mark, or per group of marks, of the figure
+#   columns   headers of the table, named by the columns of `data` they show
+#   digits    decimals of the numeric columns
+figure_values <- function(data, columns, digits = 1, height = "320px") {
+  stopifnot(data.table::is.data.table(data), nrow(data) > 0, !is.null(names(columns)),
+            all(names(columns) %in% names(data)))
+  shown <- data.table::copy(data[, names(columns), with = FALSE])
+  # Years and dates are labels, not quantities: written without a thousands separator
+  for (column in names(shown)) {
+    if (column == "year" || inherits(shown[[column]], "Date")) {
+      data.table::set(shown, j = column, value = as.character(shown[[column]]))
+    }
+  }
+  table <- kableExtra::kable_styling(
+    knitr::kable(shown, format = "html", digits = digits, col.names = unname(columns),
+                 format.args = list(big.mark = ",")),
+    bootstrap_options = c("striped", "condensed"), font_size = 12
+  )
+  if (nrow(shown) > 12) kableExtra::scroll_box(table, height = height) else table
+}
+
+# Headers of a reshaped table: the ones given for its first columns, and the
+# names of the columns for the rest
+values_headers <- function(data, first) {
+  stopifnot(length(first) <= ncol(data))
+  setNames(c(first, names(data)[-seq_along(first)]), names(data))
 }

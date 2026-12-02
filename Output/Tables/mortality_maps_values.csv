@@ -494,501 +494,501 @@ acute_myocardial_infarction__younger__standardised,13130,San Miguel,SMI,3.740126
 acute_myocardial_infarction__younger__standardised,13131,San Ramón,SRA,4.30135114897037,4.3,6,#b74a1b
 acute_myocardial_infarction__younger__standardised,13132,Vitacura,VIT,1.99330753079413,2,2,#f7c8b0
 acute_myocardial_infarction__younger__standardised,13201,Puente Alto,PAL,2.93497065826961,2.9,3,#f3ab88
-all_causes__all__crude,13101,Santiago,STG,143.470747575623,143.5,1,#fbe3d6
-all_causes__all__crude,13102,Cerrillos,CER,204.796642012085,204.8,3,#eb6834
-all_causes__all__crude,13103,Cerro Navia,CNA,238.748360985178,238.7,3,#eb6834
-all_causes__all__crude,13104,Conchalí,CON,256.467220801155,256.5,4,#ad4518
-all_causes__all__crude,13105,El Bosque,EBO,225.717745792259,225.7,3,#eb6834
-all_causes__all__crude,13106,Estación Central,ECE,221.079042906604,221.1,3,#eb6834
-all_causes__all__crude,13107,Huechuraba,HUE,172.84364022867,172.8,2,#f4b292
-all_causes__all__crude,13108,Independencia,IND,327.500694101045,327.5,5,#6c2a0d
-all_causes__all__crude,13109,La Cisterna,LCI,273.640017003896,273.6,4,#ad4518
-all_causes__all__crude,13110,La Florida,LFL,195.095241714282,195.1,2,#f4b292
-all_causes__all__crude,13111,La Granja,LGR,232.644339642103,232.6,3,#eb6834
-all_causes__all__crude,13112,La Pintana,LPI,186.252545062414,186.3,2,#f4b292
-all_causes__all__crude,13113,La Reina,LRE,230.0537047593,230.1,3,#eb6834
-all_causes__all__crude,13114,Las Condes,LCO,224.73596254158,224.7,3,#eb6834
-all_causes__all__crude,13115,Lo Barnechea,LBA,115.794734428499,115.8,1,#fbe3d6
-all_causes__all__crude,13116,Lo Espejo,LES,268.527579006511,268.5,4,#ad4518
-all_causes__all__crude,13117,Lo Prado,LPR,234.06899805983,234.1,3,#eb6834
-all_causes__all__crude,13118,Macul,MAC,218.263488336481,218.3,3,#eb6834
-all_causes__all__crude,13119,Maipú,MAI,155.919758615046,155.9,2,#f4b292
-all_causes__all__crude,13120,Ñuñoa,ÑUÑ,246.53351110897,246.5,3,#eb6834
-all_causes__all__crude,13121,Pedro Aguirre Cerda,PAC,288.377794757142,288.4,4,#ad4518
-all_causes__all__crude,13122,Peñalolén,PEÑ,180.02739590822,180,2,#f4b292
-all_causes__all__crude,13123,Providencia,PRO,303.022504728695,303,5,#6c2a0d
-all_causes__all__crude,13124,Pudahuel,PUD,164.546626086286,164.5,2,#f4b292
-all_causes__all__crude,13125,Quilicura,QUI,116.098298688824,116.1,1,#fbe3d6
-all_causes__all__crude,13126,Quinta Normal,QNO,261.54964977864,261.5,4,#ad4518
-all_causes__all__crude,13127,Recoleta,REC,251.605172794675,251.6,4,#ad4518
-all_causes__all__crude,13128,Renca,REN,194.575658192519,194.6,2,#f4b292
-all_causes__all__crude,13129,San Joaquín,SJO,265.028519824432,265,4,#ad4518
-all_causes__all__crude,13130,San Miguel,SMI,295.878900178683,295.9,4,#ad4518
-all_causes__all__crude,13131,San Ramón,SRA,280.829310916831,280.8,4,#ad4518
-all_causes__all__crude,13132,Vitacura,VIT,214.557571381292,214.6,3,#eb6834
-all_causes__all__crude,13201,Puente Alto,PAL,150.82387118811,150.8,2,#f4b292
-all_causes__all__deaths,13101,Santiago,STG,578.333333333333,578.3,5,#307ad4
-all_causes__all__deaths,13102,Cerrillos,CER,171.416666666667,171.4,1,#cde2fb
-all_causes__all__deaths,13103,Cerro Navia,CNA,339.583333333333,339.6,3,#7bafee
-all_causes__all__deaths,13104,Conchalí,CON,348.25,348.2,3,#7bafee
-all_causes__all__deaths,13105,El Bosque,EBO,390.166666666667,390.2,3,#7bafee
-all_causes__all__deaths,13106,Estación Central,ECE,328.583333333333,328.6,3,#7bafee
-all_causes__all__deaths,13107,Huechuraba,HUE,172.916666666667,172.9,1,#cde2fb
-all_causes__all__deaths,13108,Independencia,IND,332.25,332.2,3,#7bafee
-all_causes__all__deaths,13109,La Cisterna,LCI,260.166666666667,260.2,2,#a4c9f5
-all_causes__all__deaths,13110,La Florida,LFL,753,753,7,#164b8f
-all_causes__all__deaths,13111,La Granja,LGR,291.333333333333,291.3,2,#a4c9f5
-all_causes__all__deaths,13112,La Pintana,LPI,352.416666666667,352.4,3,#7bafee
-all_causes__all__deaths,13113,La Reina,LRE,225,225,2,#a4c9f5
-all_causes__all__deaths,13114,Las Condes,LCO,668.916666666667,668.9,6,#2162b3
-all_causes__all__deaths,13115,Lo Barnechea,LBA,121.833333333333,121.8,1,#cde2fb
-all_causes__all__deaths,13116,Lo Espejo,LES,285.166666666667,285.2,2,#a4c9f5
-all_causes__all__deaths,13117,Lo Prado,LPR,240.583333333333,240.6,2,#a4c9f5
-all_causes__all__deaths,13118,Macul,MAC,267.25,267.2,2,#a4c9f5
-all_causes__all__deaths,13119,Maipú,MAI,847.083333333333,847.1,8,#0d366b
-all_causes__all__deaths,13120,Ñuñoa,ÑUÑ,528.666666666667,528.7,5,#307ad4
-all_causes__all__deaths,13121,Pedro Aguirre Cerda,PAC,314.833333333333,314.8,3,#7bafee
-all_causes__all__deaths,13122,Peñalolén,PEÑ,449.916666666667,449.9,4,#4f94e8
-all_causes__all__deaths,13123,Providencia,PRO,431.75,431.8,4,#4f94e8
-all_causes__all__deaths,13124,Pudahuel,PUD,387.416666666667,387.4,3,#7bafee
-all_causes__all__deaths,13125,Quilicura,QUI,242.333333333333,242.3,2,#a4c9f5
-all_causes__all__deaths,13126,Quinta Normal,QNO,307.5,307.5,3,#7bafee
-all_causes__all__deaths,13127,Recoleta,REC,411.916666666667,411.9,4,#4f94e8
-all_causes__all__deaths,13128,Renca,REN,297.333333333333,297.3,2,#a4c9f5
-all_causes__all__deaths,13129,San Joaquín,SJO,266.083333333333,266.1,2,#a4c9f5
-all_causes__all__deaths,13130,San Miguel,SMI,324.416666666667,324.4,3,#7bafee
-all_causes__all__deaths,13131,San Ramón,SRA,250.416666666667,250.4,2,#a4c9f5
-all_causes__all__deaths,13132,Vitacura,VIT,190.166666666667,190.2,1,#cde2fb
-all_causes__all__deaths,13201,Puente Alto,PAL,896,896,8,#0d366b
-all_causes__all__standardised,13101,Santiago,STG,174.081307418849,174.1,3,#f5b89a
-all_causes__all__standardised,13102,Cerrillos,CER,202.951216892412,203,5,#ed7b4b
-all_causes__all__standardised,13103,Cerro Navia,CNA,241.082636557966,241.1,7,#c4501f
-all_causes__all__standardised,13104,Conchalí,CON,213.507495787553,213.5,5,#ed7b4b
-all_causes__all__standardised,13105,El Bosque,EBO,223.123764110555,223.1,6,#dd602c
-all_causes__all__standardised,13106,Estación Central,ECE,204.263861019279,204.3,5,#ed7b4b
-all_causes__all__standardised,13107,Huechuraba,HUE,213.202876984916,213.2,5,#ed7b4b
-all_causes__all__standardised,13108,Independencia,IND,302.034307996294,302,10,#6c2a0d
-all_causes__all__standardised,13109,La Cisterna,LCI,211.301613003665,211.3,5,#ed7b4b
-all_causes__all__standardised,13110,La Florida,LFL,194.176116094643,194.2,4,#f2a17b
-all_causes__all__standardised,13111,La Granja,LGR,225.466620968035,225.5,6,#dd602c
-all_causes__all__standardised,13112,La Pintana,LPI,246.899784651635,246.9,7,#c4501f
-all_causes__all__standardised,13113,La Reina,LRE,174.974018495538,175,3,#f5b89a
-all_causes__all__standardised,13114,Las Condes,LCO,153.48904799847,153.5,2,#f8ceb8
-all_causes__all__standardised,13115,Lo Barnechea,LBA,166.903823231794,166.9,3,#f5b89a
-all_causes__all__standardised,13116,Lo Espejo,LES,251.870597428217,251.9,7,#c4501f
-all_causes__all__standardised,13117,Lo Prado,LPR,208.3714457135,208.4,5,#ed7b4b
-all_causes__all__standardised,13118,Macul,MAC,172.924699979689,172.9,3,#f5b89a
-all_causes__all__standardised,13119,Maipú,MAI,194.240964521264,194.2,4,#f2a17b
-all_causes__all__standardised,13120,Ñuñoa,ÑUÑ,168.016304429686,168,3,#f5b89a
-all_causes__all__standardised,13121,Pedro Aguirre Cerda,PAC,224.832421452618,224.8,6,#dd602c
-all_causes__all__standardised,13122,Peñalolén,PEÑ,208.172684600574,208.2,5,#ed7b4b
-all_causes__all__standardised,13123,Providencia,PRO,192.495931034587,192.5,4,#f2a17b
-all_causes__all__standardised,13124,Pudahuel,PUD,211.937520846529,211.9,5,#ed7b4b
-all_causes__all__standardised,13125,Quilicura,QUI,211.52588362386,211.5,5,#ed7b4b
-all_causes__all__standardised,13126,Quinta Normal,QNO,222.862479952085,222.9,6,#dd602c
-all_causes__all__standardised,13127,Recoleta,REC,230.268043513602,230.3,6,#dd602c
-all_causes__all__standardised,13128,Renca,REN,224.619674869208,224.6,6,#dd602c
-all_causes__all__standardised,13129,San Joaquín,SJO,209.128878777746,209.1,5,#ed7b4b
-all_causes__all__standardised,13130,San Miguel,SMI,240.906525910252,240.9,7,#c4501f
-all_causes__all__standardised,13131,San Ramón,SRA,249.622365812761,249.6,7,#c4501f
-all_causes__all__standardised,13132,Vitacura,VIT,139.603789001313,139.6,1,#fbe3d6
-all_causes__all__standardised,13201,Puente Alto,PAL,212.532842760726,212.5,5,#ed7b4b
-all_causes__female__crude,13101,Santiago,STG,143.394198024929,143.4,1,#fbe3d6
-all_causes__female__crude,13102,Cerrillos,CER,197.360185272118,197.4,2,#f4b292
-all_causes__female__crude,13103,Cerro Navia,CNA,207.427449450381,207.4,3,#eb6834
-all_causes__female__crude,13104,Conchalí,CON,247.29904392961,247.3,3,#eb6834
-all_causes__female__crude,13105,El Bosque,EBO,208.317734776836,208.3,3,#eb6834
-all_causes__female__crude,13106,Estación Central,ECE,202.671357645854,202.7,3,#eb6834
-all_causes__female__crude,13107,Huechuraba,HUE,155.96105065052,156,2,#f4b292
-all_causes__female__crude,13108,Independencia,IND,333.192956639737,333.2,5,#6c2a0d
-all_causes__female__crude,13109,La Cisterna,LCI,279.860652003384,279.9,4,#ad4518
-all_causes__female__crude,13110,La Florida,LFL,191.41351943942,191.4,2,#f4b292
-all_causes__female__crude,13111,La Granja,LGR,218.921400155364,218.9,3,#eb6834
-all_causes__female__crude,13112,La Pintana,LPI,157.909897653563,157.9,2,#f4b292
-all_causes__female__crude,13113,La Reina,LRE,244.239212216921,244.2,3,#eb6834
-all_causes__female__crude,13114,Las Condes,LCO,238.503342783568,238.5,3,#eb6834
-all_causes__female__crude,13115,Lo Barnechea,LBA,107.797893558422,107.8,1,#fbe3d6
-all_causes__female__crude,13116,Lo Espejo,LES,250.003487339408,250,4,#ad4518
-all_causes__female__crude,13117,Lo Prado,LPR,213.117204920145,213.1,3,#eb6834
-all_causes__female__crude,13118,Macul,MAC,216.935281637722,216.9,3,#eb6834
-all_causes__female__crude,13119,Maipú,MAI,148.201325708578,148.2,1,#fbe3d6
-all_causes__female__crude,13120,Ñuñoa,ÑUÑ,277.018497420448,277,4,#ad4518
-all_causes__female__crude,13121,Pedro Aguirre Cerda,PAC,283.061747062503,283.1,4,#ad4518
-all_causes__female__crude,13122,Peñalolén,PEÑ,170.312326403639,170.3,2,#f4b292
-all_causes__female__crude,13123,Providencia,PRO,337.894799973294,337.9,5,#6c2a0d
-all_causes__female__crude,13124,Pudahuel,PUD,146.680339195674,146.7,1,#fbe3d6
-all_causes__female__crude,13125,Quilicura,QUI,103.636965528521,103.6,1,#fbe3d6
-all_causes__female__crude,13126,Quinta Normal,QNO,251.938983135826,251.9,4,#ad4518
-all_causes__female__crude,13127,Recoleta,REC,242.885909809302,242.9,3,#eb6834
-all_causes__female__crude,13128,Renca,REN,175.122311485508,175.1,2,#f4b292
-all_causes__female__crude,13129,San Joaquín,SJO,249.680574883827,249.7,3,#eb6834
-all_causes__female__crude,13130,San Miguel,SMI,308.471114137273,308.5,5,#6c2a0d
-all_causes__female__crude,13131,San Ramón,SRA,259.255303870048,259.3,4,#ad4518
-all_causes__female__crude,13132,Vitacura,VIT,217.834647800899,217.8,3,#eb6834
-all_causes__female__crude,13201,Puente Alto,PAL,142.299995264009,142.3,1,#fbe3d6
-all_causes__female__deaths,13101,Santiago,STG,291.666666666667,291.7,5,#307ad4
-all_causes__female__deaths,13102,Cerrillos,CER,84.0833333333333,84.1,1,#cde2fb
-all_causes__female__deaths,13103,Cerro Navia,CNA,149.75,149.8,2,#a4c9f5
-all_causes__female__deaths,13104,Conchalí,CON,171.083333333333,171.1,3,#7bafee
-all_causes__female__deaths,13105,El Bosque,EBO,183.166666666667,183.2,3,#7bafee
-all_causes__female__deaths,13106,Estación Central,ECE,154,154,3,#7bafee
-all_causes__female__deaths,13107,Huechuraba,HUE,79.4166666666667,79.4,1,#cde2fb
-all_causes__female__deaths,13108,Independencia,IND,172.083333333333,172.1,3,#7bafee
-all_causes__female__deaths,13109,La Cisterna,LCI,136.166666666667,136.2,2,#a4c9f5
-all_causes__female__deaths,13110,La Florida,LFL,378.083333333333,378.1,7,#164b8f
-all_causes__female__deaths,13111,La Granja,LGR,139.5,139.5,2,#a4c9f5
-all_causes__female__deaths,13112,La Pintana,LPI,151.666666666667,151.7,3,#7bafee
-all_causes__female__deaths,13113,La Reina,LRE,123.083333333333,123.1,2,#a4c9f5
-all_causes__female__deaths,13114,Las Condes,LCO,367,367,7,#164b8f
-all_causes__female__deaths,13115,Lo Barnechea,LBA,58.4166666666667,58.4,1,#cde2fb
-all_causes__female__deaths,13116,Lo Espejo,LES,134.416666666667,134.4,2,#a4c9f5
-all_causes__female__deaths,13117,Lo Prado,LPR,111.666666666667,111.7,2,#a4c9f5
-all_causes__female__deaths,13118,Macul,MAC,136.25,136.2,2,#a4c9f5
-all_causes__female__deaths,13119,Maipú,MAI,411.5,411.5,8,#0d366b
-all_causes__female__deaths,13120,Ñuñoa,ÑUÑ,307.583333333333,307.6,6,#2162b3
-all_causes__female__deaths,13121,Pedro Aguirre Cerda,PAC,157.25,157.2,3,#7bafee
-all_causes__female__deaths,13122,Peñalolén,PEÑ,217.166666666667,217.2,4,#4f94e8
-all_causes__female__deaths,13123,Providencia,PRO,248.833333333333,248.8,4,#4f94e8
-all_causes__female__deaths,13124,Pudahuel,PUD,175.583333333333,175.6,3,#7bafee
-all_causes__female__deaths,13125,Quilicura,QUI,109.833333333333,109.8,2,#a4c9f5
-all_causes__female__deaths,13126,Quinta Normal,QNO,150.75,150.8,3,#7bafee
-all_causes__female__deaths,13127,Recoleta,REC,201.833333333333,201.8,4,#4f94e8
-all_causes__female__deaths,13128,Renca,REN,135.75,135.8,2,#a4c9f5
-all_causes__female__deaths,13129,San Joaquín,SJO,127.833333333333,127.8,2,#a4c9f5
-all_causes__female__deaths,13130,San Miguel,SMI,173.666666666667,173.7,3,#7bafee
-all_causes__female__deaths,13131,San Ramón,SRA,117.333333333333,117.3,2,#a4c9f5
-all_causes__female__deaths,13132,Vitacura,VIT,100.583333333333,100.6,2,#a4c9f5
-all_causes__female__deaths,13201,Puente Alto,PAL,430.666666666667,430.7,8,#0d366b
-all_causes__female__standardised,13101,Santiago,STG,135.433302101757,135.4,1,#fbe3d6
-all_causes__female__standardised,13102,Cerrillos,CER,167.644652889711,167.6,3,#ef8a5e
-all_causes__female__standardised,13103,Cerro Navia,CNA,180.180094075381,180.2,4,#d35927
-all_causes__female__standardised,13104,Conchalí,CON,169.115059291524,169.1,3,#ef8a5e
-all_causes__female__standardised,13105,El Bosque,EBO,175.18347158819,175.2,3,#ef8a5e
-all_causes__female__standardised,13106,Estación Central,ECE,154.342893834198,154.3,2,#f6bda0
-all_causes__female__standardised,13107,Huechuraba,HUE,170.019774533671,170,3,#ef8a5e
-all_causes__female__standardised,13108,Independencia,IND,234.708401382472,234.7,6,#6c2a0d
-all_causes__female__standardised,13109,La Cisterna,LCI,174.441222720445,174.4,3,#ef8a5e
-all_causes__female__standardised,13110,La Florida,LFL,160.751298277281,160.8,3,#ef8a5e
-all_causes__female__standardised,13111,La Granja,LGR,178.394460593217,178.4,3,#ef8a5e
-all_causes__female__standardised,13112,La Pintana,LPI,190.908752141143,190.9,4,#d35927
-all_causes__female__standardised,13113,La Reina,LRE,150.43967282833,150.4,2,#f6bda0
-all_causes__female__standardised,13114,Las Condes,LCO,133.192561601982,133.2,1,#fbe3d6
-all_causes__female__standardised,13115,Lo Barnechea,LBA,139.265930844305,139.3,1,#fbe3d6
-all_causes__female__standardised,13116,Lo Espejo,LES,195.239322145096,195.2,4,#d35927
-all_causes__female__standardised,13117,Lo Prado,LPR,159.18954485994,159.2,2,#f6bda0
-all_causes__female__standardised,13118,Macul,MAC,138.256742122968,138.3,1,#fbe3d6
-all_causes__female__standardised,13119,Maipú,MAI,157.54885862794,157.5,2,#f6bda0
-all_causes__female__standardised,13120,Ñuñoa,ÑUÑ,145.041998399165,145,2,#f6bda0
-all_causes__female__standardised,13121,Pedro Aguirre Cerda,PAC,177.432989593434,177.4,3,#ef8a5e
-all_causes__female__standardised,13122,Peñalolén,PEÑ,170.506865734854,170.5,3,#ef8a5e
-all_causes__female__standardised,13123,Providencia,PRO,163.259295152798,163.3,3,#ef8a5e
-all_causes__female__standardised,13124,Pudahuel,PUD,165.790351870313,165.8,3,#ef8a5e
-all_causes__female__standardised,13125,Quilicura,QUI,169.295352278994,169.3,3,#ef8a5e
-all_causes__female__standardised,13126,Quinta Normal,QNO,174.277422927616,174.3,3,#ef8a5e
-all_causes__female__standardised,13127,Recoleta,REC,181.237313471695,181.2,4,#d35927
-all_causes__female__standardised,13128,Renca,REN,177.292620700882,177.3,3,#ef8a5e
-all_causes__female__standardised,13129,San Joaquín,SJO,159.72729747962,159.7,2,#f6bda0
-all_causes__female__standardised,13130,San Miguel,SMI,195.560689318215,195.6,4,#d35927
-all_causes__female__standardised,13131,San Ramón,SRA,196.135298651303,196.1,4,#d35927
-all_causes__female__standardised,13132,Vitacura,VIT,122.859443320159,122.9,1,#fbe3d6
-all_causes__female__standardised,13201,Puente Alto,PAL,174.802342109835,174.8,3,#ef8a5e
-all_causes__male__crude,13101,Santiago,STG,143.506986941657,143.5,1,#fbe3d6
-all_causes__male__crude,13102,Cerrillos,CER,212.303031654848,212.3,3,#eb6834
-all_causes__male__crude,13103,Cerro Navia,CNA,270.913073429698,270.9,4,#ad4518
-all_causes__male__crude,13104,Conchalí,CON,265.989723238068,266,4,#ad4518
-all_causes__male__crude,13105,El Bosque,EBO,243.731804743743,243.7,3,#eb6834
-all_causes__male__crude,13106,Estación Central,ECE,240.333874801538,240.3,3,#eb6834
-all_causes__male__crude,13107,Huechuraba,HUE,190.344673148338,190.3,2,#f4b292
-all_causes__male__crude,13108,Independencia,IND,321.430423950164,321.4,5,#6c2a0d
-all_causes__male__crude,13109,La Cisterna,LCI,267.120004739226,267.1,4,#ad4518
-all_causes__male__crude,13110,La Florida,LFL,198.954328948142,199,2,#f4b292
-all_causes__male__crude,13111,La Granja,LGR,246.726236849058,246.7,3,#eb6834
-all_causes__male__crude,13112,La Pintana,LPI,215.291896277069,215.3,3,#eb6834
-all_causes__male__crude,13113,La Reina,LRE,214.974758482978,215,3,#eb6834
-all_causes__male__crude,13114,Las Condes,LCO,210.000741929201,210,3,#eb6834
-all_causes__male__crude,13115,Lo Barnechea,LBA,124.124594961848,124.1,1,#fbe3d6
-all_causes__male__crude,13116,Lo Espejo,LES,287.523483468592,287.5,4,#ad4518
-all_causes__male__crude,13117,Lo Prado,LPR,255.856839250126,255.9,4,#ad4518
-all_causes__male__crude,13118,Macul,MAC,219.662290188977,219.7,3,#eb6834
-all_causes__male__crude,13119,Maipú,MAI,163.894052409076,163.9,2,#f4b292
-all_causes__male__crude,13120,Ñuñoa,ÑUÑ,213.800056250448,213.8,3,#eb6834
-all_causes__male__crude,13121,Pedro Aguirre Cerda,PAC,293.885442180254,293.9,4,#ad4518
-all_causes__male__crude,13122,Peñalolén,PEÑ,190.147720201681,190.1,2,#f4b292
-all_causes__male__crude,13123,Providencia,PRO,265.595889921762,265.6,4,#ad4518
-all_causes__male__crude,13124,Pudahuel,PUD,183.024907803543,183,2,#f4b292
-all_causes__male__crude,13125,Quilicura,QUI,128.869846321289,128.9,1,#fbe3d6
-all_causes__male__crude,13126,Quinta Normal,QNO,271.510455534209,271.5,4,#ad4518
-all_causes__male__crude,13127,Recoleta,REC,260.489347846311,260.5,4,#ad4518
-all_causes__male__crude,13128,Renca,REN,214.492760039268,214.5,3,#eb6834
-all_causes__male__crude,13129,San Joaquín,SJO,281.000218499266,281,4,#ad4518
-all_causes__male__crude,13130,San Miguel,SMI,282.433363378328,282.4,4,#ad4518
-all_causes__male__crude,13131,San Ramón,SRA,303.064231778666,303.1,5,#6c2a0d
-all_causes__male__crude,13132,Vitacura,VIT,210.993652525839,211,3,#eb6834
-all_causes__male__crude,13201,Puente Alto,PAL,159.676026949333,159.7,2,#f4b292
-all_causes__male__deaths,13101,Santiago,STG,286.583333333333,286.6,5,#3987e5
-all_causes__male__deaths,13102,Cerrillos,CER,87.25,87.2,1,#cde2fb
-all_causes__male__deaths,13103,Cerro Navia,CNA,189.75,189.8,3,#85b6f0
-all_causes__male__deaths,13104,Conchalí,CON,177.166666666667,177.2,3,#85b6f0
-all_causes__male__deaths,13105,El Bosque,EBO,207,207,4,#609fea
-all_causes__male__deaths,13106,Estación Central,ECE,174.583333333333,174.6,3,#85b6f0
-all_causes__male__deaths,13107,Huechuraba,HUE,93.5,93.5,1,#cde2fb
-all_causes__male__deaths,13108,Independencia,IND,160.083333333333,160.1,3,#85b6f0
-all_causes__male__deaths,13109,La Cisterna,LCI,124,124,2,#a9ccf5
-all_causes__male__deaths,13110,La Florida,LFL,374.916666666667,374.9,7,#1e5caa
-all_causes__male__deaths,13111,La Granja,LGR,151.75,151.8,3,#85b6f0
-all_causes__male__deaths,13112,La Pintana,LPI,200.583333333333,200.6,4,#609fea
-all_causes__male__deaths,13113,La Reina,LRE,101.916666666667,101.9,2,#a9ccf5
-all_causes__male__deaths,13114,Las Condes,LCO,301.916666666667,301.9,6,#2a71c8
-all_causes__male__deaths,13115,Lo Barnechea,LBA,63.3333333333333,63.3,1,#cde2fb
-all_causes__male__deaths,13116,Lo Espejo,LES,150.75,150.8,3,#85b6f0
-all_causes__male__deaths,13117,Lo Prado,LPR,128.916666666667,128.9,2,#a9ccf5
-all_causes__male__deaths,13118,Macul,MAC,131,131,2,#a9ccf5
-all_causes__male__deaths,13119,Maipú,MAI,435.333333333333,435.3,8,#15488a
-all_causes__male__deaths,13120,Ñuñoa,ÑUÑ,221.083333333333,221.1,4,#609fea
-all_causes__male__deaths,13121,Pedro Aguirre Cerda,PAC,157.583333333333,157.6,3,#85b6f0
-all_causes__male__deaths,13122,Peñalolén,PEÑ,232.75,232.8,4,#609fea
-all_causes__male__deaths,13123,Providencia,PRO,182.833333333333,182.8,3,#85b6f0
-all_causes__male__deaths,13124,Pudahuel,PUD,211.833333333333,211.8,4,#609fea
-all_causes__male__deaths,13125,Quilicura,QUI,132.416666666667,132.4,2,#a9ccf5
-all_causes__male__deaths,13126,Quinta Normal,QNO,156.75,156.8,3,#85b6f0
-all_causes__male__deaths,13127,Recoleta,REC,210,210,4,#609fea
-all_causes__male__deaths,13128,Renca,REN,161.5,161.5,3,#85b6f0
-all_causes__male__deaths,13129,San Joaquín,SJO,138.25,138.2,2,#a9ccf5
-all_causes__male__deaths,13130,San Miguel,SMI,150.666666666667,150.7,3,#85b6f0
-all_causes__male__deaths,13131,San Ramón,SRA,133.083333333333,133.1,2,#a9ccf5
-all_causes__male__deaths,13132,Vitacura,VIT,89.5833333333333,89.6,1,#cde2fb
-all_causes__male__deaths,13201,Puente Alto,PAL,465.333333333333,465.3,9,#0d366b
-all_causes__male__standardised,13101,Santiago,STG,238.640715329275,238.6,2,#f4b292
-all_causes__male__standardised,13102,Cerrillos,CER,251.073294219605,251.1,3,#eb6834
-all_causes__male__standardised,13103,Cerro Navia,CNA,319.525097414945,319.5,4,#ad4518
-all_causes__male__standardised,13104,Conchalí,CON,271.755713086324,271.8,3,#eb6834
-all_causes__male__standardised,13105,El Bosque,EBO,285.493004856711,285.5,3,#eb6834
-all_causes__male__standardised,13106,Estación Central,ECE,269.470463300535,269.5,3,#eb6834
-all_causes__male__standardised,13107,Huechuraba,HUE,269.365561697325,269.4,3,#eb6834
-all_causes__male__standardised,13108,Independencia,IND,395.082484395593,395.1,5,#6c2a0d
-all_causes__male__standardised,13109,La Cisterna,LCI,264.118551084737,264.1,3,#eb6834
-all_causes__male__standardised,13110,La Florida,LFL,239.200136559647,239.2,2,#f4b292
-all_causes__male__standardised,13111,La Granja,LGR,289.273718799341,289.3,3,#eb6834
-all_causes__male__standardised,13112,La Pintana,LPI,320.776374788158,320.8,4,#ad4518
-all_causes__male__standardised,13113,La Reina,LRE,208.426888359253,208.4,2,#f4b292
-all_causes__male__standardised,13114,Las Condes,LCO,181.658166528255,181.7,1,#fbe3d6
-all_causes__male__standardised,13115,Lo Barnechea,LBA,202.084567253703,202.1,2,#f4b292
-all_causes__male__standardised,13116,Lo Espejo,LES,327.350181705183,327.4,4,#ad4518
-all_causes__male__standardised,13117,Lo Prado,LPR,273.513122341858,273.5,3,#eb6834
-all_causes__male__standardised,13118,Macul,MAC,222.114953899547,222.1,2,#f4b292
-all_causes__male__standardised,13119,Maipú,MAI,249.531451052711,249.5,2,#f4b292
-all_causes__male__standardised,13120,Ñuñoa,ÑUÑ,202.354555898414,202.4,2,#f4b292
-all_causes__male__standardised,13121,Pedro Aguirre Cerda,PAC,287.473431174155,287.5,3,#eb6834
-all_causes__male__standardised,13122,Peñalolén,PEÑ,257.302664887164,257.3,3,#eb6834
-all_causes__male__standardised,13123,Providencia,PRO,237.529062291159,237.5,2,#f4b292
-all_causes__male__standardised,13124,Pudahuel,PUD,275.128671057265,275.1,3,#eb6834
-all_causes__male__standardised,13125,Quilicura,QUI,273.881732252244,273.9,3,#eb6834
-all_causes__male__standardised,13126,Quinta Normal,QNO,291.411332428135,291.4,3,#eb6834
-all_causes__male__standardised,13127,Recoleta,REC,296.512119977629,296.5,3,#eb6834
-all_causes__male__standardised,13128,Renca,REN,284.721442058264,284.7,3,#eb6834
-all_causes__male__standardised,13129,San Joaquín,SJO,273.906661453434,273.9,3,#eb6834
-all_causes__male__standardised,13130,San Miguel,SMI,305.695394867737,305.7,4,#ad4518
-all_causes__male__standardised,13131,San Ramón,SRA,317.802185438117,317.8,4,#ad4518
-all_causes__male__standardised,13132,Vitacura,VIT,160.80388933582,160.8,1,#fbe3d6
-all_causes__male__standardised,13201,Puente Alto,PAL,265.705390791617,265.7,3,#eb6834
-all_causes__older__crude,13101,Santiago,STG,1256.49308696214,1256.5,2,#f6bda0
-all_causes__older__crude,13102,Cerrillos,CER,1355.10639107761,1355.1,2,#f6bda0
-all_causes__older__crude,13103,Cerro Navia,CNA,1415.66490756698,1415.7,3,#ef8a5e
-all_causes__older__crude,13104,Conchalí,CON,1427.08786975311,1427.1,3,#ef8a5e
-all_causes__older__crude,13105,El Bosque,EBO,1387.82858882765,1387.8,2,#f6bda0
-all_causes__older__crude,13106,Estación Central,ECE,1375.60169986506,1375.6,2,#f6bda0
-all_causes__older__crude,13107,Huechuraba,HUE,1291.23147923245,1291.2,2,#f6bda0
-all_causes__older__crude,13108,Independencia,IND,2174.72146607762,2174.7,6,#6c2a0d
-all_causes__older__crude,13109,La Cisterna,LCI,1579.35360008302,1579.4,3,#ef8a5e
-all_causes__older__crude,13110,La Florida,LFL,1246.11490090475,1246.1,2,#f6bda0
-all_causes__older__crude,13111,La Granja,LGR,1461.27708561561,1461.3,3,#ef8a5e
-all_causes__older__crude,13112,La Pintana,LPI,1326.72563225032,1326.7,2,#f6bda0
-all_causes__older__crude,13113,La Reina,LRE,1426.2718766634,1426.3,3,#ef8a5e
-all_causes__older__crude,13114,Las Condes,LCO,1305.39606309124,1305.4,2,#f6bda0
-all_causes__older__crude,13115,Lo Barnechea,LBA,1221.90979128089,1221.9,2,#f6bda0
-all_causes__older__crude,13116,Lo Espejo,LES,1625.28087064516,1625.3,4,#d35927
-all_causes__older__crude,13117,Lo Prado,LPR,1278.36066815651,1278.4,2,#f6bda0
-all_causes__older__crude,13118,Macul,MAC,1243.69815819517,1243.7,2,#f6bda0
-all_causes__older__crude,13119,Maipú,MAI,1255.41037497758,1255.4,2,#f6bda0
-all_causes__older__crude,13120,Ñuñoa,ÑUÑ,1452.82165805806,1452.8,3,#ef8a5e
-all_causes__older__crude,13121,Pedro Aguirre Cerda,PAC,1546.23915469223,1546.2,3,#ef8a5e
-all_causes__older__crude,13122,Peñalolén,PEÑ,1302.60666957915,1302.6,2,#f6bda0
-all_causes__older__crude,13123,Providencia,PRO,1662.16034823295,1662.2,4,#d35927
-all_causes__older__crude,13124,Pudahuel,PUD,1318.55373728439,1318.6,2,#f6bda0
-all_causes__older__crude,13125,Quilicura,QUI,1283.91550286025,1283.9,2,#f6bda0
-all_causes__older__crude,13126,Quinta Normal,QNO,1579.76885910046,1579.8,3,#ef8a5e
-all_causes__older__crude,13127,Recoleta,REC,1499.09159010479,1499.1,3,#ef8a5e
-all_causes__older__crude,13128,Renca,REN,1323.04695203208,1323,2,#f6bda0
-all_causes__older__crude,13129,San Joaquín,SJO,1409.15318606831,1409.2,3,#ef8a5e
-all_causes__older__crude,13130,San Miguel,SMI,1867.07924453869,1867.1,5,#a03f15
-all_causes__older__crude,13131,San Ramón,SRA,1533.82534725016,1533.8,3,#ef8a5e
-all_causes__older__crude,13132,Vitacura,VIT,1137.96665191088,1138,1,#fbe3d6
-all_causes__older__crude,13201,Puente Alto,PAL,1351.25254388067,1351.3,2,#f6bda0
-all_causes__older__deaths,13101,Santiago,STG,405.166666666667,405.2,5,#1a549d
-all_causes__older__deaths,13102,Cerrillos,CER,118.666666666667,118.7,2,#94bff2
-all_causes__older__deaths,13103,Cerro Navia,CNA,220.416666666667,220.4,3,#589ae9
-all_causes__older__deaths,13104,Conchalí,CON,248.5,248.5,3,#589ae9
-all_causes__older__deaths,13105,El Bosque,EBO,262.083333333333,262.1,3,#589ae9
-all_causes__older__deaths,13106,Estación Central,ECE,227.666666666667,227.7,3,#589ae9
-all_causes__older__deaths,13107,Huechuraba,HUE,110.75,110.8,2,#94bff2
-all_causes__older__deaths,13108,Independencia,IND,243.666666666667,243.7,3,#589ae9
-all_causes__older__deaths,13109,La Cisterna,LCI,202.916666666667,202.9,3,#589ae9
-all_causes__older__deaths,13110,La Florida,LFL,540.25,540.2,6,#0d366b
-all_causes__older__deaths,13111,La Granja,LGR,196.75,196.8,2,#94bff2
-all_causes__older__deaths,13112,La Pintana,LPI,199,199,2,#94bff2
-all_causes__older__deaths,13113,La Reina,LRE,185.333333333333,185.3,2,#94bff2
-all_causes__older__deaths,13114,Las Condes,LCO,561.75,561.8,6,#0d366b
-all_causes__older__deaths,13115,Lo Barnechea,LBA,89.0833333333333,89.1,1,#cde2fb
-all_causes__older__deaths,13116,Lo Espejo,LES,188.666666666667,188.7,2,#94bff2
-all_causes__older__deaths,13117,Lo Prado,LPR,168.75,168.8,2,#94bff2
-all_causes__older__deaths,13118,Macul,MAC,205.166666666667,205.2,3,#589ae9
-all_causes__older__deaths,13119,Maipú,MAI,565.833333333333,565.8,6,#0d366b
-all_causes__older__deaths,13120,Ñuñoa,ÑUÑ,441.833333333333,441.8,5,#1a549d
-all_causes__older__deaths,13121,Pedro Aguirre Cerda,PAC,226.333333333333,226.3,3,#589ae9
-all_causes__older__deaths,13122,Peñalolén,PEÑ,298.166666666667,298.2,3,#589ae9
-all_causes__older__deaths,13123,Providencia,PRO,361.166666666667,361.2,4,#2c75ce
-all_causes__older__deaths,13124,Pudahuel,PUD,238.5,238.5,3,#589ae9
-all_causes__older__deaths,13125,Quilicura,QUI,133.916666666667,133.9,2,#94bff2
-all_causes__older__deaths,13126,Quinta Normal,QNO,229.416666666667,229.4,3,#589ae9
-all_causes__older__deaths,13127,Recoleta,REC,290.166666666667,290.2,3,#589ae9
-all_causes__older__deaths,13128,Renca,REN,184.5,184.5,2,#94bff2
-all_causes__older__deaths,13129,San Joaquín,SJO,195.416666666667,195.4,2,#94bff2
-all_causes__older__deaths,13130,San Miguel,SMI,252.416666666667,252.4,3,#589ae9
-all_causes__older__deaths,13131,San Ramón,SRA,174.75,174.8,2,#94bff2
-all_causes__older__deaths,13132,Vitacura,VIT,160.666666666667,160.7,2,#94bff2
-all_causes__older__deaths,13201,Puente Alto,PAL,554.416666666667,554.4,6,#0d366b
-all_causes__older__standardised,13101,Santiago,STG,1203.4828458395,1203.5,2,#f6bda0
-all_causes__older__standardised,13102,Cerrillos,CER,1347.75613366874,1347.8,2,#f6bda0
-all_causes__older__standardised,13103,Cerro Navia,CNA,1504.18905674032,1504.2,3,#ef8a5e
-all_causes__older__standardised,13104,Conchalí,CON,1357.06389923061,1357.1,2,#f6bda0
-all_causes__older__standardised,13105,El Bosque,EBO,1438.90976358543,1438.9,3,#ef8a5e
-all_causes__older__standardised,13106,Estación Central,ECE,1310.49497853969,1310.5,2,#f6bda0
-all_causes__older__standardised,13107,Huechuraba,HUE,1421.46381343343,1421.5,3,#ef8a5e
-all_causes__older__standardised,13108,Independencia,IND,2028.86427825274,2028.9,6,#6c2a0d
-all_causes__older__standardised,13109,La Cisterna,LCI,1466.35541353016,1466.4,3,#ef8a5e
-all_causes__older__standardised,13110,La Florida,LFL,1365.08080593187,1365.1,2,#f6bda0
-all_causes__older__standardised,13111,La Granja,LGR,1480.98949481584,1481,3,#ef8a5e
-all_causes__older__standardised,13112,La Pintana,LPI,1576.72419954983,1576.7,3,#ef8a5e
-all_causes__older__standardised,13113,La Reina,LRE,1315.04942308332,1315,2,#f6bda0
-all_causes__older__standardised,13114,Las Condes,LCO,1142.75905121681,1142.8,1,#fbe3d6
-all_causes__older__standardised,13115,Lo Barnechea,LBA,1313.5934755431,1313.6,2,#f6bda0
-all_causes__older__standardised,13116,Lo Espejo,LES,1568.82746344404,1568.8,3,#ef8a5e
-all_causes__older__standardised,13117,Lo Prado,LPR,1333.64237533992,1333.6,2,#f6bda0
-all_causes__older__standardised,13118,Macul,MAC,1188.15388976227,1188.2,1,#fbe3d6
-all_causes__older__standardised,13119,Maipú,MAI,1401.38052630522,1401.4,3,#ef8a5e
-all_causes__older__standardised,13120,Ñuñoa,ÑUÑ,1234.15754001935,1234.2,2,#f6bda0
-all_causes__older__standardised,13121,Pedro Aguirre Cerda,PAC,1426.26800915549,1426.3,3,#ef8a5e
-all_causes__older__standardised,13122,Peñalolén,PEÑ,1422.57058206542,1422.6,3,#ef8a5e
-all_causes__older__standardised,13123,Providencia,PRO,1348.79986743163,1348.8,2,#f6bda0
-all_causes__older__standardised,13124,Pudahuel,PUD,1444.43740255959,1444.4,3,#ef8a5e
-all_causes__older__standardised,13125,Quilicura,QUI,1518.38264557533,1518.4,3,#ef8a5e
-all_causes__older__standardised,13126,Quinta Normal,QNO,1516.30748588664,1516.3,3,#ef8a5e
-all_causes__older__standardised,13127,Recoleta,REC,1506.46262973525,1506.5,3,#ef8a5e
-all_causes__older__standardised,13128,Renca,REN,1440.33381552528,1440.3,3,#ef8a5e
-all_causes__older__standardised,13129,San Joaquín,SJO,1358.22617967769,1358.2,2,#f6bda0
-all_causes__older__standardised,13130,San Miguel,SMI,1690.44396038688,1690.4,4,#d35927
-all_causes__older__standardised,13131,San Ramón,SRA,1582.48912093212,1582.5,3,#ef8a5e
-all_causes__older__standardised,13132,Vitacura,VIT,1037.20322179612,1037.2,1,#fbe3d6
-all_causes__older__standardised,13201,Puente Alto,PAL,1505.83319521512,1505.8,3,#ef8a5e
-all_causes__younger__crude,13101,Santiago,STG,46.6937646297205,46.7,2,#f7c8b0
-all_causes__younger__crude,13102,Cerrillos,CER,70.3859663948708,70.4,5,#da5d2b
-all_causes__younger__crude,13103,Cerro Navia,CNA,94.0801852655956,94.1,7,#913812
-all_causes__younger__crude,13104,Conchalí,CON,84.2666373810183,84.3,6,#b74a1b
-all_causes__younger__crude,13105,El Bosque,EBO,83.1863455323737,83.2,6,#b74a1b
-all_causes__younger__crude,13106,Estación Central,ECE,76.4075938169789,76.4,5,#da5d2b
-all_causes__younger__crude,13107,Huechuraba,HUE,67.9675869320014,68,4,#ed8052
-all_causes__younger__crude,13108,Independencia,IND,98.1579909654019,98.2,7,#913812
-all_causes__younger__crude,13109,La Cisterna,LCI,69.6233447987206,69.6,4,#ed8052
-all_causes__younger__crude,13110,La Florida,LFL,62.0967390820531,62.1,4,#ed8052
-all_causes__younger__crude,13111,La Granja,LGR,84.6287370857293,84.6,6,#b74a1b
-all_causes__younger__crude,13112,La Pintana,LPI,88.0616441075472,88.1,6,#b74a1b
-all_causes__younger__crude,13113,La Reina,LRE,46.7717655751945,46.8,2,#f7c8b0
-all_causes__younger__crude,13114,Las Condes,LCO,42.0900766916545,42.1,2,#f7c8b0
-all_causes__younger__crude,13115,Lo Barnechea,LBA,33.4441614408392,33.4,1,#fbe3d6
-all_causes__younger__crude,13116,Lo Espejo,LES,102.021218298977,102,8,#6c2a0d
+all_causes__all__crude,13101,Santiago,STG,142.953922116057,143,1,#fbe3d6
+all_causes__all__crude,13102,Cerrillos,CER,203.701472803464,203.7,3,#eb6834
+all_causes__all__crude,13103,Cerro Navia,CNA,237.869532662534,237.9,3,#eb6834
+all_causes__all__crude,13104,Conchalí,CON,255.423922702658,255.4,4,#ad4518
+all_causes__all__crude,13105,El Bosque,EBO,225.23564894093,225.2,3,#eb6834
+all_causes__all__crude,13106,Estación Central,ECE,220.294080542745,220.3,3,#eb6834
+all_causes__all__crude,13107,Huechuraba,HUE,172.343851389455,172.3,2,#f4b292
+all_causes__all__crude,13108,Independencia,IND,326.022135662665,326,5,#6c2a0d
+all_causes__all__crude,13109,La Cisterna,LCI,272.500580674283,272.5,4,#ad4518
+all_causes__all__crude,13110,La Florida,LFL,193.950924780809,194,2,#f4b292
+all_causes__all__crude,13111,La Granja,LGR,231.513059958489,231.5,3,#eb6834
+all_causes__all__crude,13112,La Pintana,LPI,185.151501405152,185.2,2,#f4b292
+all_causes__all__crude,13113,La Reina,LRE,229.372064152606,229.4,3,#eb6834
+all_causes__all__crude,13114,Las Condes,LCO,224.343997489184,224.3,3,#eb6834
+all_causes__all__crude,13115,Lo Barnechea,LBA,115.636328499048,115.6,1,#fbe3d6
+all_causes__all__crude,13116,Lo Espejo,LES,267.428985755169,267.4,4,#ad4518
+all_causes__all__crude,13117,Lo Prado,LPR,233.744690476789,233.7,3,#eb6834
+all_causes__all__crude,13118,Macul,MAC,217.991254487605,218,3,#eb6834
+all_causes__all__crude,13119,Maipú,MAI,154.769342294719,154.8,2,#f4b292
+all_causes__all__crude,13120,Ñuñoa,ÑUÑ,245.834015018181,245.8,3,#eb6834
+all_causes__all__crude,13121,Pedro Aguirre Cerda,PAC,286.927509394414,286.9,4,#ad4518
+all_causes__all__crude,13122,Peñalolén,PEÑ,179.327159695204,179.3,2,#f4b292
+all_causes__all__crude,13123,Providencia,PRO,301.852759487511,301.9,5,#6c2a0d
+all_causes__all__crude,13124,Pudahuel,PUD,164.263474223801,164.3,2,#f4b292
+all_causes__all__crude,13125,Quilicura,QUI,115.57928978822,115.6,1,#fbe3d6
+all_causes__all__crude,13126,Quinta Normal,QNO,260.840843139673,260.8,4,#ad4518
+all_causes__all__crude,13127,Recoleta,REC,250.536245295447,250.5,4,#ad4518
+all_causes__all__crude,13128,Renca,REN,194.139389900607,194.1,2,#f4b292
+all_causes__all__crude,13129,San Joaquín,SJO,263.866478083893,263.9,4,#ad4518
+all_causes__all__crude,13130,San Miguel,SMI,294.890863779422,294.9,4,#ad4518
+all_causes__all__crude,13131,San Ramón,SRA,278.679868603657,278.7,4,#ad4518
+all_causes__all__crude,13132,Vitacura,VIT,213.617354153504,213.6,3,#eb6834
+all_causes__all__crude,13201,Puente Alto,PAL,150.094440263465,150.1,2,#f4b292
+all_causes__all__deaths,13101,Santiago,STG,576.25,576.2,5,#307ad4
+all_causes__all__deaths,13102,Cerrillos,CER,170.5,170.5,1,#cde2fb
+all_causes__all__deaths,13103,Cerro Navia,CNA,338.333333333333,338.3,3,#7bafee
+all_causes__all__deaths,13104,Conchalí,CON,346.833333333333,346.8,3,#7bafee
+all_causes__all__deaths,13105,El Bosque,EBO,389.333333333333,389.3,3,#7bafee
+all_causes__all__deaths,13106,Estación Central,ECE,327.416666666667,327.4,3,#7bafee
+all_causes__all__deaths,13107,Huechuraba,HUE,172.416666666667,172.4,1,#cde2fb
+all_causes__all__deaths,13108,Independencia,IND,330.75,330.8,3,#7bafee
+all_causes__all__deaths,13109,La Cisterna,LCI,259.083333333333,259.1,2,#a4c9f5
+all_causes__all__deaths,13110,La Florida,LFL,748.583333333333,748.6,7,#164b8f
+all_causes__all__deaths,13111,La Granja,LGR,289.916666666667,289.9,2,#a4c9f5
+all_causes__all__deaths,13112,La Pintana,LPI,350.333333333333,350.3,3,#7bafee
+all_causes__all__deaths,13113,La Reina,LRE,224.333333333333,224.3,2,#a4c9f5
+all_causes__all__deaths,13114,Las Condes,LCO,667.75,667.8,6,#2162b3
+all_causes__all__deaths,13115,Lo Barnechea,LBA,121.666666666667,121.7,1,#cde2fb
+all_causes__all__deaths,13116,Lo Espejo,LES,284,284,2,#a4c9f5
+all_causes__all__deaths,13117,Lo Prado,LPR,240.25,240.2,2,#a4c9f5
+all_causes__all__deaths,13118,Macul,MAC,266.916666666667,266.9,2,#a4c9f5
+all_causes__all__deaths,13119,Maipú,MAI,840.833333333333,840.8,8,#0d366b
+all_causes__all__deaths,13120,Ñuñoa,ÑUÑ,527.166666666667,527.2,5,#307ad4
+all_causes__all__deaths,13121,Pedro Aguirre Cerda,PAC,313.25,313.2,3,#7bafee
+all_causes__all__deaths,13122,Peñalolén,PEÑ,448.166666666667,448.2,4,#4f94e8
+all_causes__all__deaths,13123,Providencia,PRO,430.083333333333,430.1,4,#4f94e8
+all_causes__all__deaths,13124,Pudahuel,PUD,386.75,386.8,3,#7bafee
+all_causes__all__deaths,13125,Quilicura,QUI,241.25,241.2,2,#a4c9f5
+all_causes__all__deaths,13126,Quinta Normal,QNO,306.666666666667,306.7,3,#7bafee
+all_causes__all__deaths,13127,Recoleta,REC,410.166666666667,410.2,4,#4f94e8
+all_causes__all__deaths,13128,Renca,REN,296.666666666667,296.7,2,#a4c9f5
+all_causes__all__deaths,13129,San Joaquín,SJO,264.916666666667,264.9,2,#a4c9f5
+all_causes__all__deaths,13130,San Miguel,SMI,323.333333333333,323.3,3,#7bafee
+all_causes__all__deaths,13131,San Ramón,SRA,248.5,248.5,2,#a4c9f5
+all_causes__all__deaths,13132,Vitacura,VIT,189.333333333333,189.3,1,#cde2fb
+all_causes__all__deaths,13201,Puente Alto,PAL,891.666666666667,891.7,8,#0d366b
+all_causes__all__standardised,13101,Santiago,STG,173.446399913018,173.4,3,#f5b89a
+all_causes__all__standardised,13102,Cerrillos,CER,201.872801198309,201.9,5,#ed7b4b
+all_causes__all__standardised,13103,Cerro Navia,CNA,240.208214900713,240.2,7,#c4501f
+all_causes__all__standardised,13104,Conchalí,CON,212.679721509515,212.7,5,#ed7b4b
+all_causes__all__standardised,13105,El Bosque,EBO,222.651772070266,222.7,6,#dd602c
+all_causes__all__standardised,13106,Estación Central,ECE,203.541993842811,203.5,5,#ed7b4b
+all_causes__all__standardised,13107,Huechuraba,HUE,212.590370129271,212.6,5,#ed7b4b
+all_causes__all__standardised,13108,Independencia,IND,300.566129195128,300.6,10,#6c2a0d
+all_causes__all__standardised,13109,La Cisterna,LCI,210.391429562237,210.4,5,#ed7b4b
+all_causes__all__standardised,13110,La Florida,LFL,193.048695307842,193,4,#f2a17b
+all_causes__all__standardised,13111,La Granja,LGR,224.399455439657,224.4,6,#dd602c
+all_causes__all__standardised,13112,La Pintana,LPI,245.291074591547,245.3,7,#c4501f
+all_causes__all__standardised,13113,La Reina,LRE,174.438215831044,174.4,3,#f5b89a
+all_causes__all__standardised,13114,Las Condes,LCO,153.215814598106,153.2,2,#f8ceb8
+all_causes__all__standardised,13115,Lo Barnechea,LBA,166.706535931354,166.7,3,#f5b89a
+all_causes__all__standardised,13116,Lo Espejo,LES,250.871698876598,250.9,7,#c4501f
+all_causes__all__standardised,13117,Lo Prado,LPR,208.104454502223,208.1,5,#ed7b4b
+all_causes__all__standardised,13118,Macul,MAC,172.722145280983,172.7,3,#f5b89a
+all_causes__all__standardised,13119,Maipú,MAI,192.785814596501,192.8,4,#f2a17b
+all_causes__all__standardised,13120,Ñuñoa,ÑUÑ,167.512730437664,167.5,3,#f5b89a
+all_causes__all__standardised,13121,Pedro Aguirre Cerda,PAC,223.649421832547,223.6,6,#dd602c
+all_causes__all__standardised,13122,Peñalolén,PEÑ,207.305420520117,207.3,5,#ed7b4b
+all_causes__all__standardised,13123,Providencia,PRO,191.661052205817,191.7,4,#f2a17b
+all_causes__all__standardised,13124,Pudahuel,PUD,211.555256190723,211.6,5,#ed7b4b
+all_causes__all__standardised,13125,Quilicura,QUI,210.463176208385,210.5,5,#ed7b4b
+all_causes__all__standardised,13126,Quinta Normal,QNO,222.237564107728,222.2,6,#dd602c
+all_causes__all__standardised,13127,Recoleta,REC,229.302187941628,229.3,6,#dd602c
+all_causes__all__standardised,13128,Renca,REN,224.125042851289,224.1,6,#dd602c
+all_causes__all__standardised,13129,San Joaquín,SJO,208.263475283854,208.3,5,#ed7b4b
+all_causes__all__standardised,13130,San Miguel,SMI,240.122925588462,240.1,7,#c4501f
+all_causes__all__standardised,13131,San Ramón,SRA,247.83784224972,247.8,7,#c4501f
+all_causes__all__standardised,13132,Vitacura,VIT,139.02551219769,139,1,#fbe3d6
+all_causes__all__standardised,13201,Puente Alto,PAL,211.39518758612,211.4,5,#ed7b4b
+all_causes__female__crude,13101,Santiago,STG,143.066439858015,143.1,1,#fbe3d6
+all_causes__female__crude,13102,Cerrillos,CER,196.382186336181,196.4,2,#f4b292
+all_causes__female__crude,13103,Cerro Navia,CNA,206.734870320329,206.7,3,#eb6834
+all_causes__female__crude,13104,Conchalí,CON,246.214927322027,246.2,3,#eb6834
+all_causes__female__crude,13105,El Bosque,EBO,207.749078539956,207.7,3,#eb6834
+all_causes__female__crude,13106,Estación Central,ECE,202.013333757393,202,3,#eb6834
+all_causes__female__crude,13107,Huechuraba,HUE,155.470092463792,155.5,2,#f4b292
+all_causes__female__crude,13108,Independencia,IND,332.708899075611,332.7,5,#6c2a0d
+all_causes__female__crude,13109,La Cisterna,LCI,278.319191863831,278.3,4,#ad4518
+all_causes__female__crude,13110,La Florida,LFL,190.316593826587,190.3,2,#f4b292
+all_causes__female__crude,13111,La Granja,LGR,218.00595821923,218,3,#eb6834
+all_causes__female__crude,13112,La Pintana,LPI,156.955497173239,157,2,#f4b292
+all_causes__female__crude,13113,La Reina,LRE,243.74312715487,243.7,3,#eb6834
+all_causes__female__crude,13114,Las Condes,LCO,238.070094204488,238.1,3,#eb6834
+all_causes__female__crude,13115,Lo Barnechea,LBA,107.644116249494,107.6,1,#fbe3d6
+all_causes__female__crude,13116,Lo Espejo,LES,249.073530163936,249.1,3,#eb6834
+all_causes__female__crude,13117,Lo Prado,LPR,212.958162229906,213,3,#eb6834
+all_causes__female__crude,13118,Macul,MAC,216.669917378838,216.7,3,#eb6834
+all_causes__female__crude,13119,Maipú,MAI,147.390990391824,147.4,1,#fbe3d6
+all_causes__female__crude,13120,Ñuñoa,ÑUÑ,276.568182875739,276.6,4,#ad4518
+all_causes__female__crude,13121,Pedro Aguirre Cerda,PAC,282.161709710953,282.2,4,#ad4518
+all_causes__female__crude,13122,Peñalolén,PEÑ,169.789495010228,169.8,2,#f4b292
+all_causes__female__crude,13123,Providencia,PRO,337.21584190235,337.2,5,#6c2a0d
+all_causes__female__crude,13124,Pudahuel,PUD,146.471492011247,146.5,1,#fbe3d6
+all_causes__female__crude,13125,Quilicura,QUI,103.243805568246,103.2,1,#fbe3d6
+all_causes__female__crude,13126,Quinta Normal,QNO,251.381904123917,251.4,4,#ad4518
+all_causes__female__crude,13127,Recoleta,REC,242.083644211253,242.1,3,#eb6834
+all_causes__female__crude,13128,Renca,REN,174.907305578221,174.9,2,#f4b292
+all_causes__female__crude,13129,San Joaquín,SJO,248.866752931794,248.9,3,#eb6834
+all_causes__female__crude,13130,San Miguel,SMI,307.879039062153,307.9,5,#6c2a0d
+all_causes__female__crude,13131,San Ramón,SRA,257.414001995971,257.4,4,#ad4518
+all_causes__female__crude,13132,Vitacura,VIT,216.751791225252,216.8,3,#eb6834
+all_causes__female__crude,13201,Puente Alto,PAL,141.666694201496,141.7,1,#fbe3d6
+all_causes__female__deaths,13101,Santiago,STG,291,291,5,#307ad4
+all_causes__female__deaths,13102,Cerrillos,CER,83.6666666666667,83.7,1,#cde2fb
+all_causes__female__deaths,13103,Cerro Navia,CNA,149.25,149.2,2,#a4c9f5
+all_causes__female__deaths,13104,Conchalí,CON,170.333333333333,170.3,3,#7bafee
+all_causes__female__deaths,13105,El Bosque,EBO,182.666666666667,182.7,3,#7bafee
+all_causes__female__deaths,13106,Estación Central,ECE,153.5,153.5,3,#7bafee
+all_causes__female__deaths,13107,Huechuraba,HUE,79.1666666666667,79.2,1,#cde2fb
+all_causes__female__deaths,13108,Independencia,IND,171.833333333333,171.8,3,#7bafee
+all_causes__female__deaths,13109,La Cisterna,LCI,135.416666666667,135.4,2,#a4c9f5
+all_causes__female__deaths,13110,La Florida,LFL,375.916666666667,375.9,7,#164b8f
+all_causes__female__deaths,13111,La Granja,LGR,138.916666666667,138.9,2,#a4c9f5
+all_causes__female__deaths,13112,La Pintana,LPI,150.75,150.8,3,#7bafee
+all_causes__female__deaths,13113,La Reina,LRE,122.833333333333,122.8,2,#a4c9f5
+all_causes__female__deaths,13114,Las Condes,LCO,366.333333333333,366.3,7,#164b8f
+all_causes__female__deaths,13115,Lo Barnechea,LBA,58.3333333333333,58.3,1,#cde2fb
+all_causes__female__deaths,13116,Lo Espejo,LES,133.916666666667,133.9,2,#a4c9f5
+all_causes__female__deaths,13117,Lo Prado,LPR,111.583333333333,111.6,2,#a4c9f5
+all_causes__female__deaths,13118,Macul,MAC,136.083333333333,136.1,2,#a4c9f5
+all_causes__female__deaths,13119,Maipú,MAI,409.25,409.2,8,#0d366b
+all_causes__female__deaths,13120,Ñuñoa,ÑUÑ,307.083333333333,307.1,6,#2162b3
+all_causes__female__deaths,13121,Pedro Aguirre Cerda,PAC,156.75,156.8,3,#7bafee
+all_causes__female__deaths,13122,Peñalolén,PEÑ,216.5,216.5,4,#4f94e8
+all_causes__female__deaths,13123,Providencia,PRO,248.333333333333,248.3,4,#4f94e8
+all_causes__female__deaths,13124,Pudahuel,PUD,175.333333333333,175.3,3,#7bafee
+all_causes__female__deaths,13125,Quilicura,QUI,109.416666666667,109.4,2,#a4c9f5
+all_causes__female__deaths,13126,Quinta Normal,QNO,150.416666666667,150.4,3,#7bafee
+all_causes__female__deaths,13127,Recoleta,REC,201.166666666667,201.2,4,#4f94e8
+all_causes__female__deaths,13128,Renca,REN,135.583333333333,135.6,2,#a4c9f5
+all_causes__female__deaths,13129,San Joaquín,SJO,127.416666666667,127.4,2,#a4c9f5
+all_causes__female__deaths,13130,San Miguel,SMI,173.333333333333,173.3,3,#7bafee
+all_causes__female__deaths,13131,San Ramón,SRA,116.5,116.5,2,#a4c9f5
+all_causes__female__deaths,13132,Vitacura,VIT,100.083333333333,100.1,2,#a4c9f5
+all_causes__female__deaths,13201,Puente Alto,PAL,428.75,428.8,8,#0d366b
+all_causes__female__standardised,13101,Santiago,STG,135.088455386612,135.1,1,#fbe3d6
+all_causes__female__standardised,13102,Cerrillos,CER,166.850761982915,166.9,3,#ef8a5e
+all_causes__female__standardised,13103,Cerro Navia,CNA,179.589219590434,179.6,3,#ef8a5e
+all_causes__female__standardised,13104,Conchalí,CON,168.402008406538,168.4,3,#ef8a5e
+all_causes__female__standardised,13105,El Bosque,EBO,174.684944986375,174.7,3,#ef8a5e
+all_causes__female__standardised,13106,Estación Central,ECE,153.907220985581,153.9,2,#f6bda0
+all_causes__female__standardised,13107,Huechuraba,HUE,169.472980448552,169.5,3,#ef8a5e
+all_causes__female__standardised,13108,Independencia,IND,234.337237199759,234.3,6,#6c2a0d
+all_causes__female__standardised,13109,La Cisterna,LCI,173.475593323987,173.5,3,#ef8a5e
+all_causes__female__standardised,13110,La Florida,LFL,159.840950619214,159.8,2,#f6bda0
+all_causes__female__standardised,13111,La Granja,LGR,177.597849934057,177.6,3,#ef8a5e
+all_causes__female__standardised,13112,La Pintana,LPI,189.619659307674,189.6,4,#d35927
+all_causes__female__standardised,13113,La Reina,LRE,150.157902827422,150.2,2,#f6bda0
+all_causes__female__standardised,13114,Las Condes,LCO,132.939335176661,132.9,1,#fbe3d6
+all_causes__female__standardised,13115,Lo Barnechea,LBA,139.062622036724,139.1,1,#fbe3d6
+all_causes__female__standardised,13116,Lo Espejo,LES,194.576543111439,194.6,4,#d35927
+all_causes__female__standardised,13117,Lo Prado,LPR,159.079319778749,159.1,2,#f6bda0
+all_causes__female__standardised,13118,Macul,MAC,138.114844961205,138.1,1,#fbe3d6
+all_causes__female__standardised,13119,Maipú,MAI,156.670560807646,156.7,2,#f6bda0
+all_causes__female__standardised,13120,Ñuñoa,ÑUÑ,144.79653257957,144.8,2,#f6bda0
+all_causes__female__standardised,13121,Pedro Aguirre Cerda,PAC,176.841730427837,176.8,3,#ef8a5e
+all_causes__female__standardised,13122,Peñalolén,PEÑ,169.974677390953,170,3,#ef8a5e
+all_causes__female__standardised,13123,Providencia,PRO,162.805926827142,162.8,3,#ef8a5e
+all_causes__female__standardised,13124,Pudahuel,PUD,165.556869845124,165.6,3,#ef8a5e
+all_causes__female__standardised,13125,Quilicura,QUI,168.63606108421,168.6,3,#ef8a5e
+all_causes__female__standardised,13126,Quinta Normal,QNO,173.838367299743,173.8,3,#ef8a5e
+all_causes__female__standardised,13127,Recoleta,REC,180.580289314223,180.6,4,#d35927
+all_causes__female__standardised,13128,Renca,REN,177.062336066952,177.1,3,#ef8a5e
+all_causes__female__standardised,13129,San Joaquín,SJO,159.229408524446,159.2,2,#f6bda0
+all_causes__female__standardised,13130,San Miguel,SMI,195.152925867335,195.2,4,#d35927
+all_causes__female__standardised,13131,San Ramón,SRA,194.868345452838,194.9,4,#d35927
+all_causes__female__standardised,13132,Vitacura,VIT,122.268221191617,122.3,1,#fbe3d6
+all_causes__female__standardised,13201,Puente Alto,PAL,173.997324701069,174,3,#ef8a5e
+all_causes__male__crude,13101,Santiago,STG,142.797589216153,142.8,1,#fbe3d6
+all_causes__male__crude,13102,Cerrillos,CER,211.086395370293,211.1,3,#eb6834
+all_causes__male__crude,13103,Cerro Navia,CNA,269.84227076792,269.8,4,#ad4518
+all_causes__male__crude,13104,Conchalí,CON,264.988821175084,265,4,#ad4518
+all_causes__male__crude,13105,El Bosque,EBO,243.339321966378,243.3,3,#eb6834
+all_causes__male__crude,13106,Estación Central,ECE,239.416132081532,239.4,3,#eb6834
+all_causes__male__crude,13107,Huechuraba,HUE,189.835730172006,189.8,2,#f4b292
+all_causes__male__crude,13108,Independencia,IND,318.920555985951,318.9,5,#6c2a0d
+all_causes__male__crude,13109,La Cisterna,LCI,266.401940210357,266.4,4,#ad4518
+all_causes__male__crude,13110,La Florida,LFL,197.760337643052,197.8,2,#f4b292
+all_causes__male__crude,13111,La Granja,LGR,245.371342632424,245.4,3,#eb6834
+all_causes__male__crude,13112,La Pintana,LPI,214.03967918198,214,3,#eb6834
+all_causes__male__crude,13113,La Reina,LRE,214.095875578305,214.1,3,#eb6834
+all_causes__male__crude,13114,Las Condes,LCO,209.652962616042,209.7,3,#eb6834
+all_causes__male__crude,13115,Lo Barnechea,LBA,123.961273126372,124,1,#fbe3d6
+all_causes__male__crude,13116,Lo Espejo,LES,286.251958942473,286.3,4,#ad4518
+all_causes__male__crude,13117,Lo Prado,LPR,255.360672141044,255.4,4,#ad4518
+all_causes__male__crude,13118,Macul,MAC,219.382821626395,219.4,3,#eb6834
+all_causes__male__crude,13119,Maipú,MAI,162.388134622775,162.4,2,#f4b292
+all_causes__male__crude,13120,Ñuñoa,ÑUÑ,212.832999833183,212.8,3,#eb6834
+all_causes__male__crude,13121,Pedro Aguirre Cerda,PAC,291.865076898211,291.9,4,#ad4518
+all_causes__male__crude,13122,Peñalolén,PEÑ,189.262678897484,189.3,2,#f4b292
+all_causes__male__crude,13123,Providencia,PRO,263.901112137393,263.9,4,#ad4518
+all_causes__male__crude,13124,Pudahuel,PUD,182.664906017934,182.7,2,#f4b292
+all_causes__male__crude,13125,Quilicura,QUI,128.221036522315,128.2,1,#fbe3d6
+all_causes__male__crude,13126,Quinta Normal,QNO,270.644393475089,270.6,4,#ad4518
+all_causes__male__crude,13127,Recoleta,REC,259.145553591549,259.1,4,#ad4518
+all_causes__male__crude,13128,Renca,REN,213.828695766701,213.8,3,#eb6834
+all_causes__male__crude,13129,San Joaquín,SJO,279.475805017353,279.5,4,#ad4518
+all_causes__male__crude,13130,San Miguel,SMI,281.027445087175,281,4,#ad4518
+all_causes__male__crude,13131,San Ramón,SRA,300.597209228183,300.6,5,#6c2a0d
+all_causes__male__crude,13132,Vitacura,VIT,210.208559865278,210.2,3,#eb6834
+all_causes__male__crude,13201,Puente Alto,PAL,158.846763915391,158.8,2,#f4b292
+all_causes__male__deaths,13101,Santiago,STG,285.166666666667,285.2,5,#3987e5
+all_causes__male__deaths,13102,Cerrillos,CER,86.75,86.8,1,#cde2fb
+all_causes__male__deaths,13103,Cerro Navia,CNA,189,189,3,#85b6f0
+all_causes__male__deaths,13104,Conchalí,CON,176.5,176.5,3,#85b6f0
+all_causes__male__deaths,13105,El Bosque,EBO,206.666666666667,206.7,4,#609fea
+all_causes__male__deaths,13106,Estación Central,ECE,173.916666666667,173.9,3,#85b6f0
+all_causes__male__deaths,13107,Huechuraba,HUE,93.25,93.2,1,#cde2fb
+all_causes__male__deaths,13108,Independencia,IND,158.833333333333,158.8,3,#85b6f0
+all_causes__male__deaths,13109,La Cisterna,LCI,123.666666666667,123.7,2,#a9ccf5
+all_causes__male__deaths,13110,La Florida,LFL,372.666666666667,372.7,7,#1e5caa
+all_causes__male__deaths,13111,La Granja,LGR,150.916666666667,150.9,3,#85b6f0
+all_causes__male__deaths,13112,La Pintana,LPI,199.416666666667,199.4,3,#85b6f0
+all_causes__male__deaths,13113,La Reina,LRE,101.5,101.5,2,#a9ccf5
+all_causes__male__deaths,13114,Las Condes,LCO,301.416666666667,301.4,6,#2a71c8
+all_causes__male__deaths,13115,Lo Barnechea,LBA,63.25,63.2,1,#cde2fb
+all_causes__male__deaths,13116,Lo Espejo,LES,150.083333333333,150.1,3,#85b6f0
+all_causes__male__deaths,13117,Lo Prado,LPR,128.666666666667,128.7,2,#a9ccf5
+all_causes__male__deaths,13118,Macul,MAC,130.833333333333,130.8,2,#a9ccf5
+all_causes__male__deaths,13119,Maipú,MAI,431.333333333333,431.3,8,#15488a
+all_causes__male__deaths,13120,Ñuñoa,ÑUÑ,220.083333333333,220.1,4,#609fea
+all_causes__male__deaths,13121,Pedro Aguirre Cerda,PAC,156.5,156.5,3,#85b6f0
+all_causes__male__deaths,13122,Peñalolén,PEÑ,231.666666666667,231.7,4,#609fea
+all_causes__male__deaths,13123,Providencia,PRO,181.666666666667,181.7,3,#85b6f0
+all_causes__male__deaths,13124,Pudahuel,PUD,211.416666666667,211.4,4,#609fea
+all_causes__male__deaths,13125,Quilicura,QUI,131.75,131.8,2,#a9ccf5
+all_causes__male__deaths,13126,Quinta Normal,QNO,156.25,156.2,3,#85b6f0
+all_causes__male__deaths,13127,Recoleta,REC,208.916666666667,208.9,4,#609fea
+all_causes__male__deaths,13128,Renca,REN,161,161,3,#85b6f0
+all_causes__male__deaths,13129,San Joaquín,SJO,137.5,137.5,2,#a9ccf5
+all_causes__male__deaths,13130,San Miguel,SMI,149.916666666667,149.9,2,#a9ccf5
+all_causes__male__deaths,13131,San Ramón,SRA,132,132,2,#a9ccf5
+all_causes__male__deaths,13132,Vitacura,VIT,89.25,89.2,1,#cde2fb
+all_causes__male__deaths,13201,Puente Alto,PAL,462.916666666667,462.9,9,#0d366b
+all_causes__male__standardised,13101,Santiago,STG,237.412045658074,237.4,2,#f4b292
+all_causes__male__standardised,13102,Cerrillos,CER,249.597436300358,249.6,2,#f4b292
+all_causes__male__standardised,13103,Cerro Navia,CNA,318.159635977432,318.2,4,#ad4518
+all_causes__male__standardised,13104,Conchalí,CON,270.671338344045,270.7,3,#eb6834
+all_causes__male__standardised,13105,El Bosque,EBO,285.091771054222,285.1,3,#eb6834
+all_causes__male__standardised,13106,Estación Central,ECE,268.444586114675,268.4,3,#eb6834
+all_causes__male__standardised,13107,Huechuraba,HUE,268.809006686848,268.8,3,#eb6834
+all_causes__male__standardised,13108,Independencia,IND,391.848136852655,391.8,5,#6c2a0d
+all_causes__male__standardised,13109,La Cisterna,LCI,263.420783551192,263.4,3,#eb6834
+all_causes__male__standardised,13110,La Florida,LFL,237.651353855521,237.7,2,#f4b292
+all_causes__male__standardised,13111,La Granja,LGR,287.706529591503,287.7,3,#eb6834
+all_causes__male__standardised,13112,La Pintana,LPI,318.775024636375,318.8,4,#ad4518
+all_causes__male__standardised,13113,La Reina,LRE,207.613022208362,207.6,2,#f4b292
+all_causes__male__standardised,13114,Las Condes,LCO,181.354973066106,181.4,1,#fbe3d6
+all_causes__male__standardised,13115,Lo Barnechea,LBA,201.935404625283,201.9,2,#f4b292
+all_causes__male__standardised,13116,Lo Espejo,LES,325.883607833754,325.9,4,#ad4518
+all_causes__male__standardised,13117,Lo Prado,LPR,272.988262778537,273,3,#eb6834
+all_causes__male__standardised,13118,Macul,MAC,221.82918219111,221.8,2,#f4b292
+all_causes__male__standardised,13119,Maipú,MAI,247.192707007643,247.2,2,#f4b292
+all_causes__male__standardised,13120,Ñuñoa,ÑUÑ,201.423042962827,201.4,2,#f4b292
+all_causes__male__standardised,13121,Pedro Aguirre Cerda,PAC,285.504465384867,285.5,3,#eb6834
+all_causes__male__standardised,13122,Peñalolén,PEÑ,255.912604644028,255.9,3,#eb6834
+all_causes__male__standardised,13123,Providencia,PRO,235.975870342539,236,2,#f4b292
+all_causes__male__standardised,13124,Pudahuel,PUD,274.512225457524,274.5,3,#eb6834
+all_causes__male__standardised,13125,Quilicura,QUI,272.092628543278,272.1,3,#eb6834
+all_causes__male__standardised,13126,Quinta Normal,QNO,290.486989793785,290.5,3,#eb6834
+all_causes__male__standardised,13127,Recoleta,REC,294.949937988033,294.9,3,#eb6834
+all_causes__male__standardised,13128,Renca,REN,283.977196734782,284,3,#eb6834
+all_causes__male__standardised,13129,San Joaquín,SJO,272.482089343537,272.5,3,#eb6834
+all_causes__male__standardised,13130,San Miguel,SMI,304.135926603151,304.1,4,#ad4518
+all_causes__male__standardised,13131,San Ramón,SRA,315.257916191609,315.3,4,#ad4518
+all_causes__male__standardised,13132,Vitacura,VIT,160.231636142847,160.2,1,#fbe3d6
+all_causes__male__standardised,13201,Puente Alto,PAL,263.924383210442,263.9,3,#eb6834
+all_causes__older__crude,13101,Santiago,STG,1252.35818581212,1252.4,2,#f6bda0
+all_causes__older__crude,13102,Cerrillos,CER,1346.54181416771,1346.5,2,#f6bda0
+all_causes__older__crude,13103,Cerro Navia,CNA,1408.17178518289,1408.2,3,#ef8a5e
+all_causes__older__crude,13104,Conchalí,CON,1420.86649406337,1420.9,3,#ef8a5e
+all_causes__older__crude,13105,El Bosque,EBO,1385.62218407594,1385.6,2,#f6bda0
+all_causes__older__crude,13106,Estación Central,ECE,1370.06304001934,1370.1,2,#f6bda0
+all_causes__older__crude,13107,Huechuraba,HUE,1287.34515423852,1287.3,2,#f6bda0
+all_causes__older__crude,13108,Independencia,IND,2166.54022937213,2166.5,6,#6c2a0d
+all_causes__older__crude,13109,La Cisterna,LCI,1573.51615351187,1573.5,3,#ef8a5e
+all_causes__older__crude,13110,La Florida,LFL,1238.0419677198,1238,2,#f6bda0
+all_causes__older__crude,13111,La Granja,LGR,1455.08785611279,1455.1,3,#ef8a5e
+all_causes__older__crude,13112,La Pintana,LPI,1317.28076803414,1317.3,2,#f6bda0
+all_causes__older__crude,13113,La Reina,LRE,1421.78271158397,1421.8,3,#ef8a5e
+all_causes__older__crude,13114,Las Condes,LCO,1303.26591078535,1303.3,2,#f6bda0
+all_causes__older__crude,13115,Lo Barnechea,LBA,1220.76675125163,1220.8,2,#f6bda0
+all_causes__older__crude,13116,Lo Espejo,LES,1617.38418796976,1617.4,4,#d35927
+all_causes__older__crude,13117,Lo Prado,LPR,1275.83551128114,1275.8,2,#f6bda0
+all_causes__older__crude,13118,Macul,MAC,1241.67752755635,1241.7,2,#f6bda0
+all_causes__older__crude,13119,Maipú,MAI,1244.68669283492,1244.7,2,#f6bda0
+all_causes__older__crude,13120,Ñuñoa,ÑUÑ,1448.7114496705,1448.7,3,#ef8a5e
+all_causes__older__crude,13121,Pedro Aguirre Cerda,PAC,1539.40746475987,1539.4,3,#ef8a5e
+all_causes__older__crude,13122,Peñalolén,PEÑ,1295.68952963448,1295.7,2,#f6bda0
+all_causes__older__crude,13123,Providencia,PRO,1656.40760129629,1656.4,4,#d35927
+all_causes__older__crude,13124,Pudahuel,PUD,1315.78947368421,1315.8,2,#f6bda0
+all_causes__older__crude,13125,Quilicura,QUI,1275.92598510754,1275.9,2,#f6bda0
+all_causes__older__crude,13126,Quinta Normal,QNO,1576.32584669413,1576.3,3,#ef8a5e
+all_causes__older__crude,13127,Recoleta,REC,1492.63369985448,1492.6,3,#ef8a5e
+all_causes__older__crude,13128,Renca,REN,1320.65662330212,1320.7,2,#f6bda0
+all_causes__older__crude,13129,San Joaquín,SJO,1401.94216763214,1401.9,3,#ef8a5e
+all_causes__older__crude,13130,San Miguel,SMI,1859.6824301001,1859.7,5,#a03f15
+all_causes__older__crude,13131,San Ramón,SRA,1517.73371270581,1517.7,3,#ef8a5e
+all_causes__older__crude,13132,Vitacura,VIT,1132.65456691752,1132.7,1,#fbe3d6
+all_causes__older__crude,13201,Puente Alto,PAL,1342.31595708814,1342.3,2,#f6bda0
+all_causes__older__deaths,13101,Santiago,STG,403.833333333333,403.8,5,#1a549d
+all_causes__older__deaths,13102,Cerrillos,CER,117.916666666667,117.9,2,#94bff2
+all_causes__older__deaths,13103,Cerro Navia,CNA,219.25,219.2,3,#589ae9
+all_causes__older__deaths,13104,Conchalí,CON,247.416666666667,247.4,3,#589ae9
+all_causes__older__deaths,13105,El Bosque,EBO,261.666666666667,261.7,3,#589ae9
+all_causes__older__deaths,13106,Estación Central,ECE,226.75,226.8,3,#589ae9
+all_causes__older__deaths,13107,Huechuraba,HUE,110.416666666667,110.4,2,#94bff2
+all_causes__older__deaths,13108,Independencia,IND,242.75,242.8,3,#589ae9
+all_causes__older__deaths,13109,La Cisterna,LCI,202.166666666667,202.2,3,#589ae9
+all_causes__older__deaths,13110,La Florida,LFL,536.75,536.8,6,#0d366b
+all_causes__older__deaths,13111,La Granja,LGR,195.916666666667,195.9,2,#94bff2
+all_causes__older__deaths,13112,La Pintana,LPI,197.583333333333,197.6,2,#94bff2
+all_causes__older__deaths,13113,La Reina,LRE,184.75,184.8,2,#94bff2
+all_causes__older__deaths,13114,Las Condes,LCO,560.833333333333,560.8,6,#0d366b
+all_causes__older__deaths,13115,Lo Barnechea,LBA,89,89,1,#cde2fb
+all_causes__older__deaths,13116,Lo Espejo,LES,187.75,187.8,2,#94bff2
+all_causes__older__deaths,13117,Lo Prado,LPR,168.416666666667,168.4,2,#94bff2
+all_causes__older__deaths,13118,Macul,MAC,204.833333333333,204.8,3,#589ae9
+all_causes__older__deaths,13119,Maipú,MAI,561,561,6,#0d366b
+all_causes__older__deaths,13120,Ñuñoa,ÑUÑ,440.583333333333,440.6,5,#1a549d
+all_causes__older__deaths,13121,Pedro Aguirre Cerda,PAC,225.333333333333,225.3,3,#589ae9
+all_causes__older__deaths,13122,Peñalolén,PEÑ,296.583333333333,296.6,3,#589ae9
+all_causes__older__deaths,13123,Providencia,PRO,359.916666666667,359.9,4,#2c75ce
+all_causes__older__deaths,13124,Pudahuel,PUD,238,238,3,#589ae9
+all_causes__older__deaths,13125,Quilicura,QUI,133.083333333333,133.1,2,#94bff2
+all_causes__older__deaths,13126,Quinta Normal,QNO,228.916666666667,228.9,3,#589ae9
+all_causes__older__deaths,13127,Recoleta,REC,288.916666666667,288.9,3,#589ae9
+all_causes__older__deaths,13128,Renca,REN,184.166666666667,184.2,2,#94bff2
+all_causes__older__deaths,13129,San Joaquín,SJO,194.416666666667,194.4,2,#94bff2
+all_causes__older__deaths,13130,San Miguel,SMI,251.416666666667,251.4,3,#589ae9
+all_causes__older__deaths,13131,San Ramón,SRA,172.916666666667,172.9,2,#94bff2
+all_causes__older__deaths,13132,Vitacura,VIT,159.916666666667,159.9,2,#94bff2
+all_causes__older__deaths,13201,Puente Alto,PAL,550.75,550.8,6,#0d366b
+all_causes__older__standardised,13101,Santiago,STG,1199.60226011091,1199.6,1,#fbe3d6
+all_causes__older__standardised,13102,Cerrillos,CER,1339.26547888599,1339.3,2,#f6bda0
+all_causes__older__standardised,13103,Cerro Navia,CNA,1496.3201390364,1496.3,3,#ef8a5e
+all_causes__older__standardised,13104,Conchalí,CON,1351.33788928063,1351.3,2,#f6bda0
+all_causes__older__standardised,13105,El Bosque,EBO,1436.66625375532,1436.7,3,#ef8a5e
+all_causes__older__standardised,13106,Estación Central,ECE,1305.1631765475,1305.2,2,#f6bda0
+all_causes__older__standardised,13107,Huechuraba,HUE,1417.22134697808,1417.2,3,#ef8a5e
+all_causes__older__standardised,13108,Independencia,IND,2020.92607788057,2020.9,6,#6c2a0d
+all_causes__older__standardised,13109,La Cisterna,LCI,1460.75489010831,1460.8,3,#ef8a5e
+all_causes__older__standardised,13110,La Florida,LFL,1356.31778870116,1356.3,2,#f6bda0
+all_causes__older__standardised,13111,La Granja,LGR,1474.76291069855,1474.8,3,#ef8a5e
+all_causes__older__standardised,13112,La Pintana,LPI,1564.70826178046,1564.7,3,#ef8a5e
+all_causes__older__standardised,13113,La Reina,LRE,1310.59757552184,1310.6,2,#f6bda0
+all_causes__older__standardised,13114,Las Condes,LCO,1140.89072422953,1140.9,1,#fbe3d6
+all_causes__older__standardised,13115,Lo Barnechea,LBA,1312.3375321977,1312.3,2,#f6bda0
+all_causes__older__standardised,13116,Lo Espejo,LES,1561.15325259727,1561.2,3,#ef8a5e
+all_causes__older__standardised,13117,Lo Prado,LPR,1331.0581781333,1331.1,2,#f6bda0
+all_causes__older__standardised,13118,Macul,MAC,1186.19337097186,1186.2,1,#fbe3d6
+all_causes__older__standardised,13119,Maipú,MAI,1389.70039386081,1389.7,2,#f6bda0
+all_causes__older__standardised,13120,Ñuñoa,ÑUÑ,1230.36385943037,1230.4,2,#f6bda0
+all_causes__older__standardised,13121,Pedro Aguirre Cerda,PAC,1419.69254364336,1419.7,3,#ef8a5e
+all_causes__older__standardised,13122,Peñalolén,PEÑ,1414.81876266644,1414.8,3,#ef8a5e
+all_causes__older__standardised,13123,Providencia,PRO,1343.58347746594,1343.6,2,#f6bda0
+all_causes__older__standardised,13124,Pudahuel,PUD,1441.44022632534,1441.4,3,#ef8a5e
+all_causes__older__standardised,13125,Quilicura,QUI,1509.50979367052,1509.5,3,#ef8a5e
+all_causes__older__standardised,13126,Quinta Normal,QNO,1513.05974872227,1513.1,3,#ef8a5e
+all_causes__older__standardised,13127,Recoleta,REC,1500.00617231983,1500,3,#ef8a5e
+all_causes__older__standardised,13128,Renca,REN,1437.75510397069,1437.8,3,#ef8a5e
+all_causes__older__standardised,13129,San Joaquín,SJO,1351.30039328323,1351.3,2,#f6bda0
+all_causes__older__standardised,13130,San Miguel,SMI,1683.58494258244,1683.6,4,#d35927
+all_causes__older__standardised,13131,San Ramón,SRA,1566.08192571984,1566.1,3,#ef8a5e
+all_causes__older__standardised,13132,Vitacura,VIT,1032.39188092579,1032.4,1,#fbe3d6
+all_causes__older__standardised,13201,Puente Alto,PAL,1495.87311423991,1495.9,3,#ef8a5e
+all_causes__younger__crude,13101,Santiago,STG,46.4915298454724,46.5,2,#f7c8b0
+all_causes__younger__crude,13102,Cerrillos,CER,70.1635778754558,70.2,5,#da5d2b
+all_causes__younger__crude,13103,Cerro Navia,CNA,94.014394926249,94,7,#913812
+all_causes__younger__crude,13104,Conchalí,CON,83.9850446078152,84,6,#b74a1b
+all_causes__younger__crude,13105,El Bosque,EBO,82.9157328273237,82.9,6,#b74a1b
+all_causes__younger__crude,13106,Estación Central,ECE,76.2183099346908,76.2,5,#da5d2b
+all_causes__younger__crude,13107,Huechuraba,HUE,67.7853682002803,67.8,4,#ed8052
+all_causes__younger__crude,13108,Independencia,IND,97.5116072055168,97.5,7,#913812
+all_causes__younger__crude,13109,La Cisterna,LCI,69.2179687009115,69.2,4,#ed8052
+all_causes__younger__crude,13110,La Florida,LFL,61.8291855646608,61.8,4,#ed8052
+all_causes__younger__crude,13111,La Granja,LGR,84.106797738064,84.1,6,#b74a1b
+all_causes__younger__crude,13112,La Pintana,LPI,87.6789753661781,87.7,6,#b74a1b
+all_causes__younger__crude,13113,La Reina,LRE,46.6735055634819,46.7,2,#f7c8b0
+all_causes__younger__crude,13114,Las Condes,LCO,41.9918883323427,42,2,#f7c8b0
+all_causes__younger__crude,13115,Lo Barnechea,LBA,33.359061793407,33.4,1,#fbe3d6
+all_causes__younger__crude,13116,Lo Espejo,LES,101.756914624627,101.8,8,#6c2a0d
 all_causes__younger__crude,13117,Lo Prado,LPR,80.1867178422889,80.2,6,#b74a1b
 all_causes__younger__crude,13118,Macul,MAC,58.5983433579761,58.6,3,#f3ab88
-all_causes__younger__crude,13119,Maipú,MAI,56.4520985126754,56.5,3,#f3ab88
-all_causes__younger__crude,13120,Ñuñoa,ÑUÑ,47.1848486824469,47.2,2,#f7c8b0
-all_causes__younger__crude,13121,Pedro Aguirre Cerda,PAC,93.6148831797327,93.6,7,#913812
-all_causes__younger__crude,13122,Peñalolén,PEÑ,66.8426624302392,66.8,4,#ed8052
-all_causes__younger__crude,13123,Providencia,PRO,58.4529364146611,58.5,3,#f3ab88
-all_causes__younger__crude,13124,Pudahuel,PUD,68.5125042029565,68.5,4,#ed8052
-all_causes__younger__crude,13125,Quilicura,QUI,54.6728245384748,54.7,3,#f3ab88
-all_causes__younger__crude,13126,Quinta Normal,QNO,75.7749750112409,75.8,5,#da5d2b
-all_causes__younger__crude,13127,Recoleta,REC,84.3381561751001,84.3,6,#b74a1b
-all_causes__younger__crude,13128,Renca,REN,81.2533417987234,81.3,6,#b74a1b
-all_causes__younger__crude,13129,San Joaquín,SJO,81.6669299012678,81.7,6,#b74a1b
-all_causes__younger__crude,13130,San Miguel,SMI,74.901886331186,74.9,5,#da5d2b
-all_causes__younger__crude,13131,San Ramón,SRA,97.2862702072583,97.3,7,#913812
-all_causes__younger__crude,13132,Vitacura,VIT,39.5902742129755,39.6,1,#fbe3d6
-all_causes__younger__crude,13201,Puente Alto,PAL,61.7646052798717,61.8,4,#ed8052
-all_causes__younger__deaths,13101,Santiago,STG,173.166666666667,173.2,4,#3987e5
-all_causes__younger__deaths,13102,Cerrillos,CER,52.75,52.8,2,#9ec5f4
-all_causes__younger__deaths,13103,Cerro Navia,CNA,119.166666666667,119.2,3,#6da7ec
-all_causes__younger__deaths,13104,Conchalí,CON,99.75,99.8,2,#9ec5f4
-all_causes__younger__deaths,13105,El Bosque,EBO,128.083333333333,128.1,3,#6da7ec
-all_causes__younger__deaths,13106,Estación Central,ECE,100.916666666667,100.9,3,#6da7ec
-all_causes__younger__deaths,13107,Huechuraba,HUE,62.1666666666667,62.2,2,#9ec5f4
-all_causes__younger__deaths,13108,Independencia,IND,88.5833333333333,88.6,2,#9ec5f4
-all_causes__younger__deaths,13109,La Cisterna,LCI,57.25,57.2,2,#9ec5f4
-all_causes__younger__deaths,13110,La Florida,LFL,212.75,212.8,5,#256abf
-all_causes__younger__deaths,13111,La Granja,LGR,94.5833333333333,94.6,2,#9ec5f4
-all_causes__younger__deaths,13112,La Pintana,LPI,153.416666666667,153.4,4,#3987e5
-all_causes__younger__deaths,13113,La Reina,LRE,39.6666666666667,39.7,1,#cde2fb
-all_causes__younger__deaths,13114,Las Condes,LCO,107.166666666667,107.2,3,#6da7ec
-all_causes__younger__deaths,13115,Lo Barnechea,LBA,32.75,32.8,1,#cde2fb
-all_causes__younger__deaths,13116,Lo Espejo,LES,96.5,96.5,2,#9ec5f4
+all_causes__younger__crude,13119,Maipú,MAI,56.1677472016486,56.2,3,#f3ab88
+all_causes__younger__crude,13120,Ñuñoa,ÑUÑ,47.0489997898871,47,2,#f7c8b0
+all_causes__younger__crude,13121,Pedro Aguirre Cerda,PAC,92.9978359271355,93,7,#913812
+all_causes__younger__crude,13122,Peñalolén,PEÑ,66.7692492919303,66.8,4,#ed8052
+all_causes__younger__crude,13123,Providencia,PRO,58.1078777581401,58.1,3,#f3ab88
+all_causes__younger__crude,13124,Pudahuel,PUD,68.4358254069823,68.4,4,#ed8052
+all_causes__younger__crude,13125,Quilicura,QUI,54.5467534596005,54.5,3,#f3ab88
+all_causes__younger__crude,13126,Quinta Normal,QNO,75.4514959290158,75.5,5,#da5d2b
+all_causes__younger__crude,13127,Recoleta,REC,83.9917982441962,84,6,#b74a1b
+all_causes__younger__crude,13128,Renca,REN,81.0133023842515,81,6,#b74a1b
+all_causes__younger__crude,13129,San Joaquín,SJO,81.4743192175384,81.5,6,#b74a1b
+all_causes__younger__crude,13130,San Miguel,SMI,74.8151943331175,74.8,5,#da5d2b
+all_causes__younger__crude,13131,San Ramón,SRA,97.1791267378671,97.2,7,#913812
+all_causes__younger__crude,13132,Vitacura,VIT,39.4784372801705,39.5,1,#fbe3d6
+all_causes__younger__crude,13201,Puente Alto,PAL,61.6440595754953,61.6,4,#ed8052
+all_causes__younger__deaths,13101,Santiago,STG,172.416666666667,172.4,4,#3987e5
+all_causes__younger__deaths,13102,Cerrillos,CER,52.5833333333333,52.6,2,#9ec5f4
+all_causes__younger__deaths,13103,Cerro Navia,CNA,119.083333333333,119.1,3,#6da7ec
+all_causes__younger__deaths,13104,Conchalí,CON,99.4166666666667,99.4,2,#9ec5f4
+all_causes__younger__deaths,13105,El Bosque,EBO,127.666666666667,127.7,3,#6da7ec
+all_causes__younger__deaths,13106,Estación Central,ECE,100.666666666667,100.7,3,#6da7ec
+all_causes__younger__deaths,13107,Huechuraba,HUE,62,62,2,#9ec5f4
+all_causes__younger__deaths,13108,Independencia,IND,88,88,2,#9ec5f4
+all_causes__younger__deaths,13109,La Cisterna,LCI,56.9166666666667,56.9,2,#9ec5f4
+all_causes__younger__deaths,13110,La Florida,LFL,211.833333333333,211.8,5,#256abf
+all_causes__younger__deaths,13111,La Granja,LGR,94,94,2,#9ec5f4
+all_causes__younger__deaths,13112,La Pintana,LPI,152.75,152.8,4,#3987e5
+all_causes__younger__deaths,13113,La Reina,LRE,39.5833333333333,39.6,1,#cde2fb
+all_causes__younger__deaths,13114,Las Condes,LCO,106.916666666667,106.9,3,#6da7ec
+all_causes__younger__deaths,13115,Lo Barnechea,LBA,32.6666666666667,32.7,1,#cde2fb
+all_causes__younger__deaths,13116,Lo Espejo,LES,96.25,96.2,2,#9ec5f4
 all_causes__younger__deaths,13117,Lo Prado,LPR,71.8333333333333,71.8,2,#9ec5f4
 all_causes__younger__deaths,13118,Macul,MAC,62.0833333333333,62.1,2,#9ec5f4
-all_causes__younger__deaths,13119,Maipú,MAI,281.25,281.2,6,#184f95
-all_causes__younger__deaths,13120,Ñuñoa,ÑUÑ,86.8333333333333,86.8,2,#9ec5f4
-all_causes__younger__deaths,13121,Pedro Aguirre Cerda,PAC,88.5,88.5,2,#9ec5f4
-all_causes__younger__deaths,13122,Peñalolén,PEÑ,151.75,151.8,4,#3987e5
-all_causes__younger__deaths,13123,Providencia,PRO,70.5833333333333,70.6,2,#9ec5f4
-all_causes__younger__deaths,13124,Pudahuel,PUD,148.916666666667,148.9,3,#6da7ec
-all_causes__younger__deaths,13125,Quilicura,QUI,108.416666666667,108.4,3,#6da7ec
-all_causes__younger__deaths,13126,Quinta Normal,QNO,78.0833333333333,78.1,2,#9ec5f4
-all_causes__younger__deaths,13127,Recoleta,REC,121.75,121.8,3,#6da7ec
-all_causes__younger__deaths,13128,Renca,REN,112.833333333333,112.8,3,#6da7ec
-all_causes__younger__deaths,13129,San Joaquín,SJO,70.6666666666667,70.7,2,#9ec5f4
-all_causes__younger__deaths,13130,San Miguel,SMI,72,72,2,#9ec5f4
-all_causes__younger__deaths,13131,San Ramón,SRA,75.6666666666667,75.7,2,#9ec5f4
-all_causes__younger__deaths,13132,Vitacura,VIT,29.5,29.5,1,#cde2fb
-all_causes__younger__deaths,13201,Puente Alto,PAL,341.583333333333,341.6,7,#0d366b
-all_causes__younger__standardised,13101,Santiago,STG,55.4724464953191,55.5,3,#f3ab88
-all_causes__younger__standardised,13102,Cerrillos,CER,71.0454424296882,71,5,#da5d2b
-all_causes__younger__standardised,13103,Cerro Navia,CNA,95.5460231652182,95.5,7,#913812
-all_causes__younger__standardised,13104,Conchalí,CON,81.7455765055134,81.7,6,#b74a1b
-all_causes__younger__standardised,13105,El Bosque,EBO,83.039465474542,83,6,#b74a1b
-all_causes__younger__standardised,13106,Estación Central,ECE,76.8026052603597,76.8,5,#da5d2b
-all_causes__younger__standardised,13107,Huechuraba,HUE,73.9856249974863,74,5,#da5d2b
-all_causes__younger__standardised,13108,Independencia,IND,103.066919531955,103.1,8,#6c2a0d
-all_causes__younger__standardised,13109,La Cisterna,LCI,66.6928319573672,66.7,4,#ed8052
-all_causes__younger__standardised,13110,La Florida,LFL,59.2630949574427,59.3,3,#f3ab88
-all_causes__younger__standardised,13111,La Granja,LGR,80.8037927397066,80.8,6,#b74a1b
-all_causes__younger__standardised,13112,La Pintana,LPI,93.6758451174386,93.7,7,#913812
-all_causes__younger__standardised,13113,La Reina,LRE,43.613184012472,43.6,2,#f7c8b0
-all_causes__younger__standardised,13114,Las Condes,LCO,39.5041899540896,39.5,1,#fbe3d6
-all_causes__younger__standardised,13115,Lo Barnechea,LBA,34.78088731496,34.8,1,#fbe3d6
-all_causes__younger__standardised,13116,Lo Espejo,LES,100.129272072116,100.1,8,#6c2a0d
+all_causes__younger__deaths,13119,Maipú,MAI,279.833333333333,279.8,6,#184f95
+all_causes__younger__deaths,13120,Ñuñoa,ÑUÑ,86.5833333333333,86.6,2,#9ec5f4
+all_causes__younger__deaths,13121,Pedro Aguirre Cerda,PAC,87.9166666666667,87.9,2,#9ec5f4
+all_causes__younger__deaths,13122,Peñalolén,PEÑ,151.583333333333,151.6,4,#3987e5
+all_causes__younger__deaths,13123,Providencia,PRO,70.1666666666667,70.2,2,#9ec5f4
+all_causes__younger__deaths,13124,Pudahuel,PUD,148.75,148.8,3,#6da7ec
+all_causes__younger__deaths,13125,Quilicura,QUI,108.166666666667,108.2,3,#6da7ec
+all_causes__younger__deaths,13126,Quinta Normal,QNO,77.75,77.8,2,#9ec5f4
+all_causes__younger__deaths,13127,Recoleta,REC,121.25,121.2,3,#6da7ec
+all_causes__younger__deaths,13128,Renca,REN,112.5,112.5,3,#6da7ec
+all_causes__younger__deaths,13129,San Joaquín,SJO,70.5,70.5,2,#9ec5f4
+all_causes__younger__deaths,13130,San Miguel,SMI,71.9166666666667,71.9,2,#9ec5f4
+all_causes__younger__deaths,13131,San Ramón,SRA,75.5833333333333,75.6,2,#9ec5f4
+all_causes__younger__deaths,13132,Vitacura,VIT,29.4166666666667,29.4,1,#cde2fb
+all_causes__younger__deaths,13201,Puente Alto,PAL,340.916666666667,340.9,7,#0d366b
+all_causes__younger__standardised,13101,Santiago,STG,55.2115098672821,55.2,3,#f3ab88
+all_causes__younger__standardised,13102,Cerrillos,CER,70.8210736768251,70.8,5,#da5d2b
+all_causes__younger__standardised,13103,Cerro Navia,CNA,95.4775156025778,95.5,7,#913812
+all_causes__younger__standardised,13104,Conchalí,CON,81.4821827261437,81.5,6,#b74a1b
+all_causes__younger__standardised,13105,El Bosque,EBO,82.7715898060614,82.8,6,#b74a1b
+all_causes__younger__standardised,13106,Estación Central,ECE,76.6119002174398,76.6,5,#da5d2b
+all_causes__younger__standardised,13107,Huechuraba,HUE,73.7913663737029,73.8,5,#da5d2b
+all_causes__younger__standardised,13108,Independencia,IND,102.34422425694,102.3,8,#6c2a0d
+all_causes__younger__standardised,13109,La Cisterna,LCI,66.3230750275172,66.3,4,#ed8052
+all_causes__younger__standardised,13110,La Florida,LFL,59.0154566101292,59,3,#f3ab88
+all_causes__younger__standardised,13111,La Granja,LGR,80.3311015141326,80.3,6,#b74a1b
+all_causes__younger__standardised,13112,La Pintana,LPI,93.2662681243792,93.3,7,#913812
+all_causes__younger__standardised,13113,La Reina,LRE,43.528592665643,43.5,2,#f7c8b0
+all_causes__younger__standardised,13114,Las Condes,LCO,39.41474512053,39.4,1,#fbe3d6
+all_causes__younger__standardised,13115,Lo Barnechea,LBA,34.7055796142351,34.7,1,#fbe3d6
+all_causes__younger__standardised,13116,Lo Espejo,LES,99.8995108863218,99.9,7,#913812
 all_causes__younger__standardised,13117,Lo Prado,LPR,78.7164003187533,78.7,5,#da5d2b
 all_causes__younger__standardised,13118,Macul,MAC,55.9487938030038,55.9,3,#f3ab88
-all_causes__younger__standardised,13119,Maipú,MAI,55.1529186469674,55.2,3,#f3ab88
-all_causes__younger__standardised,13120,Ñuñoa,ÑUÑ,45.1742522107768,45.2,2,#f7c8b0
-all_causes__younger__standardised,13121,Pedro Aguirre Cerda,PAC,86.4015942080239,86.4,6,#b74a1b
-all_causes__younger__standardised,13122,Peñalolén,PEÑ,68.2483247174287,68.2,4,#ed8052
-all_causes__younger__standardised,13123,Providencia,PRO,59.2652259514523,59.3,3,#f3ab88
-all_causes__younger__standardised,13124,Pudahuel,PUD,69.9274289608549,69.9,4,#ed8052
-all_causes__younger__standardised,13125,Quilicura,QUI,60.9483041857235,60.9,4,#ed8052
-all_causes__younger__standardised,13126,Quinta Normal,QNO,73.8302188807645,73.8,5,#da5d2b
-all_causes__younger__standardised,13127,Recoleta,REC,83.2233961734016,83.2,6,#b74a1b
-all_causes__younger__standardised,13128,Renca,REN,84.5436558911588,84.5,6,#b74a1b
-all_causes__younger__standardised,13129,San Joaquín,SJO,76.7285307472279,76.7,5,#da5d2b
-all_causes__younger__standardised,13130,San Miguel,SMI,73.8891108857253,73.9,5,#da5d2b
-all_causes__younger__standardised,13131,San Ramón,SRA,96.0478842454457,96,7,#913812
-all_causes__younger__standardised,13132,Vitacura,VIT,36.1813223390442,36.2,1,#fbe3d6
-all_causes__younger__standardised,13201,Puente Alto,PAL,63.5172488342172,63.5,4,#ed8052
+all_causes__younger__standardised,13119,Maipú,MAI,54.875903283261,54.9,3,#f3ab88
+all_causes__younger__standardised,13120,Ñuñoa,ÑUÑ,45.0497681862923,45,2,#f7c8b0
+all_causes__younger__standardised,13121,Pedro Aguirre Cerda,PAC,85.8399208762416,85.8,6,#b74a1b
+all_causes__younger__standardised,13122,Peñalolén,PEÑ,68.1743072310542,68.2,4,#ed8052
+all_causes__younger__standardised,13123,Providencia,PRO,58.9351900102018,58.9,3,#f3ab88
+all_causes__younger__standardised,13124,Pudahuel,PUD,69.8464575051841,69.8,4,#ed8052
+all_causes__younger__standardised,13125,Quilicura,QUI,60.7854908416612,60.8,4,#ed8052
+all_causes__younger__standardised,13126,Quinta Normal,QNO,73.507507606307,73.5,5,#da5d2b
+all_causes__younger__standardised,13127,Recoleta,REC,82.8901742299284,82.9,6,#b74a1b
+all_causes__younger__standardised,13128,Renca,REN,84.2891539786386,84.3,6,#b74a1b
+all_causes__younger__standardised,13129,San Joaquín,SJO,76.5614117281192,76.6,5,#da5d2b
+all_causes__younger__standardised,13130,San Miguel,SMI,73.8055273410208,73.8,5,#da5d2b
+all_causes__younger__standardised,13131,San Ramón,SRA,95.9482021784027,95.9,7,#913812
+all_causes__younger__standardised,13132,Vitacura,VIT,36.0907841762034,36.1,1,#fbe3d6
+all_causes__younger__standardised,13201,Puente Alto,PAL,63.396123979158,63.4,4,#ed8052
 cardiopulmonary__all__crude,13101,Santiago,STG,50.9796633316264,51,2,#f6bda0
 cardiopulmonary__all__crude,13102,Cerrillos,CER,69.1947818174034,69.2,3,#ef8a5e
 cardiopulmonary__all__crude,13103,Cerro Navia,CNA,80.7936171284812,80.8,4,#d35927

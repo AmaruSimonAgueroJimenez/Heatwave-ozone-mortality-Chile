@@ -1,14 +1,14 @@
 cause,rank,category,name_in_the_records,deaths,share_pct,categories
-all_causes,1,I21,Infarto agudo del miocardio,8403,5.70561394931965,787
-all_causes,2,C34,Tumor maligno de los bronquios y del pulmón,5665,3.84651946006138,787
-all_causes,3,J18,"Neumonía, organismo no especificado",4556,3.09351150221353,787
-all_causes,4,C16,Tumor maligno del estómago,4174,2.83413455009642,787
-all_causes,5,J44,Otras enfermedades pulmonares obstructivas crónicas,3699,2.51161085309215,787
-all_causes,6,I11,Enfermedad cardíaca hipertensiva,3346,2.27192482142372,787
-all_causes,7,I64,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",3292,2.23525896955376,787
-all_causes,8,I10,Hipertensión esencial (primaria),3147,2.13680436731036,787
-all_causes,9,F03,"Demencia , no especificada",2936,1.99353594611478,787
-all_causes,10,E11,Diabetes mellitus no insulinodependiente,2867,1.94668513539205,787
+all_causes,1,I21,Infarto agudo del miocardio,8403,5.72875832589088,786
+all_causes,2,C34,Tumor maligno de los bronquios y del pulmón,5665,3.86212256529476,786
+all_causes,3,J18,"Neumonía, organismo no especificado",4556,3.10606008958215,786
+all_causes,4,C16,Tumor maligno del estómago,4174,2.84563099515275,786
+all_causes,5,J44,Otras enfermedades pulmonares obstructivas crónicas,3699,2.52179900600623,786
+all_causes,6,I11,Enfermedad cardíaca hipertensiva,3346,2.28114070670366,786
+all_causes,7,I64,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",3292,2.24432612267438,786
+all_causes,8,I10,Hipertensión esencial (primaria),3147,2.14547214704018,786
+all_causes,9,F03,"Demencia , no especificada",2936,2.00162256870351,786
+all_causes,10,E11,Diabetes mellitus no insulinodependiente,2867,1.95458171133276,786
 non_accidental,1,I21,Infarto agudo del miocardio,8403,6.20793593333284,668
 non_accidental,2,C34,Tumor maligno de los bronquios y del pulmón,5665,4.185166852592,668
 non_accidental,3,J18,"Neumonía, organismo no especificado",4556,3.36586410951618,668

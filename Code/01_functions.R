@@ -11,6 +11,15 @@ is_warm_season <- function(date, months) {
   data.table::month(date) %in% months
 }
 
+# The warm season in words, from its months in the order of the season:
+# c(11, 12, 1, 2, 3) gives "November to March". The months must follow one
+# another.
+warm_season_span <- function(months) {
+  months <- as.integer(unlist(months))
+  stopifnot(length(months) >= 2, all(months %in% 1:12), all(diff(months) %% 12 == 1))
+  sprintf("%s to %s", month.name[months[1]], month.name[months[length(months)]])
+}
+
 # ---- Temperature (CR2MET) ---------------------------------------------------
 
 # Read one CR2MET municipal series (wide file: four header rows with the
@@ -413,6 +422,19 @@ icd10_in_ranges <- function(code3, ranges) {
 icd10_ranges_text <- function(ranges) {
   paste(sub("^(.{3})-\\1$", "\\1", unlist(ranges)), collapse = ", ")
 }
+
+# Codes of four characters as the ICD-10 writes them, in a sentence:
+# c("U071", "U072") gives "U07.1 and U07.2"
+icd10_codes_text <- function(codes) {
+  stopifnot(length(codes) >= 1, all(grepl("^[A-Z][0-9]{3}$", codes)))
+  written <- sub("^(.{3})(.)$", "\\1.\\2", codes)
+  if (length(written) == 1) return(written)
+  paste(paste(written[-length(written)], collapse = ", "), "and", written[length(written)])
+}
+
+# What the group of all the causes of deliverable 2 holds, in words: every
+# code but those of COVID-19
+all_causes_codes <- function(covid_codes) paste("every code except", icd10_codes_text(covid_codes))
 
 # ---- Names written in different ways ------------------------------------------
 

@@ -213,8 +213,10 @@ Each is documented in the deliverable named.
    CR2MET series describes the whole territory of the municipality, and its
    hot days come in longer spells.
    ([Deliverable 1](deliverable_1_exposure.html#sec-heatwave-municipalities))
-8. **COVID-19 deaths fall outside non-accidental mortality as defined in the
-   plan** (A00-R99). ([Deliverable 2](deliverable_2_mortality.html#sec-records-exclusions))
+8. **The deaths of COVID-19 do not enter the outcome.** They fall outside
+   non-accidental mortality as defined in the plan (A00-R99), and deliverable
+   2 leaves them out of every group it describes, all causes included.
+   ([Deliverable 2](deliverable_2_mortality.html#sec-records-exclusions))
 9. **`r nrow(deficit_days)` days at the end of December lack most of their
    death records.** They have between
    `r fmt(100 * min(deficit_days$ratio))`% and
@@ -322,8 +324,8 @@ everything.
 | Primary lag | Lag 0 | Lag 1, or lags 0 to 3 together |
 | Reference category | Every non-heatwave day at or below the ozone cut-off | Ozone at or below the 50th percentile, as worded in the plan |
 | Temperature in the continuous models | Percentile within the municipality, warm season | Degrees Celsius |
-| Age groups of the rates per 100,000 | 0-64 and 65 or more (INE gives one group for 80 or more) | Another population source for 65-84 and 85 or more |
-| COVID-19 (codes U07, not an external cause and outside A00-R99) and the months of the pandemic | Deaths outside the outcome, months kept | Deaths in the outcome; months excluded |
+| Age groups of the rates per 100,000, which are rates of the warm-season months | 0-64 and 65 or more (INE gives one group for 80 or more) | Another population source for 65-84 and 85 or more |
+| The warm-season months of the pandemic (2020) | Kept, without the deaths of COVID-19 | Excluded |
 | Days at the end of December with too few death records | Kept | Models without the deaths whose referent days include one of them, as a sensitivity analysis; ask DEIS about those days |
 | Ischemic stroke | I63, as in the plan | I63 and I64 (stroke not specified); acute stroke as one group, I60 to I64 |
 | Standard population of the age-standardised rates | The 33 municipalities over the study years | A national or an international standard |
@@ -342,7 +344,10 @@ computed over the whole period, not over the warm season only.
 Settled as well: the outcome is mortality from all causes except the external
 ones. It is what the aims of the plan call all-cause mortality and what its
 list of outcomes defines as non-accidental mortality (A00-R99)
-([Deliverable 2](deliverable_2_mortality.html#sec-methods-causes)).
+([Deliverable 2](deliverable_2_mortality.html#sec-methods-causes)). The
+deaths coded as COVID-19 (U07) do not enter it, and deliverable 2 leaves them
+out of every group it describes, all causes included
+([Deliverable 2](deliverable_2_mortality.html#sec-records-exclusions)).
 
 ## Reproducing the work
 

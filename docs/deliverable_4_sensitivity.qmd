@@ -460,6 +460,16 @@ ggplot(reoi, aes(estimate, adjusted_for)) +
 ```
 
 ```{r}
+#| label: tbl-adjustment-reoi
+#| tbl-cap: "Values of @fig-adjustment-reoi: REOI (95% confidence interval) by cause, adjustment and lag."
+reoi_wide <- dcast(copy(reoi)[, value := sprintf("%.3f (%.3f to %.3f)", estimate, low, high)],
+                   cause + adjusted_for ~ lag, value.var = "value")
+setnames(reoi_wide, 3:ncol(reoi_wide), paste("Lag", names(reoi_wide)[3:ncol(reoi_wide)]))
+figure_values(reoi_wide[order(cause, -as.integer(adjusted_for))],
+              values_headers(reoi_wide, c("Cause", "Adjusted for")))
+```
+
+```{r}
 #| label: reoi-range
 reoi_range <- reoi[, .(lowest = min(estimate), highest = max(estimate),
                        excluding_zero = sum(low > 0 | high < 0), fits = .N)]
@@ -1116,6 +1126,7 @@ kable(data.table(file = sprintf("`%s.pdf` and `.png`", names(figure_content)), c
 #| label: fig-publication
 #| fig-cap: !expr 'sprintf("%s. File `%s.png`.", figure_content, names(figure_content))'
 #| out-width: "100%"
+# Values of this figure: tbl-figures
 knitr::include_graphics(file.path(dir_figures, paste0(names(figure_content), ".png")))
 ```
 

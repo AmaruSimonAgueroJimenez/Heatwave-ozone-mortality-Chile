@@ -34,14 +34,27 @@ scroll_table <- function(table, height = "380px", ...) {
   )
 }
 
-# The cause groups: every death, then the groups of the analysis plan
+# The cause groups: every death except those of COVID-19, then the groups of
+# the analysis plan
 cause_groups <- get_param("mortality", "cause_groups")
 causes <- c("all_causes", names(cause_groups))
 cause_names <- c(all_causes = all_causes_label, cause_labels[names(cause_groups)])
-cause_codes <- c(all_causes = "every code", vapply(cause_groups, icd10_ranges_text, ""))
+covid_codes <- unlist(get_param("mortality_description", "covid19_codes"))
+covid_text <- icd10_codes_text(covid_codes)                 # "U07.1 and U07.2"
+cause_codes <- c(all_causes = all_causes_codes(covid_codes), vapply(cause_groups, icd10_ranges_text, ""))
 cause_full <- setNames(sprintf("%s (%s)", cause_names[causes], cause_codes[causes]), causes)
 stopifnot(!anyNA(cause_names[causes]))
 day_names <- c("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
+
+# The rates of this page count the deaths of the warm-season months only.
+# Every axis, legend and column of rates says so, so that none is read as an
+# annual rate.
+warm_span <- warm_season_span(get_param("study", "warm_season_months"))    # "November to March"
+rate_axis <- sprintf("Warm-season deaths per %s inhabitants",
+                     fmt(get_param("mortality_description", "rate_per")))
+rate_axis_pooled <- paste(rate_axis, "and year")           # deaths and population of several years, added
+crude_header <- "Crude rate, warm-season months"
+standardised_header <- "Standardised rate, warm-season months"
 ```
 
 Second deliverable of the data analysis: the outcome. It covers the deaths of
@@ -267,9 +280,13 @@ groups of the plan are parts of it.
 
 ```{r}
 #| label: tbl-cause-groups
-#| tbl-cap: "Cause groups: ICD-10 codes of the underlying cause and deaths of the warm seasons of 2009 to 2020 in the study municipalities. A death can belong to several groups. The first group is every death of the records, the external causes included: it is described in this page and is not an outcome of the models."
+#| tbl-cap: "Cause groups: ICD-10 codes of the underlying cause and deaths of the warm seasons of 2009 to 2020 in the study municipalities. A death can belong to several groups. The first group is every death of the records except those of COVID-19, the external causes included: it is described in this page and is not an outcome of the models."
 daily_summary <- read_table("mortality_daily_summary.csv")
 stopifnot(identical(daily_summary$cause, causes))
+# The first group is the outcome and the external causes: COVID-19 is in no group
+all_causes_total <- daily_summary[cause == "all_causes", deaths]
+stopifnot(all_causes_total == flow_step("^Non-accidental cause") + method$external,
+          all_causes_total + method$special == flow_step("^Died in the warm season"))
 kable(data.table(group = cause_names[causes], codes = cause_codes[causes], deaths = daily_summary$deaths),
       format.args = list(big.mark = ","), col.names = c("Cause group", "ICD-10 codes", "Deaths"))
 ```
@@ -286,17 +303,20 @@ Two kinds of death fall outside non-accidental mortality (A00 to R99):
   S00 to T98 in the field of the underlying cause (`DIAG1`), with their
   external cause (V01 to Y98) in a second field (`DIAG2`). This is the
   exclusion that defines the outcome.
-- **U codes**, `r fmt(method$special)` deaths, which in these years are
-  COVID-19 (U07.1 and U07.2). They are not external causes, and they are
-  outside the range A00 to R99 that the plan gives: the datasets follow the
-  range and leave them out. Whether they belong in the outcome, and whether
-  the months of the pandemic stay in the analysis, is a
-  [decision for the principal investigator](#sec-points-to-settle).
+- **COVID-19**, `r fmt(method$special)` deaths, coded `r covid_text`: the
+  only codes for special purposes (U) of the records. It is not an external
+  cause, and it is outside the range A00 to R99 that the plan gives. These
+  deaths do not enter the outcome, and they are in no group of this page:
+  they are counted in the checks of the file and in
+  [Exclusions](#sec-records-exclusions), and nowhere else. Whether the
+  months of the pandemic stay in the analysis is in
+  [Points to settle](#sec-points-to-settle).
 
 **`r all_causes_label`** is the first group of the table: every death of the
-records, those two kinds included. The tables and the maps of this page show
-it next to the groups of the plan, so that what the outcome leaves out can be
-seen; it is not an outcome of the models.
+records except those of COVID-19, that is, the non-accidental deaths and the
+external causes, `r fmt(all_causes_total)` deaths. The tables and the maps of
+this page show it next to the groups of the plan, so that what the external
+causes add can be seen; it is not an outcome of the models.
 
 ## Age, sex and place
 
@@ -337,8 +357,9 @@ is made of.
 missing looks like a day on which few people died, and in a case-crossover
 analysis it would count as one. Each day $t$ of the study years, in the warm
 season or not, is compared with the days around it. With $n_t$ the deaths
-from every cause among the residents of the study municipalities, the count
-expected on day $t$ is the median of the other days of a window of
+from all causes except COVID-19 among the residents of the study
+municipalities, the count expected on day $t$ is the median of the other days
+of a window of
 `r method$rules$calendar_window_days` days centred on it, that is, of the
 $h$ = `r (method$rules$calendar_window_days - 1) / 2` days before and after
 (fewer at the two ends of the series):
@@ -352,8 +373,10 @@ $$P\left(X \le n_t\right) < \frac{\alpha}{N}, \qquad X \sim \text{Poisson}(m_t),
 where $N$ is the number of days compared, `r fmt(nrow(method$calendar))`, and
 $\alpha$ = `r method$rules$calendar_level`, so that the probability of
 flagging one day or more by chance is at most $\alpha$ when the counts follow
-a Poisson distribution. Deaths from every cause are used because they give
-the largest counts, and every month because the series then has no gaps.
+a Poisson distribution. The deaths of the first group of the page are used
+because they give the largest counts, and every month because the series then
+has no gaps. COVID-19 is left out here as in the rest of the page; the table
+of the calendar gives its deaths in a column of their own.
 Only too few deaths are flagged: a day with many deaths is an event, and the
 days with the most deaths are listed with their exposure
 ([Days with the most deaths](#sec-time-busiest)).
@@ -428,10 +451,15 @@ person-years, is
 
 $$P = \sum_y N_y.$$
 
-Each year counts the deaths of its five warm-season months against the
-population of the year, so a rate reads as deaths in the warm-season months
-per `r method$rate_per` inhabitants and year. It is not an annual rate: the
-deaths of April to October are not in it.
+::: {.callout-important title="Rates of the warm-season months, not annual rates"}
+Every rate of this page counts the deaths of the warm-season months only
+(`r warm_span`), against the population of the calendar year: deaths in the
+warm-season months per `r method$rate_per` inhabitants and year. The deaths
+of the other months of the year are not in it. These rates are therefore
+lower than the annual mortality rates of other sources and cannot be compared
+with them. The figures, the tables and the maps name them as rates of the
+warm-season months.
+:::
 
 **Crude rate.** With $D$ the deaths of the group in the warm-season months of
 the years considered and $k$ = `r method$rate_per`:
@@ -648,6 +676,7 @@ A check that fails stops the script.
 | Every underlying cause has the form of an ICD-10 code; every age has a known unit | `Code/20_mortality_deis.R` |
 | The deaths read again from the records are those of the deaths dataset: same number, same deaths by cause group, same deaths by day and municipality | `Code/22_mortality_description.R` |
 | Every death lies in the ICD-10 chapter that its record names; the deaths by chapter add up to the deaths | `Code/22_mortality_description.R` |
+| Every code for special purposes of the records is a code of COVID-19; the deaths set aside are those counted in the exclusions, and what is left is the non-accidental deaths and the injuries | `Code/22_mortality_description.R` |
 | No day of the study years is without a death; days with too few records are flagged | `Code/22_mortality_description.R` ([Days with too few records](#sec-records-calendar)) |
 | With the study population as the standard, the standardised rate of the 33 municipalities together equals their crude rate | `Code/22_mortality_description.R` |
 | The months of a chapter add up to its years; the periods hold the deaths and the population of their years; the deaths, the crude rates and the standardised rates of the chapters add up to those of all the causes; the index of the months, weighted by their days, is 100 | `Code/22_mortality_description.R` |
@@ -717,8 +746,10 @@ group and measure. The code of every script is in [R scripts](#sec-scripts).
 - **Small groups.** Some specific causes have few deaths, and their estimates
   in deliverable 3 are imprecise. The rates of a small cause in a small
   municipality have wide intervals.
-- **COVID-19.** Its deaths are outside the non-accidental definition, and the
-  warm-season months of 2020 are in the period: an open decision.
+- **COVID-19.** Its deaths are outside the outcome and outside every group of
+  this page. The warm-season months of 2020 are in the period, with their
+  deaths from every other cause: whether they stay is an open decision
+  ([Points to settle](#sec-points-to-settle)).
 - **Denominators.** The rates use population projections, not counts, and
   the projections end in one group for `r method$open_age` years or more.
 
@@ -822,7 +853,11 @@ stopifnot(
   profile_pct("Age group", method$age_labels[1]) > profile_pct("Age group", method$age_labels[2]),
   profile_pct("Age group", method$age_labels[2]) > profile_pct("Age group", method$age_labels[3]),
   nrow(exposed_flagged) > 0,
-  year(peak_day$date) == 2020, month(peak_day$date) %in% 5:7, !peak_day$warm_season
+  # The highest point of the calendar is the day of the fire of December 2010;
+  # the deaths of COVID-19, all in 2020, are in a column of their own
+  peak_day$date == as.Date("2010-12-08"),
+  all(year(calendar[covid19 > 0, date]) == 2020),
+  calendar[warm_season == TRUE, sum(covid19)] == method$special
 )
 ```
 
@@ -875,7 +910,8 @@ one. The year written in the record is always the year of the date of death.
 
 The oldest age recorded is `r max(all_ages[deaths > 0, age_years])` years, and
 `r all_ages[age_years >= doubtful_age, sum(deaths)]` deaths have an age of
-`r doubtful_age` years or more. Ages that high are rare enough to doubt the
+`r doubtful_age` years or more (COVID-19 aside, as in the rest of the page).
+Ages that high are rare enough to doubt the
 record; all of them are in the oldest age group of the plan, so no result
 depends on them.
 
@@ -894,7 +930,7 @@ deaths or one death entered twice.
 
 ```{r}
 #| label: tbl-chapters
-#| tbl-cap: "Deaths of the study by chapter of the ICD-10 and calendar year, warm-season months. The chapter is the one that the record names; every underlying cause lies in it."
+#| tbl-cap: "Records of the study by chapter of the ICD-10 and calendar year, warm-season months. The chapter is the one that the record names; every underlying cause lies in it. Every record is in the table, those of COVID-19 (chapter XXII) included."
 chapter_order <- unique(chapters$codes)
 chapter_wide <- dcast(chapters, chapter + codes + title + non_accidental ~ year, value.var = "deaths",
                       fill = 0)
@@ -909,7 +945,8 @@ scroll_table(chapter_wide, height = "420px", digits = 1,
 ```
 
 The series of each chapter, month by month and year by year with its rates,
-is in [By chapter of the ICD-10](#sec-time-chapters).
+is in [By chapter of the ICD-10](#sec-time-chapters), without the chapter of
+COVID-19.
 
 ### Ill-defined causes {.unnumbered}
 
@@ -932,7 +969,7 @@ ggplot(quality, aes(year, ill_defined_pct)) +
 shown <- copy(quality)
 shown[, year := as.character(year)]
 kable(shown, digits = 2, format.args = list(big.mark = ","),
-      col.names = c("Year", "Records", "Injuries (S00-T98)", "Codes for special purposes (U)",
+      col.names = c("Year", "Records", "Injuries (S00-T98)", sprintf("COVID-19 (%s)", covid_text),
                     "Non-accidental (A00-R99)", "Ill-defined (R00-R99)", "Ill-defined, %"))
 ```
 
@@ -986,8 +1023,9 @@ How these categories change from year to year is in
 and `mortality_deficit_profile.csv`. The rule:
 [Checks of the records](#sec-methods-records).*
 
-*How it is computed.* With $n_t$ the deaths from every cause on day $t$, the
-count expected $m_t$ is the median of the other days of the window of
+*How it is computed.* With $n_t$ the deaths from all causes except COVID-19
+on day $t$, the count expected $m_t$ is the median of the other days of the
+window of
 `r rules$calendar_window_days` days centred on $t$. The day is flagged when
 $P(X \le n_t) < \alpha / N$ for $X \sim \text{Poisson}(m_t)$, with
 $\alpha$ = `r rules$calendar_level` and $N$ = `r fmt(nrow(calendar))` days
@@ -997,7 +1035,7 @@ compared.
 
 ```{r}
 #| label: fig-calendar
-#| fig-cap: "Deaths per day from every cause among the residents of the 33 municipalities, 2009 to 2020, every month. Grey: each day. Blue: the count expected, the median of the other days of the window. Red: the days flagged for too few records."
+#| fig-cap: "Deaths per day from all causes except COVID-19 among the residents of the 33 municipalities, 2009 to 2020, every month. Grey: each day. Blue: the count expected, the median of the other days of the window. Red: the days flagged for too few records."
 #| fig-height: 4
 #| fig-width: 9
 ggplot(calendar, aes(date, all_causes)) +
@@ -1010,8 +1048,12 @@ ggplot(calendar, aes(date, all_causes)) +
 
 The series follows the seasons, with more deaths every winter. Its highest
 point, `r peak_day$all_causes` deaths on `r in_words(peak_day$date)`, is the
-first wave of COVID-19, outside the warm season. The days flagged are far
-below the days around them.
+day of the fire in the San Miguel prison (*Days with many deaths*, below).
+The days flagged are far below the days around them. The deaths of COVID-19
+are not in the series: `r fmt(sum(calendar$covid19))` in 2020, from
+`r in_words(min(calendar[covid19 > 0, date]))` on,
+`r fmt(calendar[warm_season == TRUE, sum(covid19)])` of them in the
+warm-season months (last column of `Output/Tables/mortality_calendar.csv`).
 
 ```{r}
 #| label: tbl-deficit-days
@@ -1020,7 +1062,7 @@ scroll_table(deficit_exposure[, .(in_words(date), weekday, all_causes, expected,
                                   non_accidental_expected, 100 * non_accidental_ratio, tmax_mean,
                                   municipalities_with_heatwave, municipalities_with_high_ozone)],
       height = NULL, digits = c(0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0),
-      col.names = c("Day", "Day of the week", "Deaths, every cause", "Expected", "% of the expected",
+      col.names = c("Day", "Day of the week", "Deaths, all causes except COVID-19", "Expected", "% of the expected",
                     "Non-accidental deaths", "Expected", "% of the expected",
                     "Maximum temperature, mean (°C)", "Municipalities with heatwave",
                     "Municipalities with high ozone"))
@@ -1028,9 +1070,10 @@ scroll_table(deficit_exposure[, .(in_words(date), weekday, all_causes, expected,
 
 ```{r}
 #| label: fig-deficit-days
-#| fig-cap: "The days around those flagged. Bars: deaths per day from every cause. Red: the days flagged. Line: the count expected."
+#| fig-cap: "The days around those flagged. Bars: deaths per day from all causes except COVID-19. Red: the days flagged. Line: the count expected."
 #| fig-height: 3.2
 #| fig-width: 9
+# Values of this figure: tbl-deficit-days
 deficit_days[, period := cumsum(c(TRUE, diff(date) > 14))]
 around <- rbindlist(lapply(split(deficit_days, by = "period"), function(days) {
   window <- calendar[date >= min(days$date) - 12 & date <= max(days$date) + 12]
@@ -1105,7 +1148,7 @@ records on those days.
 
 ```{r}
 #| label: fig-december
-#| fig-cap: "Deaths from every cause on the last days of December of each year, as a percentage of the count expected. Blue: fewer than expected; red: more. The days flagged have a black border."
+#| fig-cap: "Deaths from all causes except COVID-19 on the last days of December of each year, as a percentage of the count expected. Blue: fewer than expected; red: more. The days flagged have a black border."
 #| fig-height: 4.2
 #| fig-width: 8.5
 december <- calendar[month(date) == 12 & mday(date) >= 20,
@@ -1118,6 +1161,13 @@ ggplot(december, aes(factor(day), factor(year, levels = rev(sort(unique(year))))
                        midpoint = 100, limits = c(0, 200), name = "% of the expected") +
   labs(x = "Day of December", y = NULL) +
   theme(panel.grid.major = element_blank())
+```
+
+```{r}
+#| label: tbl-december
+#| tbl-cap: "Values of @fig-december: deaths from all causes except COVID-19 on each of the last days of December, as a percentage of the expected."
+december_wide <- dcast(december, year ~ day, value.var = "pct")
+figure_values(december_wide, values_headers(december_wide, "Year"), digits = 0)
 ```
 
 The flagged days are the largest of a wider pattern. Of the
@@ -1154,14 +1204,14 @@ whether to ask DEIS about the records of those days, is in
 
 ```{r}
 #| label: tbl-excess-days
-#| tbl-cap: "The five days with the most deaths from every cause relative to the count expected."
+#| tbl-cap: "The five days with the most deaths from all causes except COVID-19 relative to the count expected."
 excess_days <- calendar[order(-ratio)][1:5]
 # The two events named in the text (dates compared by value, as above)
 stopifnot(all(excess_days$date[1:2] == as.Date(c("2010-12-08", "2010-02-27"))))
 kable(excess_days[, .(in_words(date), all_causes, expected, 100 * ratio, non_accidental,
                       non_accidental_expected)],
       digits = c(0, 0, 1, 0, 0, 1),
-      col.names = c("Day", "Deaths, every cause", "Expected", "% of the expected",
+      col.names = c("Day", "Deaths, all causes except COVID-19", "Expected", "% of the expected",
                     "Non-accidental deaths", "Expected"))
 ```
 
@@ -1193,12 +1243,21 @@ A00 and R99. Two groups fall outside it. The external causes are the
 exclusion that defines the outcome: the injuries, coded S00-T98 with their
 external cause in a second field, `r fmt(sum(quality$injuries))` deaths,
 `r fmt(100 * sum(quality$injuries) / sum(quality$records), 1)`% of the
-records. The U codes are COVID-19 (U07.1 and U07.2), which is not an external
+records. The U codes are COVID-19 (`r covid_text`), which is not an external
 cause but is outside the range of the plan:
 `r fmt(excluded[grepl("COVID", cause), sum(deaths)])` deaths in the
-warm-season months of 2020 are therefore not part of the non-accidental
-series. Whether they should be, and whether the months of the pandemic stay
-in the analysis, is a decision for the principal investigator.
+warm-season months of 2020,
+`r fmt(100 * excluded[grepl("COVID", cause), sum(deaths)] / sum(quality$records), 1)`%
+of the records.
+
+The deaths of COVID-19 do not enter the outcome, and they are left out of
+every group of this page, the first one included: **`r all_causes_label`** is
+the non-accidental deaths and the external causes,
+`r fmt(all_causes_total)` deaths. They stay in the deaths dataset, without a
+cause group, and are counted in this tab, in the table of the chapters and in
+the table of the records by year ([Cause coding](#sec-records-causes)).
+Whether the months of the pandemic stay in the analysis is in
+[Points to settle](#sec-points-to-settle).
 
 :::::
 
@@ -1212,7 +1271,8 @@ The dataset is `Data/Derived/deaths_clean.csv`, written by
 `Code/20_mortality_deis.R`: one row per death, with the date, the municipality
 of residence, sex, age, place of death, the underlying cause (ICD-10) and one
 flag for each cause group of the analysis plan. Deaths outside non-accidental
-mortality stay in the file, flagged, so that every exclusion can be counted.
+mortality (the external causes and COVID-19) stay in the file, with every
+flag `FALSE`, so that every exclusion can be counted.
 
 ## Source and selection {#sec-source-selection}
 
@@ -1278,7 +1338,7 @@ stopifnot(
     "hemorrhagic_stroke", "respiratory", "copd", "cardiopulmonary"
   )),
   identical(unname(cause_names[causes]), c(
-    "All causes, external included", "Non-accidental", "Cardiovascular", "Ischemic heart disease",
+    "All causes except COVID-19", "Non-accidental", "Cardiovascular", "Ischemic heart disease",
     "Acute myocardial infarction", "Hypertensive diseases", "Cerebrovascular", "Ischemic stroke",
     "Hemorrhagic stroke", "Respiratory", "COPD", "Cardiopulmonary"
   )),
@@ -1311,7 +1371,7 @@ and [Mortality in space](#sec-mortality-space).
 
 ```{r}
 #| label: tbl-cause-year
-#| tbl-cap: "Deaths in the warm-season months by cause group and calendar year, 33 municipalities. The groups overlap: each sub-cause is part of its parent group."
+#| tbl-cap: "Deaths in the warm-season months by cause group and calendar year, 33 municipalities. The groups overlap: each sub-cause is part of its parent group. The last column is the share of the first group."
 cause_wide <- dcast(summary_full[, .(deaths = sum(deaths)), by = .(cause, year)], cause ~ year,
                     value.var = "deaths", fill = 0)
 cause_wide[, Total := rowSums(.SD), .SDcols = year_columns]
@@ -1319,7 +1379,7 @@ cause_wide <- cause_wide[match(causes, cause)]
 cause_wide[, share := 100 * Total / Total[cause == "all_causes"]]
 cause_wide[, cause := cause_full[cause]]
 scroll_table(cause_wide, height = NULL, digits = 1,
-             col.names = c("Cause group", year_columns, "Total", "% of all the deaths"))
+             col.names = c("Cause group", year_columns, "Total", "% of the first group"))
 ```
 
 ## By age and sex
@@ -1400,6 +1460,11 @@ of the band in the warm-season months of the study years, over the
 population of the band added over those years, per `r method$rate_per`, with
 the exact Poisson interval. The 33 municipalities together.
 
+::: {.callout-important title="Rates of the warm-season months, not annual rates"}
+The deaths counted are those of the warm-season months only (`r warm_span`):
+[Counts and rates](#sec-methods-rates).
+:::
+
 ```{r}
 #| label: setup-rates-age
 #| include: false
@@ -1438,17 +1503,17 @@ ggplot(age_series, aes(age_band, rate, colour = sex, group = sex)) +
   geom_point(size = 1.6) +
   scale_colour_manual(values = colour_sex, name = NULL) +
   scale_y_log10(labels = function(x) formatC(x, format = "fg", big.mark = ",")) +
-  labs(x = "Age band, years", y = "Per 100,000 inhabitants and year")
+  labs(x = "Age band, years", y = rate_axis_pooled)
 ```
 
 ```{r}
 #| label: tbl-rates-age
-#| tbl-cap: "Non-accidental mortality by age band, 33 municipalities, warm-season months of 2009 to 2020: deaths, population added over the years, rate per 100,000 inhabitants and year with its 95% interval, rate of women and of men, and their ratio."
+#| tbl-cap: "Non-accidental mortality by age band, 33 municipalities, warm-season months of 2009 to 2020: deaths, population added over the years, rate of the warm-season months per 100,000 inhabitants and year with its 95% interval, rate of women and of men, and their ratio."
 kable(age_wide[, .(age_band, deaths_all, person_years_all, rate_all, lower_all, upper_all, rate_female,
                    rate_male, men_to_women)],
       digits = c(0, 0, 0, 1, 1, 1, 1, 1, 2), format.args = list(big.mark = ","),
-      col.names = c("Age band, years", "Deaths", "Population, added over the years", "Rate", "Lower",
-                    "Upper", "Rate, women", "Rate, men", "Men / women"))
+      col.names = c("Age band, years", "Deaths", "Population, added over the years",
+                    "Rate, warm-season months", "Lower", "Upper", "Rate, women", "Rate, men", "Men / women"))
 ```
 
 ```{r}
@@ -1459,7 +1524,8 @@ scroll_table(cause_age[, c("age_band", causes), with = FALSE], height = NULL, di
              col.names = c("Age band, years", unname(cause_names[causes])))
 ```
 
-The rate goes from `r fmt(lowest_band$rate_all, 1)` per 100,000 at ages
+The rate of the warm-season months goes from
+`r fmt(lowest_band$rate_all, 1)` per 100,000 at ages
 `r as.character(lowest_band$age_band)` to `r fmt(highest_band$rate_all, 0)` at
 `r sub("\\+$", " years or more", as.character(highest_band$age_band))`. In every age band
 the rate of men is higher than that of women, by a factor of
@@ -1481,7 +1547,7 @@ year, warm-season months.
 
 :::: {.panel-tabset .nav-pills}
 
-### All causes, external included
+### All causes except COVID-19
 
 ```{r}
 #| label: tbl-municipality-all-causes
@@ -1709,8 +1775,10 @@ last_period <- periods[length(periods)]
 period_years <- rules$rate_period_years
 # Columns of the tables of the change between the first and the last period
 change_columns <- c(paste("Deaths,", first_period), paste("Deaths,", last_period),
-                    paste("Crude rate,", first_period), paste("Crude rate,", last_period), "Change, %",
-                    paste("Standardised rate,", first_period), paste("Standardised rate,", last_period),
+                    paste("Crude warm-season rate,", first_period),
+                    paste("Crude warm-season rate,", last_period), "Change, %",
+                    paste("Standardised warm-season rate,", first_period),
+                    paste("Standardised warm-season rate,", last_period),
                     "Change, %", "Intervals apart")
 stopifnot(identical(season_months, c(11, 12, 1, 2, 3)), identical(sort(unique(chapter_rates_period$period)), periods),
           length(periods) * period_years == diff(study_year_range) + 1,
@@ -1759,7 +1827,7 @@ plot_year_rates <- function(rows, panel) {
     scale_colour_manual(values = colour_rate, name = NULL) +
     scale_fill_manual(values = colour_rate, name = NULL) +
     scale_x_continuous(breaks = c(2010, 2015, 2020)) +
-    labs(x = NULL, y = "Per 100,000 inhabitants")
+    labs(x = NULL, y = rate_axis)
 }
 # The rates of the first and of the last period side by side, one row per
 # series named by the column `id`, with the change between them in percent.
@@ -1833,6 +1901,7 @@ kable(shown[, .(cause, deaths, days, mean, sd, min, p25, median, p75, max, days_
 #| fig-cap: "Non-accidental deaths per day in the 33 municipalities, one panel per warm season (1 November to 31 March). Grey: each day. Blue: mean of the seven days centred on the day. The seasons 2008/09 and 2020/21 are covered in part."
 #| fig-height: 6.5
 #| fig-width: 9
+# Values of this figure: tbl-daily-summary
 series <- daily[, .(date, season, deaths = non_accidental)]
 # Position of the day inside its season, on a calendar that runs from 1 November
 series[, season_day := as.Date(sprintf("%d-%s", ifelse(month(date) >= 11, 1999L, 2000L),
@@ -1927,6 +1996,11 @@ the share of age band $a$ in the standard population. Intervals: exact
 Poisson for the crude rate, Fay and Feuer for the standardised one
 ([Counts and rates](#sec-methods-rates)).
 
+::: {.callout-important title="Rates of the warm-season months, not annual rates"}
+The deaths counted are those of the warm-season months only (`r warm_span`),
+against the population of the year.
+:::
+
 ```{r}
 #| label: fig-rates-year
 #| fig-cap: "Deaths in the warm-season months per 100,000 inhabitants, by calendar year, 33 municipalities: crude rate and rate standardised by age, with their 95% intervals. The standard is the population of the 33 municipalities over the twelve years."
@@ -1948,25 +2022,25 @@ ggplot(rate_series, aes(year, rate, colour = kind, fill = kind)) +
   scale_colour_manual(values = colour_rate, name = NULL) +
   scale_fill_manual(values = colour_rate, name = NULL) +
   scale_x_continuous(breaks = seq(2009, 2020, by = 2)) +
-  labs(x = NULL, y = "Per 100,000 inhabitants")
+  labs(x = NULL, y = rate_axis)
 ```
 
 ```{r}
 #| label: tbl-rates-year
-#| tbl-cap: "Non-accidental deaths in the warm-season months, population and rates per 100,000 inhabitants by calendar year, 33 municipalities, both sexes and all ages."
+#| tbl-cap: "Non-accidental deaths in the warm-season months, population and rates of the warm-season months per 100,000 inhabitants by calendar year, 33 municipalities, both sexes and all ages."
 kable(year_rates[, .(as.character(year), deaths, person_years, crude_rate, crude_lower, crude_upper,
                      standardised_rate, standardised_lower, standardised_upper)],
       digits = c(0, 0, 0, 1, 1, 1, 1, 1, 1), format.args = list(big.mark = ","),
-      col.names = c("Year", "Deaths", "Population", "Crude rate", "Lower", "Upper",
-                    "Standardised rate", "Lower", "Upper"))
+      col.names = c("Year", "Deaths", "Population", crude_header, "Lower", "Upper",
+                    standardised_header, "Lower", "Upper"))
 ```
 
 The non-accidental deaths of the warm-season months rose from
 `r fmt(first_year$deaths)` in `r first_year$year` to `r fmt(last_year$deaths)`
 in `r last_year$year`, while the population grew from
 `r fmt(first_year$person_years / 1e6, 2)` to
-`r fmt(last_year$person_years / 1e6, 2)` million. The crude rate is almost
-the same at the two ends of the period
+`r fmt(last_year$person_years / 1e6, 2)` million. The crude rate of the
+warm-season months is almost the same at the two ends of the period
 (`r fmt(first_year$crude_rate, 1)` and `r fmt(last_year$crude_rate, 1)` per
 100,000), with its highest value in `r highest_crude_year$year`
 (`r fmt(highest_crude_year$crude_rate, 1)`). The rate standardised by age
@@ -1986,11 +2060,14 @@ those of every chapter of the classification in
 #| label: setup-time-causes
 #| include: false
 # Month by month: the months with the most respiratory deaths per day, and
-# the deaths coded as COVID-19 at the end of 2020
+# the deaths coded as COVID-19, which are in no group: the warm-season months
+# that have them, and those of the end of 2020
 respiratory_months <- monthly[cause == "respiratory"][order(-per_day)]
 respiratory_top <- respiratory_months[1:3][order(year, month)]
 month_in_words <- function(year, month) sprintf("%s %d", month.name[month], year)
-special_2020 <- chapters_monthly[codes == "U00-U99" & year == 2020 & month %in% c(11, 12)]
+covid_months <- calendar[warm_season == TRUE & covid19 > 0, .(deaths = sum(covid19)),
+                         keyby = .(year = year(date), month = month(date))]
+special_2020 <- covid_months[year == 2020 & month %in% c(11, 12)]
 all_2020 <- monthly[cause == "all_causes" & year == 2020 & month %in% c(11, 12)]
 small_months <- monthly[cause == "ischemic_stroke"]
 
@@ -2079,7 +2156,7 @@ stopifnot(
 )
 ```
 
-The series of each cause group of the plan, with every death of the records
+The series of each cause group of the plan, with all causes except COVID-19
 as the first group: month by month, within the warm season, day by day, year
 by year, by period of `r period_years` years, and the categories that move
 each group. The groups overlap, as the plan defines them
@@ -2127,13 +2204,13 @@ chance: ischemic stroke has between `r min(small_months$deaths)` and
   with `r in_list(fmt(respiratory_top$per_day, 1))` deaths per day, against
   `r fmt(respiratory_months$per_day[4], 1)` or fewer in every other month of
   the series. What they are is in the tab *Categories of each group*.
-- **The end of 2020.** Every death of the records, the first panel, rises in
-  November and December 2020, and the non-accidental deaths do not: the
-  difference is the deaths coded as COVID-19,
-  `r in_list(fmt(special_2020$deaths))` in those two months
-  (`r fmt(100 * sum(special_2020$deaths) / sum(all_2020$deaths), 0)`% of all
-  the deaths), which are outside non-accidental mortality as the plan defines
-  it ([Points to settle](#sec-points-to-settle)).
+- **The end of 2020.** The deaths coded as COVID-19 are in no panel:
+  `r in_list(fmt(special_2020$deaths))` in November and December 2020, which
+  would add `r fmt(100 * sum(special_2020$deaths) / sum(all_2020$deaths), 0)`%
+  to the deaths of the first panel in those two months. They are outside the
+  outcome and outside the first group
+  ([Exclusions](#sec-records-exclusions)); the deaths from the other causes
+  of those months are in the series.
 
 ### Within the warm season
 
@@ -2222,6 +2299,15 @@ ggplot(drawn, aes(season_day, smooth, colour = cause)) +
   labs(x = NULL, y = "Deaths per day, mean of seven days")
 ```
 
+```{r}
+#| label: tbl-cause-daily
+#| tbl-cap: "Values of @fig-cause-daily: deaths per day and their mean of seven days, by cause."
+figure_values(pair[order(cause, date), .(cause = cause_names[as.character(cause)], date, season, deaths,
+                                         smooth)],
+              c(cause = "Cause", date = "Day", season = "Warm season", deaths = "Deaths",
+                smooth = "Mean of seven days"))
+```
+
 The mean of seven days of the cardiovascular deaths stays between
 `r fmt(cardiovascular_range[1], 1)` and `r fmt(cardiovascular_range[2], 1)`
 deaths per day over the twelve years. The respiratory deaths are
@@ -2260,7 +2346,7 @@ rate_wide <- rate_wide[order(match(cause, causes), kind)]
 stopifnot(nrow(rate_wide) == 2 * length(causes), identical(levels(rate_wide$kind), c("crude_rate", "standardised_rate")))
 rate_wide[, `:=`(cause = cause_names[cause], kind = names(colour_rate)[kind])]
 scroll_table(rate_wide[, c("cause", "kind", year_columns), with = FALSE], height = "420px", digits = 2,
-             col.names = c("Cause group", "Rate", year_columns))
+             col.names = c("Cause group", "Rate of the warm-season months", year_columns))
 ```
 
 The crude rates rise or stay level and the standardised rates fall in most
@@ -2292,8 +2378,8 @@ scroll_table(cause_change[, .(cause_names[id], deaths_first, deaths_last, crude_
 shown <- rates_period[group == "all", .(cause_names[cause], period, deaths, person_years, crude_rate, crude_lower,
                                        crude_upper, standardised_rate, standardised_lower, standardised_upper)]
 scroll_table(shown, height = "420px", digits = c(0, 0, 0, 0, 2, 2, 2, 2, 2, 2),
-             col.names = c("Cause group", "Period", "Deaths", "Population, added over the years", "Crude rate",
-                           "Lower", "Upper", "Standardised rate", "Lower", "Upper"))
+             col.names = c("Cause group", "Period", "Deaths", "Population, added over the years", crude_header,
+                           "Lower", "Upper", standardised_header, "Lower", "Upper"))
 ```
 
 Between `r first_period` and `r last_period` the rate standardised by age
@@ -2378,8 +2464,12 @@ change.
 ```{r}
 #| label: setup-time-chapters
 #| include: false
-chapter_names <- unique(chapters[, .(chapter, codes, title, non_accidental)])
-chapter_totals <- chapters[, .(deaths = sum(deaths)), by = codes][order(-deaths)]
+# The chapters of the series are those of the deaths described: every chapter
+# of the records but that of COVID-19
+series_chapters <- unique(chapters_monthly$codes)
+covid_chapter <- setdiff(unique(chapters$codes), series_chapters)
+chapter_names <- unique(chapters[codes %in% series_chapters, .(chapter, codes, title, non_accidental)])
+chapter_totals <- chapters[codes %in% series_chapters, .(deaths = sum(deaths)), by = codes][order(-deaths)]
 chapter_totals[, share := 100 * deaths / sum(deaths)]
 chapter_label <- function(codes) {
   sprintf("%s. %s", chapter_names$chapter[match(codes, chapter_names$codes)], chapter_labels[codes])
@@ -2396,7 +2486,7 @@ chapter_year <- function(codes_id, year_id) {
   stopifnot(length(deaths) == 1)
   deaths
 }
-special_months <- chapters_monthly[codes == "U00-U99" & deaths > 0]
+special_months <- covid_months                       # the warm-season months with deaths of COVID-19
 diabetes <- function(year_id) category_deaths("non_accidental", "E11", year_id)
 # The deaths of a chapter in the five warm-season months of a calendar year
 months_of <- function(codes_id, year_id) {
@@ -2410,8 +2500,11 @@ stopifnot(
   all(chapter_names$codes %in% names(chapter_labels)), rules$chapters_charted <= nrow(chapter_totals),
   nrow(chapter_change) == nrow(chapter_names), identical(chapter_change$id, chapter_names$codes),
   cause_codes[["cardiovascular"]] == "I00-I99", cause_codes[["respiratory"]] == "J00-J99",
-  # The chapters hold every death of the records; the three largest
-  sum(chapter_totals$deaths) == study_records,
+  # The chapters hold every death described, all causes except COVID-19,
+  # whose chapter has no other death; the three largest
+  sum(chapter_totals$deaths) == all_causes_total,
+  length(covid_chapter) == 1, chapters[codes == covid_chapter, sum(deaths)] == method$special,
+  sum(special_months$deaths) == method$special,
   all(chapter_totals$codes[1:3] == c("C00-D48", "I00-I99", "J00-J99")),
   all(chapter_totals$codes[1:2] %in% chapters_fell$id),
   # The three abrupt changes the text describes
@@ -2426,19 +2519,22 @@ stopifnot(
   mean(months_of("R00-R99", 2017)) > 1.2 * mean(months_of("R00-R99", 2016)),
   chapters_monthly[codes == "R00-R99" & year == 2017 & month <= 3, min(deaths)] >
     chapters_monthly[codes == "R00-R99" & year == 2016 & month >= 11, max(deaths)],
-  # Codes for special purposes: only in 2020
+  # COVID-19: only in 2020, in three of the warm-season months
   all(special_months$year == 2020), nrow(special_months) == 3
 )
 ```
 
 The chapters of the classification split the deaths without overlap: each
 death is in the chapter of its underlying cause, so the chapters add up to
-every death of the records, and their rates add up to the rate of all the
-causes. Chapters I to XVIII (A00 to R99) are non-accidental mortality; chapter
-XIX holds the injuries and chapter XXII the codes for special purposes, which
-in these years are COVID-19. Two chapters are groups of the plan: chapter IX
-is the cardiovascular group and chapter X the respiratory group. The deaths of
-every chapter by calendar year are in [Cause coding](#sec-records-causes).
+the first group of the page, all causes except COVID-19, and their rates add
+up to its rate. Chapters I to XVIII (A00 to R99) are non-accidental mortality
+and chapter XIX holds the injuries. Chapter
+`r chapters[codes == covid_chapter, unique(chapter)]`, the codes for special
+purposes, is COVID-19 in these years and is left out, as in every group of the
+page. Two chapters are groups of the plan: chapter IX is the cardiovascular
+group and chapter X the respiratory group. The deaths of every chapter by
+calendar year, that of COVID-19 included, are in
+[Cause coding](#sec-records-causes).
 Neoplasms (chapter II), the diseases of the circulatory system (IX) and those
 of the respiratory system (X) hold
 `r fmt(sum(chapter_totals$share[1:3]), 0)`% of the deaths:
@@ -2475,7 +2571,7 @@ rate_wide <- rate_wide[order(match(codes, chapter_names$codes), kind)]
 stopifnot(nrow(rate_wide) == 2 * nrow(chapter_names), identical(levels(rate_wide$kind), c("crude_rate", "standardised_rate")))
 rate_wide[, `:=`(name = chapter_with_codes(codes), kind = names(colour_rate)[kind])]
 scroll_table(rate_wide[, c("name", "kind", year_columns), with = FALSE], height = "460px",
-             digits = 2, col.names = c("Chapter", "Rate", year_columns))
+             digits = 2, col.names = c("Chapter", "Rate of the warm-season months", year_columns))
 ```
 
 ### Periods of three years
@@ -2503,7 +2599,7 @@ shown <- chapter_rates_period[group == "all", .(chapter_with_codes(codes), perio
                                               standardised_lower, standardised_upper)]
 scroll_table(shown, height = "460px", digits = c(0, 0, 0, 0, 2, 2, 2, 2, 2, 2),
              col.names = c("Chapter", "Period", "Deaths", "Population, added over the years",
-                           "Crude rate", "Lower", "Upper", "Standardised rate", "Lower", "Upper"))
+                           crude_header, "Lower", "Upper", standardised_header, "Lower", "Upper"))
 ```
 
 Between `r first_period` and `r last_period` the rate standardised by age
@@ -2559,16 +2655,16 @@ plot_months(drawn, panel_of_chapter(drawn$codes))
 
 ```{r}
 #| label: tbl-chapter-monthly
-#| tbl-cap: "Deaths in the 33 municipalities by month of the warm seasons of 2009 to 2020 and chapter of the ICD-10. The chapters add up to every death of the records."
+#| tbl-cap: "Deaths in the 33 municipalities by month of the warm seasons of 2009 to 2020 and chapter of the ICD-10. The chapters add up to the deaths from all causes except COVID-19."
 months_wide <- dcast(chapters_monthly, year + month + days ~ codes, value.var = "deaths")
 stopifnot(nrow(months_wide) * nrow(chapter_names) == nrow(chapters_monthly),
-          sum(months_wide[, chapter_names$codes, with = FALSE]) == study_records)
+          sum(months_wide[, chapter_names$codes, with = FALSE]) == all_causes_total)
 months_wide[, `:=`(year = as.character(year), month = month.name[month])]
 scroll_table(months_wide[, c("year", "month", "days", chapter_names$codes), with = FALSE], height = "420px",
              col.names = c("Year", "Month", "Days", chapter_with_codes(chapter_names$codes)))
 ```
 
-The codes for special purposes appear only in 2020:
+The deaths of COVID-19, which are not in the table, appear only in 2020:
 `r in_list(sprintf("%s in %s", fmt(special_months$deaths), month.name[special_months$month]))`.
 The chapter of the respiratory system is the respiratory group of the plan,
 with its summer of 2019/20 ([By cause group](#sec-time-causes)).
@@ -2666,6 +2762,12 @@ municipalities together (@tbl-standard-population). Deaths per year are
 $D$ divided by the number of study years. Intervals: exact Poisson for the
 crude rate, Fay and Feuer for the standardised one.
 
+::: {.callout-important title="Rates of the warm-season months, not annual rates"}
+The rates of this part are deaths in the warm-season months (`r warm_span`)
+per `r method$rate_per` inhabitants and year, and the deaths per year are
+those of the warm-season months ([Counts and rates](#sec-methods-rates)).
+:::
+
 ::::: {.panel-tabset .nav-pills}
 
 ## Maps by cause, group and measure
@@ -2678,9 +2780,10 @@ One map for each cause group, group of people and measure:
 - **The buttons** above the map choose the cause of death, the group of
   people (both sexes and all ages, women, men, ages
   `r method$rate_labels[1]`, ages
-  `r sub("\\+$", " or more", method$rate_labels[2])`) and what is shown: deaths
-  per year, the crude rate or the rate standardised by age. The map opens
-  with the standardised rate of non-accidental mortality.
+  `r sub("\\+$", " or more", method$rate_labels[2])`) and what is shown,
+  always for the warm-season months: deaths per year, the crude rate or the
+  rate standardised by age. The map opens with the standardised rate of
+  non-accidental mortality.
 - **Labels** writes on each study municipality its abbreviation, its value,
   or nothing. The abbreviations are those of
   [deliverable 1](deliverable_1_exposure.html#sec-maps-study-area).
@@ -2692,10 +2795,9 @@ One map for each cause group, group of people and measure:
 - **Files.** The buttons under the map save it as it is on screen, with or
   without labels: a PNG at `r get_param("figures", "png_dpi")` dpi, or SVG.
 
-The rates are deaths in the warm-season months per
-`r method$rate_per` inhabitants and year. A specific cause in a small
-municipality has few deaths: its rate moves with a handful of them, and the
-intervals are in [Rates by municipality](#sec-space-rates).
+A specific cause in a small municipality has few deaths: its rate moves with
+a handful of them, and the intervals are in
+[Rates by municipality](#sec-space-rates).
 
 ```{r}
 #| label: maps-script
@@ -2734,23 +2836,23 @@ ggplot(both_rates, aes(rate, municipality, colour = kind)) +
   geom_point(size = 1.6) +
   facet_wrap(~kind) +
   scale_colour_manual(values = colour_rate, guide = "none") +
-  labs(x = "Per 100,000 inhabitants and year", y = NULL)
+  labs(x = rate_axis_pooled, y = NULL)
 ```
 
 ```{r}
 #| label: tbl-rates-municipality
-#| tbl-cap: "Non-accidental mortality by municipality, warm-season months of 2009 to 2020, both sexes and all ages: deaths, deaths per year, population added over the twelve years, and rates per 100,000 inhabitants and year with their 95% intervals."
+#| tbl-cap: "Non-accidental mortality by municipality, warm-season months of 2009 to 2020, both sexes and all ages: deaths, deaths per year, population added over the twelve years, and rates of the warm-season months per 100,000 inhabitants and year with their 95% intervals."
 rate_columns <- c("municipality", "deaths", "deaths_per_year", "person_years", "crude_rate", "crude_lower",
                   "crude_upper", "standardised_rate", "standardised_lower", "standardised_upper")
-rate_names <- c("Municipality", "Deaths", "Deaths per year", "Population, 12 years", "Crude rate", "Lower",
-                "Upper", "Standardised rate", "Lower", "Upper")
+rate_names <- c("Municipality", "Deaths", "Deaths per year", "Population, 12 years", crude_header, "Lower",
+                "Upper", standardised_header, "Lower", "Upper")
 scroll_table(rates[cause == "non_accidental" & group == "all", ..rate_columns], height = "420px",
              digits = c(0, 0, 1, 0, 1, 1, 1, 1, 1, 1), col.names = rate_names)
 ```
 
 ```{r}
 #| label: tbl-rates-cardiopulmonary
-#| tbl-cap: "Cardiopulmonary mortality by municipality, warm-season months of 2009 to 2020, both sexes and all ages: deaths, deaths per year, population added over the twelve years, and rates per 100,000 inhabitants and year with their 95% intervals."
+#| tbl-cap: "Cardiopulmonary mortality by municipality, warm-season months of 2009 to 2020, both sexes and all ages: deaths, deaths per year, population added over the twelve years, and rates of the warm-season months per 100,000 inhabitants and year with their 95% intervals."
 scroll_table(rates[cause == "cardiopulmonary" & group == "all", ..rate_columns], height = "420px",
              digits = c(0, 0, 1, 0, 1, 1, 1, 1, 1, 1), col.names = rate_names)
 ```
@@ -2768,25 +2870,36 @@ The rates of every cause group and group of people are in
 #| fig-cap: "Non-accidental mortality in the warm-season months, 2009-2020, per 100,000 inhabitants and year: crude rate and rate standardised by age. The other municipalities of the Metropolitan Region are in grey."
 #| fig-height: 5
 #| fig-width: 9.5
+# Values of this figure: tbl-rates-municipality
 patchwork::wrap_plots(
-  map_of_values(map_shapes, main_rates, "crude_rate", "Crude rate", "Per 100,000", "orange", 0),
-  map_of_values(map_shapes, main_rates, "standardised_rate", "Standardised by age", "Per 100,000",
-                "orange", 0),
+  map_of_values(map_shapes, main_rates, "crude_rate", "Crude rate, warm-season months",
+                "Warm-season deaths\nper 100,000 and year", "orange", 0),
+  map_of_values(map_shapes, main_rates, "standardised_rate", "Standardised by age, warm-season months",
+                "Warm-season deaths\nper 100,000 and year", "orange", 0),
   ncol = 2
 )
 ```
 
 ```{r}
 #| label: fig-age-structure
-#| fig-cap: "Crude rate of non-accidental mortality against the share of the population aged 65 or more, by municipality."
+#| fig-cap: "Crude rate of non-accidental mortality in the warm-season months against the share of the population aged 65 or more, by municipality."
 #| fig-height: 3.8
 #| fig-width: 6.5
 ggplot(older_share, aes(older_pct, crude_rate)) +
   geom_point(colour = ramp_blue[6], size = 1.8) +
-  labs(x = "Population aged 65 or more, %", y = "Crude rate per 100,000")
+  labs(x = "Population aged 65 or more, %", y = rate_axis_pooled)
 ```
 
-The crude rate goes from `r fmt(lowest_crude$crude_rate, 0)`
+```{r}
+#| label: tbl-age-structure
+#| tbl-cap: "Values of @fig-age-structure: share of the population aged 65 or more and crude rate of non-accidental mortality in the warm-season months per 100,000 inhabitants and year, by municipality."
+figure_values(older_share[order(-older_pct)],
+              c(municipality = "Municipality", older_pct = "Population aged 65 or more, %",
+                crude_rate = crude_header))
+```
+
+The crude rate of the warm-season months goes from
+`r fmt(lowest_crude$crude_rate, 0)`
 (`r lowest_crude$municipality`) to `r fmt(highest_crude$crude_rate, 0)`
 (`r highest_crude$municipality`) per 100,000, and it follows the age of the
 population: its correlation with the share of inhabitants aged 65 or more is
@@ -3187,9 +3300,8 @@ stopifnot(nrow(lag_spread) == 3, all(lag_spread$spread < 1))
    total non-accidental mortality (A00 to R99). The two are taken as one
    outcome, mortality from all causes except the external ones: the models
    use those deaths, `r fmt(non_accidental_total)`. The
-   `r fmt(study_records)` deaths from every cause, the external ones
-   included, are only described. What stays open is point 3: the codes of
-   COVID-19 are not external causes and are outside A00 to R99.
+   `r fmt(all_causes_total)` deaths from all causes except COVID-19, the
+   external ones included, are only described.
 2. **Days with too few records.** `r nrow(deficit_days)` days at the end of
    December (`r paste(in_words(deficit_days$date), collapse = "; ")`) have
    between `r fmt(100 * min(deficit_days$ratio), 0)`% and
@@ -3200,12 +3312,13 @@ stopifnot(nrow(lag_spread) == 3, all(lag_spread$spread < 1))
    them in; repeat the models without the deaths whose referent days include
    one of those days, as a sensitivity analysis; and ask DEIS whether the
    file is complete for the last days of December.
-3. **COVID-19 and the months of the pandemic.** `r fmt(covid_deaths)` deaths
-   of the warm-season months of 2020 are coded U07. It is not an external
-   cause, and it is outside the range A00 to R99 of the plan, which the
-   datasets follow: those deaths are not in the outcome
-   ([Exclusions](#sec-records-exclusions)). Open: whether they should be,
-   and whether those months stay in the analysis.
+3. **The months of the pandemic.** Settled: the `r fmt(covid_deaths)` deaths
+   of the warm-season months of 2020 coded as COVID-19 (`r covid_text`) do
+   not enter the outcome, and this page leaves them out of every group, the
+   first one included ([Exclusions](#sec-records-exclusions)). Open: whether
+   the warm-season months that have those deaths
+   (`r in_list(month.name[covid_months$month])` 2020) stay in the analysis,
+   with their deaths from the other causes.
 4. **Stroke.** Ischemic stroke as the plan defines it (I63) has
    `r fmt(deaths_of("cerebrovascular", "I63"))` deaths, against
    `r fmt(deaths_of("cerebrovascular", "I64"))` strokes not specified as

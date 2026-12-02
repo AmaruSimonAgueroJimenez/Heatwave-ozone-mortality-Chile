@@ -24,7 +24,8 @@
 #   mortality_top_categories.csv      most frequent categories of each cause group
 #   mortality_top_categories_by_year.csv   deaths of those categories by year
 #   mortality_calendar.csv            deaths of every day of the study years,
-#                                     the count expected and the days flagged
+#                                     the count expected, the days flagged and
+#                                     the deaths of COVID-19 left out of the counts
 #   mortality_deficit_days.csv        the flagged days of the warm season,
 #                                     with the exposure of the day
 #   mortality_deficit_profile.csv     which deaths the flagged days lack: by
@@ -61,9 +62,14 @@
 #
 # The outcome of the study is non-accidental mortality (A00-R99): all causes
 # except the external ones. The group "all_causes" is every death of the
-# records, the external causes (injuries) and COVID-19 included; it is described
-# here next to the cause groups of the analysis plan, under the name
-# all_causes_label of Code/02_plot_style.R, and is not an outcome of the models.
+# records except those coded as COVID-19: the non-accidental deaths and the
+# external causes (injuries). It is described here next to the cause groups of
+# the analysis plan, under the name all_causes_label of Code/02_plot_style.R,
+# and is not an outcome of the models.
+#
+# COVID-19 (mortality_description: covid19_codes) is in no group. The checks of
+# the file (fields, chapters, records by year) count its deaths; the calendar,
+# the series, the tables, the rates and the maps are those of every other cause.
 
 suppressPackageStartupMessages(library(sf))
 source(here::here("Code", "00_setup.R"))
@@ -86,22 +92,28 @@ conf_level <- rules$conf_level
 rate_per <- rules$rate_per
 period_years <- rules$rate_period_years
 n_years <- diff(study_years) + 1
+covid_codes <- unlist(rules$covid19_codes)           # underlying causes, as the records write them
 stopifnot(
   identical(rules$standard_population, "study"),     # the only standard written so far
   open_age %% band_years == 0, all(rate_breaks %% band_years == 0), rate_breaks[1] == 0,
   length(rate_breaks) == 2, length(rate_labels) == 2, rules$top_categories >= 1,
   all(names(cause_groups) %in% names(cause_labels)), !"all_causes" %in% names(cause_groups),
-  period_years >= 1, n_years %% period_years == 0    # the study years in whole periods
+  period_years >= 1, n_years %% period_years == 0,   # the study years in whole periods
+  length(covid_codes) >= 1, all(grepl("^[A-Z][0-9]{3}$", covid_codes)),
+  # COVID-19 is outside every cause group of the plan
+  !any(vapply(cause_groups, function(ranges) any(icd10_in_ranges(substr(covid_codes, 1, 3), unlist(ranges))),
+              logical(1)))
 )
 
 municipalities <- study_municipalities()
 setnames(municipalities, c("code", "name"), c("com", "municipality"))
 setorder(municipalities, com)
 
-# The cause groups that are described: every death, then the groups of the plan
+# The cause groups that are described: every death except those of COVID-19,
+# then the groups of the plan
 causes <- c("all_causes", names(cause_groups))
 codes_of <- function(group) {
-  if (group == "all_causes") "every code" else icd10_ranges_text(cause_groups[[group]])
+  if (group == "all_causes") all_causes_codes(covid_codes) else icd10_ranges_text(cause_groups[[group]])
 }
 cause_names <- c(all_causes = all_causes_label, cause_labels[names(cause_groups)])
 cause_table <- data.table(cause = causes, cause_name = unname(cause_names[causes]),
@@ -169,7 +181,6 @@ records <- raw[in_study]
 rm(raw)
 stopifnot(all(icd10_form(records$DIAG1)))
 records[, icd3 := substr(DIAG1, 1, 3)]
-records[, all_causes := TRUE]
 for (group in names(cause_groups)) {
   records[, (group) := icd10_in_ranges(icd3, unlist(cause_groups[[group]]))]
 }
@@ -178,7 +189,6 @@ season <- records[warm_season == TRUE]
 
 deaths <- fread(derived_path("deaths_clean.csv"), encoding = "UTF-8")
 deaths[, date := as.Date(date)]
-deaths[, all_causes := TRUE]
 # The two readings of the records give the same deaths
 stopifnot(
   nrow(deaths) == nrow(season), setequal(deaths$com, municipalities$com),
@@ -225,9 +235,6 @@ stopifnot(nrow(chapter_days_clean) == nrow(chapter_days_records),
           all(chapter_days_clean$codes == chapter_days_records$codes),
           all(chapter_days_clean$date == chapter_days_records$date),
           all(chapter_days_clean$N == chapter_days_records$N))
-# The chapters with deaths, in the order of the classification
-chapter_series <- chapters$codes[chapters$codes %in% chapter_of_death]
-
 # By year: the records, what falls outside non-accidental mortality, and the
 # ill-defined causes among the non-accidental deaths
 season[, ill_defined := icd10_in_ranges(icd3, unlist(rules$ill_defined_causes))]
@@ -242,6 +249,40 @@ quality_by_year <- season[, .(
   ill_defined_pct = 100 * sum(ill_defined) / sum(non_accidental)
 ), keyby = .(year = year(date))]
 fwrite(quality_by_year, file.path(dir_tables, "mortality_quality_by_year.csv"))
+
+# COVID-19 is in no group that is described: the outcome leaves it out, and so
+# does the group of all the causes. Every code for special purposes of the
+# records is one of covid_codes, so the deaths set aside here are the ones
+# counted above as special codes. From here on `records`, `season` and
+# `deaths` are the deaths from every other cause, and `chapter_series` their
+# chapters.
+is_covid <- function(code4) code4 %in% covid_codes
+stopifnot(
+  all(is_covid(records$DIAG1) == (substr(records$icd3, 1, 1) == "U")),
+  identical(is_covid(season$DIAG1), season$outside == "special_codes"),
+  identical(is_covid(deaths$icd10), substr(deaths$icd3, 1, 1) == "U"),
+  sum(is_covid(deaths$icd10)) == sum(quality_by_year$special_codes)
+)
+dataset <- deaths                                  # every death of Code/20, for the codebook
+covid_deaths <- sum(is_covid(deaths$icd10))
+covid_by_day <- records[is_covid(DIAG1), .(covid19 = .N), by = date]     # every month of the study years
+chapter_of_death <- chapter_of_death[!is_covid(deaths$icd10)]
+records <- records[!is_covid(DIAG1)]
+season <- season[!is_covid(DIAG1)]
+deaths <- deaths[!is_covid(icd10)]
+records[, all_causes := TRUE]
+season[, all_causes := TRUE]
+deaths[, all_causes := TRUE]
+chapter_series <- chapters$codes[chapters$codes %in% chapter_of_death]
+stopifnot(
+  nrow(deaths) == nrow(season), length(chapter_of_death) == nrow(deaths),
+  nrow(deaths) == nrow(dataset) - covid_deaths,
+  # what is left is the outcome and the external causes
+  all(season$outside %in% c("none", "injuries")),
+  # no chapter of the series holds a code of COVID-19
+  !any(vapply(chapter_series, function(range) any(icd10_in_ranges(substr(covid_codes, 1, 3), range)),
+              logical(1)))
+)
 
 # The most frequent three-character categories of each cause group, with the
 # name the records give them (in Spanish, as in the file)
@@ -279,9 +320,10 @@ fwrite(top_by_year, file.path(dir_tables, "mortality_top_categories_by_year.csv"
 # ---- 3. Calendar: days with too few records ----------------------------------
 
 # Every day of the study years, in the warm season or not. The days are
-# compared on the deaths from every cause, which is the largest count.
+# compared on the deaths of the group of all the causes, which is the largest
+# count: every death except those of COVID-19, left out here as everywhere else.
 daily_all <- merge(calendar,
-                   records[, .(all_causes = .N, non_accidental = sum(non_accidental)), by = date],
+                   records[, .(all_causes = sum(all_causes), non_accidental = sum(non_accidental)), by = date],
                    by = "date", all.x = TRUE)
 stopifnot(!anyNA(daily_all$all_causes))                # no day of the study years without a death
 checked <- flag_deficit_days(daily_all$all_causes, rules$calendar_window_days, rules$calendar_level)
@@ -292,6 +334,11 @@ calendar_table <- cbind(
   checked[, .(expected, ratio, p_low, deficit)],
   checked_non_accidental[, .(non_accidental_expected = expected, non_accidental_ratio = ratio)]
 )
+# Last column: the deaths of COVID-19 of the day, which the counts above leave out
+calendar_table <- merge(calendar_table, covid_by_day, by = "date", all.x = TRUE)
+calendar_table[is.na(covid19), covid19 := 0L]
+stopifnot(nrow(calendar_table) == nrow(calendar), sum(calendar_table$covid19) == sum(covid_by_day$covid19),
+          calendar_table[warm_season == TRUE, sum(covid19)] == covid_deaths)
 fwrite(calendar_table, file.path(dir_tables, "mortality_calendar.csv"))
 
 # Which deaths the flagged days of the warm season lack. The deaths of the
@@ -309,10 +356,9 @@ near_deaths <- deaths[date %in% c(flagged_days, around_days)]
 near_deaths[, on_flagged_day := date %in% flagged_days]
 near_deaths[, everything := "all"]
 near_letter <- substr(near_deaths$icd3, 1, 1)
-kinds_of_cause <- c("Non-accidental causes (A00-R99)", "Injuries (S00-T98)", "Codes for special purposes (U)")
+kinds_of_cause <- c("Non-accidental causes (A00-R99)", "Injuries (S00-T98)")
 near_deaths[, kind_of_cause := fcase(non_accidental, kinds_of_cause[1],
-                                     near_letter %in% c("S", "T"), kinds_of_cause[2],
-                                     near_letter == "U", kinds_of_cause[3])]
+                                     near_letter %in% c("S", "T"), kinds_of_cause[2])]
 stopifnot(!anyNA(near_deaths$kind_of_cause), length(flagged_days) == 0 || length(around_days) > 0)
 # One row per value of an attribute among `rows`; a value without deaths on
 # the days around has no expected count and is left out when the flagged days
@@ -458,14 +504,16 @@ chapters_monthly[, per_day := deaths / days]
 chapters_monthly <- merge(chapters, chapters_monthly, by = "codes", sort = FALSE)
 chapters_monthly <- chapters_monthly[order(match(codes, chapters$codes), year, month),
                                      .(chapter, codes, title, year, month, days, deaths, per_day)]
-# Every death is in the table, and the months of a year add up to the table
-# by chapter and year
+# Every death described is in the table, and the months of a year add up to
+# the table by chapter and year, which also holds the chapter of COVID-19
 chapters_yearly <- merge(chapters_monthly[, .(deaths = sum(deaths)), by = .(codes, year)][deaths > 0],
                          by_chapter[, .(codes, year, deaths_by_year = deaths)], by = c("codes", "year"))
 stopifnot(
   nrow(chapters_monthly) == length(chapter_series) * nrow(month_days),
   sum(chapters_monthly$deaths) == nrow(season),
-  nrow(chapters_yearly) == nrow(by_chapter), all(chapters_yearly$deaths == chapters_yearly$deaths_by_year)
+  nrow(chapters_yearly) == nrow(by_chapter[codes %in% chapter_series]),
+  all(chapters_yearly$deaths == chapters_yearly$deaths_by_year),
+  sum(by_chapter[!codes %in% chapter_series, deaths]) == covid_deaths
 )
 fwrite(chapters_monthly, file.path(dir_tables, "mortality_chapters_monthly.csv"))
 
@@ -633,9 +681,9 @@ name_chapters <- function(rates, unit) {
 }
 chapter_rates_year <- name_chapters(rates_by("year", chapter_rows, chapter_series), "year")
 chapter_rates_period <- name_chapters(rates_by("period", chapter_rows, chapter_series), "period")
-# The chapters add up to every death: their deaths and, because a rate is a
-# sum over the deaths, their crude and their standardised rates add up to
-# those of all the causes together
+# The chapters add up to every death described: their deaths and, because a
+# rate is a sum over the deaths, their crude and their standardised rates add
+# up to those of the group of all the causes
 added <- chapter_rates_year[, .(deaths = sum(deaths), crude_rate = sum(crude_rate),
                                 standardised_rate = sum(standardised_rate)), by = .(group, year)]
 added <- merge(added, rates_year[cause == "all_causes", .(group, year, deaths_all = deaths,
@@ -698,16 +746,23 @@ fwrite(rates_age, file.path(dir_tables, "mortality_rates_by_age.csv"))
 mapped <- read_map_municipalities(map_rules, get_param("interpolation", "crs_epsg"))
 stopifnot(identical(mapped$municipalities$com, municipalities$com))
 maps <- new_map_collection(municipalities$com)
-period_text <- sprintf("Warm-season months of %d to %d", study_years[1], study_years[2])
-rate_unit <- sprintf("Deaths per %s inhabitants", format(rate_per, big.mark = ",", scientific = FALSE))
+# The deaths counted are those of the warm-season months only. The name, the
+# title, the legend and the note of every map say so: a rate per inhabitants
+# and year would otherwise read as an annual rate.
+period_text <- sprintf("Warm-season months (%s) of %d to %d", warm_season_span(warm_months),
+                       study_years[1], study_years[2])
+per_inhabitants <- sprintf("per %s inhabitants", format(rate_per, big.mark = ",", scientific = FALSE))
+rate_title <- sprintf("Deaths in the warm-season months %s and year", per_inhabitants)
+rate_unit <- sprintf("Warm-season deaths %s and year", per_inhabitants)
 measures <- list(
-  deaths = list(label = "Deaths per year", title = "Deaths per year", unit = "Deaths per year",
-                column = "deaths_per_year", hue = "blue", note = ""),
-  crude = list(label = "Rate", title = rate_unit, unit = rate_unit, column = "crude_rate", hue = "orange",
-               note = "Crude rate. "),
-  standardised = list(label = "Rate standardised by age", title = paste0(rate_unit, ", standardised by age"),
+  deaths = list(label = "Warm-season deaths per year", title = "Deaths in the warm-season months, per year",
+                unit = "Warm-season deaths per year", column = "deaths_per_year", hue = "blue", note = ""),
+  crude = list(label = "Warm-season rate", title = rate_title, unit = rate_unit, column = "crude_rate",
+               hue = "orange", note = "Crude rate, not an annual rate. "),
+  standardised = list(label = "Warm-season rate standardised by age",
+                      title = paste0(rate_title, ", standardised by age"),
                       unit = rate_unit, column = "standardised_rate", hue = "orange",
-                      note = "Standard: the population of the 33 municipalities. ")
+                      note = "Not an annual rate. Standard: the population of the 33 municipalities. ")
 )
 for (cause_id in causes) for (group_id in names(rate_groups)) for (measure in names(measures)) {
   shown <- measures[[measure]]
@@ -743,19 +798,21 @@ n_maps <- write_map_explorer(
 
 # ---- 8. Codebook of the deaths dataset ---------------------------------------
 
-dataset_columns <- setdiff(names(deaths), c("all_causes", "age_label"))
+# The dataset of Code/20 keeps every death, those of COVID-19 included
+dataset_columns <- names(dataset)
+stopifnot(!any(c("all_causes", "age_label") %in% dataset_columns))
 codebook <- data.table(
   variable = dataset_columns,
   description = vapply(dataset_columns, describe_death_variable, "", cause_groups = cause_groups,
                        cause_names = cause_names, age_labels = age_labels),
-  values = vapply(dataset_columns, function(name) describe_values(deaths[[name]]), ""),
-  missing = vapply(dataset_columns, function(name) sum(is.na(deaths[[name]])), integer(1))
+  values = vapply(dataset_columns, function(name) describe_values(dataset[[name]]), ""),
+  missing = vapply(dataset_columns, function(name) sum(is.na(dataset[[name]])), integer(1))
 )
 fwrite(codebook, file.path(dir_tables, "deaths_codebook.csv"))
 
 message(sprintf(
-  "%s deaths of the study; %d of %s days flagged for too few records; %d maps in maps_mortality.html",
-  format(nrow(deaths), big.mark = ","), sum(calendar_table$deficit),
+  "%s deaths described and %s of COVID-19 set aside; %d of %s days flagged for too few records; %d maps in maps_mortality.html",
+  format(nrow(deaths), big.mark = ","), format(covid_deaths, big.mark = ","), sum(calendar_table$deficit),
   format(nrow(calendar_table), big.mark = ","), n_maps
 ))
 print(calendar_table[deficit == TRUE, .(date, all_causes, expected, ratio)])

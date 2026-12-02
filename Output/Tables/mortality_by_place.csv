@@ -1,7 +1,7 @@
 cause,place,deaths,share_pct
-all_causes,home,68511,46.5187810641245
-all_causes,hospital or clinic,60197,40.8735978706646
-all_causes,other,18568,12.6076210652109
+all_causes,home,68467,46.6774837913568
+all_causes,hospital or clinic,59652,40.6678438243535
+all_causes,other,18562,12.6546723842897
 non_accidental,home,67991,50.2301287686818
 non_accidental,hospital or clinic,57575,42.5350364586027
 non_accidental,other,9793,7.23483477271552

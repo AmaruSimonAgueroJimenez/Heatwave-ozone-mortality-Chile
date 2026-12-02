@@ -939,6 +939,7 @@ scroll_table(shown[, .(set, cause, visits, days, mean, sd, min, p25, median, p75
 #| fig-cap: "Emergency visits per day for all the causes in the establishments that report all through the period, one panel per warm season (1 November to 31 March). Grey: each day. Blue: mean of the seven days centred on the day. In 2009 and 2010 not all of those establishments report yet, and in 2020 some of them stop; the seasons 2008/09 and 2020/21 are covered in part."
 #| fig-height: 6.5
 #| fig-width: 9
+# Values of this figure: tbl-em-daily
 series <- em$daily[set == "panel", .(date, season, visits = total)]
 series[, season_day := season_day(date)]
 setorder(series, date)
@@ -1403,6 +1404,7 @@ kable(shown[, .(cause, admissions, days, mean, sd, min, p25, median, p75, max, d
 #| fig-cap: "Urgent admissions per day that do not come from another hospital, residents of the study municipalities, in the three stretches of warm season with records: January to March 2019, November 2019 to March 2020, and November and December 2020. Grey: each day. Blue: mean of the seven days centred on the day."
 #| fig-height: 3.4
 #| fig-width: 9
+# Values of this figure: tbl-ad-daily
 series <- ad$daily[, .(date, season = season_of(date), admissions = all_admissions)]
 series[, season_day := season_day(date)]
 setorder(series, date)

@@ -793,12 +793,12 @@ com,municipality,year,cause,age_group,sex,deaths
 13101,Santiago,2019,cardiopulmonary,65-84,male,55
 13101,Santiago,2019,cardiopulmonary,85+,female,71
 13101,Santiago,2019,cardiopulmonary,85+,male,22
-13101,Santiago,2020,all_causes,0-64,female,67
-13101,Santiago,2020,all_causes,0-64,male,134
-13101,Santiago,2020,all_causes,65-84,female,104
-13101,Santiago,2020,all_causes,65-84,male,130
-13101,Santiago,2020,all_causes,85+,female,109
-13101,Santiago,2020,all_causes,85+,male,75
+13101,Santiago,2020,all_causes,0-64,female,65
+13101,Santiago,2020,all_causes,0-64,male,127
+13101,Santiago,2020,all_causes,65-84,female,101
+13101,Santiago,2020,all_causes,65-84,male,128
+13101,Santiago,2020,all_causes,85+,female,106
+13101,Santiago,2020,all_causes,85+,male,67
 13101,Santiago,2020,non_accidental,0-64,female,63
 13101,Santiago,2020,non_accidental,0-64,male,89
 13101,Santiago,2020,non_accidental,65-84,female,99
@@ -1660,11 +1660,11 @@ com,municipality,year,cause,age_group,sex,deaths
 13102,Cerrillos,2019,cardiopulmonary,85+,female,15
 13102,Cerrillos,2019,cardiopulmonary,85+,male,10
 13102,Cerrillos,2020,all_causes,0-64,female,25
-13102,Cerrillos,2020,all_causes,0-64,male,34
-13102,Cerrillos,2020,all_causes,65-84,female,44
-13102,Cerrillos,2020,all_causes,65-84,male,38
-13102,Cerrillos,2020,all_causes,85+,female,33
-13102,Cerrillos,2020,all_causes,85+,male,19
+13102,Cerrillos,2020,all_causes,0-64,male,32
+13102,Cerrillos,2020,all_causes,65-84,female,40
+13102,Cerrillos,2020,all_causes,65-84,male,36
+13102,Cerrillos,2020,all_causes,85+,female,32
+13102,Cerrillos,2020,all_causes,85+,male,17
 13102,Cerrillos,2020,non_accidental,0-64,female,22
 13102,Cerrillos,2020,non_accidental,0-64,male,20
 13102,Cerrillos,2020,non_accidental,65-84,female,40
@@ -2525,12 +2525,12 @@ com,municipality,year,cause,age_group,sex,deaths
 13103,Cerro Navia,2019,cardiopulmonary,65-84,male,37
 13103,Cerro Navia,2019,cardiopulmonary,85+,female,33
 13103,Cerro Navia,2019,cardiopulmonary,85+,male,11
-13103,Cerro Navia,2020,all_causes,0-64,female,43
+13103,Cerro Navia,2020,all_causes,0-64,female,42
 13103,Cerro Navia,2020,all_causes,0-64,male,91
-13103,Cerro Navia,2020,all_causes,65-84,female,84
-13103,Cerro Navia,2020,all_causes,65-84,male,87
-13103,Cerro Navia,2020,all_causes,85+,female,53
-13103,Cerro Navia,2020,all_causes,85+,male,36
+13103,Cerro Navia,2020,all_causes,65-84,female,80
+13103,Cerro Navia,2020,all_causes,65-84,male,79
+13103,Cerro Navia,2020,all_causes,85+,female,52
+13103,Cerro Navia,2020,all_causes,85+,male,35
 13103,Cerro Navia,2020,non_accidental,0-64,female,39
 13103,Cerro Navia,2020,non_accidental,0-64,male,71
 13103,Cerro Navia,2020,non_accidental,65-84,female,78
@@ -3389,12 +3389,12 @@ com,municipality,year,cause,age_group,sex,deaths
 13104,Conchalí,2019,cardiopulmonary,65-84,male,26
 13104,Conchalí,2019,cardiopulmonary,85+,female,43
 13104,Conchalí,2019,cardiopulmonary,85+,male,15
-13104,Conchalí,2020,all_causes,0-64,female,33
-13104,Conchalí,2020,all_causes,0-64,male,57
-13104,Conchalí,2020,all_causes,65-84,female,77
-13104,Conchalí,2020,all_causes,65-84,male,75
-13104,Conchalí,2020,all_causes,85+,female,65
-13104,Conchalí,2020,all_causes,85+,male,35
+13104,Conchalí,2020,all_causes,0-64,female,31
+13104,Conchalí,2020,all_causes,0-64,male,55
+13104,Conchalí,2020,all_causes,65-84,female,73
+13104,Conchalí,2020,all_causes,65-84,male,71
+13104,Conchalí,2020,all_causes,85+,female,62
+13104,Conchalí,2020,all_causes,85+,male,33
 13104,Conchalí,2020,non_accidental,0-64,female,23
 13104,Conchalí,2020,non_accidental,0-64,male,45
 13104,Conchalí,2020,non_accidental,65-84,female,73
@@ -4253,11 +4253,11 @@ com,municipality,year,cause,age_group,sex,deaths
 13105,El Bosque,2019,cardiopulmonary,65-84,male,39
 13105,El Bosque,2019,cardiopulmonary,85+,female,23
 13105,El Bosque,2019,cardiopulmonary,85+,male,15
-13105,El Bosque,2020,all_causes,0-64,female,40
-13105,El Bosque,2020,all_causes,0-64,male,78
-13105,El Bosque,2020,all_causes,65-84,female,96
-13105,El Bosque,2020,all_causes,65-84,male,109
-13105,El Bosque,2020,all_causes,85+,female,78
+13105,El Bosque,2020,all_causes,0-64,female,38
+13105,El Bosque,2020,all_causes,0-64,male,75
+13105,El Bosque,2020,all_causes,65-84,female,94
+13105,El Bosque,2020,all_causes,65-84,male,108
+13105,El Bosque,2020,all_causes,85+,female,76
 13105,El Bosque,2020,all_causes,85+,male,28
 13105,El Bosque,2020,non_accidental,0-64,female,33
 13105,El Bosque,2020,non_accidental,0-64,male,65
@@ -5118,11 +5118,11 @@ com,municipality,year,cause,age_group,sex,deaths
 13106,Estación Central,2019,cardiopulmonary,85+,female,28
 13106,Estación Central,2019,cardiopulmonary,85+,male,11
 13106,Estación Central,2020,all_causes,0-64,female,37
-13106,Estación Central,2020,all_causes,0-64,male,77
-13106,Estación Central,2020,all_causes,65-84,female,57
-13106,Estación Central,2020,all_causes,65-84,male,79
-13106,Estación Central,2020,all_causes,85+,female,60
-13106,Estación Central,2020,all_causes,85+,male,31
+13106,Estación Central,2020,all_causes,0-64,male,74
+13106,Estación Central,2020,all_causes,65-84,female,54
+13106,Estación Central,2020,all_causes,65-84,male,75
+13106,Estación Central,2020,all_causes,85+,female,57
+13106,Estación Central,2020,all_causes,85+,male,30
 13106,Estación Central,2020,non_accidental,0-64,female,35
 13106,Estación Central,2020,non_accidental,0-64,male,53
 13106,Estación Central,2020,non_accidental,65-84,female,51
@@ -5982,10 +5982,10 @@ com,municipality,year,cause,age_group,sex,deaths
 13107,Huechuraba,2019,cardiopulmonary,85+,female,5
 13107,Huechuraba,2019,cardiopulmonary,85+,male,10
 13107,Huechuraba,2020,all_causes,0-64,female,25
-13107,Huechuraba,2020,all_causes,0-64,male,34
-13107,Huechuraba,2020,all_causes,65-84,female,52
-13107,Huechuraba,2020,all_causes,65-84,male,50
-13107,Huechuraba,2020,all_causes,85+,female,25
+13107,Huechuraba,2020,all_causes,0-64,male,32
+13107,Huechuraba,2020,all_causes,65-84,female,50
+13107,Huechuraba,2020,all_causes,65-84,male,49
+13107,Huechuraba,2020,all_causes,85+,female,24
 13107,Huechuraba,2020,all_causes,85+,male,19
 13107,Huechuraba,2020,non_accidental,0-64,female,23
 13107,Huechuraba,2020,non_accidental,0-64,male,26
@@ -6848,11 +6848,11 @@ com,municipality,year,cause,age_group,sex,deaths
 13108,Independencia,2019,cardiopulmonary,85+,female,44
 13108,Independencia,2019,cardiopulmonary,85+,male,15
 13108,Independencia,2020,all_causes,0-64,female,30
-13108,Independencia,2020,all_causes,0-64,male,73
-13108,Independencia,2020,all_causes,65-84,female,80
-13108,Independencia,2020,all_causes,65-84,male,70
+13108,Independencia,2020,all_causes,0-64,male,66
+13108,Independencia,2020,all_causes,65-84,female,77
+13108,Independencia,2020,all_causes,65-84,male,63
 13108,Independencia,2020,all_causes,85+,female,54
-13108,Independencia,2020,all_causes,85+,male,22
+13108,Independencia,2020,all_causes,85+,male,21
 13108,Independencia,2020,non_accidental,0-64,female,28
 13108,Independencia,2020,non_accidental,0-64,male,34
 13108,Independencia,2020,non_accidental,65-84,female,73
@@ -7711,11 +7711,11 @@ com,municipality,year,cause,age_group,sex,deaths
 13109,La Cisterna,2019,cardiopulmonary,65-84,male,25
 13109,La Cisterna,2019,cardiopulmonary,85+,female,19
 13109,La Cisterna,2019,cardiopulmonary,85+,male,15
-13109,La Cisterna,2020,all_causes,0-64,female,15
-13109,La Cisterna,2020,all_causes,0-64,male,32
-13109,La Cisterna,2020,all_causes,65-84,female,62
-13109,La Cisterna,2020,all_causes,65-84,male,57
-13109,La Cisterna,2020,all_causes,85+,female,44
+13109,La Cisterna,2020,all_causes,0-64,female,14
+13109,La Cisterna,2020,all_causes,0-64,male,29
+13109,La Cisterna,2020,all_causes,65-84,female,56
+13109,La Cisterna,2020,all_causes,65-84,male,56
+13109,La Cisterna,2020,all_causes,85+,female,42
 13109,La Cisterna,2020,all_causes,85+,male,23
 13109,La Cisterna,2020,non_accidental,0-64,female,13
 13109,La Cisterna,2020,non_accidental,0-64,male,23
@@ -8575,12 +8575,12 @@ com,municipality,year,cause,age_group,sex,deaths
 13110,La Florida,2019,cardiopulmonary,65-84,male,84
 13110,La Florida,2019,cardiopulmonary,85+,female,77
 13110,La Florida,2019,cardiopulmonary,85+,male,33
-13110,La Florida,2020,all_causes,0-64,female,81
-13110,La Florida,2020,all_causes,0-64,male,139
-13110,La Florida,2020,all_causes,65-84,female,223
-13110,La Florida,2020,all_causes,65-84,male,210
-13110,La Florida,2020,all_causes,85+,female,155
-13110,La Florida,2020,all_causes,85+,male,90
+13110,La Florida,2020,all_causes,0-64,female,76
+13110,La Florida,2020,all_causes,0-64,male,133
+13110,La Florida,2020,all_causes,65-84,female,207
+13110,La Florida,2020,all_causes,65-84,male,194
+13110,La Florida,2020,all_causes,85+,female,150
+13110,La Florida,2020,all_causes,85+,male,85
 13110,La Florida,2020,non_accidental,0-64,female,67
 13110,La Florida,2020,non_accidental,0-64,male,111
 13110,La Florida,2020,non_accidental,65-84,female,202
@@ -9441,11 +9441,11 @@ com,municipality,year,cause,age_group,sex,deaths
 13111,La Granja,2019,cardiopulmonary,65-84,male,21
 13111,La Granja,2019,cardiopulmonary,85+,female,26
 13111,La Granja,2019,cardiopulmonary,85+,male,11
-13111,La Granja,2020,all_causes,0-64,female,34
-13111,La Granja,2020,all_causes,0-64,male,54
-13111,La Granja,2020,all_causes,65-84,female,76
-13111,La Granja,2020,all_causes,65-84,male,72
-13111,La Granja,2020,all_causes,85+,female,52
+13111,La Granja,2020,all_causes,0-64,female,30
+13111,La Granja,2020,all_causes,0-64,male,51
+13111,La Granja,2020,all_causes,65-84,female,75
+13111,La Granja,2020,all_causes,65-84,male,65
+13111,La Granja,2020,all_causes,85+,female,50
 13111,La Granja,2020,all_causes,85+,male,36
 13111,La Granja,2020,non_accidental,0-64,female,25
 13111,La Granja,2020,non_accidental,0-64,male,37
@@ -10307,11 +10307,11 @@ com,municipality,year,cause,age_group,sex,deaths
 13112,La Pintana,2019,cardiopulmonary,65-84,male,34
 13112,La Pintana,2019,cardiopulmonary,85+,female,17
 13112,La Pintana,2019,cardiopulmonary,85+,male,8
-13112,La Pintana,2020,all_causes,0-64,female,57
-13112,La Pintana,2020,all_causes,0-64,male,104
-13112,La Pintana,2020,all_causes,65-84,female,78
-13112,La Pintana,2020,all_causes,65-84,male,127
-13112,La Pintana,2020,all_causes,85+,female,49
+13112,La Pintana,2020,all_causes,0-64,female,54
+13112,La Pintana,2020,all_causes,0-64,male,99
+13112,La Pintana,2020,all_causes,65-84,female,76
+13112,La Pintana,2020,all_causes,65-84,male,118
+13112,La Pintana,2020,all_causes,85+,female,43
 13112,La Pintana,2020,all_causes,85+,male,12
 13112,La Pintana,2020,non_accidental,0-64,female,50
 13112,La Pintana,2020,non_accidental,0-64,male,70
@@ -11172,10 +11172,10 @@ com,municipality,year,cause,age_group,sex,deaths
 13113,La Reina,2019,cardiopulmonary,85+,female,37
 13113,La Reina,2019,cardiopulmonary,85+,male,12
 13113,La Reina,2020,all_causes,0-64,female,12
-13113,La Reina,2020,all_causes,0-64,male,25
-13113,La Reina,2020,all_causes,65-84,female,56
-13113,La Reina,2020,all_causes,65-84,male,51
-13113,La Reina,2020,all_causes,85+,female,66
+13113,La Reina,2020,all_causes,0-64,male,24
+13113,La Reina,2020,all_causes,65-84,female,55
+13113,La Reina,2020,all_causes,65-84,male,47
+13113,La Reina,2020,all_causes,85+,female,64
 13113,La Reina,2020,all_causes,85+,male,35
 13113,La Reina,2020,non_accidental,0-64,female,10
 13113,La Reina,2020,non_accidental,0-64,male,18
@@ -12035,12 +12035,12 @@ com,municipality,year,cause,age_group,sex,deaths
 13114,Las Condes,2019,cardiopulmonary,65-84,male,53
 13114,Las Condes,2019,cardiopulmonary,85+,female,96
 13114,Las Condes,2019,cardiopulmonary,85+,male,60
-13114,Las Condes,2020,all_causes,0-64,female,38
-13114,Las Condes,2020,all_causes,0-64,male,60
-13114,Las Condes,2020,all_causes,65-84,female,117
-13114,Las Condes,2020,all_causes,65-84,male,146
-13114,Las Condes,2020,all_causes,85+,female,229
-13114,Las Condes,2020,all_causes,85+,male,137
+13114,Las Condes,2020,all_causes,0-64,female,36
+13114,Las Condes,2020,all_causes,0-64,male,59
+13114,Las Condes,2020,all_causes,65-84,female,113
+13114,Las Condes,2020,all_causes,65-84,male,143
+13114,Las Condes,2020,all_causes,85+,female,227
+13114,Las Condes,2020,all_causes,85+,male,135
 13114,Las Condes,2020,non_accidental,0-64,female,31
 13114,Las Condes,2020,non_accidental,0-64,male,51
 13114,Las Condes,2020,non_accidental,65-84,female,109
@@ -12902,10 +12902,10 @@ com,municipality,year,cause,age_group,sex,deaths
 13115,Lo Barnechea,2019,cardiopulmonary,85+,female,20
 13115,Lo Barnechea,2019,cardiopulmonary,85+,male,14
 13115,Lo Barnechea,2020,all_causes,0-64,female,10
-13115,Lo Barnechea,2020,all_causes,0-64,male,31
+13115,Lo Barnechea,2020,all_causes,0-64,male,30
 13115,Lo Barnechea,2020,all_causes,65-84,female,27
 13115,Lo Barnechea,2020,all_causes,65-84,male,30
-13115,Lo Barnechea,2020,all_causes,85+,female,32
+13115,Lo Barnechea,2020,all_causes,85+,female,31
 13115,Lo Barnechea,2020,all_causes,85+,male,17
 13115,Lo Barnechea,2020,non_accidental,0-64,female,10
 13115,Lo Barnechea,2020,non_accidental,0-64,male,22
@@ -13765,12 +13765,12 @@ com,municipality,year,cause,age_group,sex,deaths
 13116,Lo Espejo,2019,cardiopulmonary,65-84,male,18
 13116,Lo Espejo,2019,cardiopulmonary,85+,female,33
 13116,Lo Espejo,2019,cardiopulmonary,85+,male,19
-13116,Lo Espejo,2020,all_causes,0-64,female,24
-13116,Lo Espejo,2020,all_causes,0-64,male,70
-13116,Lo Espejo,2020,all_causes,65-84,female,47
-13116,Lo Espejo,2020,all_causes,65-84,male,80
-13116,Lo Espejo,2020,all_causes,85+,female,33
-13116,Lo Espejo,2020,all_causes,85+,male,24
+13116,Lo Espejo,2020,all_causes,0-64,female,23
+13116,Lo Espejo,2020,all_causes,0-64,male,68
+13116,Lo Espejo,2020,all_causes,65-84,female,44
+13116,Lo Espejo,2020,all_causes,65-84,male,75
+13116,Lo Espejo,2020,all_causes,85+,female,31
+13116,Lo Espejo,2020,all_causes,85+,male,23
 13116,Lo Espejo,2020,non_accidental,0-64,female,20
 13116,Lo Espejo,2020,non_accidental,0-64,male,51
 13116,Lo Espejo,2020,non_accidental,65-84,female,44
@@ -14631,10 +14631,10 @@ com,municipality,year,cause,age_group,sex,deaths
 13117,Lo Prado,2019,cardiopulmonary,85+,male,16
 13117,Lo Prado,2020,all_causes,0-64,female,19
 13117,Lo Prado,2020,all_causes,0-64,male,42
-13117,Lo Prado,2020,all_causes,65-84,female,49
-13117,Lo Prado,2020,all_causes,65-84,male,49
+13117,Lo Prado,2020,all_causes,65-84,female,48
+13117,Lo Prado,2020,all_causes,65-84,male,47
 13117,Lo Prado,2020,all_causes,85+,female,44
-13117,Lo Prado,2020,all_causes,85+,male,31
+13117,Lo Prado,2020,all_causes,85+,male,30
 13117,Lo Prado,2020,non_accidental,0-64,female,16
 13117,Lo Prado,2020,non_accidental,0-64,male,31
 13117,Lo Prado,2020,non_accidental,65-84,female,48
@@ -15495,10 +15495,10 @@ com,municipality,year,cause,age_group,sex,deaths
 13118,Macul,2019,cardiopulmonary,85+,male,15
 13118,Macul,2020,all_causes,0-64,female,11
 13118,Macul,2020,all_causes,0-64,male,27
-13118,Macul,2020,all_causes,65-84,female,60
-13118,Macul,2020,all_causes,65-84,male,75
-13118,Macul,2020,all_causes,85+,female,66
-13118,Macul,2020,all_causes,85+,male,40
+13118,Macul,2020,all_causes,65-84,female,59
+13118,Macul,2020,all_causes,65-84,male,74
+13118,Macul,2020,all_causes,85+,female,65
+13118,Macul,2020,all_causes,85+,male,39
 13118,Macul,2020,non_accidental,0-64,female,11
 13118,Macul,2020,non_accidental,0-64,male,24
 13118,Macul,2020,non_accidental,65-84,female,57
@@ -16357,13 +16357,13 @@ com,municipality,year,cause,age_group,sex,deaths
 13119,Maipú,2019,cardiopulmonary,65-84,male,76
 13119,Maipú,2019,cardiopulmonary,85+,female,79
 13119,Maipú,2019,cardiopulmonary,85+,male,35
-13119,Maipú,2020,all_causes,0-64,female,125
-13119,Maipú,2020,all_causes,0-64,male,191
+13119,Maipú,2020,all_causes,0-64,female,121
+13119,Maipú,2020,all_causes,0-64,male,178
 13119,Maipú,2020,all_causes,0-64,undetermined,3
-13119,Maipú,2020,all_causes,65-84,female,197
-13119,Maipú,2020,all_causes,65-84,male,299
-13119,Maipú,2020,all_causes,85+,female,171
-13119,Maipú,2020,all_causes,85+,male,75
+13119,Maipú,2020,all_causes,65-84,female,181
+13119,Maipú,2020,all_causes,65-84,male,269
+13119,Maipú,2020,all_causes,85+,female,164
+13119,Maipú,2020,all_causes,85+,male,70
 13119,Maipú,2020,non_accidental,0-64,female,107
 13119,Maipú,2020,non_accidental,0-64,male,136
 13119,Maipú,2020,non_accidental,0-64,undetermined,3
@@ -17224,11 +17224,11 @@ com,municipality,year,cause,age_group,sex,deaths
 13120,Ñuñoa,2019,cardiopulmonary,85+,female,93
 13120,Ñuñoa,2019,cardiopulmonary,85+,male,43
 13120,Ñuñoa,2020,all_causes,0-64,female,31
-13120,Ñuñoa,2020,all_causes,0-64,male,54
-13120,Ñuñoa,2020,all_causes,65-84,female,110
-13120,Ñuñoa,2020,all_causes,65-84,male,108
-13120,Ñuñoa,2020,all_causes,85+,female,195
-13120,Ñuñoa,2020,all_causes,85+,male,92
+13120,Ñuñoa,2020,all_causes,0-64,male,51
+13120,Ñuñoa,2020,all_causes,65-84,female,107
+13120,Ñuñoa,2020,all_causes,65-84,male,102
+13120,Ñuñoa,2020,all_causes,85+,female,192
+13120,Ñuñoa,2020,all_causes,85+,male,89
 13120,Ñuñoa,2020,non_accidental,0-64,female,27
 13120,Ñuñoa,2020,non_accidental,0-64,male,41
 13120,Ñuñoa,2020,non_accidental,65-84,female,105
@@ -18087,12 +18087,12 @@ com,municipality,year,cause,age_group,sex,deaths
 13121,Pedro Aguirre Cerda,2019,cardiopulmonary,65-84,male,24
 13121,Pedro Aguirre Cerda,2019,cardiopulmonary,85+,female,35
 13121,Pedro Aguirre Cerda,2019,cardiopulmonary,85+,male,24
-13121,Pedro Aguirre Cerda,2020,all_causes,0-64,female,27
-13121,Pedro Aguirre Cerda,2020,all_causes,0-64,male,58
-13121,Pedro Aguirre Cerda,2020,all_causes,65-84,female,51
-13121,Pedro Aguirre Cerda,2020,all_causes,65-84,male,69
-13121,Pedro Aguirre Cerda,2020,all_causes,85+,female,74
-13121,Pedro Aguirre Cerda,2020,all_causes,85+,male,27
+13121,Pedro Aguirre Cerda,2020,all_causes,0-64,female,25
+13121,Pedro Aguirre Cerda,2020,all_causes,0-64,male,53
+13121,Pedro Aguirre Cerda,2020,all_causes,65-84,female,50
+13121,Pedro Aguirre Cerda,2020,all_causes,65-84,male,62
+13121,Pedro Aguirre Cerda,2020,all_causes,85+,female,71
+13121,Pedro Aguirre Cerda,2020,all_causes,85+,male,26
 13121,Pedro Aguirre Cerda,2020,non_accidental,0-64,female,23
 13121,Pedro Aguirre Cerda,2020,non_accidental,0-64,male,41
 13121,Pedro Aguirre Cerda,2020,non_accidental,65-84,female,50
@@ -18952,11 +18952,11 @@ com,municipality,year,cause,age_group,sex,deaths
 13122,Peñalolén,2019,cardiopulmonary,85+,female,40
 13122,Peñalolén,2019,cardiopulmonary,85+,male,20
 13122,Peñalolén,2020,all_causes,0-64,female,60
-13122,Peñalolén,2020,all_causes,0-64,male,97
-13122,Peñalolén,2020,all_causes,65-84,female,94
-13122,Peñalolén,2020,all_causes,65-84,male,138
-13122,Peñalolén,2020,all_causes,85+,female,93
-13122,Peñalolén,2020,all_causes,85+,male,46
+13122,Peñalolén,2020,all_causes,0-64,male,95
+13122,Peñalolén,2020,all_causes,65-84,female,91
+13122,Peñalolén,2020,all_causes,65-84,male,128
+13122,Peñalolén,2020,all_causes,85+,female,88
+13122,Peñalolén,2020,all_causes,85+,male,45
 13122,Peñalolén,2020,non_accidental,0-64,female,55
 13122,Peñalolén,2020,non_accidental,0-64,male,68
 13122,Peñalolén,2020,non_accidental,65-84,female,90
@@ -19817,12 +19817,12 @@ com,municipality,year,cause,age_group,sex,deaths
 13123,Providencia,2019,cardiopulmonary,65-84,male,31
 13123,Providencia,2019,cardiopulmonary,85+,female,59
 13123,Providencia,2019,cardiopulmonary,85+,male,38
-13123,Providencia,2020,all_causes,0-64,female,32
-13123,Providencia,2020,all_causes,0-64,male,47
-13123,Providencia,2020,all_causes,65-84,female,76
-13123,Providencia,2020,all_causes,65-84,male,91
+13123,Providencia,2020,all_causes,0-64,female,30
+13123,Providencia,2020,all_causes,0-64,male,44
+13123,Providencia,2020,all_causes,65-84,female,72
+13123,Providencia,2020,all_causes,65-84,male,85
 13123,Providencia,2020,all_causes,85+,female,140
-13123,Providencia,2020,all_causes,85+,male,69
+13123,Providencia,2020,all_causes,85+,male,64
 13123,Providencia,2020,non_accidental,0-64,female,28
 13123,Providencia,2020,non_accidental,0-64,male,41
 13123,Providencia,2020,non_accidental,65-84,female,70
@@ -20681,11 +20681,11 @@ com,municipality,year,cause,age_group,sex,deaths
 13124,Pudahuel,2019,cardiopulmonary,65-84,male,46
 13124,Pudahuel,2019,cardiopulmonary,85+,female,27
 13124,Pudahuel,2019,cardiopulmonary,85+,male,11
-13124,Pudahuel,2020,all_causes,0-64,female,52
-13124,Pudahuel,2020,all_causes,0-64,male,98
-13124,Pudahuel,2020,all_causes,65-84,female,93
-13124,Pudahuel,2020,all_causes,65-84,male,113
-13124,Pudahuel,2020,all_causes,85+,female,51
+13124,Pudahuel,2020,all_causes,0-64,female,51
+13124,Pudahuel,2020,all_causes,0-64,male,97
+13124,Pudahuel,2020,all_causes,65-84,female,92
+13124,Pudahuel,2020,all_causes,65-84,male,109
+13124,Pudahuel,2020,all_causes,85+,female,50
 13124,Pudahuel,2020,all_causes,85+,male,36
 13124,Pudahuel,2020,non_accidental,0-64,female,48
 13124,Pudahuel,2020,non_accidental,0-64,male,70
@@ -21547,12 +21547,12 @@ com,municipality,year,cause,age_group,sex,deaths
 13125,Quilicura,2019,cardiopulmonary,65-84,male,23
 13125,Quilicura,2019,cardiopulmonary,85+,female,17
 13125,Quilicura,2019,cardiopulmonary,85+,male,8
-13125,Quilicura,2020,all_causes,0-64,female,37
-13125,Quilicura,2020,all_causes,0-64,male,83
-13125,Quilicura,2020,all_causes,65-84,female,61
-13125,Quilicura,2020,all_causes,65-84,male,77
-13125,Quilicura,2020,all_causes,85+,female,40
-13125,Quilicura,2020,all_causes,85+,male,19
+13125,Quilicura,2020,all_causes,0-64,female,36
+13125,Quilicura,2020,all_causes,0-64,male,81
+13125,Quilicura,2020,all_causes,65-84,female,58
+13125,Quilicura,2020,all_causes,65-84,male,72
+13125,Quilicura,2020,all_causes,85+,female,39
+13125,Quilicura,2020,all_causes,85+,male,18
 13125,Quilicura,2020,non_accidental,0-64,female,34
 13125,Quilicura,2020,non_accidental,0-64,male,56
 13125,Quilicura,2020,non_accidental,65-84,female,57
@@ -22411,11 +22411,11 @@ com,municipality,year,cause,age_group,sex,deaths
 13126,Quinta Normal,2019,cardiopulmonary,65-84,male,36
 13126,Quinta Normal,2019,cardiopulmonary,85+,female,40
 13126,Quinta Normal,2019,cardiopulmonary,85+,male,22
-13126,Quinta Normal,2020,all_causes,0-64,female,30
-13126,Quinta Normal,2020,all_causes,0-64,male,47
-13126,Quinta Normal,2020,all_causes,65-84,female,72
-13126,Quinta Normal,2020,all_causes,65-84,male,79
-13126,Quinta Normal,2020,all_causes,85+,female,55
+13126,Quinta Normal,2020,all_causes,0-64,female,28
+13126,Quinta Normal,2020,all_causes,0-64,male,45
+13126,Quinta Normal,2020,all_causes,65-84,female,71
+13126,Quinta Normal,2020,all_causes,65-84,male,75
+13126,Quinta Normal,2020,all_causes,85+,female,54
 13126,Quinta Normal,2020,all_causes,85+,male,29
 13126,Quinta Normal,2020,non_accidental,0-64,female,26
 13126,Quinta Normal,2020,non_accidental,0-64,male,34
@@ -23277,12 +23277,12 @@ com,municipality,year,cause,age_group,sex,deaths
 13127,Recoleta,2019,cardiopulmonary,65-84,male,42
 13127,Recoleta,2019,cardiopulmonary,85+,female,34
 13127,Recoleta,2019,cardiopulmonary,85+,male,23
-13127,Recoleta,2020,all_causes,0-64,female,38
-13127,Recoleta,2020,all_causes,0-64,male,94
-13127,Recoleta,2020,all_causes,65-84,female,85
-13127,Recoleta,2020,all_causes,65-84,male,94
-13127,Recoleta,2020,all_causes,85+,female,73
-13127,Recoleta,2020,all_causes,85+,male,36
+13127,Recoleta,2020,all_causes,0-64,female,35
+13127,Recoleta,2020,all_causes,0-64,male,91
+13127,Recoleta,2020,all_causes,65-84,female,81
+13127,Recoleta,2020,all_causes,65-84,male,85
+13127,Recoleta,2020,all_causes,85+,female,72
+13127,Recoleta,2020,all_causes,85+,male,35
 13127,Recoleta,2020,non_accidental,0-64,female,34
 13127,Recoleta,2020,non_accidental,0-64,male,65
 13127,Recoleta,2020,non_accidental,65-84,female,80
@@ -24144,10 +24144,10 @@ com,municipality,year,cause,age_group,sex,deaths
 13128,Renca,2019,cardiopulmonary,85+,female,19
 13128,Renca,2019,cardiopulmonary,85+,male,7
 13128,Renca,2020,all_causes,0-64,female,39
-13128,Renca,2020,all_causes,0-64,male,76
-13128,Renca,2020,all_causes,65-84,female,67
-13128,Renca,2020,all_causes,65-84,male,72
-13128,Renca,2020,all_causes,85+,female,46
+13128,Renca,2020,all_causes,0-64,male,72
+13128,Renca,2020,all_causes,65-84,female,66
+13128,Renca,2020,all_causes,65-84,male,70
+13128,Renca,2020,all_causes,85+,female,45
 13128,Renca,2020,all_causes,85+,male,16
 13128,Renca,2020,non_accidental,0-64,female,34
 13128,Renca,2020,non_accidental,0-64,male,51
@@ -25007,11 +25007,11 @@ com,municipality,year,cause,age_group,sex,deaths
 13129,San Joaquín,2019,cardiopulmonary,65-84,male,20
 13129,San Joaquín,2019,cardiopulmonary,85+,female,32
 13129,San Joaquín,2019,cardiopulmonary,85+,male,8
-13129,San Joaquín,2020,all_causes,0-64,female,25
-13129,San Joaquín,2020,all_causes,0-64,male,52
-13129,San Joaquín,2020,all_causes,65-84,female,47
-13129,San Joaquín,2020,all_causes,65-84,male,71
-13129,San Joaquín,2020,all_causes,85+,female,53
+13129,San Joaquín,2020,all_causes,0-64,female,24
+13129,San Joaquín,2020,all_causes,0-64,male,51
+13129,San Joaquín,2020,all_causes,65-84,female,46
+13129,San Joaquín,2020,all_causes,65-84,male,63
+13129,San Joaquín,2020,all_causes,85+,female,50
 13129,San Joaquín,2020,all_causes,85+,male,27
 13129,San Joaquín,2020,non_accidental,0-64,female,23
 13129,San Joaquín,2020,non_accidental,0-64,male,41
@@ -25872,12 +25872,12 @@ com,municipality,year,cause,age_group,sex,deaths
 13130,San Miguel,2019,cardiopulmonary,85+,female,48
 13130,San Miguel,2019,cardiopulmonary,85+,male,25
 13130,San Miguel,2020,all_causes,0-64,female,30
-13130,San Miguel,2020,all_causes,0-64,male,39
+13130,San Miguel,2020,all_causes,0-64,male,38
 13130,San Miguel,2020,all_causes,0-64,undetermined,1
-13130,San Miguel,2020,all_causes,65-84,female,56
-13130,San Miguel,2020,all_causes,65-84,male,79
-13130,San Miguel,2020,all_causes,85+,female,92
-13130,San Miguel,2020,all_causes,85+,male,43
+13130,San Miguel,2020,all_causes,65-84,female,53
+13130,San Miguel,2020,all_causes,65-84,male,73
+13130,San Miguel,2020,all_causes,85+,female,91
+13130,San Miguel,2020,all_causes,85+,male,41
 13130,San Miguel,2020,non_accidental,0-64,female,27
 13130,San Miguel,2020,non_accidental,0-64,male,32
 13130,San Miguel,2020,non_accidental,0-64,undetermined,1
@@ -26738,11 +26738,11 @@ com,municipality,year,cause,age_group,sex,deaths
 13131,San Ramón,2019,cardiopulmonary,85+,female,15
 13131,San Ramón,2019,cardiopulmonary,85+,male,9
 13131,San Ramón,2020,all_causes,0-64,female,19
-13131,San Ramón,2020,all_causes,0-64,male,55
-13131,San Ramón,2020,all_causes,65-84,female,63
-13131,San Ramón,2020,all_causes,65-84,male,84
-13131,San Ramón,2020,all_causes,85+,female,46
-13131,San Ramón,2020,all_causes,85+,male,20
+13131,San Ramón,2020,all_causes,0-64,male,54
+13131,San Ramón,2020,all_causes,65-84,female,57
+13131,San Ramón,2020,all_causes,65-84,male,73
+13131,San Ramón,2020,all_causes,85+,female,42
+13131,San Ramón,2020,all_causes,85+,male,19
 13131,San Ramón,2020,non_accidental,0-64,female,17
 13131,San Ramón,2020,non_accidental,0-64,male,46
 13131,San Ramón,2020,non_accidental,65-84,female,56
@@ -27601,12 +27601,12 @@ com,municipality,year,cause,age_group,sex,deaths
 13132,Vitacura,2019,cardiopulmonary,65-84,male,16
 13132,Vitacura,2019,cardiopulmonary,85+,female,28
 13132,Vitacura,2019,cardiopulmonary,85+,male,15
-13132,Vitacura,2020,all_causes,0-64,female,15
+13132,Vitacura,2020,all_causes,0-64,female,14
 13132,Vitacura,2020,all_causes,0-64,male,12
-13132,Vitacura,2020,all_causes,65-84,female,39
-13132,Vitacura,2020,all_causes,65-84,male,52
-13132,Vitacura,2020,all_causes,85+,female,53
-13132,Vitacura,2020,all_causes,85+,male,39
+13132,Vitacura,2020,all_causes,65-84,female,36
+13132,Vitacura,2020,all_causes,65-84,male,50
+13132,Vitacura,2020,all_causes,85+,female,51
+13132,Vitacura,2020,all_causes,85+,male,37
 13132,Vitacura,2020,non_accidental,0-64,female,11
 13132,Vitacura,2020,non_accidental,0-64,male,10
 13132,Vitacura,2020,non_accidental,65-84,female,36
@@ -28465,12 +28465,12 @@ com,municipality,year,cause,age_group,sex,deaths
 13201,Puente Alto,2019,cardiopulmonary,65-84,male,86
 13201,Puente Alto,2019,cardiopulmonary,85+,female,70
 13201,Puente Alto,2019,cardiopulmonary,85+,male,36
-13201,Puente Alto,2020,all_causes,0-64,female,114
-13201,Puente Alto,2020,all_causes,0-64,male,211
-13201,Puente Alto,2020,all_causes,65-84,female,227
-13201,Puente Alto,2020,all_causes,65-84,male,243
-13201,Puente Alto,2020,all_causes,85+,female,132
-13201,Puente Alto,2020,all_causes,85+,male,81
+13201,Puente Alto,2020,all_causes,0-64,female,111
+13201,Puente Alto,2020,all_causes,0-64,male,206
+13201,Puente Alto,2020,all_causes,65-84,female,211
+13201,Puente Alto,2020,all_causes,65-84,male,226
+13201,Puente Alto,2020,all_causes,85+,female,128
+13201,Puente Alto,2020,all_causes,85+,male,74
 13201,Puente Alto,2020,non_accidental,0-64,female,97
 13201,Puente Alto,2020,non_accidental,0-64,male,149
 13201,Puente Alto,2020,non_accidental,65-84,female,203

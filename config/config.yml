@@ -149,12 +149,17 @@ mortality_description:
   # non-accidental mortality; their share measures the quality of the
   # certification.
   ill_defined_causes: ["R00-R99"]
+  # COVID-19: underlying causes U07.1 and U07.2, as the records write them, the
+  # only codes for special purposes they hold. These deaths are outside the
+  # outcome (A00-R99) and in none of the groups described, the group of all
+  # the causes included; they are counted with the exclusions.
+  covid19_codes: ["U071", "U072"]
   top_categories: 10                        # most frequent three-character categories listed for each cause group
   chapters_charted: 12                      # chapters with the most deaths, drawn in the figures of the series by chapter
   # Days with too few records. Each day of the study years, in the warm season
   # or not, is compared with the median of the other days of a window centred
-  # on it (deaths from every cause among the residents of the study
-  # municipalities). A day is flagged when a count that low or lower has, for
+  # on it (deaths from every cause except COVID-19 among the residents of the
+  # study municipalities). A day is flagged when a count that low or lower has, for
   # a Poisson variable with that median as its mean, a probability below
   # calendar_level divided by the number of days compared.          TO CONFIRM
   calendar_window_days: 29

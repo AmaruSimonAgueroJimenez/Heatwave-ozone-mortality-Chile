@@ -1,11 +1,11 @@
 cause,age_group,sex,deaths
-all_causes,0-64,female,15526
-all_causes,0-64,male,27549
+all_causes,0-64,female,15483
+all_causes,0-64,male,27455
 all_causes,0-64,undetermined,16
-all_causes,65-84,female,30780
-all_causes,65-84,male,34006
-all_causes,85+,female,26746
-all_causes,85+,male,12653
+all_causes,65-84,female,30654
+all_causes,65-84,male,33802
+all_causes,85+,female,26672
+all_causes,85+,male,12599
 non_accidental,0-64,female,13957
 non_accidental,0-64,male,20593
 non_accidental,0-64,undetermined,16
