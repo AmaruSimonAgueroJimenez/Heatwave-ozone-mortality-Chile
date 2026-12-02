@@ -17,7 +17,8 @@ options(knitr.kable.NA = "")
 # scripts it needs: see run_missing_scripts() in Code/01_functions.R
 run_missing_scripts(c("13_exposure_merge_qc.R", "18_exposure_time_series.R",
   "20_mortality_deis.R", "22_mortality_description.R", "24_emergency_visits.R", "30_models_main.R",
-  "31_attributable_burden.R", "40_sensitivity_analyses.R", "41_distributed_lag_models.R"))
+  "31_attributable_burden.R", "32_compound_scenarios.R", "40_sensitivity_analyses.R",
+  "41_distributed_lag_models.R"))
 read_table <- function(file) fread(file.path(dir_tables, file), encoding = "UTF-8")
 fmt <- function(x, digits = 0) formatC(x, format = "f", digits = digits, big.mark = ",")
 flow <- read_table("mortality_flow.csv")
@@ -48,6 +49,19 @@ stopifnot(nrow(lags_grid) == uniqueN(lags_grid[, .(heatwave, ozone)]))
 burden <- read_table("burden_estimates.csv")[
   outcome == "non_accidental" & lag == lag_main & or_source == "age-specific" &
     level == "total" & category == "any"]
+# The burden in each scenario of the compound exposure with enough deaths in every category
+scenario_enough <- read_table("scenario_effects.csv")[
+  outcome == "non_accidental" & lag == lag_main & enough_deaths == TRUE, .(heatwave, ozone)]
+scenario_burden <- read_table("scenario_burden.csv")[
+  outcome == "non_accidental" & lag == lag_main & category == "any"][
+    scenario_enough, on = .(heatwave, ozone), nomatch = NULL]
+stopifnot(nrow(scenario_burden) == nrow(scenario_enough), nrow(scenario_burden) > 1)
+# The burden with the odds ratios adjusted for the covariates of the plan and humidity
+adjusted_covariates <- names(get_param("sensitivity", "adjustment_increments"))
+burden_adjusted <- read_table("sensitivity_adjustment_burden.csv")[
+  outcome == "non_accidental" & lag == lag_main & category == "any" &
+    adjustment == paste(adjusted_covariates, collapse = " + ")]
+stopifnot(identical(adjusted_covariates, c("pm25", "no2", "hum")), nrow(burden_adjusted) == 1)
 # Heatwave days of each municipality over the study period, working definition
 heatwave_days <- read_table("series_annual_by_municipality.csv")[
   !is.na(com), .(days = sum(heatwave_days)), by = municipality][order(-days)]
@@ -129,7 +143,7 @@ product that was requested.
 | 1 | [Data verification, quality control and maps of spatio-temporal trends](deliverable_1_exposure.html) | Methodology: sources of the data and definition of every variable; coverage and calendars of the sources, temperature thresholds, the 15 heatwave indicators, quality rules of the air pollution series; validation of the ozone exposure against the hourly SINCA records, by leave-one-station-out cross-validation of IDW and kriging and against the CAMS reanalysis; the exposure dataset for 2009-2020 with its codebook; municipal maps of the exposures for every definition (percentile, threshold, duration, ozone series, interpolation method and cut-off), over the municipalities of the Metropolitan Region; time series of temperature, heatwaves, ozone and compound exposure, for every municipality and for their mean, and across the grid of definitions | Done |
 | 2 | [Deaths dataset, case-crossover dataset and mortality summary](deliverable_2_mortality.html) | Methodology: design, source of the death records, selection of the deaths, cause groups, checks of the records, rates and construction of the case-crossover dataset; verification of the death records (fields, cause coding, days with too few records); the clean deaths dataset with its codebook; mortality by cause, age, sex, municipality and year; deaths in time (per day, month, day of the week, rates by year, and the series of every cause group and of every chapter of the ICD-10) and in space (crude and age-standardised rates, maps for every cause, group and measure); the case-crossover dataset with its checks, the exposure at lags 0 to 3, the informative deaths and the analytic dataset ready for the models | Done |
 | | [Annex of deliverable 2: emergency visits and hospital admissions](deliverable_2_annex_morbidity.html) | Two sources of morbidity that are not outcomes of the analysis plan, prepared as the deaths were: the emergency visits of the public network (DEIS, 2009 to 2020) and the admissions to the public hospitals that code their discharges with diagnosis-related groups (GRD, 2019 and 2020). Sources and definitions, verification of the records, clean datasets, counts by cause, age, place and time, and the analytic datasets linked to the exposure | Done; not in the analysis plan |
-| 3 | [Main models, additive interaction and mortality burden](deliverable_3_models.html) | Methodology: the models, the measures of additive interaction and the attributable burden, with their formulas; odds ratios and additive interaction with the working definitions, by cause, age and sex, and across the grid of definitions; excess deaths by exposure category, age group, year and municipality | Done with the working definitions; to be rerun once they are confirmed |
+| 3 | [Main models, additive interaction and mortality burden](deliverable_3_models.html) | Methodology: the models, the measures of additive interaction and the attributable burden, with their formulas; odds ratios and additive interaction with the working definitions, by cause, age and sex, and across the grid of definitions; the scenarios of the compound exposure (every heatwave definition with every ozone cut-off), with the odds ratios, each exposure at each level of the other, the interaction and the causes; excess deaths by exposure category, age group, year and municipality, and for each scenario with the attributable fractions and the part of the interaction | Done with the working definitions; to be rerun once they are confirmed |
 | 4 | [Sensitivity analyses and publication figures](deliverable_4_sensitivity.html) | Methodology: what each sensitivity analysis changes, the models with all the lags and how the figures are drawn; adjustment for PM2.5, nitrogen dioxide, humidity and temperature, three ozone levels, alternative ozone series; all the lags in one model, across the grid of definitions, distributed lag non-linear model of temperature; publication figures | Analyses and figures done with the working definitions; final report pending |
 
 :::
@@ -277,6 +291,17 @@ in the delivered series, lag `r lag_main`). They are not findings to cite.
    excess deaths in the warm seasons of 2009 to 2020,
    `r fmt(burden$excess_pct_of_deaths, 1)`% of the non-accidental deaths, with
    unadjusted odds ratios. ([Deliverable 3](deliverable_3_models.html#sec-burden))
+   With PM2.5, nitrogen dioxide and humidity in the model:
+   `r ci(burden_adjusted$excess, burden_adjusted$excess_low, burden_adjusted$excess_high, 0)`,
+   `r fmt(burden_adjusted$excess_pct_of_deaths, 1)`% of the deaths.
+   ([Adjusted](deliverable_3_models.html#sec-burden-adjusted))
+   The number depends on the definition of the compound exposure: across the
+   `r nrow(scenario_burden)` scenarios of heatwave definition and ozone cut-off
+   with enough deaths it goes from `r fmt(min(scenario_burden$excess))` to
+   `r fmt(max(scenario_burden$excess))` excess deaths,
+   `r fmt(min(scenario_burden$excess_pct_of_deaths), 1)`% to
+   `r fmt(max(scenario_burden$excess_pct_of_deaths), 1)`% of the deaths.
+   ([Scenarios](deliverable_3_models.html#sec-burden-scenarios))
 
 ## Decisions pending
 

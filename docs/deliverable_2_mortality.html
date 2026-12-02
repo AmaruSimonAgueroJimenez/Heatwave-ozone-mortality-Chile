@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Amaru Agüero Jiménez">
-<meta name="dcterms.date" content="2026-12-01">
+<meta name="dcterms.date" content="2026-12-02">
 
 <title>Deliverable 2: deaths dataset, case-crossover dataset and mortality summary</title>
 <style>
@@ -425,7 +425,7 @@ text-transform: uppercase; margin-left: 0.6rem; }
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 1, 2026</p>
+      <p class="date">December 2, 2026</p>
     </div>
   </div>
   
@@ -27974,6 +27974,8 @@ ok   attributable_deaths: delta-method standard error within 2% of the simulated
 ok   burden: Population x Age share x Baseline rate x (OR - 1) x Days does not depend on the population 
 ok   local_percentile: share of the reference values of the same municipality at or below 
 ok   combine_coefficients: sum of two coefficients and its standard error 
+ok   combine_coefficients: heatwave at high ozone is OR11 / OR01, ozone in a heatwave is OR11 / OR10 
+ok   each of the two, over the odds ratio at the other level, is the multiplicative ratio 
 ok   distributed lags: the model with all the lags recovers the true lag structure 
 ok   distributed lags: the single-lag model at lag 2 picks up the earlier lags 
 ok   distributed lags: the cumulative interval covers the true cumulative odds ratio 
@@ -28056,6 +28058,14 @@ ok   read_written_dates: day/month dates as they are written
 ok   read_written_dates stops at a date that is not a day of the calendar, or not written dd/mm/yyyy 
 ok   plain_upper: capital letters without accents, whatever the source writes 
 ok   the emergency files: one per public file, and those read month/day are among them 
+ok   burden_cells: days and deaths of each category, in every municipality and year 
+ok   burden_cells: expected deaths are the deaths per day of the days with neither exposure x days 
+ok   burden_cells: the deaths of the days without a category are counted apart 
+ok   burden_cells stops when a municipality and year has no day with neither exposure 
+ok   compound_day_parts: heatwave, ozone and interaction add up to the days with both exposures 
+ok   compound_day_parts: the interaction part is expected x REOI and observed x AP, intervals included 
+ok   compound_day_parts: the total is the burden of the days with both of attributable_deaths 
+ok   compound_day_parts: delta-method intervals of the single parts equal msm::deltamethod 
 All checks passed.</code></pre>
 </div>
 </div>

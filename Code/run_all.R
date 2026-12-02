@@ -143,6 +143,7 @@ scripts <- c(
   "26_morbidity_exposure.R",        # annex: visits and admissions linked to the exposure
   "30_models_main.R",               # conditional logistic regression
   "31_attributable_burden.R",       # excess deaths by municipality, year and age
+  "32_compound_scenarios.R",        # every scenario of the compound exposure: effects and burden
   "40_sensitivity_analyses.R",      # adjustment, reference category, ozone series
   "41_distributed_lag_models.R",    # all the lags in one model
   "50_figures_publication.R"        # publication figures from the tables

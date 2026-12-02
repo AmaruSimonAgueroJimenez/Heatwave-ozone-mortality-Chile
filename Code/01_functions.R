@@ -874,6 +874,110 @@ attributable_deaths <- function(cells, models, by, conf_level) {
   }))
 }
 
+# Days of each municipality and year in each exposed category of the compound
+# exposure, with the deaths of those days and the deaths expected on them at
+# the rate of the days with neither exposure of the same municipality and year.
+# `daily` has one row per municipality and day:
+#   com, date   municipality and day
+#   year        calendar year of the day
+#   category    "e00" (neither), "e10", "e01", "e11", or NA when the exposure
+#               of the day is not known
+#   deaths      deaths of the day
+# Returns one row per municipality, year and exposed category (every
+# combination, with zero days where there are none):
+#   days, observed          days in the category and their deaths
+#   reference_days,
+#   reference_deaths        days with neither exposure and their deaths
+#   expected                reference_deaths / reference_days x days
+#   deaths_no_category      deaths on the days without a category, all the
+#                           municipalities and years together
+# A municipality and year without a day with neither exposure has no baseline
+# rate, and the function stops.
+burden_cells <- function(daily) {
+  categories <- c("e10", "e01", "e11")
+  stopifnot(
+    all(c("com", "date", "year", "category", "deaths") %in% names(daily)),
+    all(daily$category %in% c("e00", categories, NA)), !anyNA(daily$deaths),
+    all(daily$deaths >= 0), !anyNA(daily$com), !anyNA(daily$year),
+    anyDuplicated(daily[, .(com, date)]) == 0
+  )
+  counts <- daily[!is.na(category), .(days = .N, observed = sum(deaths)),
+                  by = .(com, year, category)]
+  reference <- counts[category == "e00", .(com, year, reference_days = days,
+                                           reference_deaths = observed)]
+  out <- merge(data.table::CJ(com = sort(unique(daily$com)), year = sort(unique(daily$year)),
+                              category = categories),
+               counts, by = c("com", "year", "category"), all.x = TRUE)
+  out[is.na(days), `:=`(days = 0L, observed = 0L)]
+  out <- merge(out, reference, by = c("com", "year"), all.x = TRUE)
+  if (anyNA(out$reference_days)) {
+    stop("Municipalities and years without a day with neither exposure, so without a baseline ",
+         "rate: ", nrow(unique(out[is.na(reference_days), .(com, year)])), call. = FALSE)
+  }
+  out[, expected := reference_deaths / reference_days * days]
+  no_category <- daily[is.na(category), sum(deaths)]
+  out[, deaths_no_category := no_category]
+  data.table::setorder(out, com, year, category)
+  out[]
+}
+
+# Deaths of the days with both exposures, split by what they are attributed to.
+# The excess odds of those days are the sum of the two single excesses and of
+# the interaction:
+#   OR11 - 1 = (OR10 - 1) + (OR01 - 1) + REOI
+# so the excess deaths of the days with both, expected x (OR11 - 1), are
+#   heatwave      expected x (OR10 - 1)
+#   ozone         expected x (OR01 - 1)
+#   interaction   expected x REOI
+# and the attributable deaths among those observed, observed x (OR11 - 1) / OR11,
+#   heatwave      observed x (OR10 - 1) / OR11
+#   ozone         observed x (OR01 - 1) / OR11
+#   interaction   observed x AP
+# `expected` and `observed`: deaths expected at the baseline rate and deaths
+# observed on the days with both exposures. `beta`: log odds ratios named e10,
+# e01 and e11; `covariance`: their covariance matrix. Intervals by the delta
+# method; only the odds ratios carry uncertainty.
+compound_day_parts <- function(expected, observed, beta, covariance, conf_level) {
+  categories <- c("e10", "e01", "e11")
+  stopifnot(length(expected) == 1, length(observed) == 1, !is.na(expected), !is.na(observed),
+            all(categories %in% names(beta)), all(categories %in% rownames(covariance)))
+  beta <- beta[categories]
+  covariance <- covariance[categories, categories]
+  stopifnot(!anyNA(beta), !anyNA(covariance))
+  z <- stats::qnorm(1 - (1 - conf_level) / 2)
+  or10 <- exp(beta[["e10"]])
+  or01 <- exp(beta[["e01"]])
+  or11 <- exp(beta[["e11"]])
+  se_of <- function(gradient) sqrt(drop(t(gradient) %*% covariance %*% gradient))
+  reoi <- or11 - or10 - or01 + 1
+  parts <- list(
+    heatwave = list(excess = or10 - 1, excess_gradient = c(or10, 0, 0),
+                    fraction = (or10 - 1) / or11,
+                    fraction_gradient = c(or10 / or11, 0, -(or10 - 1) / or11)),
+    ozone = list(excess = or01 - 1, excess_gradient = c(0, or01, 0),
+                 fraction = (or01 - 1) / or11,
+                 fraction_gradient = c(0, or01 / or11, -(or01 - 1) / or11)),
+    interaction = list(excess = reoi, excess_gradient = c(-or10, -or01, or11),
+                       fraction = reoi / or11,
+                       fraction_gradient = c(-or10 / or11, -or01 / or11, (or10 + or01 - 1) / or11)),
+    total = list(excess = or11 - 1, excess_gradient = c(0, 0, or11),
+                 fraction = (or11 - 1) / or11, fraction_gradient = c(0, 0, 1 / or11))
+  )
+  data.table::rbindlist(lapply(names(parts), function(name) {
+    part <- parts[[name]]
+    excess <- expected * part$excess
+    se_excess <- expected * se_of(part$excess_gradient)
+    attributable <- observed * part$fraction
+    se_attributable <- observed * se_of(part$fraction_gradient)
+    data.table::data.table(
+      part = name, excess = excess, excess_low = excess - z * se_excess,
+      excess_high = excess + z * se_excess, attributable = attributable,
+      attributable_low = attributable - z * se_attributable,
+      attributable_high = attributable + z * se_attributable
+    )
+  }))
+}
+
 # ---- Codebooks ----------------------------------------------------------------
 
 # Description of a variable of the deaths dataset (Code/20), which the

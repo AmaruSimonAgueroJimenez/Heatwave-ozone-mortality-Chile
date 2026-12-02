@@ -6,9 +6,11 @@
 #   Data/Derived/exposure_2009_2020.csv                    (script 13)
 #   Data/Derived/exposure_air_pollution_all.csv            (script 11)
 #   Output/Tables/models_grid.csv                          (script 30)
+#   Output/Tables/burden_estimates.csv                     (script 31), as a check
 # Outputs
 #   Output/Tables/sensitivity_adjustment_or.csv            odds ratios by adjustment
 #   Output/Tables/sensitivity_adjustment_interaction.csv   REOI, AP, S by adjustment
+#   Output/Tables/sensitivity_adjustment_burden.csv        attributable deaths by adjustment
 #   Output/Tables/sensitivity_reference_or.csv             three ozone levels
 #   Output/Tables/sensitivity_reference_interaction.csv
 #   Output/Tables/sensitivity_ozone_series.csv             alternative ozone series
@@ -18,6 +20,13 @@
 #    same lag as the exposure, one at a time and together, and (not in the
 #    plan) with the temperature of the same day. Every variant uses the same
 #    deaths: those whose referent days have all the covariates.
+#    The burden of script 31 is computed again with the odds ratios of each
+#    variant, one per category for all ages, on the same days and deaths:
+#      excess        (deaths on E00 days / E00 days) x (OR - 1) x days in the category
+#      attributable  deaths observed on the days of the category x (OR - 1) / OR
+#    The days and the observed and expected deaths are those of every
+#    warm-season day of the study, whether or not its covariates are known;
+#    the script stops if they differ from those of script 31.
 # 2. Reference category. Three ozone levels (low, medium, high) instead of two,
 #    so that the reference is "no heatwave and low ozone" as worded in the plan.
 # 3. Ozone series. The same model with each ozone series of the exposure
@@ -68,6 +77,33 @@ model_data <- lapply(setNames(outcomes, outcomes), function(outcome) {
   prepare_model_data(cc, lagged, outcome, "all", age_labels)
 })
 
+# Category of the compound exposure of every warm-season day of the study, by
+# lag, and the deaths of each day: the cells of the burden (as in script 31)
+categories <- c("e10", "e01", "e11")
+study_days <- warm_study[, .(com, date, year)]
+day_flags <- merge(study_days,
+                   lagged_exposure(exposure[, c("com", "date", heatwave_main, ozone_flag_main),
+                                            with = FALSE],
+                                   c(heatwave_main, ozone_flag_main), lags),
+                   by = c("com", "date"))
+setorder(day_flags, com, date)
+stopifnot(nrow(day_flags) == nrow(study_days))
+day_category <- function(lag) {
+  tolower(as.character(compound_category(day_flags[[paste0(heatwave_main, "_lag", lag)]],
+                                         day_flags[[paste0(ozone_flag_main, "_lag", lag)]])))
+}
+daily_deaths <- lapply(setNames(outcomes, outcomes), function(outcome) {
+  case_rows <- cc[select_case_rows(cc, outcome, "all", age_labels) & case == 1]
+  x <- merge(day_flags[, .(com, date, year)],
+             case_rows[, .(deaths = .N), by = .(com, date = case_date)],
+             by = c("com", "date"), all.x = TRUE)
+  x[is.na(deaths), deaths := 0L]
+  setorder(x, com, date)
+  stopifnot(sum(x$deaths) == nrow(case_rows),              # every death falls on a study day
+            identical(x$com, day_flags$com), all(x$date == day_flags$date))
+  x
+})
+
 # ---- 1. Multi-pollutant adjustment -------------------------------------------
 
 covariates <- names(increments)
@@ -97,8 +133,15 @@ run_adjustment <- function(outcome, lag) {
   d <- d[stratum %in% keep]
   label <- data.table(outcome = outcome, lag = lag, deaths = d[case == 1, sum(n_deaths)],
                       deaths_dropped = deaths_before - d[case == 1, sum(n_deaths)])
+  # Days, observed and expected deaths of each category, the same for every variant
+  cells <- burden_cells(cbind(daily_deaths[[outcome]], category = day_category(lag)))
+  cells[, age_group := "all"]
+  exposed <- rbind(cells[, .(exposure_days = sum(days)), by = category],
+                   cells[, .(category = "any", exposure_days = sum(days))])
+  deaths_total <- sum(daily_deaths[[outcome]]$deaths)
   or_rows <- list()
   interaction_rows <- list()
+  burden_rows <- list()
   for (name in names(adjustments)) {
     keys <- adjustments[[name]]
     terms <- c(setdiff(keys, "temperature"), if ("temperature" %in% keys) temperature_terms)
@@ -118,8 +161,17 @@ run_adjustment <- function(outcome, lag) {
     or_rows[[name]] <- cbind(label, adjustment = name, or, fit_warnings = fit_warnings)
     interaction_rows[[name]] <- cbind(label, adjustment = name, result$interaction,
                                       fit_warnings = fit_warnings)
+    model <- list(all = list(beta = stats::coef(result$fit)[categories],
+                             covariance = stats::vcov(result$fit)[categories, categories]))
+    burden <- merge(attributable_deaths(cells, model, character(0), conf_level), exposed,
+                    by = "category", sort = FALSE)
+    burden[, `:=`(deaths_total = deaths_total,
+                  excess_pct_of_deaths = 100 * excess / deaths_total,
+                  attributable_pct_of_deaths = 100 * attributable / deaths_total)]
+    burden_rows[[name]] <- cbind(label, adjustment = name, burden, fit_warnings = fit_warnings)
   }
-  list(or = rbindlist(or_rows), interaction = rbindlist(interaction_rows))
+  list(or = rbindlist(or_rows), interaction = rbindlist(interaction_rows),
+       burden = rbindlist(burden_rows))
 }
 jobs <- CJ(outcome = outcomes, lag = lags, sorted = FALSE)
 adjusted <- lapply(seq_len(nrow(jobs)), function(i) run_adjustment(jobs$outcome[i], jobs$lag[i]))
@@ -130,6 +182,19 @@ adjustment_or[, increment := vapply(term, function(x) {
 fwrite(adjustment_or, file.path(dir_tables, "sensitivity_adjustment_or.csv"))
 fwrite(rbindlist(lapply(adjusted, `[[`, "interaction")),
        file.path(dir_tables, "sensitivity_adjustment_interaction.csv"))
+adjustment_burden <- rbindlist(lapply(adjusted, `[[`, "burden"))
+# The same days, observed and expected deaths as the burden of script 31, for
+# the outcomes that both scripts cover
+reference_burden <- fread(file.path(dir_tables, "burden_estimates.csv"), encoding = "UTF-8")[
+  or_source == "all ages" & level == "total" & outcome %in% outcomes]
+same_cells <- merge(adjustment_burden[adjustment == "none"], reference_burden,
+                    by = c("outcome", "lag", "category"), suffixes = c("", "_31"))
+stopifnot(nrow(same_cells) == nrow(reference_burden), nrow(same_cells) > 0,
+          all(same_cells$exposure_days == same_cells$exposure_days_31),
+          all(same_cells$observed == same_cells$observed_31),
+          all(same_cells$deaths_total == same_cells$deaths_total_31),
+          max(abs(same_cells$expected - same_cells$expected_31)) < 1e-6)
+fwrite(adjustment_burden, file.path(dir_tables, "sensitivity_adjustment_burden.csv"))
 
 # ---- 2. Reference category: three ozone levels --------------------------------
 

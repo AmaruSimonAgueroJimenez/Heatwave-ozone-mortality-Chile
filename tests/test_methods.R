@@ -227,6 +227,19 @@ check("combine_coefficients: sum of two coefficients and its standard error",
       isTRUE(all.equal(combined$log_or[1], sum(coef(weighted)[c("e10", "e01")]))) &&
       isTRUE(all.equal(combined$se[1], se_sum)) &&
       isTRUE(all.equal(combined$or[2], unname(exp(coef(weighted)["e11"])))))
+# The association of each exposure at each level of the other (Code/32)
+strata <- combine_coefficients(weighted, matrix(c(0, -1, 1, -1, 0, 1), 2, byrow = TRUE,
+                                                dimnames = list(NULL, c("e10", "e01", "e11"))),
+                               conf_level = 0.95)
+ratio <- compound_results(collapsed, conf_level = 0.95)$interaction[measure == "multiplicative ratio",
+                                                                    estimate]
+or_of_term <- function(term) unname(exp(coef(weighted)[term]))
+check("combine_coefficients: heatwave at high ozone is OR11 / OR01, ozone in a heatwave is OR11 / OR10",
+      isTRUE(all.equal(strata$or[1], or_of_term("e11") / or_of_term("e01"))) &&
+      isTRUE(all.equal(strata$or[2], or_of_term("e11") / or_of_term("e10"))))
+check("each of the two, over the odds ratio at the other level, is the multiplicative ratio",
+      isTRUE(all.equal(strata$or[1] / or_of_term("e10"), ratio)) &&
+      isTRUE(all.equal(strata$or[2] / or_of_term("e01"), ratio)))
 
 # ---- 11. Distributed lags: effects at lags 0 and 1 only ----------------------
 # A persistent exposure (as a heatwave) with true odds ratios 1.15 at lag 0 and
@@ -801,5 +814,69 @@ check("the emergency files: one per public file, and those read month/day are am
       identical(length(emergency_files()), length(emergency_official_files())) &&
       all(unlist(emergency_rules$day_month_exchanged_files) %in%
             seq(emergency_rules$file_years[[1]], emergency_rules$file_years[[2]])))
+
+# ---- 25. Scenarios: cells of the burden, parts of the days with both exposures --
+# Two municipalities and two years, with the days of each listed by hand
+toy_days <- data.table(
+  com = rep(c(1L, 2L), each = 12),
+  date = rep(c(seq(as.Date("2010-01-01"), by = "day", length.out = 6),
+               seq(as.Date("2011-01-01"), by = "day", length.out = 6)), 2),
+  category = c("e00", "e00", "e00", "e10", "e11", "e11",     # municipality 1, 2010
+               "e00", "e00", "e01", "e01", "e01", NA,        # municipality 1, 2011
+               "e00", "e10", "e10", "e01", "e11", "e00",     # municipality 2, 2010
+               "e00", "e00", "e00", "e00", "e11", "e01"),    # municipality 2, 2011
+  deaths = c(4L, 6L, 5L, 7L, 9L, 8L,
+             3L, 5L, 6L, 4L, 5L, 2L,
+             10L, 12L, 9L, 11L, 15L, 8L,
+             2L, 3L, 1L, 2L, 4L, 3L)
+)
+toy_days[, year := year(date)]
+toy_cells <- burden_cells(toy_days)
+# By hand: deaths per day on the days with neither exposure are 15/3, 8/2, 18/2 and 8/4
+check("burden_cells: days and deaths of each category, in every municipality and year",
+      identical(toy_cells$category, rep(c("e01", "e10", "e11"), 4)) &&
+      identical(toy_cells$days, c(0L, 1L, 2L, 3L, 0L, 0L, 1L, 2L, 1L, 1L, 0L, 1L)) &&
+      identical(toy_cells$observed, c(0L, 7L, 17L, 15L, 0L, 0L, 11L, 21L, 15L, 3L, 0L, 4L)))
+check("burden_cells: expected deaths are the deaths per day of the days with neither exposure x days",
+      isTRUE(all.equal(toy_cells$expected, c(0, 5, 10, 12, 0, 0, 9, 18, 9, 2, 0, 2))))
+check("burden_cells: the deaths of the days without a category are counted apart",
+      all(toy_cells$deaths_no_category == 2L))
+check("burden_cells stops when a municipality and year has no day with neither exposure",
+      stopped(burden_cells(toy_days[!(com == 1L & year == 2011L & category %in% "e00")])))
+
+b <- c(e10 = log(1.08), e01 = log(1.03), e11 = log(1.20))
+V <- matrix(c(4, 1, 1.5, 1, 3, 1.2, 1.5, 1.2, 6), 3, dimnames = list(names(b), names(b))) * 1e-4
+toy_parts <- compound_day_parts(expected = 650, observed = 720, b, V, conf_level = 0.95)
+toy_measures <- additive_interaction(b, V, conf_level = 0.95)
+part_row <- function(name) toy_parts[part == name]
+check("compound_day_parts: heatwave, ozone and interaction add up to the days with both exposures",
+      isTRUE(all.equal(toy_parts[part != "total", sum(excess)], part_row("total")$excess)) &&
+      isTRUE(all.equal(toy_parts[part != "total", sum(attributable)], part_row("total")$attributable)) &&
+      isTRUE(all.equal(part_row("total")$excess, 650 * (1.20 - 1))) &&
+      isTRUE(all.equal(part_row("total")$attributable, 720 * (1.20 - 1) / 1.20)))
+check("compound_day_parts: the interaction part is expected x REOI and observed x AP, intervals included",
+      isTRUE(all.equal(unlist(part_row("interaction")[, .(excess, excess_low, excess_high)],
+                              use.names = FALSE),
+                       650 * unlist(toy_measures[measure == "REOI", .(estimate, low, high)],
+                                    use.names = FALSE))) &&
+      isTRUE(all.equal(unlist(part_row("interaction")[, .(attributable, attributable_low,
+                                                           attributable_high)], use.names = FALSE),
+                       720 * unlist(toy_measures[measure == "AP", .(estimate, low, high)],
+                                    use.names = FALSE))))
+one_cell <- data.table(age_group = "all", category = c("e10", "e01", "e11"),
+                       expected = c(0, 0, 650), observed = c(0, 0, 720))
+whole_days <- attributable_deaths(one_cell, list(all = list(beta = b, covariance = V)),
+                                  by = character(0), conf_level = 0.95)[category == "e11"]
+columns <- c("excess", "excess_low", "excess_high", "attributable", "attributable_low",
+             "attributable_high")
+check("compound_day_parts: the total is the burden of the days with both of attributable_deaths",
+      isTRUE(all.equal(unlist(part_row("total")[, ..columns]), unlist(whole_days[, ..columns]))))
+z <- qnorm(0.975)
+se_heatwave <- 720 * msm::deltamethod(~ (exp(x1) - 1) / exp(x3), b, V)
+se_ozone <- 650 * msm::deltamethod(~ exp(x2) - 1, b, V)
+check("compound_day_parts: delta-method intervals of the single parts equal msm::deltamethod",
+      isTRUE(all.equal(part_row("heatwave")$attributable_high - part_row("heatwave")$attributable,
+                       z * se_heatwave)) &&
+      isTRUE(all.equal(part_row("ozone")$excess_high - part_row("ozone")$excess, z * se_ozone)))
 
 cat("\nAll checks passed.\n")

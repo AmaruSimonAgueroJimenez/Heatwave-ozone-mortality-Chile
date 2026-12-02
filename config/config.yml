@@ -274,6 +274,40 @@ burden:
   # by municipality, calendar year and age group (Code/31).
   outcomes: [non_accidental, cardiopulmonary]
 
+scenarios:
+  # Scenarios of the compound exposure (Code/32): every heatwave definition
+  # with every cut-off of the working ozone series (air_pollution:
+  # ozone_series_main and interpolation_method_main), for every cause group.
+  # The burden is computed for the outcomes of `burden`.
+  # A scenario, cause and lag with fewer deaths than this in any of the three
+  # exposed categories (on the day whose exposure is used) is not drawn in the
+  # figures and is left out of the ranges quoted in the text: its odds ratios
+  # are too imprecise to read. The tables keep every estimate, with the number
+  # of deaths behind it.                                           TO CONFIRM
+  min_deaths_per_category: 20
+  # Scenarios that share their thresholds with a reference study of the plan:
+  # the percentile of the heat threshold, the number of days and the ozone
+  # cut-off. Deliverable 3 marks them and shows them together, each for the
+  # outcome that the study analysed. The temperature metric (apparent
+  # temperature in Ma and others), the ozone metric (daily maximum 8-hour mean
+  # in both) and the period of the percentiles are those of each study, not
+  # the ones of this project.
+  #   Ma and others (2025): heat wave at or above P85, P87.5, P90, P92.5 or
+  #     P95 for 2 to 5 days; ozone pollution at or above P75, 160 ug/m3 or P95
+  #   Hu and others (2025): heatwave at or above P92.5 for 3 days, and P90,
+  #     P92.5 or P95 for 2 to 4 days as alternatives; high ozone above P50
+  reference_studies:
+    - study: "Ma and others (2025)"
+      outcome: cardiopulmonary
+      heatwave_thresholds: [p90, p95]
+      heatwave_days: [2, 3, 4]
+      ozone_cutoffs: [75]
+    - study: "Hu and others (2025)"
+      outcome: non_accidental
+      heatwave_thresholds: [p90, p95]
+      heatwave_days: [2, 3, 4]
+      ozone_cutoffs: [50]
+
 population:
   # The INE projections by municipality give single years of age up to 79 and
   # one group for 80 years or more. Rates per 100,000 are therefore computed

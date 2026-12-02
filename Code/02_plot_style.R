@@ -23,6 +23,12 @@ colour_sex <- c("Women" = "#2a78d6", "Men" = "#eb6834")
 colour_rate <- c("Crude" = "#2a78d6", "Standardised by age" = "#eb6834")
 colour_cause_pair <- c("Cardiovascular" = "#2a78d6", "Respiratory" = "#eb6834")
 colour_kind <- c("Hospital" = "#2a78d6", "SAPU" = "#eb6834", "SAR" = "#1baf7a")   # emergency establishments
+# Heatwave odds ratio by level of ozone (scenarios of the compound exposure)
+colour_ozone_level <- c("Ozone at or below the cut-off" = "#2a78d6",
+                        "Ozone above the cut-off" = "#eb6834")
+# Parts of the burden of the days with both exposures: each part keeps the
+# colour of the exposure it belongs to, and the interaction that of the days with both
+colour_part <- c("Heatwave" = "#eb6834", "High ozone" = "#2a78d6", "Interaction" = "#1baf7a")
 
 ramp_blue <- c("#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b")
 ramp_orange <- c("#fbe3d6", "#f7c4aa", "#f2a17b", "#eb6834", "#c4501f", "#983b13", "#6c2a0d")

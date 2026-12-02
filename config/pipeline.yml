@@ -244,11 +244,22 @@
     - Output/Tables/burden_estimates.csv
     - Output/Tables/burden_baseline_rates.csv
 
+32_compound_scenarios.R:
+  needs: [13_exposure_merge_qc.R, 21_case_crossover_dataset.R, 30_models_main.R, 31_attributable_burden.R]
+  writes:
+    - Output/Tables/scenario_definitions.csv
+    - Output/Tables/scenario_effects.csv
+    - Output/Tables/scenario_burden.csv
+    - Output/Tables/scenario_burden_by_year.csv
+    - Output/Tables/scenario_burden_by_municipality.csv
+    - Output/Tables/scenario_compound_parts.csv
+
 40_sensitivity_analyses.R:
-  needs: [11_exposure_air_pollution.R, 13_exposure_merge_qc.R, 21_case_crossover_dataset.R, 30_models_main.R]
+  needs: [11_exposure_air_pollution.R, 13_exposure_merge_qc.R, 21_case_crossover_dataset.R, 30_models_main.R, 31_attributable_burden.R]
   writes:
     - Output/Tables/sensitivity_adjustment_or.csv
     - Output/Tables/sensitivity_adjustment_interaction.csv
+    - Output/Tables/sensitivity_adjustment_burden.csv
     - Output/Tables/sensitivity_reference_or.csv
     - Output/Tables/sensitivity_reference_interaction.csv
     - Output/Tables/sensitivity_ozone_series.csv

@@ -274,7 +274,7 @@ change in the code, in the inputs or in `config/config.yml`, it is
 
 | Script | Reads | Writes | Parts of this page |
 |:-------|:------|:--------------|:------|
-| `Code/40_sensitivity_analyses.R` | `Data/Derived/case_crossover.csv`, `exposure_lagged.csv`, `exposure_2009_2020.csv`, `exposure_air_pollution_all.csv`; `Output/Tables/models_grid.csv` | `Output/Tables/sensitivity_adjustment_or.csv`, `sensitivity_adjustment_interaction.csv`, `sensitivity_reference_or.csv`, `sensitivity_reference_interaction.csv`, `sensitivity_ozone_series.csv` | Sensitivity analyses |
+| `Code/40_sensitivity_analyses.R` | `Data/Derived/case_crossover.csv`, `exposure_lagged.csv`, `exposure_2009_2020.csv`, `exposure_air_pollution_all.csv`; `Output/Tables/models_grid.csv`; as a check, `burden_estimates.csv` | `Output/Tables/sensitivity_adjustment_or.csv`, `sensitivity_adjustment_interaction.csv`, `sensitivity_adjustment_burden.csv`, `sensitivity_reference_or.csv`, `sensitivity_reference_interaction.csv`, `sensitivity_ozone_series.csv` | Sensitivity analyses; the burden with adjusted odds ratios is shown in [deliverable 3](deliverable_3_models.html#sec-burden-adjusted) |
 | `Code/41_distributed_lag_models.R` | `case_crossover.csv`, `exposure_lagged.csv`, `exposure_2009_2020.csv` | `Output/Tables/lags_compound_or.csv`, `lags_compound_interaction.csv`, `lags_grid.csv`, `lags_temperature_or.csv`, `lags_temperature_curve.csv`, `lags_ozone_or.csv` | Lag structure |
 | `Code/50_figures_publication.R` | The tables of `Output/Tables`; the municipal polygons | The files `figure_*` of `Output/Figures`, as PDF and PNG; `figures_session_info.txt` | Publication figures |
 | `tests/test_methods.R` | Nothing: small examples built in the script | The list of checks | Method checks |
@@ -469,6 +469,10 @@ The REOI stays between `r fmt(reoi_range$lowest, 3)` and
 `r fmt(reoi_range$highest, 3)` across the `r reoi_range$fits` combinations of
 cause, lag and adjustment, and its 95% interval
 `r if (reoi_range$excluding_zero == 0) "includes zero in all of them" else sprintf("excludes zero in %d of them", reoi_range$excluding_zero)`.
+
+The mortality burden computed with the odds ratios of each of these models,
+and of those of the next section, is in
+[deliverable 3](deliverable_3_models.html#sec-burden-adjusted).
 
 ## Adjustment for temperature
 
