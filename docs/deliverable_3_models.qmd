@@ -18,7 +18,7 @@ definitions that the principal investigator has not confirmed.
 | Tables of the individual, joint and interaction models | [Main models and additive interaction](#sec-models) |
 | Measures of additive synergy (REOI) | [Additive interaction](#sec-interaction), [by cause of death](#sec-causes) and [across the grid of definitions](#sec-grid) |
 | Interaction matrices across threshold scenarios | [Scenarios of the compound exposure](#sec-scenarios): odds ratios, each exposure at each level of the other, interaction and causes, for every definition |
-| Best exposure and best model | [Best exposure and best model](#sec-choice): the scenario with the best fit in the models of the two reference studies, and three models compared, each model and each exposure in its tab |
+| Best exposure and best model | [Best exposure and best model](#sec-choice): the scenario with the best fit in the models of the two reference studies, and three models compared, each model and each exposure in its tab. [Each model for each cause of death](#sec-causes-models): the odds ratios and the attributable deaths of the exposure chosen, one tab per model and per cause |
 | Vulnerability by subgroups | [Vulnerability by subgroups: age and sex](#sec-subgroups) |
 | Mortality burden | [Attributable mortality burden](#sec-burden), [with adjusted odds ratios](#sec-burden-adjusted), and [in each scenario](#sec-burden-scenarios) with the attributable fractions |
 | Decisions pending | [Points to settle](#sec-settle) |
@@ -34,8 +34,8 @@ definitions and the methods.
 **How to read this page.** The list on the left goes to the parts of the
 page. The long parts are divided into tabs, under their title: one tab per
 section, so that only one section is on screen at a time. Some sections have
-tabs of their own: one per model, per scenario of the compound exposure or
-per breakdown of the burden. A link to a section opens its tab. The tables
+tabs of their own: one per model, per scenario of the compound exposure, per
+cause of death or per breakdown of the burden. A link to a section opens its tab. The tables
 and the figures can be downloaded: each table has an **Excel** button above
 it, and each figure a **PNG, 600 dpi** button below it.
 
@@ -583,6 +583,25 @@ exposure that the model measures badly, here the heat and the ozone that
 the categories of the day do not capture. It is shown as a diagnostic and
 is not part of the rules.
 
+**Every cause of death.** The exposure chosen is then fitted to each of the
+`r method$scenario_causes` cause groups, with the same three designs and
+sets of covariates and at the same lag. Neither the exposure nor the model
+is chosen again for each cause: the fits show how the choice made with one
+outcome carries over to the causes, which are parts of it. The conditional
+designs give an estimate when each category has deaths of the cause. The
+two-stage design needs them in every municipality, and is fitted only to
+the causes that have them. With the odds ratios of each fit, the deaths
+attributable to each category are computed as for the scenarios
+([Attributable mortality burden](#sec-methods-burden)): the excess deaths of
+the plan, with the baseline rate of the cause in each municipality and
+year, and the attributable number, with one odds ratio per category for all
+ages. The odds ratio of the two-stage design is the mean of the
+municipalities, and the burden applies it to all of them. The script stops
+if these fits differ from those of the choice for its outcomes, if the
+case-crossover fits differ from those of the
+[scenarios](#sec-methods-scenarios) for any cause, or if the burden differs
+from that of the scenarios for the outcomes it shares with them.
+
 ## Attributable mortality burden
 
 []{#sec-methods-burden .tab-anchor}
@@ -782,7 +801,7 @@ change in the code, in the inputs or in `config/config.yml`, it is
 | `Code/30_models_main.R` | `Data/Derived/case_crossover.csv`, `exposure_lagged.csv` | `Output/Tables/models_main_or.csv`, `models_main_interaction.csv`, `models_grid.csv`, `models_ozone_continuous.csv` | Main models and additive interaction; causes; subgroups; grid of definitions; continuous ozone |
 | `Code/31_attributable_burden.R` | The same two datasets; `Data/Derived/exposure_2009_2020.csv`; `models_main_or.csv`; INE population projections | `Output/Tables/burden_estimates.csv`, `burden_odds_ratios.csv`, `burden_baseline_rates.csv`, `burden_population.csv` | Attributable mortality burden |
 | `Code/32_compound_scenarios.R` | The same two datasets; `Data/Derived/exposure_2009_2020.csv`; `burden_population.csv`; as checks, `compound_frequency_by_year.csv`, `models_main_or.csv`, `models_grid.csv` and `burden_estimates.csv` | `Output/Tables/scenario_definitions.csv`, `scenario_effects.csv`, `scenario_burden.csv`, `scenario_burden_by_year.csv`, `scenario_burden_by_municipality.csv`, `scenario_compound_parts.csv` | Scenarios of the compound exposure; the burden in each scenario |
-| `Code/33_exposure_model_choice.R` | `Data/Derived/case_crossover.csv`, `exposure_2009_2020.csv`; as checks, `scenario_definitions.csv` and `scenario_effects.csv` | `Output/Tables/selection_fit.csv`, `selection_exposures.csv`, `selection_stability.csv`, `selection_negative_control.csv`, `selection_seasons.csv`, `selection_covariates.csv` | Best exposure and best model |
+| `Code/33_exposure_model_choice.R` | `Data/Derived/case_crossover.csv`, `exposure_2009_2020.csv`; as checks, `scenario_definitions.csv` and `scenario_effects.csv` | `Output/Tables/selection_fit.csv`, `selection_exposures.csv`, `selection_stability.csv`, `selection_negative_control.csv`, `selection_seasons.csv`, `selection_covariates.csv`, `selection_causes.csv`, `selection_causes_burden.csv` | Best exposure and best model; each model for each cause of death |
 | `Code/40_sensitivity_analyses.R`, of [deliverable 4](deliverable_4_sensitivity.html) | The same two datasets; `Data/Derived/exposure_2009_2020.csv`; as a check, `burden_estimates.csv` | Of its tables, this page reads `Output/Tables/sensitivity_adjustment_burden.csv` and `sensitivity_adjustment_interaction.csv` | The burden with adjusted odds ratios |
 | `tests/test_methods.R` | Nothing: small examples built in the script | The list of checks | Checks |
 
@@ -2949,6 +2968,738 @@ close_block(colons = 5)
 
 ::::::
 
+# Each model for each cause of death {#sec-causes-models}
+
+*Script: `Code/33_exposure_model_choice.R`. Tables:
+`Output/Tables/selection_causes.csv` and `selection_causes_burden.csv`. The
+models are those of
+[Choice of the exposure and of the model](#sec-methods-choice), and the
+attributable deaths those of
+[Attributable mortality burden](#sec-methods-burden), with one odds ratio per
+category for all ages.*
+
+```{r}
+#| label: setup-causes-models
+#| include: false
+library(patchwork)
+cause_models <- read_table("selection_causes.csv")
+cause_deaths <- read_table("selection_causes_burden.csv")
+# Very wide confidence limits are written as long integers; read them as numbers
+cause_estimates <- grep("^(log_or|se|or|cov|reoi|ap|s|tau|se_ratio)(_|$)", names(cause_models), value = TRUE)
+cause_models[, (cause_estimates) := lapply(.SD, as.numeric), .SDcols = cause_estimates]
+# A fit that is not the model of a study has no model name: the files hold an empty text there
+cause_models[model == "", model := NA_character_]
+cause_deaths[model == "", model := NA_character_]
+cause_order <- names(cause_labels)
+stopifnot(
+  setequal(cause_models$outcome, cause_order), setequal(cause_deaths$outcome, cause_order),
+  # The exposure of these tables is the one chosen in the part before
+  all(cause_models$heatwave == chosen_exposure$heatwave), all(cause_models$ozone == chosen_exposure$ozone),
+  nrow(cause_models) == length(cause_order) * length(design_names) * length(adjustment_names),
+  setequal(cause_models[!is.na(model), model], choice_models$model),
+  cause_models[!is.na(model), .N, by = model][, all(N == length(cause_order))],
+  # The model of each study is the design and the covariates that the part before gives it
+  nrow(merge(unique(cause_models[!is.na(model), .(model, design, adjustment)]), choice_models,
+             by = c("model", "design", "adjustment"))) == nrow(choice_models),
+  # A cause is estimable in the conditional designs when each category has deaths
+  cause_models[design != "two_stage", all(estimable == (deaths_e10 > 0 & deaths_e01 > 0 & deaths_e11 > 0))],
+  # and in the two-stage design when every municipality has them
+  cause_models[design == "two_stage", all(estimable == (municipalities_estimable == n_municipalities))]
+)
+# For the outcome of the choice, the fits of the part before
+same_fits <- merge(cause_models[outcome == deciding], at_chosen, by = c("design", "adjustment"),
+                   suffixes = c("", "_choice"))
+stopifnot(nrow(same_fits) == nrow(at_chosen),
+          same_fits[, max(abs(or_e10 - or_e10_choice), abs(or_e01 - or_e01_choice),
+                          abs(or_e11 - or_e11_choice), abs(reoi - reoi_choice))] < 1e-9)
+
+# The causes of one model, as its study specifies it, in the order of the labels
+cause_rows <- function(which_model) {
+  d <- cause_models[model == which_model][match(cause_order, outcome)]
+  stopifnot(nrow(d) == length(cause_order), !anyNA(d$outcome))
+  d
+}
+# The causes drawn and quoted: an estimate, and enough deaths in every category
+cause_drawn <- function(d) d[estimable == TRUE & enough_deaths == TRUE]
+# The name of a cause inside a sentence: in lower case, unless it is written in capitals
+cause_in_sentence <- function(outcomes) {
+  label <- unname(cause_labels[outcomes])
+  stopifnot(!anyNA(label))
+  ifelse(label == toupper(label), label, tolower(label))
+}
+cause_names_of <- function(outcomes) {
+  if (length(outcomes) == 0) "none" else in_a_row(cause_in_sentence(outcomes))
+}
+why_not_estimable <- function(row) {
+  if (row$design == "two_stage") {
+    sprintf("not estimable: deaths in the three categories in %d of the %d municipalities",
+            row$municipalities_estimable, n_municipalities)
+  } else {
+    "not estimable: a category has no deaths"
+  }
+}
+# Title of the tab of a model in this part: the chosen one is marked and is the tab that opens
+cause_model_tab <- function(which_model) {
+  m <- choice_models[model == which_model]
+  if (which_model == chosen_model) sprintf("## %s: chosen {.active}", m$tab) else sprintf("## %s", m$tab)
+}
+model_full_name <- function(which_model) {
+  m <- choice_models[model == which_model]
+  sprintf("%s %s", tolower(design_names[[m$design]]),
+          if (m$adjustment == "none") "without covariates" else "with humidity and PM2.5")
+}
+# The three categories, and the three together, in the order of the rows
+deaths_part_names <- c(category_labels, any = "Any of the three")
+deaths_part_colours <- c(colour_compound[category_labels], "Any of the three" = ink$secondary)
+cause_days <- unique(cause_deaths[, .(category, exposure_days)])
+stopifnot(nrow(cause_days) == length(deaths_part_names),
+          cause_days[category == "e10", exposure_days] == chosen_days$days_e10,
+          cause_days[category == "e11", exposure_days] == chosen_days$days_e11)
+
+# Odds ratios of the three categories, one row per cause and category
+cause_or_long <- function(d) {
+  rbindlist(lapply(names(category_labels), function(term) {
+    d[, .(outcome, category = category_factor(term), or = get(paste0("or_", term)),
+          low = get(paste0("or_low_", term)), high = get(paste0("or_high_", term)))]
+  }))
+}
+cause_or_figure <- function(which_model) {
+  long <- cause_or_long(cause_drawn(cause_rows(which_model)))
+  long[, cause := factor(cause_labels[outcome], levels = rev(cause_labels))]
+  ggplot(long, aes(or, cause, colour = category)) +
+    geom_vline(xintercept = 1, colour = ink$axis) +
+    geom_pointrange(aes(xmin = low, xmax = high), position = position_dodge(width = 0.6),
+                    linewidth = 0.5, size = 0.3) +
+    scale_colour_manual(values = colour_compound[levels(long$category)]) +
+    scale_x_log10() +
+    labs(x = "Odds ratio (log scale)", y = NULL, colour = NULL)
+}
+cause_deaths_figure <- function(which_model) {
+  d <- cause_deaths[model == which_model & outcome %in% cause_drawn(cause_rows(which_model))$outcome]
+  d[, `:=`(cause = factor(cause_labels[outcome], levels = cause_labels),
+           part = factor(deaths_part_names[category], levels = rev(deaths_part_names)))]
+  ggplot(d, aes(excess, part, colour = part)) +
+    geom_vline(xintercept = 0, colour = ink$axis) +
+    geom_pointrange(aes(xmin = excess_low, xmax = excess_high), linewidth = 0.5, size = 0.3) +
+    facet_wrap(~cause, scales = "free_x", ncol = 3) +
+    scale_colour_manual(values = deaths_part_colours, guide = "none") +
+    scale_x_continuous(labels = scales::comma) +
+    labs(x = "Excess deaths", y = NULL)
+}
+# Height of the two figures of a model, by the number of causes drawn
+cause_or_height <- function(which_model) 1.4 + 0.42 * nrow(cause_drawn(cause_rows(which_model)))
+cause_deaths_height <- function(which_model) 0.7 + 1.55 * ceiling(nrow(cause_drawn(cause_rows(which_model))) / 3)
+not_drawn_note <- function(which_model) {
+  d <- cause_rows(which_model)
+  few <- d[estimable == TRUE & enough_deaths == FALSE, outcome]
+  without <- d[estimable == FALSE, outcome]
+  paste0(
+    if (length(without) > 0) sprintf(" Without an estimate in this model: %s.", cause_names_of(without)) else "",
+    if (length(few) > 0) {
+      sprintf(" Not drawn, with fewer than %d deaths in a category: %s.", min_deaths, cause_names_of(few))
+    } else ""
+  )
+}
+cause_or_caption <- function(which_model) {
+  sprintf(paste0("%s: odds ratios of death on heatwave-only, high-ozone-only and compound days by cause of ",
+                 "death, %s, lag %d, each against the days with neither. Bars are 95%% confidence intervals.%s"),
+          first_capital(model_full_name(which_model)), chosen_name, lag_main, not_drawn_note(which_model))
+}
+cause_deaths_caption <- function(which_model) {
+  sprintf(paste0("%s: excess deaths attributed to each category and to the three together by cause of death, ",
+                 "warm seasons 2009-2020, %s, lag %d. Bars are 95%% confidence intervals; each panel has its ",
+                 "own scale.%s"),
+          first_capital(model_full_name(which_model)), chosen_name, lag_main, not_drawn_note(which_model))
+}
+small_table <- function(table, ...) {
+  kableExtra::kable_styling(kable(table, format = "html", ...),
+                            bootstrap_options = c("striped", "condensed"), font_size = 12)
+}
+cause_or_table <- function(which_model) {
+  d <- cause_rows(which_model)
+  estimate <- function(value, low, high) fifelse(d$estimable, est_ci(value, low, high), "not estimable")
+  shown <- d[, .(cause = cause_labels[outcome], deaths, deaths_e10, deaths_e01, deaths_e11,
+                 municipalities = municipalities_estimable,
+                 e10 = estimate(or_e10, or_low_e10, or_high_e10), e01 = estimate(or_e01, or_low_e01, or_high_e01),
+                 e11 = estimate(or_e11, or_low_e11, or_high_e11), reoi = estimate(reoi, reoi_low, reoi_high))]
+  headers <- c(cause = "Cause", deaths = "Deaths", deaths_e10 = "Deaths, heatwave only",
+               deaths_e01 = "Deaths, high ozone only", deaths_e11 = "Deaths, both",
+               municipalities = "Municipalities with deaths in the three categories",
+               e10 = "Heatwave only", e01 = "High ozone only", e11 = "Both", reoi = "REOI")
+  # The number of municipalities is shown for the design that depends on it
+  if (choice_models[model == which_model, design] != "two_stage") {
+    shown[, municipalities := NULL]
+    headers <- headers[names(headers) != "municipalities"]
+  }
+  stopifnot(identical(names(shown), names(headers)))
+  small_table(shown, format.args = list(big.mark = ","),
+              align = paste0("l", strrep("r", ncol(shown) - 5), "llll"), col.names = unname(headers))
+}
+cause_or_table_caption <- function(which_model) {
+  sprintf(paste0("%s: deaths of each cause on the days of each category, odds ratios of the three ",
+                 "categories and REOI (95%% confidence intervals), %s, lag %d.%s"),
+          first_capital(model_full_name(which_model)), chosen_name, lag_main,
+          if (choice_models[model == which_model, design] == "two_stage") {
+            sprintf(" Not estimable: a municipality of the %d has no deaths of the cause in one of the categories.",
+                    n_municipalities)
+          } else "")
+}
+# Deaths attributed to each category, one row per cause
+cause_deaths_wide <- function(which_model) {
+  wide <- dcast(cause_deaths[model == which_model], outcome ~ category,
+                value.var = c("excess", "excess_low", "excess_high", "attributable", "attributable_low",
+                              "attributable_high", "excess_pct_of_deaths"))
+  d <- merge(cause_rows(which_model)[, .(outcome, deaths, estimable)], wide, by = "outcome", all.x = TRUE,
+             sort = FALSE)[match(cause_order, outcome)]
+  stopifnot(nrow(d) == length(cause_order), all(d$estimable == !is.na(d$excess_any)))
+  d
+}
+deaths_ci <- function(estimate, low, high) est_ci(estimate, low, high, 0)
+cause_deaths_table <- function(which_model) {
+  d <- cause_deaths_wide(which_model)
+  text <- function(prefix, category) {
+    fifelse(d$estimable, deaths_ci(d[[paste0(prefix, "_", category)]], d[[paste0(prefix, "_low_", category)]],
+                                   d[[paste0(prefix, "_high_", category)]]), "not estimable")
+  }
+  shown <- data.table(cause = cause_labels[d$outcome], deaths = d$deaths, e10 = text("excess", "e10"),
+                      e01 = text("excess", "e01"), e11 = text("excess", "e11"), any = text("excess", "any"),
+                      pct = d$excess_pct_of_deaths_any, number = text("attributable", "any"))
+  small_table(shown, digits = c(0, 0, 0, 0, 0, 0, 2, 0), format.args = list(big.mark = ","),
+              align = "lrllllrl",
+              col.names = c("Cause", "Deaths, all days", "Heatwave only", "High ozone only", "Both",
+                            "Any of the three", "Any of the three, % of the deaths of the cause",
+                            "Attributable number, any of the three"))
+}
+cause_deaths_table_caption <- function(which_model) {
+  sprintf(paste0("%s: excess deaths (95%% confidence interval) attributed to each category and to the three ",
+                 "together by cause of death, with the attributable number, warm seasons 2009-2020, %s, lag %d."),
+          first_capital(model_full_name(which_model)), chosen_name, lag_main)
+}
+# What the text of the tab of a model says of its causes
+cause_sentence <- function(which_model) {
+  d <- cause_rows(which_model)
+  drawn <- cause_drawn(d)
+  both <- drawn[order(or_e11)]
+  excluded <- drawn[reoi_low > 0 | reoi_high < 0]
+  sprintf(paste(
+    "Of the %d causes, %d have an estimate in this model and at least %d deaths in every category.",
+    "Across them the odds ratio of the days with both exposures goes from %s (%s) to %s (%s), and its",
+    "interval lies above one in %d. The interval of the heatwave-only days lies above one in %d and that",
+    "of the high-ozone-only days in %d. The REOI interval excludes zero in %s%s."),
+    nrow(d), nrow(drawn), min_deaths, num(both$or_e11[1], 2), cause_in_sentence(both$outcome[1]),
+    num(both$or_e11[nrow(both)], 2), cause_in_sentence(both$outcome[nrow(both)]),
+    drawn[, sum(or_low_e11 > 1)], drawn[, sum(or_low_e10 > 1)], drawn[, sum(or_low_e01 > 1)],
+    none_or(nrow(excluded)),
+    if (nrow(excluded) > 0) sprintf(" (%s)", cause_names_of(excluded$outcome)) else "")
+}
+
+# One tab per cause for a model: the odds ratios and the attributable deaths of
+# that cause, in a figure and a table
+cause_card <- function(which_model, cause) {
+  m <- choice_models[model == which_model]
+  row <- cause_rows(which_model)[outcome == cause]
+  id <- gsub("_", "-", paste0(which_model, "-", cause))
+  cat(sprintf("\n\n### %s\n\n", cause_labels[[cause]]))
+  cat(sprintf(paste0("**%s mortality**: %s deaths in the warm seasons. On the days of each category at lag ",
+                     "%d: %s heatwave only, %s high ozone only and %s with both."),
+              cause_labels[[cause]], num(row$deaths), lag_main, num(row$deaths_e10), num(row$deaths_e01),
+              num(row$deaths_e11)))
+  if (!row$estimable) {
+    cat(sprintf(" %s.\n\n", first_capital(why_not_estimable(row))))
+    return(invisible(NULL))
+  }
+  if (!row$enough_deaths) {
+    cat(sprintf(paste0(" With fewer than %d deaths in a category the estimates are too imprecise to read; ",
+                       "they are shown here and left out of the figures of all the causes."), min_deaths))
+  }
+  cat("\n\n")
+  burden <- cause_deaths[model == which_model & outcome == cause]
+  stopifnot(nrow(burden) == length(deaths_part_names))
+  burden[, part := factor(deaths_part_names[category], levels = rev(deaths_part_names))]
+  odds <- cause_or_long(row)
+  odds[, part := factor(as.character(category), levels = rev(category_labels))]
+  left <- ggplot(odds, aes(or, part, colour = part)) +
+    geom_vline(xintercept = 1, colour = ink$axis) +
+    geom_pointrange(aes(xmin = low, xmax = high), linewidth = 0.6, size = 0.35) +
+    scale_colour_manual(values = deaths_part_colours, guide = "none") +
+    scale_x_log10() +
+    labs(x = "Odds ratio (log scale)", y = NULL)
+  right <- ggplot(burden, aes(excess, part, colour = part)) +
+    geom_vline(xintercept = 0, colour = ink$axis) +
+    geom_pointrange(aes(xmin = excess_low, xmax = excess_high), linewidth = 0.6, size = 0.35) +
+    scale_colour_manual(values = deaths_part_colours, guide = "none") +
+    scale_x_continuous(labels = scales::comma) +
+    labs(x = "Excess deaths", y = NULL)
+  open_block(sprintf('data-download-name="fig-cause-%s"', id))
+  print(left + right)
+  close_block()
+  ratio <- c(e01 = est_ci(row$or_e01, row$or_low_e01, row$or_high_e01),
+             e10 = est_ci(row$or_e10, row$or_low_e10, row$or_high_e10),
+             e11 = est_ci(row$or_e11, row$or_low_e11, row$or_high_e11), any = "")
+  shown <- burden[match(names(deaths_part_names), category), .(
+    part = deaths_part_names[category], exposure_days = num(exposure_days), observed = num(observed),
+    expected = num(expected), or = ratio[category], excess = deaths_ci(excess, excess_low, excess_high),
+    attributable = deaths_ci(attributable, attributable_low, attributable_high),
+    pct = num(excess_pct_of_deaths, 2)
+  )]
+  # The table as raw HTML, so that nothing inside a cell is read as markdown
+  open_block(sprintf('data-download-name="tbl-cause-%s"', id))
+  cat("```{=html}\n")
+  cat(small_table(
+    shown, align = "lrrrllll", table.attr = 'class="table-sm small"',
+    caption = sprintf(paste(
+      "%s mortality, %s: odds ratio of each category, excess deaths by the formula of the plan and",
+      "attributable number (95%% confidence intervals), %s, lag %d. Expected: deaths at the rate of the",
+      "days with neither exposure of the same municipality and year."),
+      cause_labels[[cause]], model_full_name(which_model), chosen_name, lag_main),
+    col.names = c("Category", "Municipality-days", "Deaths observed", "Deaths expected", "Odds ratio",
+                  "Excess deaths", "Attributable number", "Excess, % of the deaths of the cause")))
+  cat("\n```")
+  close_block()
+  synergy <- if (is.na(row$s_low) || row$s_high / row$s_low > 1e3) {
+    paste(num(row$s, 2), "(interval not informative)")
+  } else {
+    est_ci(row$s, row$s_low, row$s_high, 2)
+  }
+  cat(sprintf("Additive interaction: REOI %s, AP %s, S %s.", est_ci(row$reoi, row$reoi_low, row$reoi_high),
+              est_ci(row$ap, row$ap_low, row$ap_high), synergy))
+  if (m$design == "two_stage") {
+    cat(sprintf(paste0(" Between municipalities, the standard deviation of the log odds ratio of the days ",
+                       "with both is %s (test of heterogeneity of the three coefficients, p = %s)."),
+                num(row$tau_e11, 3), signif(row$heterogeneity_p, 2)))
+  }
+  if (m$design == "case_time_series") {
+    cat(sprintf(paste0(" Standard error of the log odds ratio of the days with both, relative to that of the ",
+                       "case-crossover design: %s. Hausman test against that design: %s."),
+                num(row$se_ratio_e11, 2),
+                if (isTRUE(row$hausman_defined)) {
+                  sprintf("chi-squared %s with 3 degrees of freedom, p = %s", num(row$hausman_statistic, 2),
+                          num(row$hausman_p, 2))
+                } else "not defined"))
+  }
+  cat("\n\n")
+}
+```
+
+```{r}
+#| label: setup-causes-text
+#| include: false
+# The causes by what each model can give
+by_model <- rbindlist(lapply(choice_models$model, function(m) {
+  d <- cause_rows(m)
+  data.table(model = m, causes = nrow(d), estimable = sum(d$estimable), drawn = nrow(cause_drawn(d)))
+}))
+pooled_causes <- cause_rows("hu")[estimable == TRUE, outcome]
+not_pooled <- cause_rows("hu")[estimable == FALSE]
+few_deaths_causes <- cause_rows("ma")[estimable == TRUE & enough_deaths == FALSE, outcome]
+cause_fits_n <- cause_models[!is.na(model) & estimable == TRUE, .N]
+stopifnot(
+  identical(choice_models$model, c("ma", "hu", "other")),
+  # The two conditional designs have an estimate for every cause, and the same causes are drawn in both
+  by_model[model != "hu", all(estimable == causes)],
+  identical(cause_drawn(cause_rows("ma"))$outcome, cause_drawn(cause_rows("other"))$outcome),
+  # The two-stage design has an estimate for some causes and not for all, the deciding outcome among them
+  length(pooled_causes) > 0, nrow(not_pooled) > 0, deciding %in% pooled_causes,
+  # The heatwave-only days are the fewest of the three categories
+  chosen_days[, days_e10 < days_e11 & days_e11 < days_e01]
+)
+```
+
+::: {.callout-warning}
+## Preliminary
+
+The exposure of this part, `r chosen_name`, was chosen because it fits
+`r choice_cause[[deciding]]` mortality best
+([the exposure chosen](#sec-choice-exposure)); it is not a confirmed
+definition. The intervals do not allow for that choice, the other causes are
+parts of `r choice_cause[[deciding]]` mortality, and `r cause_fits_n` fits
+without a correction for multiple comparisons are bound to give some
+intervals that exclude the null value by chance.
+:::
+
+:::::: {.panel-tabset .nav-pills}
+
+## What is fitted
+
+[]{#sec-causes-what .tab-anchor}
+
+The exposure chosen in the part before, **`r chosen_name`**, is fitted to
+each of the `r length(cause_order)` cause groups at lag `r lag_main`, with
+the three models as each study specifies its own: the case-crossover design
+without covariates (Ma and others; the plan), the two-stage time series with
+humidity and PM2.5 (Hu and others) and the case time series without
+covariates. Neither the exposure nor the model is chosen again for each
+cause.
+
+With the odds ratios of each fit, the deaths attributable to the
+heatwave-only, high-ozone-only and compound days are computed as in
+[The burden in each scenario](#sec-burden-scenarios): the excess deaths of
+the plan, with the baseline rate of the cause in each municipality and
+year, and the attributable number, with one odds ratio per category for all
+ages ([formulas](#sec-methods-burden)).
+
+**How the tabs are arranged.** One tab per model, and the tab of the model
+chosen is the one that opens. Inside each, the first tab has every cause
+together, and then each cause has its own tab, with its figure and its
+table. [The three models side by side](#sec-causes-compare) puts the three
+in one figure.
+
+**What each model can estimate.** With this exposure the heatwave-only days
+are the fewest of the three categories: `r num(chosen_days$days_e10)` of the
+`r num(chosen_days$municipality_days)` municipality-days
+(`r num(chosen_days$pct_e10, 1)`%), so few deaths of the rarer causes fall
+on them. The two conditional designs need deaths of the
+cause in each of the three categories, and have an estimate for the
+`r length(cause_order)` causes. The two-stage design needs them in every
+municipality: it has an estimate for `r length(pooled_causes)` causes
+(`r cause_names_of(pooled_causes)`); for the others, between
+`r min(not_pooled$municipalities_estimable)` and
+`r max(not_pooled$municipalities_estimable)` of the `r n_municipalities`
+municipalities have deaths in the three categories. Causes with fewer than
+`r min_deaths` deaths in a category, which stay in the tables and are not
+drawn in the figures of all the causes: `r cause_names_of(few_deaths_causes)`.
+
+```{r}
+#| label: tbl-cause-deaths
+#| tbl-cap: !expr 'sprintf("Deaths of each cause in the warm seasons 2009-2020 and on the days of each category of the exposure chosen (%s, lag %d), municipalities with deaths in the three categories, and what each model can give.", chosen_name, lag_main)'
+available <- cause_rows("ma")[, .(
+  cause = cause_labels[outcome], deaths, deaths_e10, deaths_e01, deaths_e11, municipalities_estimable,
+  conditional = fifelse(estimable, fifelse(enough_deaths, "Yes", sprintf("Yes, under %d deaths in a category", min_deaths)), "No"),
+  two_stage = fifelse(cause_rows("hu")$estimable, "Yes", "No")
+)]
+small_table(available, format.args = list(big.mark = ","), align = "lrrrrrll",
+            col.names = c("Cause", "Deaths", "Deaths, heatwave only", "Deaths, high ozone only",
+                          "Deaths, both", "Municipalities with deaths in the three categories",
+                          "Estimate in the two conditional designs", "Estimate in the two-stage design"))
+```
+
+## The three models side by side
+
+[]{#sec-causes-compare .tab-anchor}
+
+```{r}
+#| label: fig-causes-compare-or
+#| fig-cap: !expr 'sprintf("Odds ratios of death by cause and model, %s, lag %d: heatwave-only, high-ozone-only and compound days, each against the days with neither. Each model as its study specifies it: the two-stage model with humidity and PM2.5, the other two without covariates. Bars are 95%% confidence intervals. Causes without an estimate in a model, or with fewer than %d deaths in a category, are not drawn.", chosen_name, lag_main, min_deaths)'
+#| fig-height: 6.6
+#| fig-width: 9
+compare_or <- rbindlist(lapply(choice_models$model, function(m) {
+  cbind(model = m, cause_or_long(cause_drawn(cause_rows(m))))
+}))
+compare_or[, `:=`(cause = factor(cause_labels[outcome], levels = rev(cause_labels)),
+                  model_name = factor(choice_models$short[match(model, choice_models$model)],
+                                      levels = choice_models$short))]
+model_shapes <- setNames(c(16, 17, 15), choice_models$short)
+ggplot(compare_or, aes(or, cause, colour = category, shape = model_name)) +
+  geom_vline(xintercept = 1, colour = ink$axis) +
+  geom_pointrange(aes(xmin = low, xmax = high), position = position_dodge(width = 0.7),
+                  linewidth = 0.45, size = 0.35) +
+  facet_wrap(~category, nrow = 1) +
+  scale_colour_manual(values = colour_compound[levels(compare_or$category)], guide = "none") +
+  scale_shape_manual(values = model_shapes) +
+  scale_x_log10() +
+  labs(x = "Odds ratio (log scale)", y = NULL, shape = NULL)
+```
+
+```{r}
+#| label: tbl-causes-compare-or
+#| tbl-cap: !expr 'sprintf("Odds ratios (95%% confidence interval) of each category by cause of death in the three models, %s, lag %d. The table keeps the causes with fewer than %d deaths in a category.", chosen_name, lag_main, min_deaths)'
+compare_all <- rbindlist(lapply(choice_models$model, function(m) {
+  d <- cause_rows(m)
+  long <- cause_or_long(d)
+  long[, `:=`(model = m, text = fifelse(rep(d$estimable, times = length(category_labels)),
+                                        est_ci(or, low, high), "not estimable"))]
+  long
+}))
+compare_wide <- dcast(compare_all, outcome + category ~ model, value.var = "text")
+compare_wide <- compare_wide[order(match(outcome, cause_order), category)]
+stopifnot(nrow(compare_wide) == length(cause_order) * length(category_labels))
+scroll_table(compare_wide[, .(cause = cause_labels[outcome], category, ma, hu, other)], align = "lllll",
+             col.names = c("Cause", "Category", choice_models$tab))
+```
+
+```{r}
+#| label: fig-causes-compare-deaths
+#| fig-cap: !expr 'sprintf("Excess deaths attributed to the three categories together, as a percentage of the deaths of each cause, by model, %s, lag %d. Bars are 95%% confidence intervals. Causes without an estimate in a model, or with fewer than %d deaths in a category, are not drawn.", chosen_name, lag_main, min_deaths)'
+#| fig-height: 5.2
+compare_deaths <- rbindlist(lapply(choice_models$model, function(m) {
+  cause_deaths[model == m & category == "any" & outcome %in% cause_drawn(cause_rows(m))$outcome]
+}))
+compare_deaths[, `:=`(cause = factor(cause_labels[outcome], levels = rev(cause_labels)),
+                      model_name = factor(choice_models$short[match(model, choice_models$model)],
+                                          levels = choice_models$short))]
+ggplot(compare_deaths, aes(excess_pct_of_deaths, cause, shape = model_name)) +
+  geom_vline(xintercept = 0, colour = ink$axis) +
+  geom_pointrange(aes(xmin = 100 * excess_low / deaths_total, xmax = 100 * excess_high / deaths_total),
+                  position = position_dodge(width = 0.7), linewidth = 0.45, size = 0.35,
+                  colour = ramp_blue[6]) +
+  scale_shape_manual(values = model_shapes) +
+  labs(x = "Excess deaths, % of the deaths of the cause", y = NULL, shape = NULL)
+```
+
+```{r}
+#| label: tbl-causes-compare-deaths
+#| tbl-cap: !expr 'sprintf("Excess deaths (95%% confidence interval) attributed to the three categories together by cause of death in the three models, and as a percentage of the deaths of the cause, warm seasons 2009-2020, %s, lag %d.", chosen_name, lag_main)'
+any_wide <- dcast(cause_deaths[!is.na(model) & category == "any"], outcome + deaths_total ~ model,
+                  value.var = c("excess", "excess_low", "excess_high", "excess_pct_of_deaths"))
+any_wide <- any_wide[match(cause_order, outcome)]
+stopifnot(nrow(any_wide) == length(cause_order), !anyNA(any_wide$outcome))
+any_text <- function(m) {
+  value <- any_wide[[paste0("excess_", m)]]
+  fifelse(is.na(value), "not estimable",
+          sprintf("%s; %s%%", deaths_ci(value, any_wide[[paste0("excess_low_", m)]],
+                                        any_wide[[paste0("excess_high_", m)]]),
+                  num(any_wide[[paste0("excess_pct_of_deaths_", m)]], 2)))
+}
+small_table(data.table(cause = cause_labels[any_wide$outcome], deaths = any_wide$deaths_total,
+                       ma = any_text("ma"), hu = any_text("hu"), other = any_text("other")),
+            format.args = list(big.mark = ","), align = "lrlll",
+            col.names = c("Cause", "Deaths, all days", choice_models$tab))
+```
+
+```{r}
+#| label: causes-compare-text
+#| include: false
+any_of <- function(m, cause = deciding) {
+  row <- cause_deaths[model == m & category == "any" & outcome == cause]
+  stopifnot(nrow(row) == 1)
+  row
+}
+any_text_of <- function(m) deaths_ci(any_of(m)$excess, any_of(m)$excess_low, any_of(m)$excess_high)
+conditional_gap <- merge(cause_rows("ma")[, .(outcome, estimable, enough_deaths, ma = or_e11, ma_low = or_low_e11,
+                                              ma_high = or_high_e11)],
+                         cause_rows("other")[, .(outcome, other = or_e11, other_low = or_low_e11,
+                                                 other_high = or_high_e11)], by = "outcome")[
+  estimable == TRUE & enough_deaths == TRUE]
+stopifnot(
+  # The two conditional designs: for every cause drawn, the odds ratio of the days with both of
+  # each lies inside the interval of the other
+  conditional_gap[, all(ma > other_low & ma < other_high & other > ma_low & other < ma_high)],
+  # With its covariates, the two-stage model attributes fewer deaths than the other two
+  any_of("hu")$excess < any_of("ma")$excess, any_of("hu")$excess < any_of("other")$excess
+)
+```
+
+For `r choice_cause[[deciding]]` mortality the three categories together
+account for `r any_text_of("ma")` excess deaths in the case-crossover model,
+`r any_text_of("other")` in the case time series and `r any_text_of("hu")`
+in the two-stage model, the lowest of the three. The two conditional designs give close odds ratios
+for every cause drawn: that of the days with both exposures of each lies
+inside the interval of the other, and the largest difference between them
+is `r num(conditional_gap[, max(abs(ma - other))], 2)`
+(`r cause_in_sentence(conditional_gap[which.max(abs(ma - other)), outcome])`).
+The two-stage model is the one with humidity and PM2.5, and for
+`r choice_cause[[deciding]]` mortality those covariates move the estimates
+more than the design does ([the model chosen](#sec-choice-model)); the
+three designs with the same covariates, for every cause, are in
+`Output/Tables/selection_causes.csv`.
+
+`r cause_model_tab("ma")`
+
+[]{#sec-causes-ma .tab-anchor}
+
+Conditional logistic regression with strata of municipality, year, month
+and day of the week, without covariates: the model of the plan and of Ma
+and others. `r cause_sentence("ma")`
+
+::::: {.panel-tabset .nav-pills}
+
+### All causes
+
+[]{#sec-causes-ma-all .tab-anchor}
+
+```{r}
+#| label: fig-causes-or-ma
+#| fig-cap: !expr 'cause_or_caption("ma")'
+#| fig-height: !expr 'cause_or_height("ma")'
+cause_or_figure("ma")
+```
+
+```{r}
+#| label: tbl-causes-or-ma
+#| tbl-cap: !expr 'cause_or_table_caption("ma")'
+cause_or_table("ma")
+```
+
+```{r}
+#| label: fig-causes-deaths-ma
+#| fig-cap: !expr 'cause_deaths_caption("ma")'
+#| fig-height: !expr 'cause_deaths_height("ma")'
+#| fig-width: 9
+cause_deaths_figure("ma")
+```
+
+```{r}
+#| label: tbl-causes-deaths-ma
+#| tbl-cap: !expr 'cause_deaths_table_caption("ma")'
+cause_deaths_table("ma")
+```
+
+```{r}
+#| label: causes-tabs-ma
+#| results: asis
+#| echo: false
+#| fig-height: 2.3
+#| fig-width: 8.4
+for (cause in cause_order) cause_card("ma", cause)
+```
+
+:::::
+
+`r cause_model_tab("hu")`
+
+[]{#sec-causes-hu .tab-anchor}
+
+Quasi-Poisson regression in each municipality, with humidity and PM2.5,
+pooled by meta-analysis: the model of Hu and others. It has an estimate for
+the causes with deaths in the three categories in every municipality.
+`r cause_sentence("hu")`
+
+::::: {.panel-tabset .nav-pills}
+
+### All causes
+
+[]{#sec-causes-hu-all .tab-anchor}
+
+```{r}
+#| label: fig-causes-or-hu
+#| fig-cap: !expr 'cause_or_caption("hu")'
+#| fig-height: !expr 'cause_or_height("hu")'
+cause_or_figure("hu")
+```
+
+```{r}
+#| label: tbl-causes-or-hu
+#| tbl-cap: !expr 'cause_or_table_caption("hu")'
+cause_or_table("hu")
+```
+
+```{r}
+#| label: fig-causes-deaths-hu
+#| fig-cap: !expr 'cause_deaths_caption("hu")'
+#| fig-height: !expr 'cause_deaths_height("hu")'
+#| fig-width: 9
+cause_deaths_figure("hu")
+```
+
+```{r}
+#| label: tbl-causes-deaths-hu
+#| tbl-cap: !expr 'cause_deaths_table_caption("hu")'
+cause_deaths_table("hu")
+```
+
+```{r}
+#| label: causes-tabs-hu
+#| results: asis
+#| echo: false
+#| fig-height: 2.3
+#| fig-width: 8.4
+for (cause in cause_order) cause_card("hu", cause)
+```
+
+:::::
+
+`r cause_model_tab("other")`
+
+[]{#sec-causes-other .tab-anchor}
+
+Conditional quasi-Poisson regression with strata of municipality, year and
+month and the day of the week as a covariate, without other covariates.
+`r cause_sentence("other")`
+
+::::: {.panel-tabset .nav-pills}
+
+### All causes
+
+[]{#sec-causes-other-all .tab-anchor}
+
+```{r}
+#| label: fig-causes-or-other
+#| fig-cap: !expr 'cause_or_caption("other")'
+#| fig-height: !expr 'cause_or_height("other")'
+cause_or_figure("other")
+```
+
+```{r}
+#| label: tbl-causes-or-other
+#| tbl-cap: !expr 'cause_or_table_caption("other")'
+cause_or_table("other")
+```
+
+```{r}
+#| label: fig-causes-deaths-other
+#| fig-cap: !expr 'cause_deaths_caption("other")'
+#| fig-height: !expr 'cause_deaths_height("other")'
+#| fig-width: 9
+cause_deaths_figure("other")
+```
+
+```{r}
+#| label: tbl-causes-deaths-other
+#| tbl-cap: !expr 'cause_deaths_table_caption("other")'
+cause_deaths_table("other")
+```
+
+```{r}
+#| label: causes-tabs-other
+#| results: asis
+#| echo: false
+#| fig-height: 2.3
+#| fig-width: 8.4
+for (cause in cause_order) cause_card("other", cause)
+```
+
+:::::
+
+## Limits
+
+[]{#sec-causes-limits .tab-anchor}
+
+```{r}
+#| label: causes-limits-text
+#| include: false
+rule_by_cause <- cause_models[adjustment == "none" & chosen == TRUE, .(outcome, design)]
+kept_plan <- rule_by_cause[design == "case_crossover", outcome]
+stopifnot(nrow(rule_by_cause) == length(cause_order),
+          rule_by_cause[outcome == deciding, design] == chosen_design,
+          all(rule_by_cause$design %in% c("case_crossover", "case_time_series")))
+```
+
+- **Chosen with one outcome.** The exposure and the model were chosen with
+  `r choice_cause[[deciding]]` mortality at lag `r lag_main`; for
+  `r choice_cause[[checking]]` mortality the rule for the exposure gives
+  `r check_best_name` ([the exposure chosen](#sec-choice-exposure)). The
+  intervals of this part do not allow for the choice among
+  `r nrow(choice_days)` scenarios
+  ([what the choice does not show](#sec-choice-limits)).
+- **The causes are not separate results.** Every cause group is part of
+  `r choice_cause[[deciding]]` mortality, and several are parts of one
+  another, so the tabs do not add up and do not confirm each other.
+- **The rule for the model, cause by cause.** Applied to each cause without
+  covariates, the rule gives the `r tolower(design_names[[chosen_design]])` for
+  `r length(cause_order) - length(kept_plan)` of the `r length(cause_order)`
+  causes and keeps the case-crossover design of the plan for
+  `r none_or(length(kept_plan))``r if (length(kept_plan) > 0) sprintf(" (%s)", cause_names_of(kept_plan)) else ""`.
+  It is `r length(cause_order)` tests at `r choice_rules$hausman_level`, and
+  the model of this part is not changed by them.
+- **Two-stage model.** It gives an estimate for `r length(pooled_causes)` of
+  the `r length(cause_order)` causes. Its odds ratio is the mean of the
+  municipalities, and the burden applies it to all of them. It is fitted
+  with humidity and PM2.5, and the other two models without covariates.
+- **Few deaths.** The heatwave-only days hold
+  `r paste(sprintf("%s deaths of %s", num(cause_rows("ma")[order(deaths_e10)][1:3, deaths_e10]), cause_in_sentence(cause_rows("ma")[order(deaths_e10)][1:3, outcome])), collapse = ", ")`,
+  the three smallest counts. Odds ratios on so few deaths have intervals
+  that say little.
+- **Attributable deaths.** One odds ratio per category for all ages. The
+  excess deaths of the plan use the baseline rate of the cause in each
+  municipality and year, which for the rarer causes rests on few deaths;
+  the attributable number does not use it. A category with an odds ratio
+  below one takes deaths away from the total, and the estimates are added
+  as they are.
+- **One lag, one ozone series.** Lag `r lag_main` and the working ozone
+  series, as in the choice.
+
+::::::
+
 # Attributable mortality burden {#sec-burden}
 
 *Script: `Code/31_attributable_burden.R`. Tables:
@@ -3866,6 +4617,7 @@ shows about each.
 | Definition of the compound exposure | Odds ratios, interaction and burden for each of the scenarios: [scenarios](#sec-scenarios), [burden](#sec-burden-scenarios) | The heatwave definition and the ozone cut-off of the headline results (`models: heatwave_main` and `ozone_cutoff_main`), set before the results are read as findings |
 | Exposure with the best fit | Of the scenarios that can be chosen, the one with the lowest mean rank of fit in the models of the two reference studies; no scenario is the first in both: [best exposure](#sec-choice-exposure). It has the heatwave definition of the working scenario with ozone above the `r cutoff_of(chosen_exposure$ozone)`th percentile instead of the `r cutoff_of(working_exposure$ozone)`th, and the other outcome gives another heatwave definition | Whether the headline definition stays the one set beforehand (the working scenario, or the one of the plan) with the best-fitting one as a sensitivity analysis, or becomes the best-fitting one, reported as chosen on these data. Also the rule itself (`selection` of `config/config.yml`) |
 | Model | The case time series is more precise than the case-crossover design of the plan and a test does not tell their estimates apart; the two-stage design is less precise: [the model chosen](#sec-choice-model) | Whether the case-crossover design of the plan stays the main model, with the case time series next to it, or the other way round |
+| Causes of death | The exposure chosen with `r choice_cause[[deciding]]` mortality, fitted to each cause in the three models, with the deaths attributable to it: [each model for each cause of death](#sec-causes-models). The two-stage model has an estimate for `r length(pooled_causes)` of the `r length(cause_order)` causes | Whether the causes are reported with the exposure and the model chosen with one outcome, or with the definitions set beforehand ([by cause of death](#sec-causes)), and whether the two-stage model is shown for the causes it can estimate |
 | Reference category | Every scenario compares with the days of no heatwave and ozone at or below its own cut-off; with the 50th percentile it is the reference of the plan. The version with three ozone levels is in [deliverable 4](deliverable_4_sensitivity.html#sec-sensitivity) | One cut-off, or the three levels |
 | Lag | The four single-day lags, none chosen by its result. Ma and others (2025) quote the largest of the four | The primary lag (`models: lag_main`), from the plan or from the [models with all the lags](deliverable_4_sensitivity.html#sec-lag-structure) |
 | Ozone metric | The scenarios use the working series, the delivered 24-hour mean. The plan names the daily maximum 8-hour mean, which the [grid](#sec-grid) covers | The series of the headline results (`air_pollution: ozone_series_main`) |
@@ -3906,7 +4658,7 @@ folded below.
 | `Code/30_models_main.R` | Conditional logistic regression, compound exposure and additive interaction, by cause, age and sex, and over the grid of definitions. |
 | `Code/31_attributable_burden.R` | Excess deaths attributable to heatwave only, high ozone only and both, by municipality, year and age group. |
 | `Code/32_compound_scenarios.R` | Every scenario of the compound exposure (heatwave definition and ozone cut-off), for every cause: odds ratios, each exposure at each level of the other, additive interaction, attributable fractions and attributable deaths, with the days with both exposures split into heatwave, ozone and interaction. |
-| `Code/33_exposure_model_choice.R` | Every scenario fitted with the models of the two reference studies and with a model of another type: fit of each scenario within each model, the exposure chosen and its stability with one warm season left out, the designs compared with the same covariates, and the exposure of a later day as a negative control. |
+| `Code/33_exposure_model_choice.R` | Every scenario fitted with the models of the two reference studies and with a model of another type: fit of each scenario within each model, the exposure chosen and its stability with one warm season left out, the designs compared with the same covariates, and the exposure of a later day as a negative control. Then the exposure chosen in each model for every cause of death, with the deaths attributable to it. |
 | `Code/40_sensitivity_analyses.R` | The burden with the odds ratios of the adjusted models. Its code is in [deliverable 4](deliverable_4_sensitivity.html#sec-scripts). |
 
 :::

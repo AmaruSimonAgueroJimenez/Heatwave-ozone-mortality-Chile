@@ -26,6 +26,8 @@
 #   Output/Tables/selection_negative_control.csv   the exposure of a later day in each model
 #   Output/Tables/selection_seasons.csv            the warm seasons and their time terms
 #   Output/Tables/selection_covariates.csv         knots of the covariate splines
+#   Output/Tables/selection_causes.csv             the exposure chosen in every design, for each cause of death
+#   Output/Tables/selection_causes_burden.csv      the deaths attributable to it, with the odds ratios of each design
 #
 # Data: for municipality m and day t of the warm seasons, the deaths Y_mt and
 # the categories E10, E01, E11 of the scenario on the day whose exposure is
@@ -75,6 +77,22 @@
 # They cannot cause the deaths of the day: an odds ratio away from one points
 # to confounding that the model leaves, or to exposure that the categories of
 # the day do not capture.
+#
+# Every cause of death: the exposure chosen for the deciding outcome is fitted,
+# with the same three designs and sets of covariates, to each cause group of
+# mortality: cause_groups. The two-stage design is fitted to a cause only when
+# every municipality has deaths of that cause in the three categories, which
+# its pooled estimate needs. With the odds ratios of each fit, the deaths
+# attributable to each category c as in script 32, with one odds ratio per
+# category for all ages:
+#   excess        (deaths on E00 days / E00 days) x (ORc - 1) x days in c, by
+#                 municipality and calendar year, then added up (the formula
+#                 of the analysis plan)
+#   attributable  (ORc - 1) / ORc x deaths observed on the days in c
+# The script stops if these fits differ from those of part 3 for the outcomes
+# of the choice, if the case-crossover design without covariates differs from
+# script 32 for any cause, or if its burden differs from that of script 32 for
+# the outcomes of `burden`.
 
 source(here::here("Code", "00_setup.R"))
 source(here::here("Code", "01_functions.R"))
@@ -92,13 +110,15 @@ min_deaths <- get_param("scenarios", "min_deaths_per_category")
 age_labels <- unlist(get_param("mortality", "age_labels"))
 rules <- get_param("selection")
 outcomes <- unlist(rules$outcomes)
+causes <- names(get_param("mortality", "cause_groups"))       # every cause of death, for part 8
+burden_outcomes <- unlist(get_param("burden", "outcomes"))
 covariates <- unlist(rules$covariates)
 lead_days <- rules$negative_control_lead_days
 municipalities <- study_municipalities()
 categories <- c("e10", "e01", "e11")
 z <- stats::qnorm(1 - (1 - conf_level) / 2)
 stopifnot(length(outcomes) >= 1, !anyDuplicated(outcomes),
-          all(outcomes %in% names(get_param("mortality", "cause_groups"))),
+          all(outcomes %in% causes), all(burden_outcomes %in% causes),
           length(covariates) >= 1, rules$covariate_spline_df >= 2, rules$time_df_per_month > 0,
           rules$hausman_level > 0, rules$hausman_level < 1, lead_days >= 1, min_deaths >= 1)
 
@@ -156,11 +176,11 @@ rows_of <- split(seq_len(n_days), days$com)                           # the days
 all_rows <- rep(TRUE, n_days)
 all_dates <- rep(TRUE, length(dates))
 
-# Deaths of every day, by outcome: the days of death of the case-crossover dataset
+# Deaths of every day, by cause: the days of death of the case-crossover dataset
 cc <- fread(derived_path("case_crossover.csv"), encoding = "UTF-8",
-            select = c("com", "case_date", "case", outcomes))
+            select = c("com", "case_date", "case", causes))
 cc[, case_date := as.Date(case_date)]
-deaths <- lapply(setNames(outcomes, outcomes), function(outcome) {
+deaths <- lapply(setNames(causes, causes), function(outcome) {
   case_rows <- cc[select_case_rows(cc, outcome, "all", age_labels) & case == 1]
   x <- merge(days[, .(com, date)], case_rows[, .(deaths = .N), by = .(com, date = case_date)],
              by = c("com", "date"), all.x = TRUE)
@@ -290,14 +310,17 @@ pool_first_stage <- function(fits, terms) {
   c(logged$value, list(warnings = paste(unique(logged$warnings), collapse = " | ")))
 }
 
-# The models without the exposure terms, for every outcome and set of covariates
-without_exposure <- lapply(setNames(outcomes, outcomes), function(outcome) {
+# The models without the exposure terms of the deaths `y`, for every set of
+# covariates. `two_stage`: whether the first stage is fitted too.
+models_without_exposure <- function(y, two_stage = TRUE) {
   lapply(setNames(adjustments, adjustments), function(adjustment) {
-    y <- deaths[[outcome]]
     list(case_crossover = conditional_fit("case_crossover", y, NULL, adjustment, all_rows),
          case_time_series = conditional_fit("case_time_series", y, NULL, adjustment, all_rows),
-         two_stage = first_stage_without_exposure(y, adjustment, all_dates))
+         two_stage = if (two_stage) first_stage_without_exposure(y, adjustment, all_dates))
   })
+}
+without_exposure <- lapply(setNames(outcomes, outcomes), function(outcome) {
+  models_without_exposure(deaths[[outcome]])
 })
 null_criteria <- rbindlist(lapply(outcomes, function(outcome) {
   rbindlist(lapply(adjustments, function(adjustment) {
@@ -351,9 +374,15 @@ against_plan <- function(plan, other) {
 }
 
 jobs <- CJ(outcome = outcomes, scenario = seq_len(nrow(scenarios)), sorted = FALSE)
-fit_scenario <- function(job) {
-  outcome <- jobs$outcome[job]
-  i <- jobs$scenario[job]
+# The deaths of `outcome` and scenario `i` in the three designs, with each set
+# of covariates.
+#   null_models   the models of those deaths without the exposure terms, by set
+#                 of covariates (models_without_exposure())
+#   first_stage_always   TRUE: the first stage of the two-stage design is fitted
+#                 whatever the deaths of each municipality, which gives every
+#                 scenario its criterion of fit; FALSE: only when the pooled
+#                 estimate exists (part 8, where no fit is compared)
+fit_exposure <- function(outcome, i, null_models, first_stage_always = TRUE) {
   y <- deaths[[outcome]]
   E <- exposure_of[[i]]
   by_municipality <- rowsum(E * y, days$com)             # deaths of each category in each municipality
@@ -369,7 +398,7 @@ fit_scenario <- function(job) {
   in_every_municipality <- label$municipalities_estimable == n_municipalities
   rows <- list()
   for (adjustment in adjustments) {
-    null <- without_exposure[[outcome]][[adjustment]]
+    null <- null_models[[adjustment]]
     estimate <- list()
     for (design in c("case_crossover", "case_time_series")) {
       row <- c(label, list(design = design, adjustment = adjustment, estimable = in_all,
@@ -388,16 +417,18 @@ fit_scenario <- function(job) {
       }
       rows[[length(rows) + 1]] <- row
     }
-    first <- first_stage(y, E, adjustment, all_dates, null$two_stage)
-    dispersion <- vapply(first, `[[`, numeric(1), "dispersion")
     row <- c(label, list(design = "two_stage", adjustment = adjustment, estimable = in_every_municipality,
-                         criterion_name = "QAIC",
-                         parameters = sum(vapply(first, `[[`, numeric(1), "parameters")),
+                         criterion_name = "QAIC"))
+    if (first_stage_always || in_every_municipality) {
+      first <- first_stage(y, E, adjustment, all_dates, null$two_stage)
+      dispersion <- vapply(first, `[[`, numeric(1), "dispersion")
+      row <- c(row, list(parameters = sum(vapply(first, `[[`, numeric(1), "parameters")),
                          deviance = sum(vapply(first, `[[`, numeric(1), "deviance")),
                          dispersion = stats::median(dispersion), dispersion_min = min(dispersion),
                          dispersion_max = max(dispersion),
                          criterion = quasi_aic(first, null$two_stage)))
-    stopifnot(sum(vapply(first, `[[`, logical(1), "estimable")) == label$municipalities_estimable)
+      stopifnot(sum(vapply(first, `[[`, logical(1), "estimable")) == label$municipalities_estimable)
+    }
     if (in_every_municipality) {
       pooled <- pool_first_stage(first, categories)
       estimate$two_stage <- list(beta = pooled$coefficients, covariance = pooled$covariance)
@@ -416,6 +447,9 @@ fit_scenario <- function(job) {
   }
   rbindlist(rows, fill = TRUE)
 }
+fit_scenario <- function(job) {
+  fit_exposure(jobs$outcome[job], jobs$scenario[job], without_exposure[[jobs$outcome[job]]])
+}
 fit <- rbindlist(run_parallel(seq_len(nrow(jobs)), fit_scenario, "Scenario fit"), fill = TRUE)
 stopifnot(nrow(fit) == nrow(jobs) * length(designs) * length(adjustments),
           anyDuplicated(fit[, .(outcome, design, adjustment, heatwave, ozone)]) == 0,
@@ -424,22 +458,26 @@ stopifnot(nrow(fit) == nrow(jobs) * length(designs) * length(adjustments),
 message("Scenarios fitted: ", elapsed())
 
 # The case-crossover design without covariates is the compound model of script
-# 32: same deaths in each category, same odds ratios and same REOI
-effects <- fread(file.path(dir_tables, "scenario_effects.csv"), encoding = "UTF-8")[
-  lag == lag_main & outcome %in% outcomes]
-same <- merge(fit[design == "case_crossover" & adjustment == "none"], effects,
-              by = c("outcome", "heatwave", "ozone"), suffixes = c("", "_32"))
-stopifnot(nrow(same) == nrow(jobs), all(same$estimable == same$estimable_32),
-          same[, all(deaths_e10 == deaths_e10_32 & deaths_e01 == deaths_e01_32 &
-                       deaths_e11 == deaths_e11_32 & deaths == deaths_32)])
-# Differences in units of the standard error: the two programs stop their
-# iterations at different points, which shows where a category has few deaths
-in_standard_errors <- same[estimable == TRUE, max(
-  abs(log_or_e10 - log(as.numeric(or_e10_32))) / se_e10,
-  abs(log_or_e01 - log(as.numeric(or_e01_32))) / se_e01,
-  abs(log_or_e11 - log(as.numeric(or_e11_32))) / se_e11,
-  abs(reoi - as.numeric(estimate_reoi)) / ((reoi_high - reoi_low) / (2 * z))
-)]
+# 32: same deaths in each category, same odds ratios and same REOI. Returns the
+# largest difference in units of the standard error: the two programs stop
+# their iterations at different points, which shows where a category has few
+# deaths.
+effects_32 <- fread(file.path(dir_tables, "scenario_effects.csv"), encoding = "UTF-8")[lag == lag_main]
+against_script_32 <- function(fitted) {
+  mine <- fitted[design == "case_crossover" & adjustment == "none"]
+  same <- merge(mine, effects_32, by = c("outcome", "heatwave", "ozone"), suffixes = c("", "_32"))
+  stopifnot(nrow(same) == nrow(mine), nrow(same) > 0, all(same$estimable == same$estimable_32),
+            same[, all(deaths_e10 == deaths_e10_32 & deaths_e01 == deaths_e01_32 &
+                         deaths_e11 == deaths_e11_32 & deaths == deaths_32)])
+  same[estimable == TRUE, max(
+    abs(log_or_e10 - log(as.numeric(or_e10_32))) / se_e10,
+    abs(log_or_e01 - log(as.numeric(or_e01_32))) / se_e01,
+    abs(log_or_e11 - log(as.numeric(or_e11_32))) / se_e11,
+    abs(reoi - as.numeric(estimate_reoi)) / ((reoi_high - reoi_low) / (2 * z))
+  )]
+}
+stopifnot(nrow(fit[design == "case_crossover" & adjustment == "none"]) == nrow(jobs))
+in_standard_errors <- against_script_32(fit)
 message(sprintf("Largest difference with the odds ratios and the REOI of script 32: %.1e standard errors",
                 in_standard_errors))
 stopifnot(in_standard_errors < 1e-4)
@@ -566,21 +604,26 @@ message("Seasons left out: ", elapsed())
 
 # ---- 6. The design chosen for each scenario and set of covariates ----------------
 
-fit[design != "case_crossover" & estimable == TRUE,
+# The table of fits `d` with the columns replaces_plan and chosen
+design_rule <- function(d) {
+  d[design != "case_crossover" & estimable == TRUE,
     replaces_plan := hausman_defined & hausman_p >= rules$hausman_level]
-fit[, chosen := {
-  passing <- which(!is.na(replaces_plan) & replaces_plan)
-  out <- rep(FALSE, .N)
-  if (!estimable[design == "case_crossover"]) {
-    out                                                      # no estimate, no choice
-  } else {
-    out[if (length(passing) > 0) passing[which.min(se_e11[passing])] else which(design == "case_crossover")] <- TRUE
-    out
-  }
-}, by = .(outcome, adjustment, heatwave, ozone)]
-stopifnot(fit[, sum(chosen), by = .(outcome, adjustment, heatwave, ozone)][, all(V1 <= 1)],
-          fit[design == "case_crossover" & estimable == TRUE,
-              .N] == fit[chosen == TRUE, .N])
+  d[, chosen := {
+    passing <- which(!is.na(replaces_plan) & replaces_plan)
+    out <- rep(FALSE, .N)
+    if (!estimable[design == "case_crossover"]) {
+      out                                                      # no estimate, no choice
+    } else {
+      out[if (length(passing) > 0) passing[which.min(se_e11[passing])] else which(design == "case_crossover")] <- TRUE
+      out
+    }
+  }, by = .(outcome, adjustment, heatwave, ozone)]
+  stopifnot(d[, sum(chosen), by = .(outcome, adjustment, heatwave, ozone)][, all(V1 <= 1)],
+            d[design == "case_crossover" & estimable == TRUE,
+              .N] == d[chosen == TRUE, .N])
+  d
+}
+fit <- design_rule(fit)
 best_design <- fit[outcome == deciding & adjustment == "none" & chosen == TRUE &
                      heatwave == best_scenario$heatwave & ozone == best_scenario$ozone, design]
 message(sprintf("Design chosen for that exposure, without covariates: %s", best_design))
@@ -632,7 +675,116 @@ negative <- merge(negative, scenarios, by = c("heatwave", "ozone"), sort = FALSE
 negative[, best := heatwave == best_scenario$heatwave & ozone == best_scenario$ozone]
 message("Negative control fitted: ", elapsed())
 
-# ---- 8. Tables -------------------------------------------------------------------
+# ---- 8. The exposure chosen, for every cause of death -----------------------------
+
+chosen_index <- which(scenarios$heatwave == best_scenario$heatwave &
+                        scenarios$ozone == best_scenario$ozone)
+stopifnot(length(chosen_index) == 1)
+E_chosen <- exposure_of[[chosen_index]]
+# The two-stage design is fitted to the causes with deaths in the three
+# categories in every municipality
+pooled_cause <- vapply(causes, function(cause) {
+  all(rowsum(E_chosen * deaths[[cause]], days$com) > 0)
+}, logical(1))
+fit_cause <- function(cause) {
+  null_models <- if (cause %in% outcomes) without_exposure[[cause]] else {
+    models_without_exposure(deaths[[cause]], two_stage = pooled_cause[[cause]])
+  }
+  fit_exposure(cause, chosen_index, null_models, first_stage_always = FALSE)
+}
+cause_fit <- rbindlist(run_parallel(causes, fit_cause, "Cause fit"), fill = TRUE)
+stopifnot(nrow(cause_fit) == length(causes) * length(designs) * length(adjustments),
+          anyDuplicated(cause_fit[, .(outcome, design, adjustment)]) == 0,
+          all(cause_fit$heatwave == best_scenario$heatwave), all(cause_fit$ozone == best_scenario$ozone),
+          cause_fit[estimable == TRUE, !anyNA(or_e11)], cause_fit[estimable == FALSE, all(is.na(or_e11))],
+          cause_fit[design == "two_stage", all(estimable == pooled_cause[outcome])])
+cause_fit[, enough_deaths := deaths_e10 >= min_deaths & deaths_e01 >= min_deaths & deaths_e11 >= min_deaths]
+
+# The outcomes of the choice: the fits of part 3
+again <- merge(cause_fit[outcome %in% outcomes],
+               fit[heatwave == best_scenario$heatwave & ozone == best_scenario$ozone],
+               by = c("outcome", "design", "adjustment"), suffixes = c("", "_3"))
+stopifnot(nrow(again) == length(outcomes) * length(designs) * length(adjustments))
+for (column in c("deaths_e10", "deaths_e01", "deaths_e11", "municipalities_estimable", "dispersion",
+                 paste0("log_or_", categories), paste0("se_", categories), "cov_e10_e01", "cov_e10_e11",
+                 "cov_e01_e11", "reoi", "reoi_low", "reoi_high")) {
+  stopifnot(isTRUE(all.equal(again[[column]], again[[paste0(column, "_3")]], tolerance = 1e-10)))
+}
+# Every cause: the case-crossover design without covariates is the model of script 32
+cause_standard_errors <- against_script_32(cause_fit)
+message(sprintf("Every cause, largest difference with the odds ratios and the REOI of script 32: %.1e standard errors",
+                cause_standard_errors))
+stopifnot(cause_standard_errors < 1e-4)
+cause_fit <- design_rule(cause_fit)
+
+# Deaths attributable to each category of the exposure chosen, with the odds
+# ratios of each fit: burden_cells() and attributable_deaths() of
+# Code/01_functions.R, as in script 32, with one odds ratio per category for
+# all ages
+stopifnot(all(rowSums(E_chosen) <= 1))
+category_chosen <- c("e00", categories)[1 + drop(E_chosen %*% seq_along(categories))]
+cause_burden <- rbindlist(lapply(causes, function(cause) {
+  daily <- data.table(com = days$com, date = days$date, year = days$year,
+                      category = category_chosen, deaths = deaths[[cause]])
+  cells <- burden_cells(daily)
+  cells[, age_group := "all"]
+  exposed <- rbind(cells[, .(exposure_days = sum(days)), by = category],
+                   cells[, .(category = "any", exposure_days = sum(days))])
+  fits <- cause_fit[outcome == cause & estimable == TRUE]
+  rbindlist(lapply(seq_len(nrow(fits)), function(k) {
+    f <- fits[k]
+    beta <- c(e10 = f$log_or_e10, e01 = f$log_or_e01, e11 = f$log_or_e11)
+    covariance <- matrix(c(f$se_e10^2, f$cov_e10_e01, f$cov_e10_e11,
+                           f$cov_e10_e01, f$se_e01^2, f$cov_e01_e11,
+                           f$cov_e10_e11, f$cov_e01_e11, f$se_e11^2),
+                         3, 3, dimnames = list(categories, categories))
+    burden <- attributable_deaths(cells, list(all = list(beta = beta, covariance = covariance)),
+                                  character(0), conf_level)
+    burden <- merge(burden, exposed, by = "category", sort = FALSE)
+    cbind(outcome = cause, design = f$design, adjustment = f$adjustment, burden,
+          deaths_total = sum(daily$deaths))
+  }))
+}))
+cause_burden[, `:=`(excess_pct_of_deaths = 100 * excess / deaths_total,
+                    attributable_pct_of_deaths = 100 * attributable / deaths_total)]
+stopifnot(nrow(cause_burden) == cause_fit[estimable == TRUE, .N] * (length(categories) + 1),
+          !anyNA(cause_burden$excess), !anyNA(cause_burden$attributable))
+# The burden of script 32, for its outcomes: the same days and deaths, and the
+# same excess and attributable deaths up to the difference between the two programs
+burden_32 <- fread(file.path(dir_tables, "scenario_burden.csv"), encoding = "UTF-8")[
+  lag == lag_main & heatwave == best_scenario$heatwave & ozone == best_scenario$ozone]
+same_burden <- merge(cause_burden[design == "case_crossover" & adjustment == "none"], burden_32,
+                     by = c("outcome", "category"), suffixes = c("", "_32"))
+stopifnot(nrow(same_burden) == length(burden_outcomes) * (length(categories) + 1),
+          same_burden[, all(exposure_days == exposure_days_32 & observed == observed_32 &
+                              deaths_total == deaths_total_32)],
+          same_burden[, max(abs(expected - expected_32) / pmax(1, expected))] < 1e-8)
+burden_standard_errors <- same_burden[, max(
+  abs(excess - excess_32) / ((excess_high - excess_low) / (2 * z)),
+  abs(attributable - attributable_32) / ((attributable_high - attributable_low) / (2 * z))
+)]
+message(sprintf("Burden of the exposure chosen, largest difference with script 32: %.1e standard errors",
+                burden_standard_errors))
+stopifnot(burden_standard_errors < 1e-4)
+
+# The model of each study among the designs and sets of covariates, and the
+# causes in the order of the configuration
+in_order <- function(d) {
+  d <- merge(d, models, by = c("design", "adjustment"), all.x = TRUE, sort = FALSE)
+  d[order(match(outcome, causes), match(design, designs), match(adjustment, adjustments))]
+}
+cause_fit <- in_order(cause_fit)
+cause_burden <- in_order(cause_burden)
+# The criteria of fit compare scenarios within a model, not causes: they are left out
+cause_fit[, c("criterion_name", "parameters", "loglik", "deviance", "criterion") := NULL]
+setcolorder(cause_fit, c("outcome", "design", "adjustment", "model", "heatwave", "ozone", "deaths",
+                         "deaths_e00", "deaths_e10", "deaths_e01", "deaths_e11",
+                         "municipalities_estimable", "estimable", "enough_deaths"))
+setcolorder(cause_burden, c("outcome", "design", "adjustment", "model", "category", "exposure_days",
+                            "deaths_total"))
+message("Causes fitted: ", elapsed())
+
+# ---- 9. Tables -------------------------------------------------------------------
 
 fit <- merge(fit, exposures[, .(outcome, heatwave, ozone, working, best)],
              by = c("outcome", "heatwave", "ozone"), sort = FALSE)
@@ -659,6 +811,8 @@ fwrite(stability, file.path(dir_tables, "selection_stability.csv"))
 fwrite(negative, file.path(dir_tables, "selection_negative_control.csv"))
 fwrite(seasons, file.path(dir_tables, "selection_seasons.csv"))
 fwrite(covariate_knots, file.path(dir_tables, "selection_covariates.csv"))
+fwrite(cause_fit, file.path(dir_tables, "selection_causes.csv"))
+fwrite(cause_burden, file.path(dir_tables, "selection_causes_burden.csv"))
 
 cat("\nFit of the scenarios for", deciding, "mortality, lag", lag_main,
     ": the five with the lowest mean rank in the models of the two studies\n")
@@ -674,4 +828,12 @@ print(fit[outcome == deciding & best == TRUE,
 cat("\nNegative control (", lead_days, "days later )\n")
 print(negative[, .(heatwave, ozone, model, term, or = round(or, 3), or_low = round(or_low, 3),
                    or_high = round(or_high, 3))])
+cat("\nThat exposure for every cause of death, in the model of each study and in the model of another type\n")
+print(merge(cause_fit[!is.na(model), .(outcome, model, estimable, municipalities_estimable, deaths_e10,
+                                       or_e10 = round(or_e10, 3), or_e01 = round(or_e01, 3),
+                                       or_e11 = round(or_e11, 3), reoi = round(reoi, 3))],
+            cause_burden[!is.na(model) & category == "any",
+                         .(outcome, model, excess = round(excess), excess_low = round(excess_low),
+                           excess_high = round(excess_high))],
+            by = c("outcome", "model"), all.x = TRUE, sort = FALSE))
 message("Wrote the tables of the choice of exposure and model: ", elapsed())

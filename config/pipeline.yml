@@ -267,6 +267,8 @@
     - Output/Tables/selection_negative_control.csv
     - Output/Tables/selection_seasons.csv
     - Output/Tables/selection_covariates.csv
+    - Output/Tables/selection_causes.csv
+    - Output/Tables/selection_causes_burden.csv
 
 40_sensitivity_analyses.R:
   needs: [10_exposure_temperature.R, 11_exposure_air_pollution.R, 13_exposure_merge_qc.R, 21_case_crossover_dataset.R, 30_models_main.R, 31_attributable_burden.R]
