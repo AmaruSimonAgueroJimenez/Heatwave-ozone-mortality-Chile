@@ -10,6 +10,9 @@ paths:
 inputs:
   cr2met_tmax: CR2-Met/Input/CR2MET_tmax_v2.5_day_COM_TS_1980_2021.csv
   cr2met_tmin: CR2-Met/Input/CR2MET_tmin_v2.5_day_COM_TS_1980_2021.csv
+  # CR2MET at one point of each municipality, the main temperature series
+  cr2met_point_tmax: CR2-Met/Input/CR2MET_v2.5_best_tmax_TS_comunas_1980_2025.csv
+  cr2met_point_tmin: CR2-Met/Input/CR2MET_v2.5_best_tmin_TS_comunas_1980_2025.csv
   sinca_opr: Contaminantes-SINCA/1_04_daily_interpolated_opr.csv
   sinca_all: Contaminantes-SINCA/1_04_daily_interpolated_all.csv
   municipality_shapes: pollution-interpolation-kriging-idw/Data/municipalities_shape.RData
@@ -29,3 +32,6 @@ inputs:
   grd_official_dir: /path/to/GRD
   # Not needed to run the analysis: only Code/06_region_polygons.R reads it
   chilemapas_comunas: /path/to/chilemapas/data/mapa_comunas.rda
+  # Not needed to run the analysis: only Code/09_urban_sectors.R reads this
+  # folder, which holds ComunasGS.shp and its companion files
+  urban_sectors_dir: /path/to/urban_sectors

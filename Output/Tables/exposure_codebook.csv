@@ -5,9 +5,9 @@ date,Calendar day,0
 year,Calendar year,0
 in_study_period,Day inside the study years (FALSE for the lag buffer days),0
 warm_season,Day between 1 November and 31 March,0
-tmax,"Daily maximum temperature, CR2MET v2.5 (degrees C)",0
-tmin,"Daily minimum temperature, CR2MET v2.5 (degrees C)",0
-temp_filled,"Temperature absent from CR2MET (29 February), filled as configured",0
+tmax,"Daily maximum temperature, CR2MET v2.5, point of each municipality (degrees C)",0
+tmin,"Daily minimum temperature, CR2MET v2.5, point of each municipality (degrees C)",0
+temp_filled,"Temperature absent from the series (29 February), filled as configured",0
 hot_p90,Maximum temperature above the threshold in the name (1/0),0
 hot_p95,Maximum temperature above the threshold in the name (1/0),0
 hot_p99,Maximum temperature above the threshold in the name (1/0),0

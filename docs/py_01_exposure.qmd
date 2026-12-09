@@ -136,7 +136,8 @@ set_matplotlib_formats("png", dpi=600)
 ```{python}
 #| label: temperature
 def read_cr2met(path, codes):
-    """Wide CR2MET file -> table of days (rows) by municipality (columns)."""
+    """Wide CR2MET file of the whole territory of each municipality (four header
+    rows, columns by code) -> table of days (rows) by municipality (columns)."""
     raw = pd.read_csv(path, header=None)
     header, body = raw.iloc[:4], raw.iloc[4:]
     assert (header.iloc[:, :3] == -9999).all().all()
@@ -154,8 +155,38 @@ def read_cr2met(path, codes):
     return wide
 
 
+def read_cr2met_points(path, places):
+    """Wide CR2MET file at one point of each municipality (year, month, day and
+    one column per municipality, headed by its name) -> the same table."""
+    wide = pd.read_csv(path, encoding="utf-8")
+    assert list(wide.columns[:3]) == ["year", "month", "day"]
+    missing = set(places["name"]) - set(wide.columns)
+    if missing:
+        raise ValueError(f"Municipalities missing from {path.name}: {sorted(missing)}")
+    dates = pd.to_datetime(wide[["year", "month", "day"]])
+    assert dates.is_monotonic_increasing and dates.is_unique
+    out = wide[places["name"].tolist()].astype(float)
+    out.index, out.columns = pd.DatetimeIndex(dates, name="date"), places["code"].tolist()
+    assert not out.isna().any().any() and (out > -90).all().all()
+    return out
+
+
+# The main temperature series of the configuration, as in Code/10_exposure_temperature.R
+series_rules = get_param("temperature", "series", get_param("temperature", "series_main"))
+
+
+def read_series(variable):
+    path = input_path(series_rules[variable])
+    if series_rules["layout"] == "columns_by_code":
+        return read_cr2met(path, CODES)
+    if series_rules["layout"] == "columns_by_name":
+        return read_cr2met_points(path, municipalities)
+    raise ValueError(series_rules["layout"])
+
+
 def fill_calendar(wide, handling):
-    """Complete calendar; only isolated 29 February gaps are accepted."""
+    """Complete calendar; the only gaps accepted are isolated days of 29
+    February, which the series of the whole territory does not have."""
     full = pd.date_range(wide.index.min(), wide.index.max(), freq="D", name="date")
     out = wide.reindex(full)
     filled = out.iloc[:, 0].isna()
@@ -170,8 +201,9 @@ def fill_calendar(wide, handling):
 
 
 handling = get_param("temperature", "leap_day_handling")
-tmax, filled = fill_calendar(read_cr2met(input_path("cr2met_tmax"), CODES), handling)
-tmin, _ = fill_calendar(read_cr2met(input_path("cr2met_tmin"), CODES), handling)
+tmax, filled = fill_calendar(read_series("tmax"), handling)
+tmin, _ = fill_calendar(read_series("tmin"), handling)
+assert (tmax.index == tmin.index).all() and list(tmax.columns) == CODES == list(tmin.columns)
 
 ref_years = get_param("temperature", "percentile_reference_years")
 percentiles = get_param("temperature", "percentile_thresholds")
@@ -210,12 +242,17 @@ if get_param("temperature", "include_ehf"):
     tad_reference = np.nanquantile(tad[in_reference].to_numpy(),
                                    get_param("temperature", "ehf_reference_percentile") / 100, axis=0)
     accl = tad.rolling(get_param("temperature", "ehf_acclimatisation_days")).mean()
+    # A factor within this distance of zero is zero: with a series in hundredths
+    # of a degree the factor is exactly zero on some days, and the rounding error
+    # of the sums must not decide their indicator
+    zero = get_param("temperature", "ehf_zero_tolerance")
     temperature_columns["tad"] = tad
     for n in durations:
         mean_n = tad.rolling(n).mean()
         ehf = (mean_n - tad_reference) * np.maximum(1, mean_n - accl)
+        assert not ((ehf.abs() > zero) & (ehf.abs() < 1000 * zero)).any().any()
         temperature_columns[f"ehf_{n}d"] = ehf
-        temperature_columns[f"hw_ehf_{n}d"] = flag(ehf > 0, ehf)
+        temperature_columns[f"hw_ehf_{n}d"] = flag(ehf > zero, ehf)
 
 
 def to_long(tables):
@@ -227,8 +264,10 @@ def to_long(tables):
 
 exposure = to_long(temperature_columns)
 exposure["temp_filled"] = exposure["date"].isin(filled.index[filled])
-print(f"{len(exposure):,} municipality-days, "
-      f"{sum(c.startswith('hw_') for c in exposure.columns)} heatwave indicators")
+print(f"Temperature series: {series_rules['label'].lower()}. "
+      f"{len(exposure):,} municipality-days, "
+      f"{sum(c.startswith('hw_') for c in exposure.columns)} heatwave indicators, "
+      f"{int(filled.sum())} days of the calendar filled in")
 ```
 
 ## Delivered air pollution series

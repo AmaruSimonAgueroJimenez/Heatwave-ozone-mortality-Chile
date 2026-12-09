@@ -4,12 +4,14 @@
 # heatwave days, the ozone cut-offs and the days with both exposures.
 #
 # Each map shows the 33 study municipalities, coloured, over the other
-# municipalities of the Metropolitan Region in grey. The map is drawn once per
-# group, as a picture (SVG) whose colours the report changes when the reader
-# chooses a definition, with or without the abbreviation of each study
-# municipality; the other municipalities are never labelled. The report saves
-# the map on screen as a PNG at the resolution of config$figures, and lists
-# its values in a table.
+# municipalities of the Metropolitan Region in grey. A map can be limited to
+# the urban sector of each municipality (config/urban_sectors.geojson): its
+# value is the same, only the area it is painted on changes. The map is drawn
+# once per group and area, as a picture (SVG) whose colours the report changes
+# when the reader chooses a definition, with or without the abbreviation of
+# each study municipality; the other municipalities are never labelled. The
+# report saves the map on screen as a PNG at the resolution of config$figures,
+# and lists its values in a table.
 #
 # Inputs
 #   Data/Derived/exposure_2009_2020.csv                    from Code/13
@@ -17,13 +19,17 @@
 #   Output/Tables/ozone_cutoffs.csv                        from Code/13
 #   Output/Tables/compound_frequency_by_municipality.csv   from Code/13
 #   config/metropolitan_region.geojson      polygons, see Code/06_region_polygons.R
+#   config/urban_sectors.geojson            urban sectors, see Code/09_urban_sectors.R
 #   config/municipality_abbreviations.csv   labels of the study municipalities
 # Outputs, in Output/Tables
 #   map_catalogue.csv   one row per map: what it shows, its unit and its classes
 #   map_values.csv      one row per map and municipality: the value, the value
 #                       as the map shows it, and its class
+#   urban_sector_areas.csv   one row per municipality: its area and the area
+#                       of its urban sector, as the polygons of the maps give them
 # Outputs, in Output/Figures
-#   map_study_area      the study municipalities with their abbreviations (PDF, PNG)
+#   map_study_area      the study municipalities with their abbreviations and
+#                       their urban sectors (PDF, PNG)
 #   maps_temperature.html, maps_heatwave.html, maps_ozone.html, maps_compound.html
 #                       the picture and the values of each group of maps, which
 #                       docs/deliverable_1_exposure.qmd includes
@@ -197,10 +203,13 @@ values <- tables$values
 fwrite(catalogue, file.path(dir_tables, "map_catalogue.csv"))
 fwrite(values, file.path(dir_tables, "map_values.csv"))
 
-# ---- 4. The picture of the map ------------------------------------------------
+# ---- 4. The pictures of the map -----------------------------------------------
 
-# map_canvas() of Code/02_plot_style.R draws it, at the width of config$figures
-picture <- map_canvas(shapes, municipalities, figure_rules$width_double_mm, rules$label_size_pt)
+# map_canvas() of Code/02_plot_style.R draws one for each area a map can be
+# limited to (maps$areas of config/config.yml), at the width of config$figures
+areas <- unlist(rules$areas)
+pictures <- map_pictures(shapes, municipalities, figure_rules$width_double_mm, rules$label_size_pt,
+                         areas)
 
 # ---- 5. One file per group of maps --------------------------------------------
 
@@ -268,15 +277,31 @@ stopifnot(identical(names(groups), family_order))
 for (family_name in names(groups)) {
   n_maps <- write_map_explorer(file.path(dir_figures, paste0("maps_", family_name, ".html")),
                                family_name, groups[[family_name]]$dimensions,
-                               groups[[family_name]]$default, tables, picture, municipalities,
-                               figure_rules$png_dpi)
+                               groups[[family_name]]$default, tables, pictures, areas,
+                               rules$default_area, municipalities, figure_rules$png_dpi)
   message(sprintf("maps_%s.html: %d maps", family_name, n_maps))
 }
 
 # ---- 6. The study area, as a figure -------------------------------------------
 
+# The area of each municipality and of its urban sector, from the polygons of
+# the maps: simplified outlines, so the areas are approximate
+km2 <- function(polygons) as.numeric(sf::st_area(polygons)) / 1e6
+sector_areas <- data.table(
+  com = municipalities$com, municipality = municipalities$municipality,
+  abbreviation = municipalities$abbreviation,
+  area_km2 = km2(study_shapes), urban_km2 = km2(shapes$urban)
+)
+sector_areas[, urban_pct := 100 * urban_km2 / area_km2]
+# A municipality inside the urban limit has its whole polygon as its sector
+sector_areas[, urban_in_whole := urban_km2 > area_km2 * (1 - 1e-9)]
+stopifnot(identical(shapes$urban$com, sector_areas$com), all(sector_areas$urban_km2 > 0),
+          all(sector_areas$urban_km2 <= sector_areas$area_km2 * (1 + 1e-9)))
+fwrite(sector_areas, file.path(dir_tables, "urban_sector_areas.csv"))
+
 # The same picture drawn with ggplot2 and saved as PDF and PNG: the study
-# municipalities with their abbreviations over the other municipalities
+# municipalities with their abbreviations over the other municipalities, and
+# the urban sector of each one in a darker blue
 study_plot <- merge(study_shapes, municipalities, by = "com")
 locator <- ggplot() +
   geom_sf(data = region_outline, fill = map_colours$backdrop, colour = ink$muted, linewidth = 0.15) +
@@ -287,13 +312,16 @@ locator <- ggplot() +
   theme_void() +
   theme(plot.background = element_rect(fill = "white", colour = ink$axis, linewidth = 0.25))
 study_area <- ggplot() +
-  map_backdrop(shapes) +
-  geom_sf(data = study_plot, fill = ramp_blue[2], colour = map_colours$border, linewidth = 0.3) +
+  map_backdrop(shapes, "whole") +
+  geom_sf(data = study_plot, fill = ramp_blue[1], colour = NA) +
+  geom_sf(data = shapes$urban, fill = ramp_blue[3], colour = NA) +
+  geom_sf(data = study_plot, fill = NA, colour = map_colours$border, linewidth = 0.3) +
   geom_text(data = municipalities, aes(label_x, label_y, label = abbreviation),
             size = rules$label_size_pt / .pt, fontface = "bold", colour = ink$primary) +
-  map_frame(shapes) +
+  map_frame(shapes, "whole") +
   labs(title = "Study area",
-       subtitle = sprintf("The %d study municipalities, in blue, and the other municipalities of the Metropolitan Region",
+       subtitle = sprintf(paste0("The %d study municipalities, in light blue, and the urban sector of each one, in a darker blue.\n",
+                                 "In grey, the other municipalities of the Metropolitan Region."),
                           nrow(municipalities))) +
   theme_publication(8) +
   theme(axis.text = element_blank(), axis.title = element_blank(), panel.grid = element_blank(),
@@ -303,8 +331,10 @@ study_area <- study_area +
                            align_to = "panel")
 write_figure(study_area, "map_study_area", figure_rules$width_double_mm,
              figure_rules$width_double_mm * (frame[["ymax"]] - frame[["ymin"]]) /
-               (frame[["xmax"]] - frame[["xmin"]]) + 14,
+               (frame[["xmax"]] - frame[["xmin"]]) + 17,       # the title and two lines of subtitle
              png_dpi = figure_rules$png_dpi, pdf_device = pdf_figure_device(), folder = dir_figures)
 
-message(sprintf("%d maps of %d municipalities: Output/Tables/map_catalogue.csv, map_values.csv",
-                nrow(catalogue), nrow(municipalities)))
+message(sprintf(
+  "%d maps of %d municipalities, each on %d areas: Output/Tables/map_catalogue.csv, map_values.csv; %d municipalities urban in whole (urban_sector_areas.csv)",
+  nrow(catalogue), nrow(municipalities), length(areas), sum(sector_areas$urban_in_whole)
+))

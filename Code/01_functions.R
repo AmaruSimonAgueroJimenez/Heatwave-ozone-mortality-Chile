@@ -54,10 +54,73 @@ read_cr2met <- function(path, value_name, codes) {
   out[]
 }
 
+# Read one CR2MET series computed at one point of each municipality (wide
+# file: year, month and day, then one column per municipality, named as in
+# config/municipalities.csv, one row per day) and return it in long form.
+#   municipalities: the table of study_municipalities() (code, name)
+read_cr2met_points <- function(path, value_name, municipalities) {
+  wide <- data.table::fread(path, encoding = "UTF-8")
+  if (!identical(names(wide)[1:3], c("year", "month", "day"))) {
+    stop("The first columns of ", basename(path), " are not year, month and day.", call. = FALSE)
+  }
+  absent <- setdiff(municipalities$name, names(wide))
+  if (length(absent) > 0) {
+    stop("Municipalities missing from ", basename(path), ": ",
+         paste(absent, collapse = ", "), call. = FALSE)
+  }
+  dates <- as.Date(sprintf("%04d-%02d-%02d", wide$year, wide$month, wide$day))
+  if (anyNA(dates) || anyDuplicated(dates) > 0 || is.unsorted(dates)) {
+    stop("Invalid, repeated or unsorted dates in ", basename(path), call. = FALSE)
+  }
+  values <- as.matrix(wide[, municipalities$name, with = FALSE])
+  if (!is.numeric(values) || anyNA(values) || any(values < -90)) {
+    stop("Missing-value codes found in ", basename(path), call. = FALSE)
+  }
+  out <- data.table::data.table(
+    com = rep(municipalities$code, each = length(dates)),
+    date = rep(dates, times = nrow(municipalities)),
+    value = as.vector(values)
+  )
+  data.table::setnames(out, "value", value_name)
+  out[]
+}
+
+# The temperature series of temperature: series of config/config.yml, the main
+# one first.
+temperature_series_names <- function() {
+  rules <- get_param("temperature")
+  stopifnot(length(rules$series) >= 1, !anyDuplicated(names(rules$series)),
+            length(rules$series_main) == 1, rules$series_main %in% names(rules$series),
+            rules$series_of_reference_study %in% names(rules$series))
+  c(rules$series_main, setdiff(names(rules$series), rules$series_main))
+}
+
+# Daily maximum and minimum temperature of the study municipalities from one
+# of those series, on a complete calendar (fill_calendar()).
+#   series: a name of temperature: series; municipalities: of study_municipalities()
+read_temperature_series <- function(series, municipalities) {
+  rules <- get_param("temperature", "series")[[series]]
+  if (is.null(rules)) {
+    stop("No temperature series named '", series, "' in config/config.yml.", call. = FALSE)
+  }
+  read_one <- function(variable) {
+    path <- input_path(rules[[variable]])
+    switch(rules$layout,
+           columns_by_code = read_cr2met(path, variable, municipalities$code),
+           columns_by_name = read_cr2met_points(path, variable, municipalities),
+           stop("Unknown layout of the temperature series '", series, "': ", rules$layout,
+                call. = FALSE))
+  }
+  temp <- merge(read_one("tmax"), read_one("tmin"), by = c("com", "date"))
+  stopifnot(nrow(temp) == nrow(municipalities) * data.table::uniqueN(temp$date))
+  fill_calendar(temp, c("tmax", "tmin"), handling = get_param("temperature", "leap_day_handling"))
+}
+
 # Put a municipal daily series on a complete calendar. The only gaps accepted
-# are isolated 29 February days (absent from CR2MET); any other gap stops the
-# script. `handling` is "interpolate" (mean of the two neighbouring days) or
-# "missing". The column `temp_filled` marks the days that were absent.
+# are isolated 29 February days (absent from the CR2MET series of the whole
+# territory); any other gap stops the script. `handling` is "interpolate"
+# (mean of the two neighbouring days) or "missing". The column `temp_filled`
+# marks the days that were absent.
 fill_calendar <- function(dt, value_cols, handling) {
   stopifnot(handling %in% c("interpolate", "missing"))
   full <- data.table::CJ(com = unique(dt$com),
@@ -112,6 +175,106 @@ excess_heat_factor <- function(tmax, tmin, is_reference, n_days, accl_days, prob
   ehi_sig <- mean_n - tad_ref
   ehi_accl <- mean_n - data.table::frollmean(tad, accl_days, align = "right")
   list(tad = tad, ehf = ehi_sig * pmax(1, ehi_accl))
+}
+
+# Percentiles of the daily maximum temperature of each municipality over the
+# days given, with the default quantile of R (type 7), as the reference code.
+#   days: a table with `com` and `tmax`; percentiles: for example c(90, 95, 99)
+tmax_percentiles <- function(days, percentiles) {
+  out <- days[, as.list(stats::quantile(tmax, percentiles / 100, type = 7, names = FALSE)), by = com]
+  data.table::setnames(out, c("com", paste0("p", percentiles)))
+  out
+}
+
+# Thresholds and heatwave indicators of one temperature series: the same
+# calculation for every series of temperature: series of config/config.yml.
+#   temp: daily tmax and tmin of each municipality on a complete calendar,
+#     with `temp_filled` (read_temperature_series())
+#   rules: the block `temperature` of config/config.yml
+#   warm_months: the months of the warm season
+# A day is hot when its maximum temperature is strictly above the threshold:
+# a percentile of the municipality over the reference years (original records
+# only: the filled days are left out) or the fixed threshold. A heatwave day
+# is at least the n-th consecutive hot day (consecutive_flag()); the excess
+# heat factor gives one more indicator per duration (excess_heat_factor()):
+# a factor above zero, where a factor within rules$ehf_zero_tolerance of zero
+# is zero. With a series given in hundredths of a degree the factor is exactly
+# zero on some days, and the rounding error of the sums must not decide their
+# indicator.
+# Returns `days` (one row per municipality and day, with the hot days, the
+# heatwave indicators and the excess heat factor), `thresholds` (the
+# percentiles of each municipality under the two season rules) and
+# `thresholds_in_use` (those of rules$percentile_season).
+temperature_indicators <- function(temp, rules, warm_months) {
+  ref_years <- unlist(rules$percentile_reference_years)
+  percentiles <- unlist(rules$percentile_thresholds)
+  absolute_c <- rules$absolute_threshold_celsius
+  durations <- unlist(rules$min_consecutive_days)
+  stopifnot(all(c("com", "date", "tmax", "tmin", "temp_filled") %in% names(temp)),
+            length(ref_years) == 2, rules$percentile_season %in% c("all_year", "warm_season"))
+  temp <- data.table::copy(temp)
+  data.table::setorder(temp, com, date)
+  temp[, year := data.table::year(date)]
+  temp[, warm_season := is_warm_season(date, warm_months)]
+
+  # Days used for the percentiles: reference years, original records only.
+  # Both season rules are tabulated; the indicators use the one of the rules.
+  temp[, in_reference := year >= ref_years[1] & year <= ref_years[2] & !temp_filled]
+  percentile_table <- function(rule) {
+    days <- if (rule == "warm_season") temp[in_reference & warm_season] else temp[in_reference == TRUE]
+    out <- tmax_percentiles(days, percentiles)
+    out[, season_rule := rule]
+    out
+  }
+  thresholds_all <- rbind(percentile_table("all_year"), percentile_table("warm_season"))
+  thresholds <- thresholds_all[season_rule == rules$percentile_season,
+                               c("com", paste0("p", percentiles)), with = FALSE]
+  temp <- merge(temp, thresholds, by = "com")
+  data.table::setorder(temp, com, date)
+
+  # Single hot days: maximum temperature strictly above the threshold
+  for (p in percentiles) {
+    temp[, (paste0("hot_p", p)) := as.integer(tmax > get(paste0("p", p)))]
+  }
+  temp[, (paste0("hot_", absolute_c, "c")) := as.integer(tmax > absolute_c)]
+  hot_columns <- c(paste0("hot_p", percentiles), paste0("hot_", absolute_c, "c"))
+  for (hot in hot_columns) {
+    for (n in durations) {
+      indicator <- paste0(sub("^hot_", "hw_", hot), "_", n, "d")
+      temp[, (indicator) := consecutive_flag(get(hot), n), by = com]
+    }
+  }
+  # Excess heat factor, one indicator per duration (EHF > 0)
+  if (isTRUE(rules$include_ehf)) {
+    zero <- rules$ehf_zero_tolerance
+    stopifnot(is.numeric(zero), length(zero) == 1, zero > 0)
+    for (n in durations) {
+      temp[, c("tad", paste0("ehf_", n, "d")) := excess_heat_factor(
+        tmax, tmin, in_reference, n_days = n, accl_days = rules$ehf_acclimatisation_days,
+        prob = rules$ehf_reference_percentile / 100
+      ), by = com]
+      size <- abs(temp[[paste0("ehf_", n, "d")]])
+      if (any(size > zero & size < 1000 * zero, na.rm = TRUE)) {
+        stop("Values of the excess heat factor lie between ehf_zero_tolerance and a thousand times it: ",
+             "that distance does not tell a factor of zero from the smallest factors of the series.",
+             call. = FALSE)
+      }
+      temp[, (paste0("hw_ehf_", n, "d")) := as.integer(get(paste0("ehf_", n, "d")) > zero)]
+    }
+  }
+  # With leap_day_handling = "missing" the indicators are empty wherever their
+  # window includes 29 February; nothing is filled in here.
+  list(days = temp[], thresholds = thresholds_all[], thresholds_in_use = thresholds[])
+}
+
+# Cohen's kappa of two flags of the same days (0/1, no missing values): the
+# agreement beyond the one expected from how often each flag is 1.
+cohen_kappa <- function(a, b) {
+  stopifnot(length(a) == length(b), length(a) > 0, all(a %in% 0:1), all(b %in% 0:1))
+  observed <- mean(a == b)
+  expected <- mean(a) * mean(b) + (1 - mean(a)) * (1 - mean(b))
+  if (expected == 1) return(NA_real_)                  # both flags are constant
+  (observed - expected) / (1 - expected)
 }
 
 # ---- Interpolated air pollution (SINCA) -------------------------------------
@@ -309,7 +472,11 @@ classification_agreement <- function(reference, test) {
 #   study_codes: codes of the study municipalities
 #   margin_km: margin of the frame around the study municipalities
 #   crs: EPSG code of the coordinate system of the result, in metres
-read_map_shapes <- function(file, n_region, study_codes, margin_km, crs) {
+#   urban_file: the urban sector of each study municipality, with its code in
+#     `com` (config/urban_sectors.geojson, see Code/09_urban_sectors.R)
+# With `urban_file` the result also has `urban`, the urban sectors in the
+# order of `study`, and `urban_frame`, the frame of the maps limited to them.
+read_map_shapes <- function(file, n_region, study_codes, margin_km, crs, urban_file = NULL) {
   region <- sf::st_transform(sf::st_read(file, quiet = TRUE), crs)
   stopifnot(
     "com" %in% names(region), nrow(region) == n_region, !anyDuplicated(region$com),
@@ -318,24 +485,121 @@ read_map_shapes <- function(file, n_region, study_codes, margin_km, crs) {
   )
   region <- region[order(region$com), "com"]
   study <- region[region$com %in% study_codes, ]
-  box <- sf::st_bbox(study)
   margin_m <- margin_km * 1000
-  list(
+  frame_of <- function(polygons) {
+    box <- sf::st_bbox(polygons)
+    c(xmin = box[["xmin"]] - margin_m, ymin = box[["ymin"]] - margin_m,
+      xmax = box[["xmax"]] + margin_m, ymax = box[["ymax"]] + margin_m)
+  }
+  shapes <- list(
     study = study,
     others = region[!region$com %in% study_codes, ],
     outline = sf::st_union(sf::st_geometry(region)),
-    frame = c(xmin = box[["xmin"]] - margin_m, ymin = box[["ymin"]] - margin_m,
-              xmax = box[["xmax"]] + margin_m, ymax = box[["ymax"]] + margin_m),
+    frame = frame_of(study),
     crs = crs
   )
+  if (!is.null(urban_file)) {
+    urban <- sf::st_transform(sf::st_read(urban_file, quiet = TRUE), crs)
+    stopifnot("com" %in% names(urban), !anyDuplicated(urban$com), setequal(urban$com, study$com),
+              all(sf::st_is_valid(urban)))
+    urban <- urban[order(urban$com), "com"]
+    # An urban sector is a part of its municipality: nothing of it lies outside
+    # (the polygon is widened by one metre for the rounding of the coordinates)
+    outside_m2 <- vapply(seq_len(nrow(urban)), function(i) {
+      sum(as.numeric(sf::st_area(sf::st_difference(sf::st_geometry(urban)[i],
+                                                   sf::st_buffer(sf::st_geometry(study)[i], 1)))))
+    }, numeric(1))
+    stopifnot(identical(urban$com, study$com), all(outside_m2 == 0))
+    shapes$urban <- urban
+    # The frame of the urban sectors is widened, or made taller, to the
+    # proportions of the frame of the whole municipalities: a map has the same
+    # size on the two areas
+    frame <- frame_of(urban)
+    width <- frame[["xmax"]] - frame[["xmin"]]
+    height <- frame[["ymax"]] - frame[["ymin"]]
+    proportion <- (shapes$frame[["xmax"]] - shapes$frame[["xmin"]]) /
+      (shapes$frame[["ymax"]] - shapes$frame[["ymin"]])
+    more_width <- max(0, height * proportion - width)
+    more_height <- max(0, width / proportion - height)
+    shapes$urban_frame <- frame + c(-more_width, -more_height, more_width, more_height) / 2
+  }
+  shapes
+}
+
+# What a map draws when it is limited to one of the areas of maps$areas of
+# config/config.yml: the polygons it paints, one per study municipality, its
+# frame, the names of the columns of read_map_municipalities() with the place
+# of the labels and, for the urban sectors, the whole municipalities, which
+# are drawn as outlines under them.
+#   shapes: what read_map_shapes() returns; area: "whole" or "urban"
+map_area <- function(shapes, area) {
+  stopifnot(length(area) == 1, area %in% c("whole", "urban"))
+  if (area == "whole") {
+    return(list(painted = shapes$study, frame = shapes$frame, context = NULL,
+                label_columns = c("label_x", "label_y")))
+  }
+  if (is.null(shapes$urban)) stop("The shapes were read without the urban sectors.", call. = FALSE)
+  list(painted = shapes$urban, frame = shapes$urban_frame, context = shapes$study,
+       label_columns = c("urban_label_x", "urban_label_y"))
+}
+
+# The urban sector of one municipality: the part of its polygon inside the
+# urban limit.
+#   polygon: the polygon of the municipality in the maps
+#   own_urban: the urban polygon of the same municipality in the source
+#   urban_limit: the union of the urban polygons of the source
+#   (the three are geometries of sf in one coordinate system, in metres)
+#   own_distance_m, min_piece_km2, whole_share: maps$urban of config/config.yml
+# The two sources draw the borders of the municipalities a little differently,
+# which would leave slivers along them. So urban area counts only within
+# `own_distance_m` of `own_urban` (the urban area of a neighbour does not
+# spill over the border), a piece smaller than `min_piece_km2` is dropped
+# when it is urban and filled when it is not, and a municipality with at
+# least `whole_share` of its area inside the limit is urban in whole.
+# Returns the urban sector, one geometry.
+cut_urban_sector <- function(polygon, own_urban, urban_limit, own_distance_m, min_piece_km2,
+                             whole_share) {
+  stopifnot(length(polygon) == 1, length(own_urban) == 1, length(urban_limit) == 1,
+            sf::st_crs(polygon) == sf::st_crs(own_urban), sf::st_crs(polygon) == sf::st_crs(urban_limit),
+            !sf::st_is_longlat(polygon), own_distance_m >= 0, min_piece_km2 >= 0,
+            whole_share > 0, whole_share <= 1)
+  # Lines and points left by an intersection are not area: only polygons count
+  polygons_only <- function(geometry) {
+    geometry <- geometry[!sf::st_is_empty(geometry)]
+    if (any(sf::st_geometry_type(geometry) == "GEOMETRYCOLLECTION")) {
+      geometry <- sf::st_collection_extract(geometry, "POLYGON")
+    }
+    geometry <- geometry[sf::st_geometry_type(geometry) %in% c("POLYGON", "MULTIPOLYGON")]
+    if (length(geometry) == 0) return(geometry)
+    sf::st_union(geometry)
+  }
+  pieces <- function(geometry) {
+    if (length(geometry) == 0) return(geometry)
+    sf::st_cast(sf::st_cast(geometry, "MULTIPOLYGON"), "POLYGON")
+  }
+  km2 <- function(geometry) as.numeric(sf::st_area(geometry)) / 1e6
+
+  inside <- sf::st_intersection(sf::st_intersection(polygon, urban_limit),
+                                sf::st_buffer(own_urban, own_distance_m))
+  urban <- pieces(polygons_only(inside))
+  urban <- polygons_only(urban[km2(urban) >= min_piece_km2])
+  if (length(urban) == 0) stop("No urban area inside the polygon.", call. = FALSE)
+  rest <- pieces(polygons_only(sf::st_difference(polygon, urban)))
+  small <- rest[km2(rest) < min_piece_km2]
+  if (length(small) > 0) urban <- polygons_only(c(urban, small))
+  if (km2(urban) / km2(polygon) >= whole_share) urban <- polygon
+  stopifnot(length(urban) == 1, sf::st_is_valid(urban))
+  urban
 }
 
 # The study municipalities as the maps need them, and the polygons of the maps.
 #   rules: the block `maps` of config/config.yml
 #   crs: EPSG code of a coordinate system in metres
 # Returns `municipalities` (com, municipality, abbreviation, the shift of the
-# label in kilometres, and label_x and label_y, where the label is written,
-# in metres), sorted by code, and `shapes`, what read_map_shapes() returns.
+# label in kilometres, label_x and label_y, where the label is written, in
+# metres, and urban_label_x and urban_label_y, where it is written on the
+# urban sector of the municipality), sorted by code, and `shapes`, what
+# read_map_shapes() returns, with the urban sectors.
 read_map_municipalities <- function(rules, crs) {
   municipalities <- merge(study_municipalities(),
                           data.table::fread(here::here(rules$abbreviations_file), encoding = "UTF-8"),
@@ -349,18 +613,96 @@ read_map_municipalities <- function(rules, crs) {
   data.table::setnames(municipalities, c("code", "name"), c("com", "municipality"))
   data.table::setorder(municipalities, com)
   shapes <- read_map_shapes(here::here(rules$region_polygons_file), rules$region_municipalities,
-                            municipalities$com, rules$margin_km, crs)
-  stopifnot(identical(shapes$study$com, municipalities$com))
+                            municipalities$com, rules$margin_km, crs,
+                            urban_file = here::here(rules$urban_polygons_file))
+  stopifnot(identical(shapes$study$com, municipalities$com),
+            identical(shapes$urban$com, municipalities$com))
   # The label goes at the centre of the polygon when the centre lies inside it,
-  # otherwise at a point on its surface; then it is moved by the shift, if any,
-  # that the file of abbreviations gives to the municipality
-  centres <- sf::st_centroid(sf::st_geometry(shapes$study))
-  inside <- lengths(sf::st_within(centres, sf::st_geometry(shapes$study))) > 0
-  centres[!inside] <- sf::st_point_on_surface(sf::st_geometry(shapes$study))[!inside]
-  label_xy <- sf::st_coordinates(centres)
+  # otherwise at the centre of the largest circle that fits in the polygon (an
+  # urban sector can be made of two arms around a hill); then it is moved by
+  # the shift, if any, that the file of abbreviations gives to the municipality
+  label_points <- function(polygons) {
+    centres <- sf::st_coordinates(sf::st_centroid(polygons))
+    inside <- vapply(seq_along(polygons), function(i) {
+      centre <- sf::st_sfc(sf::st_point(centres[i, ]), crs = sf::st_crs(polygons))
+      lengths(sf::st_within(centre, polygons[i])) > 0
+    }, logical(1))
+    for (i in which(!inside)) {
+      # st_inscribed_circle() with nQuadSegs = 0 gives a line from the centre of
+      # the circle to a point of its edge; the centre is found within 10 metres
+      radius <- sf::st_inscribed_circle(polygons[i], dTolerance = 10, nQuadSegs = 0)
+      stopifnot(length(radius) == 1, sf::st_geometry_type(radius) == "LINESTRING")
+      centres[i, ] <- sf::st_coordinates(radius)[1, c("X", "Y")]
+    }
+    centres
+  }
+  label_xy <- label_points(sf::st_geometry(shapes$study))
   municipalities[, label_x := label_xy[, 1] + label_east_km * 1000]
   municipalities[, label_y := label_xy[, 2] + label_north_km * 1000]
+  urban_xy <- label_points(sf::st_geometry(shapes$urban))
+  municipalities[, urban_label_x := urban_xy[, 1] + label_east_km * 1000]
+  municipalities[, urban_label_y := urban_xy[, 2] + label_north_km * 1000]
   list(municipalities = municipalities[], shapes = shapes)
+}
+
+# Polygons with their coordinates rounded to a number of decimals, as they are
+# written to a file: a vertex that the rounding leaves on top of the one before
+# it is dropped, and so is a ring left with fewer than three different vertices.
+#   geometry: polygons or multipolygons of sf; decimals: of their coordinates
+round_polygon_coordinates <- function(geometry, decimals) {
+  stopifnot(inherits(geometry, "sfc"), all(sf::st_geometry_type(geometry) %in% c("POLYGON", "MULTIPOLYGON")),
+            decimals >= 0)
+  round_ring <- function(ring) {
+    ring <- round(ring[, 1:2, drop = FALSE], decimals)
+    ring <- ring[c(TRUE, rowSums(abs(diff(ring))) > 0), , drop = FALSE]
+    if (any(ring[1, ] != ring[nrow(ring), ])) ring <- rbind(ring, ring[1, ])
+    if (nrow(ring) < 4) NULL else ring
+  }
+  round_polygon <- function(rings) {
+    rounded <- lapply(rings, round_ring)
+    if (is.null(rounded[[1]])) stop("A polygon vanishes when its coordinates are rounded.", call. = FALSE)
+    rounded[!vapply(rounded, is.null, logical(1))]
+  }
+  sf::st_sfc(lapply(geometry, function(feature) {
+    if (inherits(feature, "POLYGON")) {
+      sf::st_polygon(round_polygon(unclass(feature)))
+    } else {
+      sf::st_multipolygon(lapply(unclass(feature), round_polygon))
+    }
+  }), crs = sf::st_crs(geometry))
+}
+
+# Polygons with rounded coordinates that are valid. Rounding can close a neck
+# narrower than the last decimal or fold a thin spike over itself; such a
+# polygon is repaired on the plane of its rounded coordinates, the specks the
+# repair leaves are dropped and the result is rounded again.
+#   geometry: polygons or multipolygons of sf, in degrees
+#   decimals: of the coordinates; speck_m2: parts under this area are dropped
+#   crs_m: EPSG code of a coordinate system in metres, to measure the parts
+valid_rounded_polygons <- function(geometry, decimals, speck_m2, crs_m) {
+  crs <- sf::st_crs(geometry)
+  stopifnot(sf::st_is_longlat(geometry), speck_m2 >= 0)
+  is_valid <- function(one) {
+    isTRUE(sf::st_is_valid(sf::st_set_crs(one, NA))) && isTRUE(sf::st_is_valid(one))
+  }
+  rounded <- round_polygon_coordinates(geometry, decimals)
+  for (i in seq_along(rounded)) {
+    attempts <- 0
+    while (!is_valid(rounded[i])) {
+      attempts <- attempts + 1
+      if (attempts > 5) stop("A polygon stays invalid after its coordinates are rounded.", call. = FALSE)
+      repaired <- sf::st_make_valid(sf::st_set_crs(rounded[i], NA))
+      if (any(sf::st_geometry_type(repaired) == "GEOMETRYCOLLECTION")) {
+        repaired <- sf::st_collection_extract(repaired, "POLYGON")
+      }
+      parts <- sf::st_set_crs(sf::st_cast(sf::st_cast(repaired, "MULTIPOLYGON"), "POLYGON"), crs)
+      parts <- parts[as.numeric(sf::st_area(sf::st_transform(parts, crs_m))) >= speck_m2]
+      stopifnot(length(parts) > 0)
+      merged <- sf::st_set_crs(sf::st_union(sf::st_set_crs(parts, NA)), crs)
+      rounded[i] <- round_polygon_coordinates(merged, decimals)
+    }
+  }
+  rounded
 }
 
 # The maps that a script describes, one value per study municipality each.
@@ -797,6 +1139,255 @@ combine_coefficients <- function(fit, weights, conf_level) {
   )
 }
 
+# ---- Models of daily counts and choice between models -----------------------
+
+# Conditional Poisson regression of daily counts (Armstrong, Gasparrini and
+# Tobias, 2014). Given the total of its stratum, the counts of the days of a
+# stratum follow a multinomial distribution with probabilities proportional to
+# exp(x'b), so the level of each stratum drops out of the likelihood:
+#   log L(b) = sum over the days t of  y_t log( exp(x_t'b) / sum_s exp(x_s'b) ),
+# with s over the days of the stratum of t. With one stratum per municipality,
+# year, month and day of the week this is the conditional logistic regression
+# of the time-stratified case-crossover design: it gives the coefficients and
+# the standard errors of fit_conditional_logit().
+#   y         events of each day (whole numbers)
+#   X         matrix with one row per day and one named column per term; it may
+#             have no column (the model without terms)
+#   stratum   stratum of each day
+# A stratum where a day has a missing value in X is left out whole, as in
+# fit_conditional_logit(), and so is a stratum without events, which carries no
+# information. Newton-Raphson from zero, with the step halved while the
+# log-likelihood falls; an error if it does not converge.
+# Returns a list:
+#   coefficients   named
+#   covariance     inverse of the information: not multiplied by the dispersion
+#   loglik         log-likelihood at the estimate; loglik_null, at zero
+#   dispersion     Pearson chi-squared over (days - strata - terms)
+#   events, days, strata   of the strata that were used
+#   iterations
+fit_conditional_poisson <- function(y, X, stratum, tolerance = 1e-10, max_iterations = 50) {
+  X <- as.matrix(X)
+  stopifnot(length(y) == nrow(X), length(stratum) == nrow(X), !anyNA(y), all(y >= 0),
+            all(y == round(y)), !anyNA(stratum), ncol(X) == 0 || !is.null(colnames(X)))
+  incomplete <- unique(stratum[!stats::complete.cases(X)])
+  events_of <- rowsum(y, stratum)
+  without_events <- rownames(events_of)[events_of[, 1] == 0]
+  use <- !(stratum %in% incomplete) & !(as.character(stratum) %in% without_events)
+  stopifnot(any(use))
+  y <- y[use]
+  X <- X[use, , drop = FALSE]
+  group <- match(stratum[use], unique(stratum[use]))
+  events <- drop(rowsum(y, group))                      # of each stratum, in the order of `group`
+  positive <- y > 0
+  # Probability of each day within its stratum, and the log-likelihood (minus
+  # infinity when a step went so far that a day with events has probability zero)
+  at <- function(beta) {
+    eta <- drop(X %*% beta)
+    weight <- exp(eta - max(eta))
+    probability <- weight / drop(rowsum(weight, group))[group]
+    possible <- all(is.finite(probability)) && all(probability[positive] > 0)
+    list(probability = probability,
+         loglik = if (possible) sum(y[positive] * log(probability[positive])) else -Inf)
+  }
+  # Information: sum over the strata of n_s (sum_t p_t x_t x_t' - m_s m_s'), m_s = sum_t p_t x_t
+  information_at <- function(probability) {
+    stratum_mean <- rowsum(probability * X, group)
+    crossprod(X * (events[group] * probability), X) - crossprod(stratum_mean * events, stratum_mean)
+  }
+  beta <- stats::setNames(numeric(ncol(X)), colnames(X))
+  current <- at(beta)
+  loglik_null <- current$loglik
+  iterations <- 0L
+  converged <- ncol(X) == 0
+  while (!converged && iterations < max_iterations) {
+    iterations <- iterations + 1L
+    score <- drop(crossprod(X, y - events[group] * current$probability))
+    step <- solve(information_at(current$probability), score)
+    candidate <- at(beta + step)
+    while (candidate$loglik < current$loglik - 1e-9 * abs(current$loglik) &&
+           max(abs(step)) >= tolerance) {
+      step <- step / 2
+      candidate <- at(beta + step)
+    }
+    beta <- beta + step
+    current <- candidate
+    converged <- max(abs(step)) < tolerance
+  }
+  if (!converged || !is.finite(current$loglik)) {
+    stop("fit_conditional_poisson: no convergence in ", max_iterations, " iterations.", call. = FALSE)
+  }
+  covariance <- if (ncol(X) == 0) matrix(0, 0, 0) else solve(information_at(current$probability))
+  dimnames(covariance) <- list(colnames(X), colnames(X))
+  expected <- events[group] * current$probability
+  list(coefficients = beta, covariance = covariance, loglik = current$loglik,
+       loglik_null = loglik_null,
+       dispersion = sum((y - expected)^2 / expected) / (length(y) - length(events) - ncol(X)),
+       events = sum(y), days = length(y), strata = length(events), iterations = iterations)
+}
+
+# Terms that model time in a daily series made of separate seasons (the warm
+# seasons of the study): for each run of consecutive days, an indicator and a
+# natural cubic spline of the day within the run, with `df_per_month` degrees
+# of freedom for each calendar month the run touches and knots at equal
+# distances. With one degree of freedom the spline is a straight line.
+#   date   the days, in increasing order and without repeats
+# Returns a matrix with one row per day; the columns of a run are zero outside
+# it. Its attribute "seasons" lists the runs: first and last day, days, months
+# and degrees of freedom; "season" gives the run of each day.
+season_time_basis <- function(date, df_per_month) {
+  stopifnot(inherits(date, "Date"), !anyNA(date), all(diff(date) >= 1),
+            length(df_per_month) == 1, df_per_month > 0)
+  run <- cumsum(c(TRUE, diff(date) > 1))
+  seasons <- data.table::rbindlist(lapply(unique(run), function(r) {
+    rows <- which(run == r)
+    months <- data.table::uniqueN(format(date[rows], "%Y-%m"))
+    data.table::data.table(season = r, first_day = date[rows[1]], last_day = date[rows[length(rows)]],
+                           days = length(rows), months = months,
+                           time_df = max(1L, as.integer(round(months * df_per_month))))
+  }))
+  stopifnot(all(seasons$days > seasons$time_df + 1))
+  blocks <- lapply(seasons$season, function(r) {
+    rows <- which(run == r)
+    n <- length(rows)
+    df <- seasons$time_df[seasons$season == r]
+    day <- seq_len(n)
+    spline <- if (df == 1) {
+      matrix((day - mean(day)) / n, ncol = 1)
+    } else {
+      splines::ns(day, knots = 1 + (n - 1) * seq_len(df - 1) / df, Boundary.knots = c(1, n))
+    }
+    out <- matrix(0, length(date), 1 + df,
+                  dimnames = list(NULL, c(sprintf("season%d", r), sprintf("season%d_t%d", r, seq_len(df)))))
+    out[rows, ] <- cbind(1, spline)
+    out
+  })
+  basis <- do.call(cbind, blocks)
+  attr(basis, "seasons") <- seasons
+  attr(basis, "season") <- run
+  basis
+}
+
+# Quasi-Poisson regression of the daily deaths of one municipality on the
+# exposed categories and on other terms: the first stage of the two-stage
+# time-series model (Hu and others, 2025),
+#   log E(Y_t) = sum over the categories c of b_c E_c,t + z_t'g ,   Var(Y_t) = phi E(Y_t)
+#   y          deaths of each day
+#   exposure   matrix of indicators (0 or 1) with one named column per category;
+#              it may have no column (the model without exposure)
+#   base       matrix of the other terms z, the intercept among them
+#   start      starting values for the coefficients of `base`, or NULL
+# A category without days has no coefficient. A category with days and no
+# deaths has a coefficient of minus infinity: its days are fitted exactly and
+# add nothing to the deviance, so the model is fitted on the other days and one
+# parameter is counted for the category.
+# Returns a list:
+#   estimable      whether every category has deaths, and so a finite coefficient
+#   coefficients, covariance   of the categories, the covariance multiplied by
+#                  the dispersion; NULL when not estimable
+#   base_coefficients          of `base` (NA for a term that is not identified)
+#   deviance, parameters       parameters counts the categories at minus infinity
+#   dispersion     Pearson chi-squared over the residual degrees of freedom
+fit_first_stage <- function(y, exposure, base, start) {
+  exposure <- as.matrix(exposure)
+  base <- as.matrix(base)
+  stopifnot(length(y) == nrow(base), nrow(exposure) == nrow(base), !anyNA(y), !anyNA(exposure),
+            !anyNA(base), all(exposure %in% c(0, 1)), ncol(exposure) == 0 || !is.null(colnames(exposure)),
+            is.null(start) || length(start) == ncol(base))
+  days <- colSums(exposure)
+  deaths <- colSums(exposure * y)
+  finite <- days > 0 & deaths > 0
+  at_minus_infinity <- days > 0 & deaths == 0
+  rows <- rowSums(exposure[, at_minus_infinity, drop = FALSE]) == 0
+  design <- cbind(exposure[rows, finite, drop = FALSE], base[rows, , drop = FALSE])
+  if (!is.null(start)) start <- c(rep(0, sum(finite)), ifelse(is.na(start), 0, start))
+  fit <- stats::glm.fit(design, y[rows], family = stats::poisson(), start = start,
+                        control = stats::glm.control(epsilon = 1e-10, maxit = 100))
+  if (!fit$converged) stop("fit_first_stage: the quasi-Poisson fit did not converge.", call. = FALSE)
+  fitted <- fit$fitted.values
+  dispersion <- sum((y[rows] - fitted)^2 / fitted) / fit$df.residual
+  estimable <- ncol(exposure) > 0 && all(finite)
+  out <- list(estimable = estimable, coefficients = NULL, covariance = NULL,
+              base_coefficients = fit$coefficients[sum(finite) + seq_len(ncol(base))],
+              deviance = fit$deviance, parameters = fit$rank + sum(at_minus_infinity),
+              dispersion = dispersion)
+  if (estimable) {
+    terms <- seq_len(ncol(exposure))
+    identified <- seq_len(fit$rank)
+    stopifnot(identical(fit$qr$pivot[terms], terms))       # the categories are identified
+    unscaled <- chol2inv(fit$qr$qr[identified, identified, drop = FALSE])
+    out$coefficients <- fit$coefficients[terms]
+    out$covariance <- dispersion * unscaled[terms, terms, drop = FALSE]
+    dimnames(out$covariance) <- list(colnames(exposure), colnames(exposure))
+  }
+  out
+}
+
+# Second stage of the two-stage model: the coefficients of the municipalities
+# pooled by a multivariate random-effects meta-analysis (Gasparrini, Armstrong
+# and Kenward, 2012),
+#   b_m ~ N(b, S_m + Psi),
+# with b_m and S_m the coefficients and the covariance matrix of municipality
+# m, and Psi the covariance of the true coefficients between municipalities,
+# without structure, estimated by restricted maximum likelihood with
+# metafor::rma.mv() (Viechtbauer, 2010).
+#   coefficients   list with one named vector per municipality, the same terms in each
+#   covariances    list with their covariance matrices
+# Returns a list: coefficients and covariance of the pooled coefficients b, tau
+# (standard deviation of each coefficient between municipalities), q_p (p-value
+# of Cochran's test of heterogeneity) and units (the municipalities pooled).
+pool_coefficients <- function(coefficients, covariances) {
+  terms <- names(coefficients[[1]])
+  units <- length(coefficients)
+  stopifnot(
+    units >= 2, length(covariances) == units, length(terms) >= 2,
+    all(vapply(coefficients, function(b) identical(names(b), terms) && !anyNA(b), logical(1))),
+    all(vapply(covariances, function(S) all(dim(S) == length(terms)) && !anyNA(S), logical(1)))
+  )
+  data <- data.frame(estimate = unlist(coefficients, use.names = FALSE),
+                     term = factor(rep(terms, units), levels = terms),
+                     unit = factor(rep(seq_len(units), each = length(terms))))
+  sampling <- metafor::bldiag(lapply(covariances, unname))
+  fit <- metafor::rma.mv(yi = estimate, V = sampling, mods = ~ 0 + term, random = ~ term | unit,
+                         struct = "UN", data = data, method = "REML")
+  pooled <- stats::setNames(as.numeric(stats::coef(fit)), terms)
+  covariance <- unname(stats::vcov(fit))
+  dimnames(covariance) <- list(terms, terms)
+  list(coefficients = pooled, covariance = covariance,
+       tau = stats::setNames(sqrt(as.numeric(fit$tau2)), terms), q_p = fit$QEp, units = units)
+}
+
+# Akaike weights of a set of models, from an information criterion on the
+# scale of the deviance (AIC, QAIC): with D_i = criterion_i - min(criterion),
+#   w_i = exp(-D_i / 2) / sum_j exp(-D_j / 2)
+# (Wagenmakers and Farrell, 2004).
+akaike_weights <- function(criterion) {
+  stopifnot(length(criterion) > 0, !anyNA(criterion))
+  relative <- exp(-(criterion - min(criterion)) / 2)
+  relative / sum(relative)
+}
+
+# Hausman specification test between two estimators of the same coefficients:
+# `robust` stays consistent under weaker assumptions, and `efficient` has the
+# smaller variance when its further assumptions hold. Under those assumptions
+#   H = d' (V_robust - V_efficient)^-1 d ,   d = b_robust - b_efficient ,
+# follows a chi-squared distribution with length(d) degrees of freedom
+# (Hausman, 1978). H is only defined when the difference of the covariance
+# matrices is positive definite, that is, when `efficient` is the more precise
+# of the two for every combination of the coefficients; otherwise `defined` is
+# FALSE and the statistic and the p-value are NA.
+hausman_test <- function(robust, efficient, covariance_robust, covariance_efficient) {
+  stopifnot(length(robust) == length(efficient), length(robust) > 0,
+            all(dim(covariance_robust) == length(robust)),
+            all(dim(covariance_efficient) == length(robust)))
+  difference <- robust - efficient
+  covariance <- covariance_robust - covariance_efficient
+  eigenvalues <- eigen((covariance + t(covariance)) / 2, symmetric = TRUE, only.values = TRUE)$values
+  defined <- min(eigenvalues) > sqrt(.Machine$double.eps) * max(abs(eigenvalues))
+  statistic <- if (defined) drop(t(difference) %*% solve(covariance, difference)) else NA_real_
+  list(defined = defined, statistic = statistic, df = length(difference),
+       p_value = if (defined) stats::pchisq(statistic, length(difference), lower.tail = FALSE) else NA_real_)
+}
+
 # ---- Mortality burden -------------------------------------------------------
 
 # Population projections of INE by municipality, year, sex and single year of
@@ -1162,6 +1753,9 @@ grd_official_files <- function() {
   rules <- get_param("hospital_admissions")
   sprintf(rules$official_file_pattern, seq(rules$discharge_years[1], rules$discharge_years[2]))
 }
+# Files of the polygons the urban sectors of the maps were cut from, relative
+# to inputs$urban_sectors_dir.
+urban_source_files <- function() unlist(get_param("maps", "urban", "source_files"))
 
 # ---- Scripts of the pipeline ---------------------------------------------------
 

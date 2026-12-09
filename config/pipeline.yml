@@ -15,7 +15,10 @@
   writes:
     - Output/Tables/temperature_thresholds.csv
     - Data/Derived/exposure_temperature.csv
+    - Data/Derived/exposure_temperature_alternative.csv
     - Output/Tables/temperature_thresholds_reference.csv
+    - Output/Tables/temperature_series_comparison.csv
+    - Output/Tables/temperature_series_agreement.csv
 
 11_exposure_air_pollution.R:
   needs: []
@@ -102,6 +105,7 @@
   writes:
     - Output/Tables/map_catalogue.csv
     - Output/Tables/map_values.csv
+    - Output/Tables/urban_sector_areas.csv
     - Output/Figures/map_study_area.pdf
     - Output/Figures/map_study_area.png
     - Output/Figures/maps_temperature.html
@@ -254,8 +258,18 @@
     - Output/Tables/scenario_burden_by_municipality.csv
     - Output/Tables/scenario_compound_parts.csv
 
+33_exposure_model_choice.R:
+  needs: [13_exposure_merge_qc.R, 21_case_crossover_dataset.R, 32_compound_scenarios.R]
+  writes:
+    - Output/Tables/selection_fit.csv
+    - Output/Tables/selection_exposures.csv
+    - Output/Tables/selection_stability.csv
+    - Output/Tables/selection_negative_control.csv
+    - Output/Tables/selection_seasons.csv
+    - Output/Tables/selection_covariates.csv
+
 40_sensitivity_analyses.R:
-  needs: [11_exposure_air_pollution.R, 13_exposure_merge_qc.R, 21_case_crossover_dataset.R, 30_models_main.R, 31_attributable_burden.R]
+  needs: [10_exposure_temperature.R, 11_exposure_air_pollution.R, 13_exposure_merge_qc.R, 21_case_crossover_dataset.R, 30_models_main.R, 31_attributable_burden.R]
   writes:
     - Output/Tables/sensitivity_adjustment_or.csv
     - Output/Tables/sensitivity_adjustment_interaction.csv
@@ -263,6 +277,7 @@
     - Output/Tables/sensitivity_reference_or.csv
     - Output/Tables/sensitivity_reference_interaction.csv
     - Output/Tables/sensitivity_ozone_series.csv
+    - Output/Tables/sensitivity_temperature_series.csv
 
 41_distributed_lag_models.R:
   needs: [13_exposure_merge_qc.R, 21_case_crossover_dataset.R]
@@ -275,7 +290,7 @@
     - Output/Tables/lags_ozone_or.csv
 
 50_figures_publication.R:
-  needs: [15_export_geodata.R, 30_models_main.R, 31_attributable_burden.R, 40_sensitivity_analyses.R, 41_distributed_lag_models.R]
+  needs: [30_models_main.R, 31_attributable_burden.R, 40_sensitivity_analyses.R, 41_distributed_lag_models.R]
   writes:
     - Output/Figures/figure_1_odds_ratios_by_lag.pdf
     - Output/Figures/figure_1_odds_ratios_by_lag.png

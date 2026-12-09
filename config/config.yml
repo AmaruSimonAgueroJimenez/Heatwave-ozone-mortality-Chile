@@ -25,6 +25,38 @@ study:
   municipalities_file: config/municipalities.csv
 
 temperature:
+  # Daily maximum and minimum temperature of each municipality, from CR2MET
+  # v2.5. Two series; each names the inputs that hold it and how its files are
+  # laid out:
+  #   point      the temperature at one point of each municipality, at the
+  #              coordinates that the project team sent to the author of
+  #              CR2MET, who computed the series (received on 3 December
+  #              2026). 1980 to 2025, with the days of 29 February.
+  #   municipal  the series of the whole territory of each municipality. 1980
+  #              to 2021, without the days of 29 February. Where a
+  #              municipality reaches into the Andes it is far colder than
+  #              the place where people live.
+  # series_main is the series of the exposure dataset and of every model. The
+  # other series is kept for a sensitivity analysis (Code/40).
+  # Working value since 8 December 2026: the principal investigator asked to
+  # go ahead with the point series (3 December 2026); before, the main series
+  # was the municipal one.                                          TO CONFIRM
+  series:
+    point:
+      label: Point of each municipality
+      layout: columns_by_name
+      tmax: cr2met_point_tmax
+      tmin: cr2met_point_tmin
+    municipal:
+      label: Whole territory of each municipality
+      layout: columns_by_code
+      tmax: cr2met_tmax
+      tmin: cr2met_tmin
+  series_main: point
+  # The series from which the reference study computed its thresholds: the
+  # check of the percentiles of Code/10 is done on it, whichever is the main
+  # series.
+  series_of_reference_study: municipal
   percentile_reference_years: [1990, 2020]
   percentile_thresholds: [90, 95, 99]       # of daily maximum temperature
   absolute_threshold_celsius: 30
@@ -32,6 +64,13 @@ temperature:
   include_ehf: true
   ehf_reference_percentile: 95              # of the daily mean temperature (TAD)
   ehf_acclimatisation_days: 30
+  # A value of the excess heat factor within this distance of zero is zero.
+  # The series at the points come in hundredths of a degree, so the factor is
+  # exactly zero on some days, and without this rule the rounding error of
+  # the computer would decide whether such a day is a heatwave day. The
+  # calculation stops if a value lies between this distance and a thousand
+  # times it, which would mean that the distance is too large for the series.
+  ehf_zero_tolerance: 1.0e-9
   # The principal investigator refers the calculation of the percentiles to
   # the reference article (Blanco and others, 2026) and to its code. They
   # follow that code (HeatWave_PretermBirth_Chile, Code/2.0 HW_process_data.R):
@@ -52,10 +91,10 @@ temperature:
   reference_thresholds_file: config/heatwave_thresholds_reference.csv
   reference_thresholds_years: [1980, 2021]
   reference_thresholds_tolerance: 1.0e-09   # degrees Celsius
-  # The CR2MET municipal series have no 29 February. "interpolate" fills that
-  # day with the mean of 28 February and 1 March and flags it; "missing"
-  # leaves it empty, which also empties the heatwave indicators whose window
-  # includes it.                                                   TO CONFIRM
+  # The CR2MET municipal series have no 29 February (the point series do).
+  # "interpolate" fills that day with the mean of 28 February and 1 March and
+  # flags it; "missing" leaves it empty, which also empties the heatwave
+  # indicators whose window includes it.                           TO CONFIRM
   leap_day_handling: interpolate
 
 air_pollution:
@@ -313,6 +352,54 @@ scenarios:
       heatwave_days: [2, 3, 4]
       ozone_cutoffs: [50]
 
+selection:
+  # Choice of the compound exposure and of the model (Code/33). Every scenario
+  # of `scenarios` is fitted, at the lag of models: lag_main, with three models:
+  #   case_crossover     conditional logistic regression on the time-stratified
+  #                      case-crossover design of `design`, with no covariates:
+  #                      the model of the plan and of Ma and others (2025)
+  #   two_stage          quasi-Poisson time series of each municipality pooled
+  #                      by meta-analysis, with the covariates below: the model
+  #                      of Hu and others (2025)
+  #   case_time_series   conditional quasi-Poisson regression with one stratum
+  #                      per municipality, year and month and the day of the
+  #                      week as a covariate (Gasparrini, 2021): a model of
+  #                      another type, which neither study uses
+  # and each of the three also with the covariates of the others, so that the
+  # designs are compared like for like.
+  #
+  # The first outcome decides; the others are a check.            TO CONFIRM
+  outcomes: [non_accidental, cardiopulmonary]
+  # Covariates of Hu and others: each enters as a natural cubic spline of the
+  # value of the day whose exposure is used (series of interpolation_method_main),
+  # with this many degrees of freedom and knots at equally spaced quantiles of
+  # the study days.
+  covariates: [hum, pm25]
+  covariate_spline_df: 3
+  # Time in the two-stage model: each warm season has its own level and a
+  # natural cubic spline of the day with this many degrees of freedom per
+  # calendar month (Hu and others: 3 per summer of three months).
+  time_df_per_month: 1
+  # Exposure. Within a model the scenarios are ranked by fit (AIC, or QAIC
+  # where the model has a dispersion). A scenario can be chosen when each of
+  # its exposed categories has deaths in every municipality, which the
+  # two-stage model needs, and at least scenarios: min_deaths_per_category
+  # deaths in all. The scenario chosen has the lowest mean rank in the models
+  # of the two reference studies; a tie goes to the better rank in the model of
+  # the plan.                                                      TO CONFIRM
+  #
+  # Model. The model of the plan is kept unless another design, with the same
+  # covariates, is more precise for every combination of the three
+  # coefficients and gives estimates that a Hausman test does not tell apart
+  # from those of the plan at this level.                          TO CONFIRM
+  hausman_level: 0.05
+  # Negative control: the exposure of this many days after the day whose
+  # exposure is used, added to each model. It cannot cause the deaths of the
+  # day: with this lead every day that defines it, for the longest heatwave
+  # definition and the lag of models: lag_main, comes after the day of death;
+  # a multiple of 7 keeps the day of the week.                     TO CONFIRM
+  negative_control_lead_days: 7
+
 population:
   # The INE projections by municipality give single years of age up to 79 and
   # one group for 80 years or more. Rates per 100,000 are therefore computed
@@ -372,9 +459,10 @@ maps:
   # Maps of Code/19_exposure_maps.R and of the reports: the study
   # municipalities, coloured, over the other municipalities of the
   # Metropolitan Region in grey. In the report the reader chooses the
-  # definition a map shows and whether the study municipalities are labelled
-  # with their abbreviation, with their value or not at all; the other
-  # municipalities are never labelled.
+  # definition a map shows, the area each municipality is painted on (its
+  # urban sector or its whole territory) and whether the study municipalities
+  # are labelled with their abbreviation, with their value or not at all; the
+  # other municipalities are never labelled.
   #
   # Polygons of the region, cut by Code/06_region_polygons.R from the data file
   # of the R package chilemapas (simplified outlines, for reference only).
@@ -395,8 +483,46 @@ maps:
   # as many as the target
   classes_of_single_values: 7
   classes_target: 6
+  # Urban sectors: the part of each study municipality inside the urban limit
+  # of Greater Santiago. Several study municipalities extend beyond that
+  # limit, towards the Andes or to the north and to the west of the city. A
+  # map can be limited to the urban sectors: the value of a municipality is
+  # the same, only the area it is painted on changes.
+  # Polygons cut by Code/09_urban_sectors.R (outlines for reference only).
+  urban_polygons_file: config/urban_sectors.geojson
+  urban:
+    # Files of the source polygons, in inputs: urban_sectors_dir (the first is
+    # the one read), and their column with the code of the municipality
+    source_files: [ComunasGS.shp, ComunasGS.shx, ComunasGS.dbf, ComunasGS.prj]
+    source_code_column: COMUNA
+    # The two sources draw the borders of the municipalities a little
+    # differently (up to about 250 m). Urban area counts for a municipality
+    # only within this distance of its own urban polygon in the source, so
+    # that the urban area of a neighbour does not spill over the border
+    own_distance_m: 250
+    # A piece smaller than this is a sliver of those differences: dropped
+    # when it is urban, filled when it is not
+    min_piece_km2: 0.05
+    # Tolerance of the simplification of the urban limit
+    limit_tolerance_m: 10
+    # A municipality with at least this share of its area inside the urban
+    # limit is urban in whole
+    whole_share: 0.95
+    # A part smaller than this, left when the coordinates are rounded, is dropped
+    speck_m2: 100
+  # The areas a map can be drawn on, with the names the reports give them,
+  # and the one the maps open with: the urban sectors, as the data analyst
+  # set on 8 December 2026
+  areas:
+    urban: Urban sectors
+    whole: Whole municipalities
+  default_area: urban
 
 inputs:                                     # relative to paths: input_root
+  # CR2MET v2.5 at one point of each municipality (temperature: series: point)
+  cr2met_point_tmax: CR2MET/CR2MET_v2.5_best_tmax_TS_comunas_1980_2025.csv
+  cr2met_point_tmin: CR2MET/CR2MET_v2.5_best_tmin_TS_comunas_1980_2025.csv
+  # CR2MET v2.5, series of the whole territory (temperature: series: municipal)
   cr2met_tmax: CR2MET/CR2MET_tmax_v2.5_day_COM_TS_1980_2021.csv
   cr2met_tmin: CR2MET/CR2MET_tmin_v2.5_day_COM_TS_1980_2021.csv
   sinca_opr: SINCA/1_04_daily_interpolated_opr.csv
@@ -417,6 +543,9 @@ inputs:                                     # relative to paths: input_root
   deis_official: DEIS/DEFUNCIONES_FUENTE_DEIS_1990_2023_CIFRAS_OFICIALES.csv
   # The data file the polygons of the region were cut from. Only Code/06 reads it.
   chilemapas_comunas: chilemapas/mapa_comunas.rda
+  # The polygons the urban sectors of the maps were cut from (a shapefile:
+  # four files in one folder). Only Code/09 reads them.
+  urban_sectors_dir: urban_sectors
   # The public yearly files the emergency extract and the discharges extract
   # were cut from. Only Code/07 and Code/08 read them.
   deis_emergency_official_dir: DEIS/AtencionesUrgencia
@@ -424,7 +553,8 @@ inputs:                                     # relative to paths: input_root
 
 # Inputs that the analysis itself does not read: their absence stops nothing
 # but the script that needs them.
-optional_inputs: [deis_official, chilemapas_comunas, deis_emergency_official_dir, grd_official_dir]
+optional_inputs: [deis_official, chilemapas_comunas, urban_sectors_dir, deis_emergency_official_dir,
+                  grd_official_dir]
 
 deis_extract:                               # how deis_deaths was cut from deis_official
   region: "Metropolitana de Santiago"       # column NOMBRE_REGION, region of residence

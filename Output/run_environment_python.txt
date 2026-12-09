@@ -1,8 +1,8 @@
 Software of the machine that last rendered the Python reports (Code/run_python.py)
 
-Python: 3.13.18 (the Python that ran Code/run_python.py)
-System: Linux x86_64
-Quarto: 1.6.42
+Python: 3.14.3 (the environment of the project)
+System: Darwin arm64
+Quarto: 1.10.18
 
 Python packages (version here, version of requirements.txt when it differs):
   numpy             2.5.3

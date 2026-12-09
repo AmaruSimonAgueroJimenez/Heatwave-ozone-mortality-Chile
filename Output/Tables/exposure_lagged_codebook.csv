@@ -34,8 +34,8 @@ o3obs_ok_gt_p90_lag0,"Ozone above the municipality percentile in the name, warm-
 o3mda8_ok_gt_p50_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,99
 o3mda8_ok_gt_p75_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,99
 o3mda8_ok_gt_p90_lag0,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). Same day",0 to 1,99
-tmax_lag0,"Daily maximum temperature, CR2MET v2.5 (degrees C). Same day",2.959 to 39.930,0
-tad_lag0,Daily mean temperature: (tmax + next-day tmin) / 2 (degrees C). Same day,1.653 to 27.539,0
+tmax_lag0,"Daily maximum temperature, CR2MET v2.5, point of each municipality (degrees C). Same day",12.38 to 39.98,0
+tad_lag0,Daily mean temperature: (tmax + next-day tmin) / 2 (degrees C). Same day,8.175 to 27.465,0
 o3_idw_lag0,"Ozone, 24-hour mean, delivered interpolated series (ppb). Same day",2.23136 to 49.60960,0
 o3obs_idw_lag0,"Ozone, 24-hour mean rebuilt from hourly records without trimming or imputation (ppb). Same day",2.23137 to 72.31789,71
 o3mda8_idw_lag0,"Ozone, daily maximum 8-hour mean rebuilt from hourly records (ppb). Same day",4.86975 to 130.09388,79
@@ -81,8 +81,8 @@ o3obs_ok_gt_p90_lag1,"Ozone above the municipality percentile in the name, warm-
 o3mda8_ok_gt_p50_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,100
 o3mda8_ok_gt_p75_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,100
 o3mda8_ok_gt_p90_lag1,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 1 day before",0 to 1,100
-tmax_lag1,"Daily maximum temperature, CR2MET v2.5 (degrees C). 1 day before",2.959 to 39.930,0
-tad_lag1,Daily mean temperature: (tmax + next-day tmin) / 2 (degrees C). 1 day before,1.653 to 27.539,0
+tmax_lag1,"Daily maximum temperature, CR2MET v2.5, point of each municipality (degrees C). 1 day before",12.38 to 39.98,0
+tad_lag1,Daily mean temperature: (tmax + next-day tmin) / 2 (degrees C). 1 day before,8.175 to 27.465,0
 o3_idw_lag1,"Ozone, 24-hour mean, delivered interpolated series (ppb). 1 day before",2.23136 to 49.60960,0
 o3obs_idw_lag1,"Ozone, 24-hour mean rebuilt from hourly records without trimming or imputation (ppb). 1 day before",2.23137 to 72.31789,71
 o3mda8_idw_lag1,"Ozone, daily maximum 8-hour mean rebuilt from hourly records (ppb). 1 day before",4.86975 to 130.09388,79
@@ -128,8 +128,8 @@ o3obs_ok_gt_p90_lag2,"Ozone above the municipality percentile in the name, warm-
 o3mda8_ok_gt_p50_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,100
 o3mda8_ok_gt_p75_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,100
 o3mda8_ok_gt_p90_lag2,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 2 days before",0 to 1,100
-tmax_lag2,"Daily maximum temperature, CR2MET v2.5 (degrees C). 2 days before",2.959 to 39.930,0
-tad_lag2,Daily mean temperature: (tmax + next-day tmin) / 2 (degrees C). 2 days before,1.653 to 27.539,0
+tmax_lag2,"Daily maximum temperature, CR2MET v2.5, point of each municipality (degrees C). 2 days before",12.38 to 39.98,0
+tad_lag2,Daily mean temperature: (tmax + next-day tmin) / 2 (degrees C). 2 days before,8.175 to 27.465,0
 o3_idw_lag2,"Ozone, 24-hour mean, delivered interpolated series (ppb). 2 days before",2.23136 to 49.58951,0
 o3obs_idw_lag2,"Ozone, 24-hour mean rebuilt from hourly records without trimming or imputation (ppb). 2 days before",2.23137 to 72.31789,71
 o3mda8_idw_lag2,"Ozone, daily maximum 8-hour mean rebuilt from hourly records (ppb). 2 days before",4.86975 to 130.09388,78
@@ -175,8 +175,8 @@ o3obs_ok_gt_p90_lag3,"Ozone above the municipality percentile in the name, warm-
 o3mda8_ok_gt_p50_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,100
 o3mda8_ok_gt_p75_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,100
 o3mda8_ok_gt_p90_lag3,"Ozone above the municipality percentile in the name, warm-season days of the study years (1/0). 3 days before",0 to 1,100
-tmax_lag3,"Daily maximum temperature, CR2MET v2.5 (degrees C). 3 days before",2.959 to 39.930,0
-tad_lag3,Daily mean temperature: (tmax + next-day tmin) / 2 (degrees C). 3 days before,1.653 to 27.539,0
+tmax_lag3,"Daily maximum temperature, CR2MET v2.5, point of each municipality (degrees C). 3 days before",12.38 to 39.98,0
+tad_lag3,Daily mean temperature: (tmax + next-day tmin) / 2 (degrees C). 3 days before,8.175 to 27.465,0
 o3_idw_lag3,"Ozone, 24-hour mean, delivered interpolated series (ppb). 3 days before",2.23136 to 49.60960,0
 o3obs_idw_lag3,"Ozone, 24-hour mean rebuilt from hourly records without trimming or imputation (ppb). 3 days before",2.23137 to 71.74382,71
 o3mda8_idw_lag3,"Ozone, daily maximum 8-hour mean rebuilt from hourly records (ppb). 3 days before",4.86975 to 121.80027,78

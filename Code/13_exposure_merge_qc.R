@@ -3,7 +3,8 @@
 # by municipality and day, with the checks of temporal alignment.
 #
 # Inputs
-#   Data/Derived/exposure_temperature.csv      (script 10)
+#   Data/Derived/exposure_temperature.csv      (script 10): the main
+#                                              temperature series
 #   Data/Derived/exposure_air_pollution.csv    (script 11)
 #   Data/Derived/ozone_rebuilt_municipal.csv   (script 12)
 #   inputs$sinca_opr                           station temperature, alignment check only
@@ -67,7 +68,8 @@ stopifnot(all(alignment$repeated_keys == 0), all(alignment$keys_missing_from_gri
 # Day-to-day changes of the CR2MET maximum temperature are correlated with the
 # day-to-day changes of the SINCA station temperature shifted by -2 to +2
 # days. Aligned calendars give the highest correlation at shift 0. Leap years
-# are looked at separately after 29 February, the day absent from CR2MET.
+# are looked at separately after 29 February, a day absent from the CR2MET
+# series of the whole territory (the point series have it).
 sinca_temp <- read_sinca_interpolated(
   input_path(paste0("sinca_", get_param("air_pollution", "series_version_main"))),
   municipalities, "temp", date_from = min(keep_dates), date_to = max(keep_dates)
@@ -152,6 +154,9 @@ setcolorder(exposure, c("com", "municipality", "date", "year", "in_study_period"
 setorder(exposure, com, date)
 fwrite(exposure, file.path(dir_derived, "exposure_2009_2020.csv"))
 
+# The temperature series of the dataset, as the configuration names it
+temperature_rules <- get_param("temperature")
+temperature_label <- tolower(temperature_rules$series[[temperature_rules$series_main]]$label)
 describe <- function(name) {
   rules <- list(
     "^com$" = "Municipality code (INE)",
@@ -160,9 +165,9 @@ describe <- function(name) {
     "^year$" = "Calendar year",
     "^in_study_period$" = "Day inside the study years (FALSE for the lag buffer days)",
     "^warm_season$" = "Day between 1 November and 31 March",
-    "^tmax$" = "Daily maximum temperature, CR2MET v2.5 (degrees C)",
-    "^tmin$" = "Daily minimum temperature, CR2MET v2.5 (degrees C)",
-    "^temp_filled$" = "Temperature absent from CR2MET (29 February), filled as configured",
+    "^tmax$" = sprintf("Daily maximum temperature, CR2MET v2.5, %s (degrees C)", temperature_label),
+    "^tmin$" = sprintf("Daily minimum temperature, CR2MET v2.5, %s (degrees C)", temperature_label),
+    "^temp_filled$" = "Temperature absent from the series (29 February), filled as configured",
     "^tad$" = "Daily mean temperature: (tmax + next-day tmin) / 2 (degrees C)",
     "^hot_" = "Maximum temperature above the threshold in the name (1/0)",
     "^hw_ehf_" = "Heatwave day: excess heat factor above zero, window in the name (1/0)",

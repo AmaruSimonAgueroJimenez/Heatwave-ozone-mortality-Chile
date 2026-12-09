@@ -229,7 +229,8 @@ Two reference tables come with the repository: the chapters of the ICD-10,
 with the titles of the classification of the World Health Organization
 (`config/icd10_chapters.csv`), and the polygons of the maps, which are those
 of [deliverable 1](deliverable_1_exposure.html#sec-methods-series)
-(`config/metropolitan_region.geojson`).
+(`config/metropolitan_region.geojson`, and `config/urban_sectors.geojson` for
+the urban sector of each municipality).
 
 ## Selection of the deaths
 
@@ -553,7 +554,11 @@ kable(standard_population[, .(age_band, person_years, 100 * weight)], digits = c
 **Maps.** One map for each cause group, group of people and measure (deaths
 per year, crude rate, standardised rate): `r fmt(nrow(method$maps))` maps,
 drawn and coloured as the maps of the exposure of deliverable 1
-([Maps by cause, group and measure](#sec-space-maps)).
+([Maps by cause, group and measure](#sec-space-maps)). As those maps, they
+can be limited to the urban sector of each municipality: the deaths and the
+population are those of the whole municipality on either area, and only the
+surface the value is painted on changes
+([deliverable 1](deliverable_1_exposure.html#sec-methods-series)).
 
 ## Case-crossover dataset
 
@@ -2713,9 +2718,12 @@ association is the subject of [deliverable 3](deliverable_3_models.html).
 rates <- read_table("mortality_rates_by_municipality.csv")
 maps_catalogue <- read_table("mortality_maps_catalogue.csv")
 map_rules <- get_param("maps")
-map_shapes <- read_map_shapes(here::here(map_rules$region_polygons_file), map_rules$region_municipalities,
-                              study_municipalities()$code, map_rules$margin_km,
-                              get_param("interpolation", "crs_epsg"))
+# Each municipality is painted on the area that maps$default_area of
+# config/config.yml names: its urban sector or its whole territory
+map_area_shown <- map_rules$default_area
+map_shapes <- read_map_municipalities(map_rules, get_param("interpolation", "crs_epsg"))$shapes
+# What the caption of a map says about that area (nothing for the whole municipalities)
+area_caption <- map_area_caption(map_area_shown)
 main_rates <- rates[cause == "non_accidental" & group == "all" & !is.na(com)]
 together <- rates[cause == "non_accidental" & group == "all" & is.na(com)]
 older_share <- merge(rates[cause == "non_accidental" & group == "older" & !is.na(com),
@@ -2750,7 +2758,7 @@ stopifnot(
 `mortality_maps_catalogue.csv` (what each map shows, its unit and its classes)
 and `mortality_maps_values.csv` (the value of every municipality on every
 map). The script also writes `Output/Figures/maps_mortality.html`, which holds
-the picture and the values of the maps; `docs/_maps.html` paints them here.
+the pictures and the values of the maps; `docs/_maps.html` paints them here.
 How the rates are computed: [Counts and rates](#sec-methods-rates).*
 
 *How it is computed.* For each municipality, with $D$ its deaths in the
@@ -2784,16 +2792,25 @@ One map for each cause group, group of people and measure:
   always for the warm-season months: deaths per year, the crude rate or the
   rate standardised by age. The map opens with the standardised rate of
   non-accidental mortality.
+- **Area** paints each study municipality on its urban sector or on its whole
+  territory
+  ([deliverable 1](deliverable_1_exposure.html#sec-maps-study-area)). The
+  values are the same on the two areas: the deaths and the population of
+  the whole municipality. The map opens with the
+  `r tolower(map_rules$areas[[map_rules$default_area]])`.
 - **Labels** writes on each study municipality its abbreviation, its value,
   or nothing. The abbreviations are those of
   [deliverable 1](deliverable_1_exposure.html#sec-maps-study-area).
 - **What is drawn.** The `r nrow(study_municipalities())` study municipalities
   are coloured. The rest of the Metropolitan Region is in grey, with the
   outlines of its other municipalities, which have no values and no labels.
+  On the urban sectors, the rest of each study municipality is in a lighter
+  grey, inside its limit.
 - **Values.** Pointing at a municipality gives its name and its value, and
   **Values of this map** lists them under the map.
-- **Files.** The buttons under the map save it as it is on screen, with or
-  without labels: a PNG at `r get_param("figures", "png_dpi")` dpi, or SVG.
+- **Files.** The buttons under the map save it as it is on screen, on the
+  area and with the labels chosen: a PNG at
+  `r get_param("figures", "png_dpi")` dpi, or SVG.
 
 A specific cause in a small municipality has few deaths: its rate moves with
 a handful of them, and the intervals are in
@@ -2867,14 +2884,15 @@ The rates of every cause group and group of people are in
 
 ```{r}
 #| label: fig-map-deaths
-#| fig-cap: "Non-accidental mortality in the warm-season months, 2009-2020, per 100,000 inhabitants and year: crude rate and rate standardised by age. The other municipalities of the Metropolitan Region are in grey."
+#| fig-cap: !expr 'paste0("Non-accidental mortality in the warm-season months, 2009-2020, per 100,000 inhabitants and year: crude rate and rate standardised by age. The other municipalities of the Metropolitan Region are in grey.", area_caption)'
 #| fig-height: 5
 #| fig-width: 9.5
 # Values of this figure: tbl-rates-municipality
 patchwork::wrap_plots(
-  map_of_values(map_shapes, main_rates, "crude_rate", "Crude rate, warm-season months",
+  map_of_values(map_shapes, map_area_shown, main_rates, "crude_rate", "Crude rate, warm-season months",
                 "Warm-season deaths\nper 100,000 and year", "orange", 0),
-  map_of_values(map_shapes, main_rates, "standardised_rate", "Standardised by age, warm-season months",
+  map_of_values(map_shapes, map_area_shown, main_rates, "standardised_rate",
+                "Standardised by age, warm-season months",
                 "Warm-season deaths\nper 100,000 and year", "orange", 0),
   ncol = 2
 )

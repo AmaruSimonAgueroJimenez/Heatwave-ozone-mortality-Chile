@@ -6,7 +6,8 @@
 #     (script 30), burden_estimates.csv (script 31), sensitivity_adjustment_or.csv
 #     (script 40), lags_compound_or.csv, lags_grid.csv, lags_temperature_curve.csv
 #     (script 41)
-#   Data/Derived/municipality_polygons.geojson (script 15), for the map
+#   config/metropolitan_region.geojson and config/urban_sectors.geojson, the
+#     polygons of the map, and config/municipality_abbreviations.csv
 # Outputs, in Output/Figures
 #   figure_1_odds_ratios_by_lag          odds ratios of the compound categories by lag
 #   figure_2_reoi_by_cause               forest plot of the REOI by cause of death
@@ -191,17 +192,30 @@ figure_5a <- ggplot(by_year, aes(year, excess, colour = category)) +
   scale_x_continuous(breaks = seq(min(by_year$year), max(by_year$year), by = 1)) +
   labs(x = NULL, y = "Excess deaths (95% CI)", colour = NULL, title = "A. By year") +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
-polygons <- st_read(derived_path("municipality_polygons.geojson"), quiet = TRUE)
+# The map, as those of the reports: each municipality is painted on the area
+# that maps$default_area of config/config.yml names, its urban sector or its
+# whole territory, over the region in grey. The value is that of the whole
+# municipality on either area.
+map_rules <- get_param("maps")
+map_area_shown <- map_rules$default_area
+map_shapes <- read_map_municipalities(map_rules, get_param("interpolation", "crs_epsg"))$shapes
+area_note <- map_area_note(map_area_shown)
 by_municipality <- burden[level == "municipality" & category == "any"]
-map_data <- merge(polygons, by_municipality[, .(com, excess_per_100k)], by = "com")
-stopifnot(nrow(map_data) == nrow(by_municipality))
-figure_5b <- ggplot(map_data) +
-  geom_sf(aes(fill = excess_per_100k), colour = "white", linewidth = 0.2) +
+map_data <- merge(map_area(map_shapes, map_area_shown)$painted,
+                  by_municipality[, .(com, excess_per_100k)], by = "com")
+stopifnot(nrow(map_data) == nrow(by_municipality), nrow(map_data) == nrow(map_shapes$study))
+figure_5b <- ggplot() +
+  map_backdrop(map_shapes, map_area_shown) +
+  geom_sf(data = map_data, aes(fill = excess_per_100k), colour = map_colours$border, linewidth = 0.2) +
   scale_fill_magnitude(name = "Excess deaths per 100,000 inhabitants and year") +
-  labs(title = "B. By municipality, any exposure") +
+  map_frame(map_shapes, map_area_shown) +
+  labs(title = "B. By municipality, any exposure",
+       caption = if (length(area_note) > 0) paste(area_note, collapse = "\n")) +
   theme_map(8) +
   theme(plot.background = element_rect(fill = "white", colour = NA),
         panel.background = element_rect(fill = "white", colour = NA),
+        panel.border = element_rect(fill = NA, colour = ink$axis, linewidth = 0.3),
+        plot.caption = element_text(size = 5.5, colour = ink$secondary, hjust = 0),
         legend.title = element_text(size = 6.5), legend.position = "bottom",
         legend.key.width = grid::unit(9, "mm")) +
   guides(fill = guide_colourbar(title.position = "top"))

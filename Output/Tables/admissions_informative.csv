@@ -1,145 +1,145 @@
 outcome,outcome_name,exposure,kind,lag,admissions,admissions_informative,informative_pct,referent_days_exposed_pct
-all_admissions,All causes,hw_p95_2d,heatwave,0,109227,51439,47.0936673166891,15.7228990096356
-all_admissions,All causes,hw_p95_2d,heatwave,1,109227,52547,48.1080685178573,15.8175584972597
-all_admissions,All causes,hw_p95_2d,heatwave,2,109227,53332,48.8267552894431,16.3559866890331
-all_admissions,All causes,hw_p95_2d,heatwave,3,109227,53151,48.661045345931,16.499860733276
+all_admissions,All causes,hw_p95_2d,heatwave,0,109227,50612,46.3365285140121,15.4981874383509
+all_admissions,All causes,hw_p95_2d,heatwave,1,109227,53309,48.8056982247979,15.5622710737779
+all_admissions,All causes,hw_p95_2d,heatwave,2,109227,54260,49.676362071649,16.1342070487811
+all_admissions,All causes,hw_p95_2d,heatwave,3,109227,54257,49.6736154979996,16.2898088171543
 all_admissions,All causes,o3_idw_gt_p75,high ozone,0,109227,80323,73.5376784128467,35.1251620415455
 all_admissions,All causes,o3_idw_gt_p75,high ozone,1,109227,79841,73.0963955798475,35.3886169871896
 all_admissions,All causes,o3_idw_gt_p75,high ozone,2,109227,80402,73.6100048522801,36.0361548981049
 all_admissions,All causes,o3_idw_gt_p75,high ozone,3,109227,80226,73.4488725315169,36.1356311295683
-all_admissions,All causes,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,109227,87343,79.9646607523781,40.07656528468
-all_admissions,All causes,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,109227,87628,80.2255852490685,40.3802295701999
-all_admissions,All causes,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,109227,88237,80.7831396998911,41.0193905353078
-all_admissions,All causes,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,109227,88293,80.8344090746794,40.9609613383009
-non_accidental,Non-accidental,hw_p95_2d,heatwave,0,88282,41878,47.436623547269,15.8163000891395
-non_accidental,Non-accidental,hw_p95_2d,heatwave,1,88282,42814,48.4968623275413,15.8909285018346
-non_accidental,Non-accidental,hw_p95_2d,heatwave,2,88282,43572,49.3554745021635,16.5447044922158
-non_accidental,Non-accidental,hw_p95_2d,heatwave,3,88282,43373,49.1300604879817,16.7167644437074
+all_admissions,All causes,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,109227,87076,79.7202156975839,39.8122726444552
+all_admissions,All causes,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,109227,87265,79.8932498374944,40.1450468166559
+all_admissions,All causes,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,109227,87784,80.3684070788358,40.787767983732
+all_admissions,All causes,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,109227,87855,80.433409321871,40.7165639443687
+non_accidental,Non-accidental,hw_p95_2d,heatwave,0,88282,41187,46.6539045332004,15.5823089201683
+non_accidental,Non-accidental,hw_p95_2d,heatwave,1,88282,43368,49.1243968192837,15.6149588507224
+non_accidental,Non-accidental,hw_p95_2d,heatwave,2,88282,44262,50.1370607824925,16.2949066108336
+non_accidental,Non-accidental,hw_p95_2d,heatwave,3,88282,44241,50.1132733739607,16.4794046311076
 non_accidental,Non-accidental,o3_idw_gt_p75,high ozone,0,88282,64746,73.3399787046057,34.759997097784
 non_accidental,Non-accidental,o3_idw_gt_p75,high ozone,1,88282,64235,72.7611517636664,34.9893239909617
 non_accidental,Non-accidental,o3_idw_gt_p75,high ozone,2,88282,64839,73.4453229423892,35.7267978191919
 non_accidental,Non-accidental,o3_idw_gt_p75,high ozone,3,88282,64663,73.2459618042183,35.8967847592197
-non_accidental,Non-accidental,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,88282,70472,79.8260120975963,39.7844586330562
-non_accidental,Non-accidental,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,88282,70603,79.9744002174849,40.0433259395925
-non_accidental,Non-accidental,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,88282,71253,80.7106771482295,40.7675843197413
-non_accidental,Non-accidental,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,88282,71326,80.7933667112209,40.8085262961504
-cardiovascular,Cardiovascular,hw_p95_2d,heatwave,0,14482,6705,46.2988537494821,15.3871676172721
-cardiovascular,Cardiovascular,hw_p95_2d,heatwave,1,14482,6861,47.3760530313493,15.3603084069328
-cardiovascular,Cardiovascular,hw_p95_2d,heatwave,2,14482,6946,47.9629885374948,15.9117121956614
-cardiovascular,Cardiovascular,hw_p95_2d,heatwave,3,14482,6967,48.1079961331308,16.0712875041474
+non_accidental,Non-accidental,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,88282,70241,79.5643506037471,39.5144488899024
+non_accidental,Non-accidental,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,88282,70300,79.6311818943839,39.8064843798586
+non_accidental,Non-accidental,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,88282,70874,80.2813710609184,40.5258193577811
+non_accidental,Non-accidental,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,88282,70953,80.3708570263474,40.5468085988516
+cardiovascular,Cardiovascular,hw_p95_2d,heatwave,0,14482,6598,45.5600055240989,15.1865135165026
+cardiovascular,Cardiovascular,hw_p95_2d,heatwave,1,14482,6925,47.8179809418589,15.0996160712875
+cardiovascular,Cardiovascular,hw_p95_2d,heatwave,2,14482,7057,48.7294572572849,15.728437583935
+cardiovascular,Cardiovascular,hw_p95_2d,heatwave,3,14482,7075,48.8537494821157,15.857993774983
 cardiovascular,Cardiovascular,o3_idw_gt_p75,high ozone,0,14482,10620,73.3324126501864,34.7842573428341
 cardiovascular,Cardiovascular,o3_idw_gt_p75,high ozone,1,14482,10478,72.3518850987433,35.0070307932947
 cardiovascular,Cardiovascular,o3_idw_gt_p75,high ozone,2,14482,10638,73.4567048750173,35.920243944828
 cardiovascular,Cardiovascular,o3_idw_gt_p75,high ozone,3,14482,10605,73.2288357961608,36.0055614364938
-cardiovascular,Cardiovascular,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,14482,11525,79.5815495097362,39.7879702336751
-cardiovascular,Cardiovascular,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,14482,11484,79.298439442066,39.9443856350623
-cardiovascular,Cardiovascular,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,14482,11630,80.306587487916,40.742262177492
-cardiovascular,Cardiovascular,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,14482,11625,80.2720618699075,40.7264626419983
-ischemic_heart,Ischemic heart disease,hw_p95_2d,heatwave,0,3500,1638,46.8,15.3941772980046
-ischemic_heart,Ischemic heart disease,hw_p95_2d,heatwave,1,3500,1658,47.3714285714286,15.1193981027151
-ischemic_heart,Ischemic heart disease,hw_p95_2d,heatwave,2,3500,1666,47.6,15.5119398102715
-ischemic_heart,Ischemic heart disease,hw_p95_2d,heatwave,3,3500,1665,47.5714285714286,15.7409224730128
+cardiovascular,Cardiovascular,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,14482,11491,79.346775307278,39.5225380373817
+cardiovascular,Cardiovascular,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,14482,11440,78.9946140035907,39.7279319987992
+cardiovascular,Cardiovascular,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,14482,11566,79.8646595774065,40.4973693773403
+cardiovascular,Cardiovascular,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,14482,11568,79.8784698246099,40.4847297489454
+ischemic_heart,Ischemic heart disease,hw_p95_2d,heatwave,0,3500,1613,46.0857142857143,15.2764147857377
+ischemic_heart,Ischemic heart disease,hw_p95_2d,heatwave,1,3500,1679,47.9714285714286,14.8577036310108
+ischemic_heart,Ischemic heart disease,hw_p95_2d,heatwave,2,3500,1687,48.2,15.3418384036637
+ischemic_heart,Ischemic heart disease,hw_p95_2d,heatwave,3,3500,1710,48.8571428571429,15.5773634281976
 ischemic_heart,Ischemic heart disease,o3_idw_gt_p75,high ozone,0,3500,2533,72.3714285714286,35.3680078508342
 ischemic_heart,Ischemic heart disease,o3_idw_gt_p75,high ozone,1,3500,2503,71.5142857142857,35.3222113182859
 ischemic_heart,Ischemic heart disease,o3_idw_gt_p75,high ozone,2,3500,2569,73.4,35.819430814524
 ischemic_heart,Ischemic heart disease,o3_idw_gt_p75,high ozone,3,3500,2572,73.4857142857143,35.8979391560353
-ischemic_heart,Ischemic heart disease,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,3500,2737,78.2,39.9214916584887
-ischemic_heart,Ischemic heart disease,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,3500,2745,78.4285714285714,40.0130847235852
-ischemic_heart,Ischemic heart disease,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,3500,2794,79.8285714285714,40.399084069349
-ischemic_heart,Ischemic heart disease,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,3500,2816,80.4571428571429,40.6149820085051
-acute_myocardial_infarction,Acute myocardial infarction,hw_p95_2d,heatwave,0,2424,1148,47.3597359735974,15.4166272581103
-acute_myocardial_infarction,Acute myocardial infarction,hw_p95_2d,heatwave,1,2424,1165,48.0610561056106,15.5490400075664
-acute_myocardial_infarction,Acute myocardial infarction,hw_p95_2d,heatwave,2,2424,1145,47.2359735973597,15.6247044358271
-acute_myocardial_infarction,Acute myocardial infarction,hw_p95_2d,heatwave,3,2424,1149,47.4009900990099,15.8516977206091
+ischemic_heart,Ischemic heart disease,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,3500,2732,78.0571428571429,39.7448478900883
+ischemic_heart,Ischemic heart disease,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,3500,2738,78.2285714285714,39.816813869807
+ischemic_heart,Ischemic heart disease,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,3500,2779,79.4,40.1962708537782
+ischemic_heart,Ischemic heart disease,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,3500,2808,80.2285714285714,40.4056264311416
+acute_myocardial_infarction,Acute myocardial infarction,hw_p95_2d,heatwave,0,2424,1129,46.5759075907591,15.37879504398
+acute_myocardial_infarction,Acute myocardial infarction,hw_p95_2d,heatwave,1,2424,1174,48.4323432343234,15.2936725621867
+acute_myocardial_infarction,Acute myocardial infarction,hw_p95_2d,heatwave,2,2424,1157,47.7310231023102,15.4733755793058
+acute_myocardial_infarction,Acute myocardial infarction,hw_p95_2d,heatwave,3,2424,1182,48.7623762376238,15.6909108105552
 acute_myocardial_infarction,Acute myocardial infarction,o3_idw_gt_p75,high ozone,0,2424,1760,72.6072607260726,36.129764494467
 acute_myocardial_infarction,Acute myocardial infarction,o3_idw_gt_p75,high ozone,1,2424,1745,71.9884488448845,36.6215832781614
 acute_myocardial_infarction,Acute myocardial infarction,o3_idw_gt_p75,high ozone,2,2424,1794,74.009900990099,36.6215832781614
 acute_myocardial_infarction,Acute myocardial infarction,o3_idw_gt_p75,high ozone,3,2424,1783,73.5561056105611,36.5459188499007
-acute_myocardial_infarction,Acute myocardial infarction,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,2424,1905,78.5891089108911,40.622339922444
-acute_myocardial_infarction,Acute myocardial infarction,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,2424,1904,78.5478547854786,41.2938617232574
-acute_myocardial_infarction,Acute myocardial infarction,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,2424,1941,80.0742574257426,41.1330748132034
-acute_myocardial_infarction,Acute myocardial infarction,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,2424,1956,80.6930693069307,41.3316939373877
-hypertensive,Hypertensive diseases,hw_p95_2d,heatwave,0,298,137,45.9731543624161,13.9318885448916
-hypertensive,Hypertensive diseases,hw_p95_2d,heatwave,1,298,131,43.9597315436242,13.8544891640867
-hypertensive,Hypertensive diseases,hw_p95_2d,heatwave,2,298,135,45.3020134228188,14.5510835913313
-hypertensive,Hypertensive diseases,hw_p95_2d,heatwave,3,298,134,44.9664429530201,14.6284829721362
+acute_myocardial_infarction,Acute myocardial infarction,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,2424,1901,78.4240924092409,40.4520949588575
+acute_myocardial_infarction,Acute myocardial infarction,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,2424,1900,78.3828382838284,41.0952425990731
+acute_myocardial_infarction,Acute myocardial infarction,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,2424,1933,79.7442244224423,40.9439137425518
+acute_myocardial_infarction,Acute myocardial infarction,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,2424,1951,80.486798679868,41.0857845455405
+hypertensive,Hypertensive diseases,hw_p95_2d,heatwave,0,298,136,45.6375838926175,13.6222910216718
+hypertensive,Hypertensive diseases,hw_p95_2d,heatwave,1,298,133,44.6308724832215,14.0866873065015
+hypertensive,Hypertensive diseases,hw_p95_2d,heatwave,2,298,138,46.3087248322148,14.5510835913313
+hypertensive,Hypertensive diseases,hw_p95_2d,heatwave,3,298,140,46.9798657718121,14.7058823529412
 hypertensive,Hypertensive diseases,o3_idw_gt_p75,high ozone,0,298,208,69.7986577181208,29.5665634674923
 hypertensive,Hypertensive diseases,o3_idw_gt_p75,high ozone,1,298,208,69.7986577181208,32.4303405572755
 hypertensive,Hypertensive diseases,o3_idw_gt_p75,high ozone,2,298,214,71.8120805369128,34.2879256965944
 hypertensive,Hypertensive diseases,o3_idw_gt_p75,high ozone,3,298,216,72.4832214765101,33.8235294117647
-hypertensive,Hypertensive diseases,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,298,233,78.1879194630873,34.984520123839
-hypertensive,Hypertensive diseases,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,298,230,77.1812080536913,37.2291021671827
-hypertensive,Hypertensive diseases,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,298,231,77.5167785234899,38.2352941176471
-hypertensive,Hypertensive diseases,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,298,237,79.5302013422819,38.4674922600619
-cerebrovascular,Cerebrovascular,hw_p95_2d,heatwave,0,4053,1889,46.6074512706637,15.7125937623372
-cerebrovascular,Cerebrovascular,hw_p95_2d,heatwave,1,4053,1929,47.5943745373797,15.752072641137
-cerebrovascular,Cerebrovascular,hw_p95_2d,heatwave,2,4053,1958,48.3098939057488,16.214539507078
-cerebrovascular,Cerebrovascular,hw_p95_2d,heatwave,3,4053,1956,48.260547742413,16.2201793469066
+hypertensive,Hypertensive diseases,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,298,232,77.8523489932886,34.5975232198142
+hypertensive,Hypertensive diseases,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,298,228,76.510067114094,37.1517027863777
+hypertensive,Hypertensive diseases,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,298,231,77.5167785234899,38.1578947368421
+hypertensive,Hypertensive diseases,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,298,236,79.1946308724832,38.390092879257
+cerebrovascular,Cerebrovascular,hw_p95_2d,heatwave,0,4053,1858,45.8425857389588,15.5941571259376
+cerebrovascular,Cerebrovascular,hw_p95_2d,heatwave,1,4053,1953,48.1865284974093,15.5377587276521
+cerebrovascular,Cerebrovascular,hw_p95_2d,heatwave,2,4053,1980,48.8527017024426,15.9607467147933
+cerebrovascular,Cerebrovascular,hw_p95_2d,heatwave,3,4053,1997,49.272144090797,16.0566239918786
 cerebrovascular,Cerebrovascular,o3_idw_gt_p75,high ozone,0,4053,2983,73.5998026153467,35.0234053352885
 cerebrovascular,Cerebrovascular,o3_idw_gt_p75,high ozone,1,4053,2971,73.3037256353319,35.2264395691162
 cerebrovascular,Cerebrovascular,o3_idw_gt_p75,high ozone,2,4053,2985,73.6491487786825,35.6719869155716
 cerebrovascular,Cerebrovascular,o3_idw_gt_p75,high ozone,3,4053,2971,73.3037256353319,36.3769668941402
-cerebrovascular,Cerebrovascular,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,4053,3246,80.0888230940045,40.0033839038971
-cerebrovascular,Cerebrovascular,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,4053,3242,79.9901307673328,40.2571766961818
-cerebrovascular,Cerebrovascular,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,4053,3279,80.9030347890452,40.6463256443517
-cerebrovascular,Cerebrovascular,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,4053,3243,80.0148038490008,40.9903558738932
-ischemic_stroke,Ischemic stroke,hw_p95_2d,heatwave,0,2696,1238,45.919881305638,15.5645981688708
-ischemic_stroke,Ischemic stroke,hw_p95_2d,heatwave,1,2696,1278,47.4035608308605,15.5815530688369
-ischemic_stroke,Ischemic stroke,hw_p95_2d,heatwave,2,2696,1291,47.8857566765579,15.8867412682265
-ischemic_stroke,Ischemic stroke,hw_p95_2d,heatwave,3,2696,1276,47.3293768545994,15.8104442183791
+cerebrovascular,Cerebrovascular,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,4053,3235,79.8174191956575,39.6931927133269
+cerebrovascular,Cerebrovascular,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,4053,3229,79.6693807056501,40.0146635835542
+cerebrovascular,Cerebrovascular,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,4053,3258,80.3849000740192,40.3530539732672
+cerebrovascular,Cerebrovascular,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,4053,3231,79.7187268689859,40.8098809993796
+ischemic_stroke,Ischemic stroke,hw_p95_2d,heatwave,0,2696,1213,44.9925816023739,15.4543913190912
+ischemic_stroke,Ischemic stroke,hw_p95_2d,heatwave,1,2696,1292,47.9228486646884,15.3950491692099
+ischemic_stroke,Ischemic stroke,hw_p95_2d,heatwave,2,2696,1302,48.2937685459941,15.6748050186504
+ischemic_stroke,Ischemic stroke,hw_p95_2d,heatwave,3,2696,1301,48.2566765578635,15.6917599186165
 ischemic_stroke,Ischemic stroke,o3_idw_gt_p75,high ozone,0,2696,1967,72.959940652819,35.2322821295354
 ischemic_stroke,Ischemic stroke,o3_idw_gt_p75,high ozone,1,2696,1985,73.6275964391691,35.5883350288233
 ischemic_stroke,Ischemic stroke,o3_idw_gt_p75,high ozone,2,2696,1995,73.9985163204748,35.9189555781621
 ischemic_stroke,Ischemic stroke,o3_idw_gt_p75,high ozone,3,2696,1975,73.2566765578635,36.3852153272296
-ischemic_stroke,Ischemic stroke,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,2696,2141,79.4139465875371,40.2848423194303
-ischemic_stroke,Ischemic stroke,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,2696,2159,80.0816023738872,40.7002373685995
-ischemic_stroke,Ischemic stroke,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,2696,2190,81.2314540059347,40.8104442183791
-ischemic_stroke,Ischemic stroke,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,2696,2151,79.7848664688427,40.8019667683961
-hemorrhagic_stroke,Hemorrhagic stroke,hw_p95_2d,heatwave,0,682,322,47.2140762463343,15.563025210084
-hemorrhagic_stroke,Hemorrhagic stroke,hw_p95_2d,heatwave,1,682,332,48.6803519061584,15.9327731092437
-hemorrhagic_stroke,Hemorrhagic stroke,hw_p95_2d,heatwave,2,682,332,48.6803519061584,16.4033613445378
-hemorrhagic_stroke,Hemorrhagic stroke,hw_p95_2d,heatwave,3,682,340,49.8533724340176,16.5378151260504
+ischemic_stroke,Ischemic stroke,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,2696,2129,78.9688427299703,39.9542217700916
+ischemic_stroke,Ischemic stroke,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,2696,2151,79.7848664688427,40.4967785690064
+ischemic_stroke,Ischemic stroke,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,2696,2174,80.6379821958457,40.5052560189895
+ischemic_stroke,Ischemic stroke,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,2696,2142,79.4510385756677,40.606985418786
+hemorrhagic_stroke,Hemorrhagic stroke,hw_p95_2d,heatwave,0,682,321,47.0674486803519,15.5966386554622
+hemorrhagic_stroke,Hemorrhagic stroke,hw_p95_2d,heatwave,1,682,340,49.8533724340176,15.8319327731092
+hemorrhagic_stroke,Hemorrhagic stroke,hw_p95_2d,heatwave,2,682,334,48.9736070381232,16.0672268907563
+hemorrhagic_stroke,Hemorrhagic stroke,hw_p95_2d,heatwave,3,682,346,50.733137829912,16.3697478991597
 hemorrhagic_stroke,Hemorrhagic stroke,o3_idw_gt_p75,high ozone,0,682,512,75.0733137829912,34.890756302521
 hemorrhagic_stroke,Hemorrhagic stroke,o3_idw_gt_p75,high ozone,1,682,507,74.3401759530792,34.2857142857143
 hemorrhagic_stroke,Hemorrhagic stroke,o3_idw_gt_p75,high ozone,2,682,497,72.8739002932551,36.2352941176471
 hemorrhagic_stroke,Hemorrhagic stroke,o3_idw_gt_p75,high ozone,3,682,508,74.4868035190616,36.8739495798319
-hemorrhagic_stroke,Hemorrhagic stroke,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,682,562,82.4046920821114,39.5966386554622
-hemorrhagic_stroke,Hemorrhagic stroke,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,682,552,80.9384164222874,39.327731092437
-hemorrhagic_stroke,Hemorrhagic stroke,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,682,542,79.4721407624633,41.0756302521008
-hemorrhagic_stroke,Hemorrhagic stroke,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,682,551,80.791788856305,41.781512605042
-respiratory,Respiratory,hw_p95_2d,heatwave,0,9986,4671,46.7754856799519,15.4246219119962
-respiratory,Respiratory,hw_p95_2d,heatwave,1,9986,4770,47.7668736230723,15.4816487602363
-respiratory,Respiratory,hw_p95_2d,heatwave,2,9986,4885,48.9184858802323,16.0792901297931
-respiratory,Respiratory,hw_p95_2d,heatwave,3,9986,4812,48.1874624474264,16.1340359041037
+hemorrhagic_stroke,Hemorrhagic stroke,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,682,564,82.6979472140763,39.4957983193277
+hemorrhagic_stroke,Hemorrhagic stroke,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,682,550,80.6451612903226,39.0252100840336
+hemorrhagic_stroke,Hemorrhagic stroke,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,682,538,78.8856304985337,40.8067226890756
+hemorrhagic_stroke,Hemorrhagic stroke,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,682,549,80.4985337243402,41.6134453781513
+respiratory,Respiratory,hw_p95_2d,heatwave,0,9986,4589,45.9543360704987,15.0893040443441
+respiratory,Respiratory,hw_p95_2d,heatwave,1,9986,4893,48.9985980372522,15.356189694108
+respiratory,Respiratory,hw_p95_2d,heatwave,2,9986,4978,49.8497897055878,15.8466205889733
+respiratory,Respiratory,hw_p95_2d,heatwave,3,9986,4970,49.769677548568,15.9880471726089
 respiratory,Respiratory,o3_idw_gt_p75,high ozone,0,9986,7118,71.2797917083918,33.12119345788
 respiratory,Respiratory,o3_idw_gt_p75,high ozone,1,9986,7046,70.5587822952133,32.9637993567372
 respiratory,Respiratory,o3_idw_gt_p75,high ozone,2,9986,7120,71.2998197476467,33.7598941581697
 respiratory,Respiratory,o3_idw_gt_p75,high ozone,3,9986,7089,70.9893851391949,33.6025000570269
-respiratory,Respiratory,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,9986,7767,77.7788904466253,38.1235885855061
-respiratory,Respiratory,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,9986,7791,78.0192269176848,38.0551563676179
-respiratory,Respiratory,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,9986,7861,78.7202082916082,38.7326353247109
-respiratory,Respiratory,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,9986,7862,78.7302223112357,38.4999657838911
-copd,COPD,hw_p95_2d,heatwave,0,1485,729,49.0909090909091,16.5821423082834
-copd,COPD,hw_p95_2d,heatwave,1,1485,744,50.1010101010101,16.3516213308744
-copd,COPD,hw_p95_2d,heatwave,2,1485,759,51.1111111111111,17.0892884585831
-copd,COPD,hw_p95_2d,heatwave,3,1485,760,51.1784511784512,17.6425388043645
+respiratory,Respiratory,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,9986,7737,77.4784698578009,37.788270717854
+respiratory,Respiratory,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,9986,7748,77.5886240737032,37.8475786400237
+respiratory,Respiratory,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,9986,7799,78.0993390747046,38.4748739706654
+respiratory,Respiratory,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,9986,7804,78.149409172842,38.2216747644791
+copd,COPD,hw_p95_2d,heatwave,0,1485,727,48.956228956229,16.3823574611956
+copd,COPD,hw_p95_2d,heatwave,1,1485,761,51.2457912457913,16.0135238973413
+copd,COPD,hw_p95_2d,heatwave,2,1485,769,51.7845117845118,16.597510373444
+copd,COPD,hw_p95_2d,heatwave,3,1485,780,52.5252525252525,17.166128784386
 copd,COPD,o3_idw_gt_p75,high ozone,0,1485,1114,75.016835016835,34.9316121100354
 copd,COPD,o3_idw_gt_p75,high ozone,1,1485,1087,73.1986531986532,33.840479483633
 copd,COPD,o3_idw_gt_p75,high ozone,2,1485,1095,73.7373737373738,35.4080221300138
 copd,COPD,o3_idw_gt_p75,high ozone,3,1485,1095,73.7373737373738,35.4694943906562
-copd,COPD,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,1485,1200,80.8080808080808,40.1106500691563
-copd,COPD,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,1485,1212,81.6161616161616,39.2039342246811
-copd,COPD,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,1485,1213,81.6835016835017,40.4487475026894
-copd,COPD,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,1485,1216,81.8855218855219,40.4948516981712
-cardiopulmonary,Cardiopulmonary,hw_p95_2d,heatwave,0,24468,11376,46.4933791074056,15.4024941194041
-cardiopulmonary,Cardiopulmonary,hw_p95_2d,heatwave,1,24468,11631,47.5355566454144,15.4099615427697
-cardiopulmonary,Cardiopulmonary,hw_p95_2d,heatwave,2,24468,11831,48.3529507928723,15.9802860023149
-cardiopulmonary,Cardiopulmonary,hw_p95_2d,heatwave,3,24468,11779,48.1404283145333,16.0969644924019
+copd,COPD,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,1485,1199,80.7407407407407,39.9569694175503
+copd,COPD,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,1485,1208,81.3468013468014,38.942677116951
+copd,COPD,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,1485,1203,81.010101010101,40.1260181343169
+copd,COPD,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,1485,1211,81.5488215488216,40.2335945904411
+cardiopulmonary,Cardiopulmonary,hw_p95_2d,heatwave,0,24468,11187,45.7209416380579,15.1467348691334
+cardiopulmonary,Cardiopulmonary,hw_p95_2d,heatwave,1,24468,11818,48.2998201732876,15.2046074002166
+cardiopulmonary,Cardiopulmonary,hw_p95_2d,heatwave,2,24468,12035,49.1866928232794,15.7767987156032
+cardiopulmonary,Cardiopulmonary,hw_p95_2d,heatwave,3,24468,12045,49.2275625306523,15.9112123361834
 cardiopulmonary,Cardiopulmonary,o3_idw_gt_p75,high ozone,0,24468,17738,72.4946869380415,34.1037225105477
 cardiopulmonary,Cardiopulmonary,o3_idw_gt_p75,high ozone,1,24468,17524,71.6200752002616,34.1709293208378
 cardiopulmonary,Cardiopulmonary,o3_idw_gt_p75,high ozone,2,24468,17758,72.5764263527873,35.036217003323
 cardiopulmonary,Cardiopulmonary,o3_idw_gt_p75,high ozone,3,24468,17694,72.3148602256008,35.0222155845126
-cardiopulmonary,Cardiopulmonary,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,24468,19292,78.8458394637895,39.1068961654781
-cardiopulmonary,Cardiopulmonary,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,24468,19275,78.7763609612555,39.1713026920061
-cardiopulmonary,Cardiopulmonary,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,24468,19491,79.6591466405101,39.9199118844043
-cardiopulmonary,Cardiopulmonary,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,24468,19487,79.6427987575609,39.8153679572863
+cardiopulmonary,Cardiopulmonary,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",0,24468,19228,78.5842733366029,38.8128663704589
+cardiopulmonary,Cardiopulmonary,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",1,24468,19188,78.4207945071113,38.9584811260874
+cardiopulmonary,Cardiopulmonary,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",2,24468,19365,79.1441883276116,39.6697532016578
+cardiopulmonary,Cardiopulmonary,hw_p95_2d + o3_idw_gt_p75,"compound, working definitions",3,24468,19372,79.1727971227726,39.558675279095

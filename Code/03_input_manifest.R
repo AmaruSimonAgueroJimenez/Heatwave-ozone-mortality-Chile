@@ -32,7 +32,8 @@ stopifnot(all(optional %in% inputs))
 folder_files <- list(sinca_hourly_dir = sinca_hourly_files(), cams_eac4_dir = cams_month_files(),
                      deis_emergency_dir = emergency_files(),
                      deis_emergency_official_dir = emergency_official_files(),
-                     grd_official_dir = grd_official_files())
+                     grd_official_dir = grd_official_files(),
+                     urban_sectors_dir = urban_source_files())
 stopifnot(all(names(folder_files) %in% inputs))
 
 # One row per file of an input, or NULL when the input is not on this machine

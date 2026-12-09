@@ -28,10 +28,11 @@
 # which is what brings every file up to date after a change.
 #
 # Approximate run times on two cores: script 12 about 20 minutes, script 14
-# about 70 minutes (one variogram fit per day and station) and script 30 about
-# 15 minutes; every other script takes seconds to a few minutes. The three use
-# up to eight cores (see n_workers() in Code/01_functions.R): with eight, the
-# whole run took 14 minutes.
+# about 70 minutes (one variogram fit per day and station), script 30 about
+# 15 minutes and script 33 about 10 minutes; every other script takes seconds
+# to a few minutes. The three use
+# up to eight cores (see n_workers() in Code/01_functions.R), as do scripts 32
+# and 33: with eight, the whole run took 14 minutes before script 33 was added.
 #
 # Outputs
 #   everything the scripts and the R reports write
@@ -144,6 +145,7 @@ scripts <- c(
   "30_models_main.R",               # conditional logistic regression
   "31_attributable_burden.R",       # excess deaths by municipality, year and age
   "32_compound_scenarios.R",        # every scenario of the compound exposure: effects and burden
+  "33_exposure_model_choice.R",     # which exposure fits best, and which model estimates it best
   "40_sensitivity_analyses.R",      # adjustment, reference category, ozone series
   "41_distributed_lag_models.R",    # all the lags in one model
   "50_figures_publication.R"        # publication figures from the tables
@@ -197,7 +199,9 @@ if (any(check$status == "different")) {
       ": see Data/Derived/reproduction_check.csv.\n",
       "When the earlier copies come from another machine this is expected for the tables\n",
       "built on the ordinary kriging computed here (series o3obs_ok and o3mda8_ok, and the\n",
-      "validation tables): see \"Reproducibility\" in README.md. Any other table should not differ.")
+      "validation tables), and possible in the last digits of the pooled estimates of the\n",
+      "two-stage model of script 33: see \"Reproducibility\" in README.md. Any other table\n",
+      "should not differ.")
 }
 if (length(steps_with_dead_workers) > 0) {
   say("\nWorker processes died in: ", paste(steps_with_dead_workers, collapse = ", "),

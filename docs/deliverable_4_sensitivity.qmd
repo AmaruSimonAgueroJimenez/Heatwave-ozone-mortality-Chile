@@ -64,6 +64,17 @@ stopifnot(identical(names(method$increments), c("pm25", "no2", "hum")),
 # Variants fitted, as written in the tables of the scripts
 method$adjustments <- unique(method_table("sensitivity_adjustment_or.csv", select = "adjustment")$adjustment)
 method$series <- unique(method_table("sensitivity_ozone_series.csv", select = "series")$series)
+# The temperature series: the main one and the other one, as the configuration names them
+method$temperature_series <- get_param("temperature", "series")
+method$temperature_main <- temperature_series_names()[1]
+method$temperature_other <- temperature_series_names()[-1]
+method_temperature_fits <- method_table("sensitivity_temperature_series.csv",
+                                        select = c("series", "heatwave", "is_main"))
+stopifnot(length(method$temperature_other) == 1,
+          setequal(method_temperature_fits$series, temperature_series_names()),
+          identical(unique(method_temperature_fits[is_main == TRUE, series]), method$temperature_main))
+method$temperature_definitions <- uniqueN(method_temperature_fits$heatwave)
+temperature_series_label <- function(series) tolower(method$temperature_series[[series]]$label)
 method_lag_grid <- method_table("lags_grid.csv", select = c("outcome", "heatwave", "ozone", "adjustment", "lag"))
 method$grid_cells <- uniqueN(method_lag_grid[, .(heatwave, ozone)])
 method$grid_intervals <- nrow(method_lag_grid)
@@ -71,7 +82,8 @@ method$grid_intervals <- nrow(method_lag_grid)
 stopifnot(method$grid_intervals == method$grid_cells * uniqueN(method_lag_grid$adjustment) *
             length(method$outcomes) * (length(method$lags) + 1),
           uniqueN(method_lag_grid$adjustment) == 2)
-# Level of the municipal series: mean of the daily maximum on the warm-season days of the study
+# Level of the temperature of each municipality: mean of the daily maximum on
+# the warm-season days of the study
 method_tmax <- fread(derived_path("exposure_2009_2020.csv"),
                      select = c("com", "tmax", "in_study_period", "warm_season"))
 method$tmax_means <- method_tmax[in_study_period == TRUE & warm_season == TRUE,
@@ -93,7 +105,8 @@ tables and figures.*
 
 The models of [deliverable 3](deliverable_3_models.html#sec-methodology) rest
 on choices: what the model is adjusted for, which category is the reference,
-which ozone series is used, and one lag at a time. This deliverable changes
+which ozone series and which temperature series are used, and one lag at a
+time. This deliverable changes
 those choices and shows how far the odds ratios and the additive interaction
 move with each. It also draws the figures for publication from the saved
 results.
@@ -145,8 +158,8 @@ a smooth function $f$ of the daily maximum, at the same lag as the exposure:
 - **Scale.** The percentile of the day among the warm-season days of its
   municipality in the study years (`local_percentile()`). A common curve in
   °C would compare municipalities: the warm-season mean of the daily maximum
-  goes from `r sprintf("%.1f", method$tmax_means[1])` °C in one municipal
-  series to `r sprintf("%.1f", method$tmax_means[2])` °C in another
+  goes from `r sprintf("%.1f", method$tmax_means[1])` °C in one municipality
+  to `r sprintf("%.1f", method$tmax_means[2])` °C in another
   ([deliverable 1](deliverable_1_exposure.html#sec-heatwave-municipalities)).
 - **Shape.** Natural cubic spline with internal knots at the
   `r paste0(method$temperature$spline_knots, "th", collapse = " and ")`
@@ -188,6 +201,21 @@ IDW and by ordinary kriging
 ([deliverable 1](deliverable_1_exposure.html#sec-methods-pollution)). The
 cut-off is always the `r method$cutoff_main`th percentile of the municipality
 in that series.
+
+### Temperature series {#sec-methods-temperature-series}
+
+The project has two series of daily temperature for each municipality
+([deliverable 1](deliverable_1_exposure.html#sec-methods-temperature)). The
+main one, the `r temperature_series_label(method$temperature_main)`, gives
+the heatwave indicators of the exposure dataset and of every model. Script 10
+computes the same indicators from the other one, the
+`r temperature_series_label(method$temperature_other)`, with the same
+calculation: thresholds of that series over the same reference years, the
+same durations and the same excess heat factor. The compound model is fitted
+with the indicators of each series, for each of the
+`r method$temperature_definitions` heatwave definitions, with the headline
+ozone flag, the same deaths and the same referent days. Only the heatwave
+indicator changes.
 
 ## Lag structure {#sec-methods-lags}
 
@@ -274,9 +302,9 @@ change in the code, in the inputs or in `config/config.yml`, it is
 
 | Script | Reads | Writes | Parts of this page |
 |:-------|:------|:--------------|:------|
-| `Code/40_sensitivity_analyses.R` | `Data/Derived/case_crossover.csv`, `exposure_lagged.csv`, `exposure_2009_2020.csv`, `exposure_air_pollution_all.csv`; `Output/Tables/models_grid.csv`; as a check, `burden_estimates.csv` | `Output/Tables/sensitivity_adjustment_or.csv`, `sensitivity_adjustment_interaction.csv`, `sensitivity_adjustment_burden.csv`, `sensitivity_reference_or.csv`, `sensitivity_reference_interaction.csv`, `sensitivity_ozone_series.csv` | Sensitivity analyses; the burden with adjusted odds ratios is shown in [deliverable 3](deliverable_3_models.html#sec-burden-adjusted) |
+| `Code/40_sensitivity_analyses.R` | `Data/Derived/case_crossover.csv`, `exposure_lagged.csv`, `exposure_2009_2020.csv`, `exposure_air_pollution_all.csv`, `exposure_temperature_alternative.csv`; `Output/Tables/models_grid.csv`; as a check, `burden_estimates.csv` | `Output/Tables/sensitivity_adjustment_or.csv`, `sensitivity_adjustment_interaction.csv`, `sensitivity_adjustment_burden.csv`, `sensitivity_reference_or.csv`, `sensitivity_reference_interaction.csv`, `sensitivity_ozone_series.csv`, `sensitivity_temperature_series.csv` | Sensitivity analyses; the burden with adjusted odds ratios is shown in [deliverable 3](deliverable_3_models.html#sec-burden-adjusted) |
 | `Code/41_distributed_lag_models.R` | `case_crossover.csv`, `exposure_lagged.csv`, `exposure_2009_2020.csv` | `Output/Tables/lags_compound_or.csv`, `lags_compound_interaction.csv`, `lags_grid.csv`, `lags_temperature_or.csv`, `lags_temperature_curve.csv`, `lags_ozone_or.csv` | Lag structure |
-| `Code/50_figures_publication.R` | The tables of `Output/Tables`; the municipal polygons | The files `figure_*` of `Output/Figures`, as PDF and PNG; `figures_session_info.txt` | Publication figures |
+| `Code/50_figures_publication.R` | The tables of `Output/Tables`; the polygons of the maps, in `config/` | The files `figure_*` of `Output/Figures`, as PDF and PNG; `figures_session_info.txt` | Publication figures |
 | `tests/test_methods.R` | Nothing: small examples built in the script | The list of checks | Method checks |
 
 : Scripts of this deliverable, with what each one reads and writes. {#tbl-workflow}
@@ -320,7 +348,8 @@ code of every script is in [R scripts](#sec-scripts).
 *Script: `Code/40_sensitivity_analyses.R`. Tables:
 `Output/Tables/sensitivity_adjustment_or.csv`,
 `sensitivity_adjustment_interaction.csv`, `sensitivity_reference_or.csv`,
-`sensitivity_reference_interaction.csv` and `sensitivity_ozone_series.csv`.*
+`sensitivity_reference_interaction.csv`, `sensitivity_ozone_series.csv` and
+`sensitivity_temperature_series.csv`.*
 
 ```{r}
 #| label: setup-sensitivity
@@ -357,6 +386,8 @@ reference_int <- as_numeric_columns(read_table("sensitivity_reference_interactio
                                     "^(estimate|low|high)$")
 series_fits <- as_numeric_columns(read_table("sensitivity_ozone_series.csv"),
                                   "^(estimate|low|high|or)_")
+temperature_fits <- as_numeric_columns(read_table("sensitivity_temperature_series.csv"),
+                                       "^(estimate|low|high|or)_")
 
 pollutant_labels <- c(pm25 = "PM2.5", no2 = "NO2", hum = "relative humidity",
                       temperature = "temperature")
@@ -418,6 +449,18 @@ table_data[, `:=`(cause = cause_labels[outcome], category = category_factor(term
                   value = ci(or, or_low, or_high))]
 kable(dcast(table_data, cause + adjusted_for ~ category, value.var = "value"),
       col.names = c("Cause", "Adjusted for", levels(table_data$category)))
+# Statements of the text below that the table must bear out, for non-accidental mortality:
+# with the three covariates the interval of high ozone alone includes 1, and the odds ratios
+# of the heatwave days are smaller than without them, with intervals that exclude 1
+adjusted_row <- function(adjustment_value, term_value) {
+  row <- headline[adjustment == adjustment_value & term == term_value]
+  stopifnot(nrow(row) == 1)
+  row
+}
+stopifnot(adjusted_row(all_pollutants, "e01")[, or_low < 1 & or_high > 1],
+          adjusted_row(all_pollutants, "e10")$or < adjusted_row("none", "e10")$or,
+          adjusted_row(all_pollutants, "e11")$or < adjusted_row("none", "e11")$or,
+          adjusted_row(all_pollutants, "e10")$or_low > 1, adjusted_row(all_pollutants, "e11")$or_low > 1)
 ```
 
 With the three covariates together the odds ratio of high-ozone-only days
@@ -492,8 +535,9 @@ high-ozone days may be temperature below the heatwave threshold. The compound
 model is refitted with the daily maximum temperature of the same day, as a
 natural cubic spline of its percentile among the warm-season days of the
 municipality (knots at the `r paste0(temperature$spline_knots, "th", collapse = " and ")`
-percentiles). Percentiles are used because the municipal temperature series
-are area means whose level differs by more than 10 °C between municipalities.
+percentiles). Percentiles are used so that the curve compares the days of a
+municipality with one another, not one municipality with another
+([methodology](#sec-methods-temperature)).
 
 ```{r}
 #| label: tbl-temperature-adjustment
@@ -553,6 +597,13 @@ kable(dcast(ri, cause + contrast ~ paste("Lag", lag), value.var = "value"),
 ```{r}
 #| label: reference-text
 h1_low <- reference_or[outcome == "non_accidental" & lag == lag_main & term == "h1_low"]
+headline_heatwave <- headline[adjustment == "none" & term == "e10"]
+# Statements of the text below: no interval of the REOI excludes zero with three ozone levels,
+# and the odds ratio of the heatwave days with low ozone has a wider interval than that of the
+# heatwave-only days of the headline model
+stopifnot(nrow(h1_low) == 1, nrow(headline_heatwave) == 1,
+          reference_int[measure == "REOI", all(low < 0 & high > 0)],
+          h1_low[, log(or_high / or_low)] > headline_heatwave[, log(or_high / or_low)])
 ```
 
 The conclusion does not change. Heatwave days with low ozone are few
@@ -601,6 +652,10 @@ kable(st, format.args = list(big.mark = ","),
 #| label: series-range
 series_range <- series_fits[, .(lowest = min(estimate_reoi), highest = max(estimate_reoi),
                            excluding_zero = sum(low_reoi > 0 | high_reoi < 0), fits = .N)]
+# The text says that the series does not change the answer: for non-accidental mortality no
+# interval excludes zero, and over all the fits no more than chance alone gives
+stopifnot(series_fits[outcome == "non_accidental", all(low_reoi < 0 & high_reoi > 0)],
+          series_range$excluding_zero <= 0.05 * series_range$fits)
 ```
 
 Across the `r series_range$fits` fits (two causes, eight series, four lags) the
@@ -612,6 +667,145 @@ records, or between IDW and kriging, changes which days are classified as
 high ozone
 ([validation of the ozone exposure](deliverable_1_exposure.html#sec-ozone-validation))
 but not the answer to the interaction question.
+
+## Temperature series {#sec-temperature-series}
+
+The same model with the heatwave indicators of each temperature series: the
+main one, the `r temperature_series_label(method$temperature_main)`, which is
+the series of every other result of the study, and the
+`r temperature_series_label(method$temperature_other)`, which was the main
+series until 8 December 2026
+([deliverable 1](deliverable_1_exposure.html#sec-temperature-series)). The
+ozone flag, the deaths and the referent days are the same; only the heatwave
+indicator changes.
+
+```{r}
+#| label: temperature-series
+temperature_fits[, series_label := factor(series_label, levels = unique(series_label[order(!is_main)]))]
+temperature_fits[, definition := heatwave_label(heatwave)]
+temperature_headline <- temperature_fits[outcome == "non_accidental" & lag == lag_main]
+temperature_working <- temperature_headline[heatwave == heatwave_main]
+stopifnot(nrow(temperature_working) == 2, sum(temperature_working$is_main) == 1,
+          uniqueN(temperature_headline$heatwave) * 2 == nrow(temperature_headline))
+# Each definition under the two series, side by side
+temperature_pairs <- dcast(temperature_fits, outcome + heatwave + definition + lag ~ fifelse(is_main, "main", "other"),
+                           value.var = c("estimate_reoi", "low_reoi", "high_reoi", "or_e11", "deaths_e11"))
+temperature_pairs[, reoi_change := estimate_reoi_main - estimate_reoi_other]
+temperature_pairs[, interval_width := high_reoi_main - low_reoi_main]
+excludes_zero <- function(low, high) low > 0 | high < 0
+temperature_range <- temperature_fits[, .(fits = .N, excluding_zero = sum(excludes_zero(low_reoi, high_reoi))),
+                                      by = .(is_main)]
+# A fit of one series whose interval excludes zero where that of the other does not
+temperature_pairs[, verdict_differs := excludes_zero(low_reoi_main, high_reoi_main) !=
+                    excludes_zero(low_reoi_other, high_reoi_other)]
+working_pair <- temperature_pairs[outcome == "non_accidental" & heatwave == heatwave_main & lag == lag_main]
+# The difference between the two series by threshold, over the causes, the durations and the lags
+threshold_labels <- c(p90 = "90th percentile", p95 = "95th percentile", p99 = "99th percentile",
+                      `30c` = "30 °C", ehf = "Excess heat factor")
+temperature_pairs[, threshold := sub("^hw_(.*)_[0-9]+d$", "\\1", heatwave)]
+stopifnot(nrow(working_pair) == 1, !anyNA(temperature_pairs$reoi_change),
+          setequal(temperature_pairs$threshold, names(threshold_labels)))
+by_threshold <- temperature_pairs[, .(
+  pairs = .N, median_change = median(abs(reoi_change)), largest_change = max(abs(reoi_change)),
+  largest_share = 100 * max(abs(reoi_change) / interval_width), median_width = median(interval_width)
+), by = threshold][match(names(threshold_labels), threshold)]
+# Deaths on the days with both exposures, by cause: the range of each threshold
+deaths_both <- temperature_pairs[, .(fewest = min(deaths_e11_main), most = max(deaths_e11_main)),
+                                 by = .(outcome, strictest = threshold == "p99")]
+others <- by_threshold[threshold != "p99"]
+strictest <- by_threshold[threshold == "p99"]
+fixed_threshold <- by_threshold[threshold == "30c"]
+# Statements of the text that the table must bear out: the largest differences are those of the
+# 99th percentile, whose days with both exposures hold the fewest deaths of each cause and whose
+# intervals are the widest
+stopifnot(nrow(strictest) == 1, nrow(fixed_threshold) == 1,
+          strictest$largest_change > max(others$largest_change),
+          strictest$median_width > max(others$median_width),
+          deaths_both[, most[strictest] < fewest[!strictest], by = outcome]$V1)
+```
+
+```{r}
+#| label: fig-temperature-series
+#| fig-cap: !expr 'sprintf("REOI by heatwave definition with the heatwave indicators of each temperature series, non-accidental mortality, lag %d. Bars are 95%% confidence intervals.", lag_main)'
+#| fig-height: 5.4
+# Values of this figure: tbl-temperature-series-definitions
+definition_levels <- heatwave_label(unique(temperature_headline$heatwave))
+ggplot(temperature_headline, aes(estimate_reoi, factor(definition, levels = rev(definition_levels)),
+                                 colour = series_label)) +
+  geom_vline(xintercept = 0, colour = ink$axis) +
+  geom_pointrange(aes(xmin = low_reoi, xmax = high_reoi), position = position_dodge(width = 0.6),
+                  linewidth = 0.5, size = 0.3) +
+  # The main series in the blue of the headline model of this page, the other one in orange
+  scale_colour_manual(values = setNames(c(ramp_blue[6], ramp_orange[5]), levels(temperature_headline$series_label)),
+                      guide = guide_legend(reverse = TRUE)) +
+  labs(x = "REOI", y = NULL, colour = "Temperature series") +
+  theme(legend.position = "bottom")
+```
+
+```{r}
+#| label: tbl-temperature-series
+#| tbl-cap: !expr 'sprintf("Odds ratios and REOI (95%% confidence interval) with the heatwave indicator (%s) of each temperature series, non-accidental mortality, lag %d.", heatwave_label(heatwave_main), lag_main)'
+kable(temperature_working[order(!is_main),
+                          .(series_label, deaths_e10, deaths_e11,
+                            e01 = ci(or_e01, or_low_e01, or_high_e01), e10 = ci(or_e10, or_low_e10, or_high_e10),
+                            e11 = ci(or_e11, or_low_e11, or_high_e11),
+                            reoi = ci(estimate_reoi, low_reoi, high_reoi))],
+      format.args = list(big.mark = ","),
+      col.names = c("Temperature series", "Deaths on heatwave days without high ozone",
+                    "Deaths on days with both", category_labels[["e01"]],
+                    category_labels[["e10"]], category_labels[["e11"]], "REOI"))
+```
+
+```{r}
+#| label: tbl-temperature-series-definitions
+#| tbl-cap: !expr 'sprintf("Values of @fig-temperature-series: deaths on days with both exposures, odds ratio of those days and REOI (95%% confidence interval) by heatwave definition, with the indicators of each temperature series. Non-accidental mortality, lag %d.", lag_main)'
+definitions_table <- temperature_headline[order(match(heatwave, unique(heatwave)), !is_main),
+                                          .(definition, series_label, deaths_e11,
+                                            e11 = ci(or_e11, or_low_e11, or_high_e11),
+                                            reoi = ci(estimate_reoi, low_reoi, high_reoi))]
+kableExtra::scroll_box(
+  kableExtra::kable_styling(
+    kable(definitions_table, format = "html", format.args = list(big.mark = ","),
+          col.names = c("Heatwave definition", "Temperature series", "Deaths on days with both",
+                        category_labels[["e11"]], "REOI")),
+    bootstrap_options = c("striped", "condensed"), font_size = 12),
+  height = "420px"
+)
+```
+
+```{r}
+#| label: tbl-temperature-series-thresholds
+#| tbl-cap: !expr 'sprintf("Difference in the REOI between the two temperature series, by heatwave threshold: the %d pairs of fits of the two causes, the three durations and the four lags. The share is the difference over the width of the 95%% confidence interval with the main series.", nrow(temperature_pairs))'
+kable(by_threshold[, .(threshold_labels[threshold], pairs, median_change, largest_change, largest_share,
+                       median_width)],
+      digits = c(0, 0, 3, 3, 0, 3),
+      col.names = c("Heatwave threshold", "Pairs of fits", "Median difference", "Largest difference",
+                    "Largest difference, % of the interval", "Median width of the interval"))
+```
+
+With the working definition the REOI is
+`r ci(working_pair$estimate_reoi_main, working_pair$low_reoi_main, working_pair$high_reoi_main)`
+with the main series and
+`r ci(working_pair$estimate_reoi_other, working_pair$low_reoi_other, working_pair$high_reoi_other)`
+with the other one: a difference of `r fmt(abs(working_pair$reoi_change), 3)`,
+against an interval `r fmt(working_pair$interval_width, 3)` wide. Over the
+`r nrow(temperature_pairs)` pairs of fits (two causes,
+`r uniqueN(temperature_pairs$heatwave)` definitions, four lags), the two
+series differ by `r fmt(max(others$largest_change), 3)` at most with every
+threshold but the 99th percentile, `r fmt(max(others$largest_share), 0)`% of
+the width of the interval at most. That includes the fixed threshold of
+30 °C (`r fmt(fixed_threshold$largest_change, 3)` at most), the definition
+whose days change most from one series to the other
+([deliverable 1](deliverable_1_exposure.html#sec-temperature-series)). With
+the 99th percentile the REOI moves by up to
+`r fmt(strictest$largest_change, 3)`: those are the definitions with the
+fewest deaths on the days with both exposures and with the widest intervals.
+The 95% interval of the REOI
+`r if (sum(temperature_pairs$verdict_differs) == 0) "excludes zero in the same fits with one series as with the other" else sprintf("excludes zero with one series and not with the other in %d of the %d pairs", sum(temperature_pairs$verdict_differs), nrow(temperature_pairs))`:
+`r temperature_range[is_main == TRUE, excluding_zero]` of
+`r temperature_range[is_main == TRUE, fits]` fits with the main series and
+`r temperature_range[is_main == FALSE, excluding_zero]` of
+`r temperature_range[is_main == FALSE, fits]` with the other one.
 
 ## Heatwave and ozone definitions
 
@@ -753,6 +947,10 @@ pick <- function(category_value, lag_value) {
   na[category == category_value & lag == lag_value, ci(or, or_low, or_high)]
 }
 later <- na[lag %in% c("2", "3")]
+# Statements of the text below: with the four lags together the days with both exposures have
+# an interval above 1 at lags 0 and 1, and at lags 2 and 3 every interval includes 1
+stopifnot(nrow(later) == 6, na[category == "e11" & lag %in% c("0", "1"), .N == 2 & all(or_low > 1)],
+          later[, all(or_low < 1 & or_high > 1)])
 ```
 
 With the four lags together the associations sit on the day of exposure and
@@ -789,6 +987,12 @@ kable(wide, col.names = c("Measure", names(wide)[-1]))
 ```{r}
 #| label: interaction-text
 reoi <- lag_int[measure == "REOI"]
+# The text says that both intervals include zero, and that with the working definitions there
+# is no additive interaction at any lag of the model with all the lags
+working_lags <- lag_grid[outcome == "non_accidental" & heatwave == heatwave_main & ozone == ozone_flag_main &
+                           adjustment == "none"]
+stopifnot(nrow(reoi) == 2, reoi[, all(low < 0 & high > 0)],
+          nrow(working_lags) == length(lag_levels), working_lags[, all(low_reoi < 0 & high_reoi > 0)])
 ```
 
 The cumulative REOI is `r reoi[outcome == "non_accidental", ci(estimate, low, high)]`
@@ -878,15 +1082,52 @@ all_lags <- adjustment_labels[["none"]]
 with_temperature <- adjustment_labels[["temperature"]]
 cumulative_cells <- unadjusted[lag == "cumulative" & low_reoi > 0]
 cumulative_cells[, threshold := sub("^hw_(.*)_[0-9]d$", "\\1", heatwave)]
-working <- function(adjustment_value) {
-  lag_grid[outcome == "non_accidental" & heatwave == heatwave_main & ozone == ozone_flag_main &
-             lag == "cumulative" & adjustment == adjustment_value, ci(estimate_reoi, low_reoi, high_reoi)]
+working_row <- function(adjustment_value) {
+  row <- lag_grid[outcome == "non_accidental" & heatwave == heatwave_main & ozone == ozone_flag_main &
+                    lag == "cumulative" & adjustment == adjustment_value]
+  stopifnot(nrow(row) == 1)
+  row
 }
+working <- function(adjustment_value) working_row(adjustment_value)[, ci(estimate_reoi, low_reoi, high_reoi)]
+# Cells with an interval above zero at lags 2 and 3, one lag per model and all the lags together
+later_single <- n_cells("One lag per model", "2", "above") + n_cells("One lag per model", "3", "above")
+later_together <- n_cells(all_lags, "2", "above") + n_cells(all_lags, "3", "above")
+later_with_temperature <- n_cells(with_temperature, "2", "above") + n_cells(with_temperature, "3", "above")
+# The example cell, by lag
+example_lag <- function(lag_value) {
+  row <- example_rows[lag == lag_factor(lag_value)]
+  stopifnot(nrow(row) == 1)
+  row
+}
+# Statements of the text that the tables must bear out
+stopifnot(
+  # Fitting the lags together leaves fewer cells above zero at lags 2 and 3, and temperature fewer still
+  later_together < later_single, later_with_temperature < later_together,
+  # Over the window the interval lies above zero in more cells than chance alone gives, with and
+  # without temperature, and most cells have a positive cumulative REOI
+  n_cells(all_lags, "cumulative", "above") > 0.05 * 45, n_cells(with_temperature, "cumulative", "above") > 0.05 * 45,
+  n_cells(all_lags, "cumulative", "positive") > 45 / 2, n_cells(with_temperature, "cumulative", "positive") > 45 / 2,
+  # The working definition: the same sign with and without temperature, intervals that include zero
+  sign(working_row("none")$estimate_reoi) == sign(working_row("temperature")$estimate_reoi),
+  working_row("none")[, low_reoi < 0 & high_reoi > 0], working_row("temperature")[, low_reoi < 0 & high_reoi > 0],
+  # The example cell on the day of exposure: the three odds ratios above 1, no interaction
+  example_lag("0")[, or_low_e10 > 1 & or_low_e01 > 1 & or_low_e11 > 1 & low_reoi < 0 & high_reoi > 0],
+  # Two and three days later: the days with one exposure below 1, high ozone only the lower, and
+  # the days with both not below 1
+  example_lag("2")[, or_e10 < 1 & or_e01 < or_e10 & or_e11 >= 1],
+  example_lag("3")[, or_e10 < 1 & or_e01 < or_e10 & or_e11 >= 1],
+  # Over the window: the interval of the days with both lies above those of the days with one exposure
+  example_lag("cumulative")[, or_low_e11 > or_high_e10 & or_low_e11 > or_high_e01],
+  # The cells above zero over the window are almost all of the 30 C and EHF definitions, with
+  # and without temperature in the model
+  lag_grid[outcome == "non_accidental" & estimable == TRUE & lag == "cumulative" & low_reoi > 0,
+           mean(grepl("^hw_(30c|ehf)_", heatwave)), by = adjustment][, all(V1 >= 0.9)]
+)
 ```
 
-Fitting the lags together removes about half of the cells with a positive
-interval at lags 2 and 3. For non-accidental mortality the single-lag models
-give `r n_cells("One lag per model", "2", "above")` and
+Fitting the lags together leaves `r later_together` of the `r later_single`
+cells with a positive interval at lags 2 and 3. For non-accidental mortality
+the single-lag models give `r n_cells("One lag per model", "2", "above")` and
 `r n_cells("One lag per model", "3", "above")` of 45 cells above zero at
 lags 2 and 3; the model with all the lags gives
 `r n_cells(all_lags, "2", "above")` and `r n_cells(all_lags, "3", "above")`,
@@ -901,7 +1142,7 @@ the model) and its interval lies above zero in
 (`r n_cells(with_temperature, "cumulative", "above")`). Of the
 `r nrow(cumulative_cells)` cells above zero without temperature,
 `r cumulative_cells[threshold %in% c("30c", "ehf"), .N]` use the 30 °C or the
-EHF definitions, which have the most heatwave days. With the working
+EHF definitions. With the working
 definition the cumulative REOI is `r working("none")`, and
 `r working("temperature")` with temperature in the model: the same sign, with
 an interval that includes zero.
@@ -909,12 +1150,18 @@ an interval that includes zero.
 The table shows the pattern in the cell
 `r heatwave_label(example$heatwave)` with ozone above the
 `r sub(".*_gt_p", "", example$ozone)`th percentile. On the day of exposure
-the three categories have similar odds ratios and the REOI is close to zero.
+the three categories have odds ratios above 1, the excess of the days with
+both is close to the sum of the other two, and the REOI is close to zero.
 Two and three days later the odds ratios of the days with one exposure are
 below 1, most clearly for high ozone only, as if part of those deaths had been
 brought forward by a few days, and those of the days with both are not. Over
-the window the days with both exposures keep an excess that the days with one
-exposure do not.
+the window the odds ratio of the days with both exposures,
+`r example_lag("cumulative")[, ci(or_e11, or_low_e11, or_high_e11)]`, lies
+above those of the days with one:
+`r example_lag("cumulative")[, ci(or_e10, or_low_e10, or_high_e10)]` for
+heatwave only and
+`r example_lag("cumulative")[, ci(or_e01, or_low_e01, or_high_e01)]` for high
+ozone only.
 
 This is an exploratory result. It comes from
 `r nrow(lag_grid[estimable == TRUE])` intervals without correction for
@@ -922,8 +1169,8 @@ multiple comparisons, on definitions that share most of their days, so the
 cells are not independent pieces of evidence, and it was not a hypothesis set
 before looking at the data. On the day of exposure, where the associations
 are strongest, there is no interaction; the positive values come from lags at
-which the odds ratios are close to 1. It does not go away with temperature in
-the model. Whether it can be reported as a finding depends on a primary
+which the odds ratios are close to 1. Over the window it does not go away
+with temperature in the model. Whether it can be reported as a finding depends on a primary
 heatwave definition and lag window fixed in advance.
 
 ## Temperature
@@ -937,9 +1184,9 @@ of at one threshold.
 p95 <- thresholds[season_rule == get_param("temperature", "percentile_season")]
 ```
 
-- **Scale.** The municipal series are area means: the 95th percentile of the
-  daily maximum ranges from `r fmt(min(p95$p95), 1)` °C
-  (`r p95[which.min(p95), municipality]`, which reaches into the Andes) to
+- **Scale.** The level of the temperature differs between municipalities: the
+  95th percentile of the daily maximum ranges from `r fmt(min(p95$p95), 1)` °C
+  (`r p95[which.min(p95), municipality]`) to
   `r fmt(max(p95$p95), 1)` °C (`r p95[which.max(p95), municipality]`). A common
   curve in °C would compare places, not days. Temperature enters as the
   percentile of the day among the warm-season days of its municipality in
@@ -980,6 +1227,14 @@ kable(dcast(t3, cause + lag ~ paste0("P", percentile), value.var = "value"),
 cumulative <- temperature_or[model == "temperature" & lag == "cumulative" & outcome == "non_accidental"]
 cum <- function(p) cumulative[percentile == p, ci(or, or_low, or_high)]
 low_side <- curve[model == "temperature" & outcome == "non_accidental" & percentile < temperature$reference]
+at_p95 <- temperature_or[model == "temperature" & outcome == "non_accidental" & percentile == 95]
+# Statements of the text below: below the median the curve stays within 0.02 of 1; above it the
+# cumulative odds ratio rises with the percentile; at the 95th percentile the intervals of lags
+# 0 and 1 lie above 1 and those of lags 2 and 3 include 1
+stopifnot(nrow(low_side) > 0, all(abs(low_side$or - 1) < 0.02),
+          !is.unsorted(cumulative[order(percentile), or], strictly = TRUE), all(cumulative$or_low > 1),
+          at_p95[lag %in% c("0", "1"), .N == 2 & all(or_low > 1)],
+          at_p95[lag %in% c("2", "3"), .N == 2 & all(or_low < 1 & or_high > 1)])
 ```
 
 Below the median the curve is flat: the cumulative odds ratio stays between
@@ -1030,6 +1285,14 @@ oz_cum <- function(outcome_value, model_value) {
 temp_with_ozone <- temperature_or[model == "temperature + ozone" & lag == "cumulative" &
                                     outcome == "non_accidental" & percentile == 95,
                                   ci(or, or_low, or_high)]
+# Statements of the text below: with temperature in the model the excess of the cumulative odds
+# ratio of ozone falls by more than half for both causes; with ozone in the model that of the
+# 95th temperature percentile keeps more than nine tenths
+ozone_excess <- dcast(ozone_or[lag == "cumulative"], outcome ~ model, value.var = "or")
+temperature_excess <- temperature_or[lag == "cumulative" & outcome == "non_accidental" & percentile == 95,
+                                     setNames(or - 1, model)]
+stopifnot(nrow(ozone_excess) == 2, ozone_excess[, all(`temperature + ozone` - 1 < 0.5 * (ozone - 1))],
+          temperature_excess[["temperature + ozone"]] > 0.9 * temperature_excess[["temperature"]])
 ```
 
 The cumulative odds ratio per `r ozone_increment` ppb for non-accidental
@@ -1051,9 +1314,10 @@ without it.
 2. With the working definitions the additive interaction is null at every
    lag, and over the window its interval includes zero.
 3. Over the four-day window the REOI is positive in most combinations of
-   definitions, and its interval excludes zero for those with the most
-   heatwave days, with or without temperature in the model. It is exploratory
-   and needs a primary definition and lag window fixed in advance.
+   definitions, and the cells whose interval lies above zero are almost all
+   of the 30 °C and EHF definitions, with or without temperature in the
+   model. It is exploratory and needs a primary definition and lag window
+   fixed in advance.
 4. Temperature has a clear association with mortality above the median of the
    warm season, rising up to the hottest days.
 5. The association of the 24-hour ozone mean is largely shared with

@@ -15,10 +15,10 @@ library(knitr)
 options(knitr.kable.NA = "")
 # A script this page reads from that has not been run is run now, after the
 # scripts it needs: see run_missing_scripts() in Code/01_functions.R
-run_missing_scripts(c("13_exposure_merge_qc.R", "18_exposure_time_series.R",
+run_missing_scripts(c("10_exposure_temperature.R", "13_exposure_merge_qc.R", "18_exposure_time_series.R",
   "20_mortality_deis.R", "22_mortality_description.R", "24_emergency_visits.R", "30_models_main.R",
-  "31_attributable_burden.R", "32_compound_scenarios.R", "40_sensitivity_analyses.R",
-  "41_distributed_lag_models.R"))
+  "31_attributable_burden.R", "32_compound_scenarios.R", "33_exposure_model_choice.R",
+  "40_sensitivity_analyses.R", "41_distributed_lag_models.R"))
 read_table <- function(file) fread(file.path(dir_tables, file), encoding = "UTF-8")
 fmt <- function(x, digits = 0) formatC(x, format = "f", digits = digits, big.mark = ",")
 flow <- read_table("mortality_flow.csv")
@@ -37,15 +37,40 @@ reoi_all[, `:=`(estimate = as.numeric(estimate), low = as.numeric(low), high = a
 reoi_main <- reoi_all[outcome == "non_accidental" & subgroup == "all" & lag == lag_main,
                       ci(estimate, low, high, 3)]
 reoi_excluding_zero <- reoi_all[, sum(low > 0 | high < 0)]
+# What the text says of the interaction: intervals that exclude zero in both directions, about as
+# many as chance alone gives (5%); none with adjustment, and no more than chance with the other
+# ozone series
+reoi_adjusted <- read_table("sensitivity_adjustment_interaction.csv")[measure == "REOI"]
+reoi_series <- read_table("sensitivity_ozone_series.csv")
+stopifnot(reoi_all[, any(low > 0) & any(high < 0)],
+          reoi_excluding_zero >= 0.02 * nrow(reoi_all), reoi_excluding_zero <= 0.08 * nrow(reoi_all),
+          reoi_adjusted[, all(as.numeric(low) < 0 & as.numeric(high) > 0)],
+          reoi_series[, sum(low_reoi > 0 | high_reoi < 0)] <= 0.05 * nrow(reoi_series))
 adjusted <- read_table("sensitivity_adjustment_or.csv")[
   outcome == "non_accidental" & lag == lag_main & term == "e01"]
 all_three <- paste(names(get_param("sensitivity", "adjustment_increments")), collapse = " + ")
 ozone_adjusted <- adjusted[adjustment == all_three, ci(or, or_low, or_high)]
+stopifnot(
+  # the association with high ozone alone does not survive adjustment
+  adjusted[adjustment == all_three, .N == 1 & or_low < 1 & or_high > 1],
+  # most of it is shared with temperature: with temperature in the model its excess falls by more than half
+  adjusted[adjustment == "temperature", or - 1] < 0.5 * adjusted[adjustment == "none", or - 1]
+)
 lags_or <- read_table("lags_compound_or.csv")[outcome == "non_accidental"]
 later <- lags_or[lag %in% c("2", "3")]
 lags_grid <- read_table("lags_grid.csv")[outcome == "non_accidental" & estimable == TRUE &
                                            lag == "cumulative" & adjustment == "none"]
-stopifnot(nrow(lags_grid) == uniqueN(lags_grid[, .(heatwave, ozone)]))
+lags_working <- lags_grid[heatwave == unique(main_or$heatwave) & ozone == unique(main_or$ozone)]
+stopifnot(nrow(lags_grid) == uniqueN(lags_grid[, .(heatwave, ozone)]),
+          # the associations are on the day of exposure and the day after: with the four lags in one
+          # model the days with both have an interval above 1 at lags 0 and 1, and at lags 2 and 3
+          # every interval includes 1
+          lags_or[category == "e11" & lag %in% c("0", "1"), .N == 2 & all(or_low > 1)],
+          nrow(later) == 6, later[, all(or_low < 1 & or_high > 1)],
+          # over the window: the cells above zero are mostly of the 30 C and EHF definitions, and the
+          # working definition has a positive REOI with an interval that includes zero
+          lags_grid[low_reoi > 0, .N > 0 & mean(grepl("^hw_(30c|ehf)_", heatwave)) > 0.5],
+          nrow(lags_working) == 1, lags_working[, estimate_reoi > 0 & low_reoi < 0 & high_reoi > 0])
 burden <- read_table("burden_estimates.csv")[
   outcome == "non_accidental" & lag == lag_main & or_source == "age-specific" &
     level == "total" & category == "any"]
@@ -56,6 +81,33 @@ scenario_burden <- read_table("scenario_burden.csv")[
   outcome == "non_accidental" & lag == lag_main & category == "any"][
     scenario_enough, on = .(heatwave, ozone), nomatch = NULL]
 stopifnot(nrow(scenario_burden) == nrow(scenario_enough), nrow(scenario_burden) > 1)
+# The exposure and the design with the best fit (deliverable 3), for the outcome that decides
+choice_outcome <- unlist(get_param("selection", "outcomes"))[1]
+choice_ranks <- read_table("selection_exposures.csv")[outcome == choice_outcome]
+choice_best <- choice_ranks[best == TRUE]
+choice_fit <- read_table("selection_fit.csv")[
+  outcome == choice_outcome & best == TRUE & adjustment == "none"]
+choice_design <- choice_fit[chosen == TRUE, design]
+choice_plan <- choice_fit[design == "case_crossover"]
+design_words <- c(case_crossover = "the case-crossover design of the plan",
+                  two_stage = "the time series in two stages",
+                  case_time_series = "the case time series")
+stopifnot(nrow(choice_best) == 1, length(choice_design) == 1, nrow(choice_plan) == 1,
+          choice_outcome == "non_accidental", choice_design %in% names(design_words),
+          # What the text says: another design than the plan's
+          choice_design != "case_crossover")
+choice_chosen <- choice_fit[design == choice_design]
+choice_working <- read_table("scenario_definitions.csv")[working == TRUE]
+ozone_cutoff <- function(flag) as.integer(sub("^.*_gt_p", "", flag))
+stopifnot(
+  nrow(choice_working) == 1,
+  # no scenario is the first in the models of both studies
+  choice_ranks[eligible == TRUE, !any(rank_eligible_ma == 1 & rank_eligible_hu == 1)],
+  # the heatwave definition of the working scenario, with a lower ozone cut-off
+  choice_best$heatwave == choice_working$heatwave,
+  ozone_cutoff(choice_best$ozone) < ozone_cutoff(choice_working$ozone),
+  choice_chosen$se_ratio_e11 < 1
+)
 # The burden with the odds ratios adjusted for the covariates of the plan and humidity
 adjusted_covariates <- names(get_param("sensitivity", "adjustment_increments"))
 burden_adjusted <- read_table("sensitivity_adjustment_burden.csv")[
@@ -65,6 +117,21 @@ stopifnot(identical(adjusted_covariates, c("pm25", "no2", "hum")), nrow(burden_a
 # Heatwave days of each municipality over the study period, working definition
 heatwave_days <- read_table("series_annual_by_municipality.csv")[
   !is.na(com), .(days = sum(heatwave_days)), by = municipality][order(-days)]
+# The two temperature series (deliverable 1): their levels, and the days on which
+# the heatwave indicators of one differ from those of the other
+series_comparison <- read_table("temperature_series_comparison.csv")
+series_agreement <- read_table("temperature_series_agreement.csv")[is.na(com)]
+series_largest <- series_comparison[which.max(abs(tmax_difference))]
+series_working <- series_agreement[indicator == get_param("models", "heatwave_main")]
+series_fixed <- series_agreement[grepl("^hw_[0-9]+c_", indicator)]          # the fixed threshold
+series_relative <- series_agreement[!grepl("^hw_[0-9]+c_", indicator)]      # percentiles, excess heat factor
+stopifnot(nrow(series_working) == 1, nrow(series_fixed) > 0, nrow(series_relative) > 0,
+          identical(get_param("temperature", "series_main"), "point"),
+          identical(unique(series_comparison$series_other), "municipal"),
+          # What the text says: the main series is the warmer one where the two differ most, and the
+          # fixed threshold changes more days than any definition relative to each municipality
+          series_largest$tmax_difference > 0,
+          max(series_relative$pct_changed) < min(series_fixed$pct_changed))
 # Checks of the death records (deliverable 2)
 calendar <- read_table("mortality_calendar.csv")
 deficit_days <- calendar[deficit == TRUE]
@@ -143,7 +210,7 @@ product that was requested.
 | 1 | [Data verification, quality control and maps of spatio-temporal trends](deliverable_1_exposure.html) | Methodology: sources of the data and definition of every variable; coverage and calendars of the sources, temperature thresholds, the 15 heatwave indicators, quality rules of the air pollution series; validation of the ozone exposure against the hourly SINCA records, by leave-one-station-out cross-validation of IDW and kriging and against the CAMS reanalysis; the exposure dataset for 2009-2020 with its codebook; municipal maps of the exposures for every definition (percentile, threshold, duration, ozone series, interpolation method and cut-off), over the municipalities of the Metropolitan Region; time series of temperature, heatwaves, ozone and compound exposure, for every municipality and for their mean, and across the grid of definitions | Done |
 | 2 | [Deaths dataset, case-crossover dataset and mortality summary](deliverable_2_mortality.html) | Methodology: design, source of the death records, selection of the deaths, cause groups, checks of the records, rates and construction of the case-crossover dataset; verification of the death records (fields, cause coding, days with too few records); the clean deaths dataset with its codebook; mortality by cause, age, sex, municipality and year; deaths in time (per day, month, day of the week, rates by year, and the series of every cause group and of every chapter of the ICD-10) and in space (crude and age-standardised rates, maps for every cause, group and measure); the case-crossover dataset with its checks, the exposure at lags 0 to 3, the informative deaths and the analytic dataset ready for the models | Done |
 | | [Annex of deliverable 2: emergency visits and hospital admissions](deliverable_2_annex_morbidity.html) | Two sources of morbidity that are not outcomes of the analysis plan, prepared as the deaths were: the emergency visits of the public network (DEIS, 2009 to 2020) and the admissions to the public hospitals that code their discharges with diagnosis-related groups (GRD, 2019 and 2020). Sources and definitions, verification of the records, clean datasets, counts by cause, age, place and time, and the analytic datasets linked to the exposure | Done; not in the analysis plan |
-| 3 | [Main models, additive interaction and mortality burden](deliverable_3_models.html) | Methodology: the models, the measures of additive interaction and the attributable burden, with their formulas; odds ratios and additive interaction with the working definitions, by cause, age and sex, and across the grid of definitions; the scenarios of the compound exposure (every heatwave definition with every ozone cut-off), with the odds ratios, each exposure at each level of the other, the interaction and the causes; excess deaths by exposure category, age group, year and municipality, and for each scenario with the attributable fractions and the part of the interaction | Done with the working definitions; to be rerun once they are confirmed |
+| 3 | [Main models, additive interaction and mortality burden](deliverable_3_models.html) | Methodology: the models, the measures of additive interaction and the attributable burden, with their formulas; odds ratios and additive interaction with the working definitions, by cause, age and sex, and across the grid of definitions; the scenarios of the compound exposure (every heatwave definition with every ozone cut-off), with the odds ratios, each exposure at each level of the other, the interaction and the causes; the exposure with the best fit in the models of the two reference studies, and three models compared, each model and each exposure in its tab; excess deaths by exposure category, age group, year and municipality, and for each scenario with the attributable fractions and the part of the interaction | Done with the working definitions; to be rerun once they are confirmed |
 | 4 | [Sensitivity analyses and publication figures](deliverable_4_sensitivity.html) | Methodology: what each sensitivity analysis changes, the models with all the lags and how the figures are drawn; adjustment for PM2.5, nitrogen dioxide, humidity and temperature, three ozone levels, alternative ozone series; all the lags in one model, across the grid of definitions, distributed lag non-linear model of temperature; publication figures | Analyses and figures done with the working definitions; final report pending |
 
 :::
@@ -170,7 +237,9 @@ of the repository.
 
 ## Data in one paragraph
 
-Temperature comes from CR2MET v2.5 (daily maximum and minimum by municipality).
+Temperature comes from CR2MET v2.5: the daily maximum and minimum at one point
+of each municipality and, as a sensitivity analysis, those of its whole
+territory.
 Ozone, PM2.5 and nitrogen dioxide come from the SINCA monitoring network,
 interpolated to one point per municipality by inverse distance weighting and
 ordinary kriging. Deaths come from the open records of the Department of Health
@@ -189,8 +258,18 @@ Each is documented in the deliverable named.
    "consecutive days" runs over rows of a table with all municipalities
    stacked. This project counts them within each municipality.
    ([Deliverable 1](deliverable_1_exposure.html#sec-quality-control))
-2. **CR2MET has no 29 February.** The three leap days of the study period are
-   filled by interpolation and flagged. ([Deliverable 1](deliverable_1_exposure.html#sec-quality-control))
+2. **The temperature is that of one point of each municipality.** Since
+   8 December 2026 the main series is the one that the author of CR2MET
+   extracted at a point of each municipality; until then it was the mean of
+   the whole territory of each municipality, a series without 29 February. The
+   two differ most in `r series_largest$municipality`, by
+   `r fmt(series_largest$tmax_difference, 1)` °C on the days of analysis, and
+   the working heatwave definition changes on
+   `r fmt(series_working$pct_changed, 2)`% of the municipality-days. The
+   coordinates of the points are to be confirmed, and the models are repeated
+   with the other series.
+   ([Deliverable 1](deliverable_1_exposure.html#sec-temperature-series),
+   [deliverable 4](deliverable_4_sensitivity.html#sec-temperature-series))
 3. **The delivered ozone series understates the days with most ozone.** Its
    station inputs were trimmed at the 99th percentile of the hourly values,
    which removes the afternoon peaks of the hottest days.
@@ -203,15 +282,22 @@ Each is documented in the deliverable named.
    is a 24-hour mean.** The exposure dataset now holds three ozone series:
    delivered, 24-hour mean rebuilt from validated records, and MDA8.
    ([Deliverable 1](deliverable_1_exposure.html#sec-ozone-validation))
-6. **A fixed threshold of 30 °C is not comparable across municipalities**,
-   because the CR2MET value of a municipality describes its whole territory,
-   mountains included. ([Deliverable 1](deliverable_1_exposure.html#sec-quality-control))
-7. **The temperature of a municipality is not always that of the place where
-   people live.** `r heatwave_days$municipality[1]` has the most heatwave days
-   of the 33 (`r heatwave_days$days[1]` with the working definition, against
-   `r min(heatwave_days$days)` to `r heatwave_days$days[2]` in the others): the
-   CR2MET series describes the whole territory of the municipality, and its
-   hot days come in longer spells.
+6. **A fixed threshold of 30 °C depends on the municipality and on the
+   temperature series.** With the main series the days above 30 °C go from
+   `r fmt(min(series_comparison$hot_fixed_per_year_main))` to
+   `r fmt(max(series_comparison$hot_fixed_per_year_main))` a year between
+   municipalities, on the days of analysis. From one series to the other the
+   heatwave definitions with that threshold change on
+   `r fmt(min(series_fixed$pct_changed), 1)`% to
+   `r fmt(max(series_fixed$pct_changed), 1)`% of the municipality-days, against
+   `r fmt(max(series_relative$pct_changed), 2)`% at most for the definitions
+   relative to each municipality.
+   ([Deliverable 1](deliverable_1_exposure.html#sec-temperature-series))
+7. **The number of heatwave days differs between municipalities, although
+   the threshold is a percentile of each.** With the working definition,
+   from `r min(heatwave_days$days)` in `r heatwave_days[.N, municipality]` to
+   `r heatwave_days$days[1]` in `r heatwave_days$municipality[1]`. Deliverable
+   1 takes the difference apart.
    ([Deliverable 1](deliverable_1_exposure.html#sec-heatwave-municipalities))
 8. **The deaths of COVID-19 do not enter the outcome.** They fall outside
    non-accidental mortality as defined in the plan (A00-R99), and deliverable
@@ -304,6 +390,22 @@ in the delivered series, lag `r lag_main`). They are not findings to cite.
    `r fmt(min(scenario_burden$excess_pct_of_deaths), 1)`% to
    `r fmt(max(scenario_burden$excess_pct_of_deaths), 1)`% of the deaths.
    ([Scenarios](deliverable_3_models.html#sec-burden-scenarios))
+7. **Exposure and model with the best fit.** Of the
+   `r choice_ranks[, sum(eligible)]` scenarios that can be chosen, heatwave
+   `r choice_best$heatwave` with ozone above the
+   `r ozone_cutoff(choice_best$ozone)`th percentile has the lowest mean rank
+   of fit to the daily deaths in the models of the two reference studies:
+   number `r choice_best$rank_eligible_ma` in one and
+   `r choice_best$rank_eligible_hu` in the other, and no scenario is the
+   first in both. It is the heatwave definition of the working scenario with
+   a lower ozone cut-off. For it, `r design_words[[choice_design]]` gives
+   `r ci(choice_chosen$or_e11, choice_chosen$or_low_e11, choice_chosen$or_high_e11)`
+   for the days with both exposures, against
+   `r ci(choice_plan$or_e11, choice_plan$or_low_e11, choice_plan$or_high_e11)`
+   with the case-crossover design of the plan, with a standard error
+   `r fmt(100 * (1 - choice_chosen$se_ratio_e11), 0)`% smaller. Exploratory:
+   a definition chosen by its fit is not one set beforehand.
+   ([Deliverable 3](deliverable_3_models.html#sec-choice))
 
 ## Decisions pending
 
@@ -313,14 +415,15 @@ everything.
 
 | Decision | Working value | Alternatives |
 |---|---|---|
-| 29 February | Interpolated | Left missing |
-| Temperature of the municipalities that reach into the Andes | The CR2MET series of the whole territory, as delivered | Temperature at the municipal building or over the urban area, requested from the author of CR2MET (pending); models without the municipality as a sensitivity analysis |
+| Temperature series ([deliverable 1](deliverable_1_exposure.html#sec-points-to-settle)) | CR2MET at one point of each municipality, since 8 December 2026 (`temperature: series_main` of `config/config.yml`). The coordinates of the points and how each value was taken from the grid are to be confirmed | The CR2MET series of the whole territory of each municipality, which is a sensitivity analysis of [deliverable 4](deliverable_4_sensitivity.html#sec-temperature-series) |
+| 29 February in the series of the whole territory, which lacks it; the main series has it | Interpolated | Left missing |
 | Ozone series of the main analysis | Delivered 24-hour mean (`o3`) | Rebuilt 24-hour mean (`o3obs`), MDA8 (`o3mda8`) |
 | Status of the hourly records | Validated only | Also preliminary and not validated |
 | Interpolation method of the main analysis | IDW | Ordinary kriging |
 | Scope of the ozone percentiles | Within each municipality | Pooled |
 | Kriging values below zero | Set to missing | Truncated at zero |
-| Headline definitions of the models | Heatwave `hw_p95_2d`, ozone above the 75th percentile | Any cell of the grid |
+| Headline definitions of the models | Heatwave `hw_p95_2d`, ozone above the 75th percentile | Any cell of the grid; the scenario with the best fit, reported as chosen on these data ([deliverable 3](deliverable_3_models.html#sec-choice-exposure)) |
+| Main model | Case-crossover design with conditional logistic regression, as in the plan | The case time series, more precise and not told apart from it by a test ([deliverable 3](deliverable_3_models.html#sec-choice-model)) |
 | Primary lag | Lag 0 | Lag 1, or lags 0 to 3 together |
 | Reference category | Every non-heatwave day at or below the ozone cut-off | Ozone at or below the 50th percentile, as worded in the plan |
 | Temperature in the continuous models | Percentile within the municipality, warm season | Degrees Celsius |
@@ -331,6 +434,7 @@ everything.
 | Standard population of the age-standardised rates | The 33 municipalities over the study years | A national or an international standard |
 | Breaks in the series of the specific causes (endocrine, ill-defined, pneumonia, essential hypertension) | Deaths counted by the code of the records, as they are | Ask DEIS whether the certification or the coding of the underlying cause changed, and in which years |
 | Abbreviations of the municipalities on the maps | Three letters, in `config/municipality_abbreviations.csv` | Others |
+| Area of the maps ([deliverable 1](deliverable_1_exposure.html#sec-points-to-settle)) | Each municipality painted on its urban sector (`maps: default_area` of `config/config.yml`, set by the data analyst on 8 December 2026); the reader can change it in the maps with buttons. The source of the urban limit is to be confirmed | Another urban limit |
 | Emergency visits and hospital admissions ([annex of deliverable 2](deliverable_2_annex_morbidity.html#sec-points-to-settle)), which are not in the analysis plan | Verified, described and linked to the exposure; not modelled | Model them as further outcomes, with their own section of the plan |
 
 Settled: the calculation of the temperature percentiles. The principal

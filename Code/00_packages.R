@@ -11,6 +11,7 @@ project_packages <- c(
   "sf", "sp", "gstat", "automap",               # geometries and interpolation
   "ncdf4", "nanoparquet",                       # reanalysis and population files
   "survival", "dlnm", "msm", "mvtnorm",         # models and checks of the methods
+  "metafor",                                    # meta-analysis of the two-stage model
   "ggplot2", "patchwork", "ragg", "scales",     # figures
   "knitr", "rmarkdown", "kableExtra",           # reports
   "jsonlite"                                    # reads renv.lock; values of the maps

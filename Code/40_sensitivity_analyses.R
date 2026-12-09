@@ -5,6 +5,7 @@
 #   Data/Derived/case_crossover.csv, exposure_lagged.csv   (script 21)
 #   Data/Derived/exposure_2009_2020.csv                    (script 13)
 #   Data/Derived/exposure_air_pollution_all.csv            (script 11)
+#   Data/Derived/exposure_temperature_alternative.csv      (script 10)
 #   Output/Tables/models_grid.csv                          (script 30)
 #   Output/Tables/burden_estimates.csv                     (script 31), as a check
 # Outputs
@@ -14,6 +15,7 @@
 #   Output/Tables/sensitivity_reference_or.csv             three ozone levels
 #   Output/Tables/sensitivity_reference_interaction.csv
 #   Output/Tables/sensitivity_ozone_series.csv             alternative ozone series
+#   Output/Tables/sensitivity_temperature_series.csv       alternative temperature series
 #
 # 1. Multi-pollutant adjustment. The compound model is refitted with PM2.5,
 #    nitrogen dioxide and relative humidity as continuous covariates at the
@@ -31,6 +33,10 @@
 #    so that the reference is "no heatwave and low ozone" as worded in the plan.
 # 3. Ozone series. The same model with each ozone series of the exposure
 #    dataset and with the version "all" of the delivered series.
+# 4. Temperature series. The same model with the heatwave indicators computed
+#    from each temperature series of the configuration: the main one, which
+#    is that of the exposure dataset, and the other one. Every heatwave
+#    definition, with the headline ozone flag.
 #
 # One element changes at a time; everything else is the headline model of
 # script 30, built with the same functions (Code/01_functions.R).
@@ -305,8 +311,64 @@ stopifnot(nrow(both) == length(outcomes) * 6 * length(lags),
           max(abs(both$or_e11 - both$or_e11_grid)) < 1e-8)
 fwrite(series_results, file.path(dir_tables, "sensitivity_ozone_series.csv"))
 
+# ---- 4. Temperature series -----------------------------------------------------
+
+# The heatwave indicators of every temperature series: those of the exposure
+# dataset (temperature: series_main of config/config.yml) and those that
+# script 10 computed from the other series with the same calculation. The
+# indicators of another series are lagged like those of the dataset and
+# joined to it under the name <series>__<indicator>.
+temperature_rules <- get_param("temperature")
+temperature_main <- temperature_rules$series_main
+heatwaves <- grep("^hw_", names(exposure), value = TRUE)
+alternative <- fread(derived_path("exposure_temperature_alternative.csv"), encoding = "UTF-8")
+alternative[, date := as.Date(date)]
+temperature_other <- unique(alternative$series)
+stopifnot(length(temperature_other) >= 1, !temperature_main %in% temperature_other,
+          all(c(temperature_main, temperature_other) %in% names(temperature_rules$series)),
+          all(heatwaves %in% names(alternative)))
+for (other in temperature_other) {
+  flags <- alternative[series == other, c("com", "date", heatwaves), with = FALSE]
+  stopifnot(nrow(fsetdiff(exposure[, .(com, date)], flags[, .(com, date)])) == 0,
+            nrow(flags) == nrow(exposure))                   # the same municipality-days
+  other_columns <- paste0(other, "__", heatwaves)
+  setnames(flags, heatwaves, other_columns)
+  lagged <- merge(lagged, lagged_exposure(flags, other_columns, lags), by = c("com", "date"),
+                  all.x = TRUE, sort = FALSE)
+}
+# The positions stored in the model datasets must point at the rows of the
+# table as it is now
+model_data <- lapply(setNames(outcomes, outcomes), function(outcome) {
+  prepare_model_data(cc, lagged, outcome, "all", age_labels)
+})
+
+temperature_jobs <- CJ(outcome = outcomes, series = c(temperature_main, temperature_other),
+                       heatwave = heatwaves, lag = lags, sorted = FALSE)
+temperature_results <- rbindlist(run_parallel(seq_len(nrow(temperature_jobs)), function(i) {
+  job <- temperature_jobs[i]
+  column <- if (job$series == temperature_main) job$heatwave else paste0(job$series, "__", job$heatwave)
+  d <- attach_compound_exposure(model_data[[job$outcome]], lagged, column, ozone_flag_main, job$lag)
+  logged <- with_warnings(compound_results(d, conf_level))
+  or <- dcast(logged$value$or[, .(term, or, or_low, or_high)], . ~ term,
+              value.var = c("or", "or_low", "or_high"))[, !"."]
+  measures <- dcast(logged$value$interaction[, .(measure = gsub(" ", "_", tolower(measure)),
+                                                 estimate, low, high)],
+                    . ~ measure, value.var = c("estimate", "low", "high"))[, !"."]
+  cbind(job, series_label = temperature_rules$series[[job$series]]$label,
+        is_main = job$series == temperature_main, ozone = ozone_flag_main, category_deaths(d),
+        or, measures, fit_warnings = paste(unique(logged$warnings), collapse = " | "))
+}, "Temperature series"))
+# The main series is the one of the definition grid of script 30: the same numbers
+both <- merge(temperature_results[is_main == TRUE], grid[ozone == ozone_flag_main],
+              by = c("outcome", "heatwave", "lag"), suffixes = c("", "_grid"))
+stopifnot(nrow(both) == length(outcomes) * length(heatwaves) * length(lags),
+          max(abs(both$estimate_reoi - both$estimate_reoi_grid)) < 1e-8,
+          max(abs(both$or_e11 - both$or_e11_grid)) < 1e-8)
+fwrite(temperature_results, file.path(dir_tables, "sensitivity_temperature_series.csv"))
+
 message("Sensitivity analyses written: ", nrow(adjustment_or), " adjusted odds ratios, ",
-        nrow(series_results), " ozone-series fits")
+        nrow(series_results), " ozone-series fits, ", nrow(temperature_results),
+        " temperature-series fits")
 print(adjustment_or[outcome == outcomes[1] & lag == get_param("models", "lag_main") &
                       term %in% c("e10", "e01", "e11"),
                     .(adjustment, term, deaths, or = round(or, 3), or_low = round(or_low, 3),

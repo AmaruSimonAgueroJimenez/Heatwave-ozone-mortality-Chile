@@ -619,7 +619,7 @@ for (report in list.files(here::here("docs"), pattern = "^[^p_].*\\.qmd$")) {
         length(asked) > 0 && all(asked %in% names(pipeline)) && all(named %in% asked))
 }
 
-# ---- 21. Maps: polygons of the region, abbreviations, reference thresholds ----
+# ---- 21. Maps: polygons of the region, urban sectors, abbreviations, reference thresholds ----
 map_rules <- get_param("maps")
 study_codes <- sort(study_municipalities()$code)
 shapes <- read_map_shapes(here::here(map_rules$region_polygons_file), map_rules$region_municipalities,
@@ -634,6 +634,128 @@ check("the frame of the maps is the study municipalities and the margin",
                        rep(map_rules$margin_km * 1000, 2))) &&
       isTRUE(all.equal(unname(study_box[c("xmin", "ymin")] - shapes$frame[c("xmin", "ymin")]),
                        rep(map_rules$margin_km * 1000, 2))))
+# The urban sectors, the area a map can be limited to
+mapped <- read_map_municipalities(map_rules, get_param("interpolation", "crs_epsg"))
+urban <- mapped$shapes$urban
+urban_km2 <- as.numeric(sf::st_area(urban)) / 1e6
+study_km2 <- as.numeric(sf::st_area(mapped$shapes$study)) / 1e6
+check("the urban sectors: one valid polygon per study municipality, a part of it in some and the whole of it in others",
+      identical(urban$com, study_codes) && all(sf::st_is_valid(urban)) && all(urban_km2 > 0) &&
+      all(urban_km2 <= study_km2 * (1 + 1e-9)) && any(urban_km2 < 0.5 * study_km2) &&
+      any(urban_km2 > study_km2 * (1 - 1e-9)))
+frame_ratio <- function(frame) unname((frame[["xmax"]] - frame[["xmin"]]) / (frame[["ymax"]] - frame[["ymin"]]))
+urban_box <- sf::st_bbox(urban)
+urban_frame <- mapped$shapes$urban_frame
+check("the frame of the urban sectors holds them with the margin and has the proportions of the other frame",
+      isTRUE(all.equal(frame_ratio(urban_frame), frame_ratio(mapped$shapes$frame))) &&
+      all(urban_frame[c("xmin", "ymin")] <= urban_box[c("xmin", "ymin")] - map_rules$margin_km * 1000 + 1e-6) &&
+      all(urban_frame[c("xmax", "ymax")] >= urban_box[c("xmax", "ymax")] + map_rules$margin_km * 1000 - 1e-6) &&
+      identical(mapped$shapes$frame, shapes$frame))
+whole_area <- map_area(mapped$shapes, "whole")
+urban_area <- map_area(mapped$shapes, "urban")
+check("map_area: the whole municipalities, or the urban sectors over the whole municipalities",
+      identical(whole_area$painted$com, study_codes) && is.null(whole_area$context) &&
+      identical(whole_area$frame, mapped$shapes$frame) &&
+      identical(urban_area$painted$com, study_codes) && identical(urban_area$context$com, study_codes) &&
+      identical(urban_area$frame, urban_frame) &&
+      !identical(whole_area$label_columns, urban_area$label_columns) &&
+      all(c(whole_area$label_columns, urban_area$label_columns) %in% names(mapped$municipalities)) &&
+      stopped(map_area(mapped$shapes, "rural")) && stopped(map_area(shapes, "urban")))
+check("config: the areas of the maps are known, and the maps open with one of them",
+      length(map_rules$areas) >= 1 && all(names(map_rules$areas) %in% c("whole", "urban")) &&
+      !anyDuplicated(names(map_rules$areas)) && map_rules$default_area %in% names(map_rules$areas))
+label_inside <- function(polygons, x, y) {
+  vapply(seq_along(x), function(i) {
+    point <- sf::st_sfc(sf::st_point(c(x[i], y[i])), crs = sf::st_crs(polygons))
+    lengths(sf::st_within(point, polygons[i])) > 0
+  }, logical(1))
+}
+unshifted <- mapped$municipalities[, label_east_km == 0 & label_north_km == 0]
+check("the label of a municipality lies inside its polygon and inside its urban sector, unless the file shifts it",
+      all(label_inside(sf::st_geometry(mapped$shapes$study), mapped$municipalities$label_x,
+                       mapped$municipalities$label_y)[unshifted]) &&
+      all(label_inside(sf::st_geometry(urban), mapped$municipalities$urban_label_x,
+                       mapped$municipalities$urban_label_y)[unshifted]))
+check("map_area_note: nothing for the whole municipalities, two lines for the urban sectors, one piece in a caption",
+      length(map_area_note("whole")) == 0 && length(map_area_note("urban")) == 2 &&
+      map_area_caption("whole") == "" &&
+      identical(map_area_caption("urban"), paste0(" ", paste(map_area_note("urban"), collapse = " "))) &&
+      stopped(map_area_note("rural")))
+count_in <- function(lines, text) sum(lengths(regmatches(lines, gregexpr(text, lines, fixed = TRUE))))
+picture_whole <- map_canvas(mapped$shapes, mapped$municipalities, 180, map_rules$label_size_pt, "whole")("toy")
+picture_urban <- map_canvas(mapped$shapes, mapped$municipalities, 180, map_rules$label_size_pt, "urban")("toy")
+n_study <- length(study_codes)
+check("map_canvas: one shape and one label per municipality on each area, in pictures of the same size",
+      count_in(picture_whole, 'class="mx-mun"') == n_study && count_in(picture_urban, 'class="mx-mun"') == n_study &&
+      count_in(picture_whole, 'class="mx-label"') == n_study && count_in(picture_urban, 'class="mx-label"') == n_study &&
+      identical(sub('.*viewBox="([^"]+)".*', "\\1", picture_whole[1]), sub('.*viewBox="([^"]+)".*', "\\1", picture_urban[1])) &&
+      count_in(picture_whole, 'id="mx-clip-toy-whole"') == 1 && count_in(picture_urban, 'id="mx-clip-toy-urban"') == 1)
+check("map_canvas: the urban sectors are drawn over the whole municipalities, with the note of the area",
+      count_in(picture_whole, 'class="mx-context"') == 0 && count_in(picture_urban, 'class="mx-context"') == n_study &&
+      count_in(picture_whole, 'class="mx-note"') == 0 &&
+      count_in(picture_urban, 'class="mx-note"') == length(map_area_note("urban")) &&
+      count_in(picture_whole, 'data-area="whole"') == 1 && count_in(picture_urban, 'data-area="urban"') == 1)
+toy_map_values <- data.table(com = study_codes, value = as.numeric(seq_along(study_codes)))
+check("map_of_values draws on either area and refuses values that lack a municipality",
+      inherits(map_of_values(mapped$shapes, "whole", toy_map_values, "value", "Title", "Unit"), "ggplot") &&
+      inherits(map_of_values(mapped$shapes, "urban", toy_map_values, "value", "Title", "Unit"), "ggplot") &&
+      stopped(map_of_values(mapped$shapes, "urban", toy_map_values[-1], "value", "Title", "Unit")))
+
+# The cut of an urban sector, on squares: a municipality of 10 km by 10 km whose
+# western half is urban. The source draws its border 100 m to the west, and
+# the urban polygon of a neighbour spills 150 m over its eastern border.
+square <- function(x0, y0, x1, y1) {
+  sf::st_sfc(sf::st_polygon(list(rbind(c(x0, y0), c(x1, y0), c(x1, y1), c(x0, y1), c(x0, y0)))), crs = 32719)
+}
+km2_of <- function(geometry) sum(as.numeric(sf::st_area(geometry))) / 1e6
+toy_polygon <- square(0, 0, 10000, 10000)
+toy_own <- square(-100, 0, 5000, 10000)
+toy_limit <- sf::st_union(c(toy_own, square(9850, 0, 15000, 10000)))
+west_half <- square(0, 0, 5000, 10000)
+toy_sector <- cut_urban_sector(toy_polygon, toy_own, toy_limit, own_distance_m = 250, min_piece_km2 = 0.05,
+                               whole_share = 0.95)
+check("cut_urban_sector: the urban area of the municipality itself, without what a neighbour spills over the border",
+      isTRUE(all.equal(km2_of(toy_sector), 50)) && km2_of(sf::st_sym_difference(toy_sector, west_half)) < 1e-9)
+# A hole of one hectare in the urban area and one urban hectare outside it are slivers
+toy_hole <- square(2000, 2000, 2100, 2100)
+toy_speck <- square(5100, 100, 5200, 200)
+toy_ragged <- sf::st_union(c(sf::st_difference(toy_own, toy_hole), toy_speck))
+toy_sector_ragged <- cut_urban_sector(toy_polygon, toy_own, toy_ragged, own_distance_m = 250,
+                                      min_piece_km2 = 0.05, whole_share = 0.95)
+check("cut_urban_sector: a small urban piece is dropped and a small piece that is not urban is filled",
+      km2_of(sf::st_sym_difference(toy_sector_ragged, west_half)) < 1e-9 &&
+      isTRUE(all.equal(km2_of(cut_urban_sector(toy_polygon, toy_own, toy_ragged, 250, 0.005, 0.95)), 50)))
+toy_almost <- square(-100, 0, 9600, 10000)
+check("cut_urban_sector: a municipality almost all inside the limit is urban in whole; one outside it stops",
+      identical(cut_urban_sector(toy_polygon, toy_almost, toy_almost, 250, 0.05, 0.95), toy_polygon) &&
+      isTRUE(all.equal(km2_of(cut_urban_sector(toy_polygon, toy_almost, toy_almost, 250, 0.05, 0.97)), 96)) &&
+      stopped(cut_urban_sector(toy_polygon, square(20000, 0, 30000, 10000), square(20000, 0, 30000, 10000),
+                               250, 0.05, 0.95)))
+
+# Rounded coordinates: a vertex left on top of the one before it is dropped, and
+# so is a hole that the rounding closes
+ring <- rbind(c(0, 0), c(1.004, 0), c(1.0041, 0.0003), c(1, 1), c(0, 1), c(0, 0))
+hole <- rbind(c(0.5, 0.5), c(0.501, 0.5), c(0.501, 0.501), c(0.5, 0.5))
+rounded <- round_polygon_coordinates(sf::st_sfc(sf::st_polygon(list(ring, hole)), crs = 4326), 2)
+check("round_polygon_coordinates: repeated vertices and closed holes are dropped; a polygon that vanishes stops",
+      identical(unname(sf::st_coordinates(rounded)[, c("X", "Y")]),
+                rbind(c(0, 0), c(1, 0), c(1, 1), c(0, 1), c(0, 0))) &&
+      stopped(round_polygon_coordinates(sf::st_sfc(sf::st_polygon(list(hole)), crs = 4326), 2)))
+# Two squares joined by a neck narrower than the last decimal: the rounding
+# closes the neck, which leaves a polygon that folds over itself
+neck <- sweep(rbind(c(0, 0), c(0.01, 0), c(0.01, 0.0046), c(0.02, 0.0047), c(0.02, 0), c(0.03, 0),
+                    c(0.03, 0.01), c(0.02, 0.01), c(0.02, 0.0053), c(0.01, 0.0054), c(0.01, 0.01),
+                    c(0, 0.01), c(0, 0)), 2, c(-70.70, -33.50), "+")
+necked <- sf::st_sfc(sf::st_polygon(list(neck)), crs = 4326)
+repaired <- valid_rounded_polygons(necked, decimals = 3, speck_m2 = 100, crs_m = 32719)
+repaired_xy <- sf::st_coordinates(repaired)[, c("X", "Y")]
+check("valid_rounded_polygons: a polygon that the rounding folds is repaired, with rounded coordinates",
+      !isTRUE(sf::st_is_valid(sf::st_set_crs(round_polygon_coordinates(necked, 3), NA))) &&
+      isTRUE(sf::st_is_valid(repaired)) && isTRUE(sf::st_is_valid(sf::st_set_crs(repaired, NA))) &&
+      length(sf::st_cast(sf::st_cast(repaired, "MULTIPOLYGON"), "POLYGON")) == 2 &&
+      isTRUE(all.equal(repaired_xy, round(repaired_xy, 3))) &&
+      identical(valid_rounded_polygons(rounded, 2, 100, 32719), rounded))
+
 abbreviations <- fread(here::here(map_rules$abbreviations_file), encoding = "UTF-8")
 check("every study municipality, and no other, has an abbreviation of three capital letters of its own",
       setequal(abbreviations$code, study_codes) && !anyDuplicated(abbreviations$code) &&
@@ -767,6 +889,31 @@ check("classify_maps: with many values, intervals closed on the left that hold e
 check("classify_maps: the catalogue names the choices of the reader that show each map",
       identical(toy_tables$catalogue[map == "many", choices], "b;c") &&
       identical(toy_tables$catalogue[map == "few", choices], "a"))
+# The file of a group of maps: one picture per area
+toy_file <- file.path(tempdir(), "maps_toy.html")
+toy_picture <- function(area) function(family) sprintf('<svg class="mx-svg" data-area="%s"></svg>', area)
+toy_pictures <- list(urban = toy_picture("urban"), whole = toy_picture("whole"))
+toy_dimensions <- list(list(id = "choice", label = "Shown", options = map_options(c(a = "A", b = "B", c = "C"))))
+toy_areas <- c(urban = "Urban sectors", whole = "Whole municipalities")
+toy_written <- write_map_explorer(toy_file, "toy", toy_dimensions, "a", toy_tables, toy_pictures, toy_areas,
+                                  "whole", toy_municipalities, 600)
+toy_html <- readLines(toy_file, encoding = "UTF-8")
+toy_data <- jsonlite::fromJSON(sub('^<script type="application/json" class="mx-data">(.*)</script>$', "\\1",
+                                   grep('class="mx-data"', toy_html, fixed = TRUE, value = TRUE)),
+                               simplifyVector = FALSE)
+check("write_map_explorer: one picture per area, shown only for the area the maps open with",
+      toy_written == 2 &&
+      identical(grep('<div class="mx-area"', toy_html, fixed = TRUE, value = TRUE),
+                c('<div class="mx-area" data-area="urban" hidden>', '<div class="mx-area" data-area="whole">')) &&
+      sum(grepl('<svg class="mx-svg"', toy_html, fixed = TRUE)) == 2 &&
+      identical(vapply(toy_data$areas, `[[`, "", "id"), names(toy_areas)) &&
+      identical(vapply(toy_data$areas, `[[`, "", "label"), unname(toy_areas)) &&
+      identical(toy_data$default_area, "whole") && setequal(names(toy_data$maps), c("few", "many")))
+check("write_map_explorer refuses an area without a picture, and to open with an area that is not offered",
+      stopped(write_map_explorer(toy_file, "toy", toy_dimensions, "a", toy_tables, toy_pictures["urban"],
+                                 toy_areas, "whole", toy_municipalities, 600)) &&
+      stopped(write_map_explorer(toy_file, "toy", toy_dimensions, "a", toy_tables, toy_pictures, toy_areas,
+                                 "rural", toy_municipalities, 600)))
 check("new_map_collection refuses a map that lacks a municipality, and a name used twice",
       stopped(collection$add("short", "toy", "d", "Title", "line", "units", 0, "blue",
                              data.table(com = 1:7, value = 1))) &&
@@ -937,5 +1084,286 @@ without_table <- unlist(lapply(report_pages, function(path) {
 check(paste0("every figure of the reports has its table",
              if (length(without_table) > 0) paste0(": missing for ", paste(without_table, collapse = "; "))),
       length(report_pages) > 0 && length(without_table) == 0)
+
+# ---- 27. Daily counts: conditional Poisson, two stages, choice between models ----
+# The simulated deaths of section 7 as daily counts: `grid` has one row per
+# municipality and day, with the deaths n and the exposures hw and oz; `truth`
+# holds the true log odds ratios and `weighted` the conditional logistic fit.
+counts <- copy(grid)
+counts[, `:=`(e10 = as.integer(hw == 1 & oz == 0), e01 = as.integer(hw == 0 & oz == 1),
+              e11 = as.integer(hw == 1 & oz == 1))]
+setorder(counts, com, date)
+counts[, stratum := .GRP, by = .(com, year(date), month(date), wday(date))]
+counts[, month_stratum := .GRP, by = .(com, year(date), month(date))]
+E <- as.matrix(counts[, .(e10, e01, e11)])
+poisson_fit <- fit_conditional_poisson(counts$n, E, counts$stratum)
+check("fit_conditional_poisson: with the strata of the case-crossover design, the coefficients of the conditional logistic regression",
+      max(abs(poisson_fit$coefficients - coef(weighted))) < 1e-7)
+check("fit_conditional_poisson: and its standard errors",
+      max(abs(sqrt(diag(poisson_fit$covariance)) / sqrt(diag(vcov(weighted))) - 1)) < 1e-6)
+check("fit_conditional_poisson: every death is in a stratum that is used",
+      poisson_fit$events == nrow(deaths) && poisson_fit$days == nrow(counts))
+few <- counts[com <= 3]
+with_indicators <- glm(n ~ e10 + e01 + e11 + factor(stratum), family = poisson(), data = few)
+conditional <- fit_conditional_poisson(few$n, as.matrix(few[, .(e10, e01, e11)]), few$stratum)
+check("fit_conditional_poisson: the coefficients and standard errors of a Poisson regression with one indicator per stratum",
+      max(abs(conditional$coefficients - coef(with_indicators)[2:4])) < 1e-6 &&
+      max(abs(sqrt(diag(conditional$covariance)) / sqrt(diag(vcov(with_indicators)))[2:4] - 1)) < 1e-6)
+check("fit_conditional_poisson: the dispersion is the Pearson chi-squared of that regression over its degrees of freedom",
+      isTRUE(all.equal(conditional$dispersion,
+                       sum(residuals(with_indicators, "pearson")^2) / with_indicators$df.residual,
+                       tolerance = 1e-6)))
+with_gap <- E
+with_gap[1, 1] <- NA
+other_strata <- counts$stratum != counts$stratum[1]
+without_stratum <- fit_conditional_poisson(counts$n[other_strata], E[other_strata, ],
+                                           counts$stratum[other_strata])
+left_out <- fit_conditional_poisson(counts$n, with_gap, counts$stratum)
+check("fit_conditional_poisson: a stratum with a missing value is left out whole",
+      left_out$strata == poisson_fit$strata - 1 &&
+      isTRUE(all.equal(left_out$coefficients, without_stratum$coefficients)))
+no_terms <- fit_conditional_poisson(counts$n, E[, 0], counts$stratum)
+check("fit_conditional_poisson: the model without terms has the log-likelihood of the model at zero",
+      length(no_terms$coefficients) == 0 && isTRUE(all.equal(no_terms$loglik, poisson_fit$loglik_null)) &&
+      poisson_fit$loglik > poisson_fit$loglik_null)
+weekday <- model.matrix(~ factor(wday(counts$date)))[, -1]
+colnames(weekday) <- paste0("weekday", 2:7)
+by_month <- fit_conditional_poisson(counts$n, cbind(E, weekday), counts$month_stratum)
+month_terms <- colnames(E)
+z_month <- (by_month$coefficients[month_terms] - truth) / sqrt(diag(by_month$covariance)[month_terms])
+check("fit_conditional_poisson: strata of municipality and month, with the day of the week as a covariate, recover the true odds ratios (within 3 standard errors)",
+      all(abs(z_month) < 3))
+check("fit_conditional_poisson: those strata give smaller standard errors than the strata that hold the day of the week",
+      all(diag(by_month$covariance)[month_terms] < diag(poisson_fit$covariance)))
+
+specification <- hausman_test(poisson_fit$coefficients, by_month$coefficients[month_terms],
+                              poisson_fit$covariance, by_month$covariance[month_terms, month_terms])
+distance <- mahalanobis(poisson_fit$coefficients - by_month$coefficients[month_terms], rep(0, 3),
+                        poisson_fit$covariance - by_month$covariance[month_terms, month_terms])
+check("hausman_test: the distance between the two estimates in the metric of the difference of their covariance matrices",
+      specification$defined && isTRUE(all.equal(specification$statistic, distance)) &&
+      isTRUE(all.equal(specification$p_value, pchisq(distance, 3, lower.tail = FALSE))))
+cat("     Hausman test, weekday strata against month strata, simulated data: p =",
+    sprintf("%.3f", specification$p_value), "\n")
+check("hausman_test: deaths simulated without an effect of the day of the week do not reject the more precise model",
+      specification$p_value > 0.001)
+check("hausman_test: not defined when the second estimator is not the more precise of the two",
+      !hausman_test(by_month$coefficients[month_terms], poisson_fit$coefficients,
+                    by_month$covariance[month_terms, month_terms], poisson_fit$covariance)$defined)
+
+first_days <- counts[com == 1, date]
+time_terms <- season_time_basis(first_days, df_per_month = 1)
+seasons <- attr(time_terms, "seasons")
+check("season_time_basis: one run of days per warm season, with one degree of freedom per month",
+      identical(seasons$days, c(152L, 151L, 151L)) && all(seasons$months == 5) &&
+      all(seasons$time_df == 5) && ncol(time_terms) == sum(1 + seasons$time_df) &&
+      qr(time_terms)$rank == ncol(time_terms))
+check("season_time_basis: the terms of a season are zero outside it",
+      all(time_terms[attr(time_terms, "season") != 1, grepl("^season1(_|$)", colnames(time_terms))] == 0) &&
+      all(time_terms[attr(time_terms, "season") == 1, "season1"] == 1))
+straight <- season_time_basis(first_days, df_per_month = 0.2)
+check("season_time_basis: with one degree of freedom the term of a season is a straight line",
+      all(attr(straight, "seasons")$time_df == 1) &&
+      max(abs(diff(straight[attr(straight, "season") == 1, "season1_t1"], differences = 2))) < 1e-12)
+
+one <- counts[com == 1]
+exposure_one <- as.matrix(one[, .(e10, e01, e11)])
+base_one <- cbind(time_terms, weekday[counts$com == 1, ])
+first <- fit_first_stage(one$n, exposure_one, base_one, start = NULL)
+# glm() stops its iterations early by default, which moves the dispersion in its fifth digit
+quasi <- glm(one$n ~ 0 + exposure_one + base_one, family = quasipoisson(),
+             control = glm.control(epsilon = 1e-12, maxit = 100))
+check("fit_first_stage: coefficients, covariance, deviance, dispersion and parameters of the quasi-Poisson regression of glm()",
+      first$estimable && max(abs(first$coefficients - coef(quasi)[1:3])) < 1e-6 &&
+      isTRUE(all.equal(unname(first$covariance), unname(vcov(quasi)[1:3, 1:3]), tolerance = 1e-6)) &&
+      isTRUE(all.equal(first$deviance, deviance(quasi))) &&
+      isTRUE(all.equal(first$dispersion, summary(quasi)$dispersion, tolerance = 1e-6)) &&
+      first$parameters == quasi$rank)
+without_exposure <- fit_first_stage(one$n, exposure_one[, 0], base_one, start = NULL)
+restarted <- fit_first_stage(one$n, exposure_one, base_one, start = without_exposure$base_coefficients)
+check("fit_first_stage: the model without exposure has no category, and a fit started from it is the same fit",
+      !without_exposure$estimable && is.null(without_exposure$coefficients) &&
+      without_exposure$parameters == ncol(base_one) &&
+      isTRUE(all.equal(restarted$coefficients, first$coefficients, tolerance = 1e-7)) &&
+      isTRUE(all.equal(restarted$deviance, first$deviance)))
+no_deaths <- one$n
+no_deaths[exposure_one[, "e10"] == 1] <- 0L
+limit <- fit_first_stage(no_deaths, exposure_one, base_one, start = NULL)
+diverging <- suppressWarnings(glm(no_deaths ~ 0 + exposure_one + base_one, family = poisson(),
+                                  control = glm.control(maxit = 200)))
+check("fit_first_stage: a category with days and no deaths is not estimable; its days add nothing to the deviance and it counts as a parameter",
+      !limit$estimable && is.null(limit$coefficients) && limit$parameters == diverging$rank &&
+      abs(limit$deviance / deviance(diverging) - 1) < 1e-6)
+no_days <- exposure_one
+no_days[, "e10"] <- 0L
+check("fit_first_stage: a category without days has no coefficient and is not counted",
+      !fit_first_stage(one$n, no_days, base_one, start = NULL)$estimable &&
+      fit_first_stage(one$n, no_days, base_one, start = NULL)$parameters == ncol(base_one) + 2)
+
+# With the same covariance S in every municipality the restricted maximum
+# likelihood estimates have a closed form: the mean of the coefficients, their
+# sample covariance C over the number of municipalities, and C - S between
+# municipalities
+within <- matrix(c(4, 1, 1.5, 1, 3, 1.2, 1.5, 1.2, 6), 3) * 1e-4
+between <- matrix(c(9, 2, 1, 2, 8, 3, 1, 3, 12), 3) * 1e-4
+n_units <- 60
+simulated <- mvtnorm::rmvnorm(n_units, c(0.10, 0.05, 0.25), within + between)
+colnames(simulated) <- c("e10", "e01", "e11")
+pooled <- pool_coefficients(lapply(seq_len(n_units), function(i) simulated[i, ]),
+                            rep(list(within), n_units))
+sample_covariance <- cov(simulated)
+stopifnot(min(eigen(sample_covariance - within)$values) > 0)     # the closed form holds
+cat("     pooled coefficients: largest relative difference with the closed form, covariance",
+    sprintf("%.1e", max(abs(pooled$covariance / (sample_covariance / n_units) - 1))), " tau",
+    sprintf("%.1e", max(abs(pooled$tau / sqrt(diag(sample_covariance - within)) - 1))), "\n")
+check("pool_coefficients: the mean of the coefficients of the municipalities when all have the same covariance",
+      max(abs(pooled$coefficients - colMeans(simulated))) < 1e-8 && pooled$units == n_units)
+check("pool_coefficients: its covariance and the variance between municipalities equal the closed form",
+      max(abs(pooled$covariance / (sample_covariance / n_units) - 1)) < 1e-3 &&
+      max(abs(pooled$tau / sqrt(diag(sample_covariance - within)) - 1)) < 1e-3)
+
+weights <- akaike_weights(c(100, 102, 110))
+check("akaike_weights: they add up to one, and a difference of 2 in the criterion is a ratio of e",
+      isTRUE(all.equal(sum(weights), 1)) && isTRUE(all.equal(weights[1] / weights[2], exp(1))) &&
+      isTRUE(all.equal(weights[1] / weights[3], exp(5))))
+
+# ---- 28. Temperature series: readers, shared indicators, agreement ------------
+# A file of points as delivered: year, month, day and one column per
+# municipality, headed by its name, in an order that is not that of the codes
+toy_places <- data.table(code = c(13101L, 13102L), name = c("Ñuñoa", "Alpha"))
+toy_dates <- seq(as.Date("2000-02-27"), as.Date("2000-03-02"), by = "day")     # with 29 February
+points_table <- data.table(year = year(toy_dates), month = month(toy_dates), day = mday(toy_dates),
+                           Alpha = c(20.5, 21, 22.25, 23, 24), Other = 1:5,
+                           `Ñuñoa` = c(30, 31.5, 32, 33, 34.75))
+points_file <- file.path(tempdir(), "points.csv")
+fwrite(points_table, points_file)
+points_long <- read_cr2met_points(points_file, "tmax", toy_places)
+check("read_cr2met_points: each municipality gets the column headed by its name, in long form",
+      identical(names(points_long), c("com", "date", "tmax")) && nrow(points_long) == 10 &&
+      identical(points_long[com == 13101L, tmax], points_table[["Ñuñoa"]]) &&
+      identical(points_long[com == 13102L, tmax], points_table$Alpha) &&
+      all(points_long[com == 13102L, date] == toy_dates) && any(format(points_long$date, "%m-%d") == "02-29"))
+write_points <- function(table) {
+  file <- tempfile(fileext = ".csv")
+  fwrite(table, file)
+  file
+}
+check("read_cr2met_points stops on a missing municipality, a repeated day, a missing-value code, other first columns",
+      stopped(read_cr2met_points(points_file, "tmax", rbind(toy_places, data.table(code = 13103L, name = "Absent")))) &&
+      stopped(read_cr2met_points(write_points(rbind(points_table, points_table[5])), "tmax", toy_places)) &&
+      stopped(read_cr2met_points(write_points(copy(points_table)[3, Alpha := -9999]), "tmax", toy_places)) &&
+      stopped(read_cr2met_points(write_points(setnames(copy(points_table), "day", "dia")), "tmax", toy_places)))
+
+# The series of the configuration
+series_rules <- get_param("temperature", "series")
+series_inputs <- unlist(lapply(series_rules, function(rules) c(rules$tmax, rules$tmin)))
+check("temperature series: the main one comes first, and each names a known layout and inputs of the configuration",
+      identical(temperature_series_names()[1], get_param("temperature", "series_main")) &&
+      setequal(temperature_series_names(), names(series_rules)) && length(series_rules) >= 2 &&
+      all(vapply(series_rules, function(rules) rules$layout, "") %in% c("columns_by_code", "columns_by_name")) &&
+      all(vapply(series_rules, function(rules) nzchar(rules$label), TRUE)) &&
+      !anyDuplicated(series_inputs) && all(series_inputs %in% names(get_param("inputs"))) &&
+      get_param("temperature", "series_of_reference_study") %in% names(series_rules))
+check("read_temperature_series stops on a series that the configuration does not name",
+      stopped(read_temperature_series("no_such_series", toy_places)))
+
+# Percentiles by municipality, against their definition (type 7): for the
+# values 1 to 101 the p-th percentile is p + 1
+toy_percentiles <- tmax_percentiles(data.table(com = rep(1:2, each = 101), tmax = c(101:1, 2 * (1:101))),
+                                    c(90, 95, 99))
+check("tmax_percentiles: the percentiles of each municipality, with the default quantile of R",
+      identical(names(toy_percentiles), c("com", "p90", "p95", "p99")) &&
+      isTRUE(all.equal(unlist(toy_percentiles[com == 1, .(p90, p95, p99)], use.names = FALSE), c(91, 96, 100))) &&
+      isTRUE(all.equal(unlist(toy_percentiles[com == 2, .(p90, p95, p99)], use.names = FALSE), c(182, 192, 200))))
+
+# The shared calculation of the indicators, on two made-up municipalities:
+# three years, of which the second is the reference year
+toy_calendar <- seq(as.Date("2001-01-01"), as.Date("2003-12-31"), by = "day")
+toy_series <- function(code, shift_c) {
+  data.table(com = code, date = toy_calendar,
+             tmax = round(24 + shift_c + 8 * sin(2 * pi * (yday(toy_calendar) - 15) / 365) +
+                            rnorm(length(toy_calendar), 0, 2.5), 2),
+             tmin = round(10 + shift_c + 5 * sin(2 * pi * (yday(toy_calendar) - 15) / 365) +
+                            rnorm(length(toy_calendar), 0, 2), 2),
+             temp_filled = FALSE)
+}
+toy_temp <- rbind(toy_series(1L, 0), toy_series(2L, 4))
+# One day of the reference year was filled in, with a value above every other
+toy_temp[com == 1L & date == as.Date("2002-07-01"), `:=`(tmax = 99, temp_filled = TRUE)]
+# The last days of the first municipality are hot, and so is the first day of the second
+toy_temp[com == 1L & date >= as.Date("2003-12-29"), tmax := 45]
+toy_temp[com == 2L & date == as.Date("2001-01-01"), tmax := 45]
+toy_rules <- list(percentile_reference_years = c(2002, 2002), percentile_thresholds = c(90, 95),
+                  percentile_season = "all_year", absolute_threshold_celsius = 30,
+                  min_consecutive_days = c(2, 3), include_ehf = TRUE,
+                  ehf_acclimatisation_days = 30, ehf_reference_percentile = 95,
+                  ehf_zero_tolerance = 1e-9)
+toy_warm <- c(11, 12, 1, 2, 3)
+toy_before <- copy(toy_temp)
+toy_result <- temperature_indicators(toy_temp, toy_rules, toy_warm)
+toy_days <- toy_result$days
+by_hand <- toy_temp[year(date) == 2002 & temp_filled == FALSE,
+                    .(p90 = quantile(tmax, 0.90, names = FALSE), p95 = quantile(tmax, 0.95, names = FALSE)), by = com]
+check("temperature_indicators: thresholds from the reference years, without the days that were filled in",
+      isTRUE(all.equal(as.data.frame(toy_result$thresholds_in_use), as.data.frame(by_hand))) &&
+      setequal(toy_result$thresholds$season_rule, c("all_year", "warm_season")) &&
+      nrow(toy_result$thresholds) == 4 && max(by_hand$p95) < 99)
+check("temperature_indicators leaves its input as it was, and does not depend on the order of the rows",
+      isTRUE(all.equal(toy_temp, toy_before)) &&
+      isTRUE(all.equal(temperature_indicators(toy_temp[sample(.N)], toy_rules, toy_warm)$days, toy_days)))
+toy_check <- merge(toy_before, by_hand, by = "com")
+setorder(toy_check, com, date)
+toy_check[, `:=`(hot_p90 = as.integer(tmax > p90), hot_30c = as.integer(tmax > 30))]
+toy_check[, `:=`(hw_p90_2d = consecutive_flag(hot_p90, 2), hw_p90_3d = consecutive_flag(hot_p90, 3),
+                 hw_30c_2d = consecutive_flag(hot_30c, 2)), by = com]
+toy_check[, hw_ehf_3d := as.integer(excess_heat_factor(tmax, tmin, year(date) == 2002 & !temp_filled, 3, 30,
+                                                       0.95)$ehf > toy_rules$ehf_zero_tolerance), by = com]
+same_flag <- function(column) identical(toy_days[[column]], toy_check[[column]])
+check("temperature_indicators: hot days strictly above the threshold, consecutive days and excess heat factor by hand",
+      nrow(toy_days) == nrow(toy_check) && all(toy_days$com == toy_check$com) &&
+      all(toy_days$date == toy_check$date) && same_flag("hot_p90") && same_flag("hot_30c") &&
+      same_flag("hw_p90_2d") && same_flag("hw_p90_3d") && same_flag("hw_30c_2d") && same_flag("hw_ehf_3d") &&
+      setequal(grep("^hw_", names(toy_days), value = TRUE),
+               c(outer(c("hw_p90", "hw_p95", "hw_30c", "hw_ehf"), c("_2d", "_3d"), paste0))))
+exact <- copy(toy_before)[com == 1L & date == as.Date("2003-06-01"), tmax := by_hand[com == 1L, p90]]
+check("temperature_indicators: a day at the threshold is not a hot day",
+      temperature_indicators(exact, toy_rules, toy_warm)$days[com == 1L & date == as.Date("2003-06-01"), hot_p90] == 0)
+check("temperature_indicators counts consecutive days within each municipality, not across them",
+      toy_days[com == 1L & date == as.Date("2003-12-31"), hw_30c_2d] == 1 &&
+      toy_days[com == 2L & date == as.Date("2001-01-01"), hot_30c] == 1 &&
+      is.na(toy_days[com == 2L & date == as.Date("2001-01-01"), hw_30c_2d]))
+warm_rules <- modifyList(toy_rules, list(percentile_season = "warm_season"))
+warm_by_hand <- toy_temp[year(date) == 2002 & temp_filled == FALSE & month(date) %in% toy_warm,
+                         .(p90 = quantile(tmax, 0.90, names = FALSE), p95 = quantile(tmax, 0.95, names = FALSE)), by = com]
+check("temperature_indicators: with the rule of the warm season, thresholds from its days only",
+      isTRUE(all.equal(as.data.frame(temperature_indicators(toy_temp, warm_rules, toy_warm)$thresholds_in_use),
+                       as.data.frame(warm_by_hand))) && !isTRUE(all.equal(warm_by_hand$p90, by_hand$p90)))
+
+# A factor of zero is not a heatwave day, whatever the rounding of the computer:
+# a constant series, 20 degrees, with a week that is warmer by less than the
+# tolerance, then by an amount inside the band that the calculation refuses,
+# then by two degrees
+flat <- data.table(com = 1L, date = toy_calendar, tmax = 20, tmin = 20, temp_filled = FALSE)
+warm_week <- flat$date >= as.Date("2003-07-01") & flat$date <= as.Date("2003-07-07")
+warmer_by <- function(degrees) copy(flat)[warm_week, `:=`(tmax = tmax + degrees, tmin = tmin + degrees)]
+tiny <- temperature_indicators(warmer_by(1e-10), toy_rules, toy_warm)$days[date == as.Date("2003-07-06")]
+clear <- temperature_indicators(warmer_by(2), toy_rules, toy_warm)$days[date == as.Date("2003-07-06")]
+check("temperature_indicators: a factor within the tolerance of zero is not a heatwave day, a clear one is",
+      tiny$ehf_3d > 0 && tiny$ehf_3d < toy_rules$ehf_zero_tolerance && tiny$hw_ehf_3d == 0 &&
+      tiny$hw_ehf_2d == 0 && clear$ehf_3d > 1 && clear$hw_ehf_3d == 1 &&
+      temperature_indicators(flat, toy_rules, toy_warm)$days[!is.na(hw_ehf_3d), all(hw_ehf_3d == 0)])
+check("temperature_indicators stops when the tolerance does not tell zero from the smallest factors",
+      stopped(temperature_indicators(warmer_by(5e-8), toy_rules, toy_warm)) &&
+      stopped(temperature_indicators(toy_temp, modifyList(toy_rules, list(ehf_zero_tolerance = 1e-3)), toy_warm)) &&
+      stopped(temperature_indicators(toy_temp, modifyList(toy_rules, list(ehf_zero_tolerance = 0)), toy_warm)))
+check("the tolerance of the excess heat factor is set, far below the hundredths of a degree of the series",
+      get_param("temperature", "ehf_zero_tolerance") > 0 && get_param("temperature", "ehf_zero_tolerance") <= 1e-6)
+
+# Agreement of two flags: 3 of 4 days agree, and 2 would by chance
+check("cohen_kappa: a case by hand, identical flags, opposite flags, constant flags",
+      isTRUE(all.equal(cohen_kappa(c(1, 1, 0, 0), c(1, 0, 0, 0)), 0.5)) &&
+      isTRUE(all.equal(cohen_kappa(c(1, 0, 1, 0), c(1, 0, 1, 0)), 1)) &&
+      isTRUE(all.equal(cohen_kappa(c(1, 0), c(0, 1)), -1)) &&
+      is.na(cohen_kappa(c(0, 0, 0), c(0, 0, 0))) && stopped(cohen_kappa(c(1, 0), c(1, NA))))
 
 cat("\nAll checks passed.\n")

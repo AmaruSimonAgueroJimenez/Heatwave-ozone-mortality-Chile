@@ -70,39 +70,70 @@ scale_fill_magnitude <- function(..., hue = c("blue", "orange")) {
 }
 
 # Colours of a map that do not stand for a value: the municipalities of the
-# region outside the study, the lines between municipalities, and a study
-# municipality that has not been given a colour
-map_colours <- list(backdrop = "#e4e3dd", border = "#ffffff", unpainted = "#d9d8d2")
+# region outside the study, the lines between municipalities, a study
+# municipality that has not been given a colour and, on a map limited to the
+# urban sectors, the rest of each study municipality and its limit
+map_colours <- list(backdrop = "#e4e3dd", border = "#ffffff", unpainted = "#d9d8d2",
+                    context = "#f1f0ec", limit = "#898781")
 
-# What lies under the study municipalities of every map: the region in grey
-# and the outlines of its other municipalities.
-#   shapes: what read_map_shapes() of Code/01_functions.R returns
-map_backdrop <- function(shapes) {
-  list(
-    geom_sf(data = shapes$outline, fill = map_colours$backdrop, colour = NA),
-    geom_sf(data = shapes$others, fill = NA, colour = map_colours$border, linewidth = 0.25)
+# What a map limited to an area says about it, under the map or in the caption
+# of its figure: two short lines for the urban sectors, nothing for the whole
+# municipalities.
+#   area: "whole" or "urban", an area of maps$areas of config/config.yml
+map_area_note <- function(area) {
+  stopifnot(length(area) == 1, area %in% c("whole", "urban"))
+  if (area == "whole") return(character(0))
+  c("Colour: the urban sector of each study municipality.",
+    "Light grey, with its limit: the rest of its territory.")
+}
+
+# The same in one piece, to end the caption of a figure: nothing for the whole
+# municipalities
+map_area_caption <- function(area) paste(c("", map_area_note(area)), collapse = " ")
+
+# What lies under the painted polygons of every map: the region in grey and
+# the outlines of its other municipalities and, on a map limited to the urban
+# sectors, the whole study municipalities with their limits.
+#   shapes: what read_map_shapes() of Code/01_functions.R returns, read with
+#     the urban sectors when the map is limited to them
+#   area: the area painted, "whole" or "urban"
+map_backdrop <- function(shapes, area) {
+  context <- map_area(shapes, area)$context
+  c(
+    list(
+      geom_sf(data = shapes$outline, fill = map_colours$backdrop, colour = NA),
+      geom_sf(data = shapes$others, fill = NA, colour = map_colours$border, linewidth = 0.25)
+    ),
+    if (!is.null(context)) {
+      list(geom_sf(data = context, fill = map_colours$context, colour = map_colours$limit,
+                   linewidth = 0.2))
+    }
   )
 }
-# The frame of every map: the study municipalities and their margin
-map_frame <- function(shapes) {
-  coord_sf(crs = shapes$crs, xlim = shapes$frame[c("xmin", "xmax")],
-           ylim = shapes$frame[c("ymin", "ymax")], expand = FALSE, datum = NA)
+# The frame of every map: the painted polygons and their margin
+map_frame <- function(shapes, area) {
+  frame <- map_area(shapes, area)$frame
+  coord_sf(crs = shapes$crs, xlim = frame[c("xmin", "xmax")], ylim = frame[c("ymin", "ymax")],
+           expand = FALSE, datum = NA)
 }
 
 # A map of one value per study municipality, over the region in grey.
-#   shapes: what read_map_shapes() of Code/01_functions.R returns
+#   shapes: what read_map_shapes() of Code/01_functions.R returns, read with
+#     the urban sectors when the map is limited to them
+#   area: the area each municipality is painted on, "whole" or "urban"
 #   values: a table with the code of the municipality (`com`) and the column drawn
 #   hue: "blue" or "orange"; digits: decimals of the legend
-map_of_values <- function(shapes, values, value_column, title, legend, hue = "blue", digits = 1) {
-  data <- merge(shapes$study, values, by = "com")
-  stopifnot(nrow(data) == nrow(shapes$study))
+map_of_values <- function(shapes, area, values, value_column, title, legend, hue = "blue", digits = 1) {
+  painted <- map_area(shapes, area)$painted
+  data <- merge(painted, values, by = "com")
+  stopifnot(nrow(data) == nrow(painted))
   ggplot() +
-    map_backdrop(shapes) +
+    map_backdrop(shapes, area) +
     geom_sf(data = data, aes(fill = .data[[value_column]]), colour = map_colours$border,
             linewidth = 0.25) +
     scale_fill_magnitude(name = legend, hue = hue,
                          labels = function(x) formatC(x, format = "f", digits = digits)) +
-    map_frame(shapes) +
+    map_frame(shapes, area) +
     labs(title = title) +
     theme_map() +
     theme(panel.border = element_rect(fill = NA, colour = ink$axis, linewidth = 0.3))
@@ -202,10 +233,12 @@ write_figure <- function(plot, name, width_mm, height_mm, png_dpi, pdf_device, f
 # A script describes a group of maps of the study municipalities with
 # new_map_collection() of Code/01_functions.R: what each map shows and its
 # value in every municipality. The functions below give every map its classes
-# and colours, draw the picture of a group once, as SVG, and write one file of
-# HTML per group. A report includes that file and docs/_maps.html paints it:
-# the reader chooses the map with buttons, with or without the abbreviation
-# of each study municipality, and saves it as PNG or SVG.
+# and colours, draw the picture of a group once for each area a map can be
+# limited to, as SVG, and write one file of HTML per group. A report includes
+# that file and docs/_maps.html paints it: the reader chooses the map with
+# buttons, the area it is drawn on (the urban sectors or the whole
+# municipalities), with or without the abbreviation of each study
+# municipality, and saves it as PNG or SVG.
 
 # The options of a row of buttons, from a named vector of labels
 map_options <- function(labels) {
@@ -294,22 +327,35 @@ classify_maps <- function(collected, municipalities, max_values, classes_target,
        missing_colour = missing_colour)
 }
 
-# The picture of a group of maps: the study municipalities over the other
-# municipalities of the region, a small map of the whole region, a scale bar,
-# and the places of the title, of the labels and of the legend, which the
-# report fills in. Drawn in tenths of a millimetre. From top to bottom: title
-# and up to two lines of subtitle, the map, the legend.
+# The picture of a group of maps on one area: the study municipalities, or
+# their urban sectors, over the other municipalities of the region, a small
+# map of the whole region, a scale bar, and the places of the title, of the
+# labels and of the legend, which the report fills in. On the urban sectors
+# the whole study municipalities are drawn under them, with their limits, and
+# two lines beside the legend say what is painted. Drawn in tenths of a
+# millimetre. From top to bottom: title and up to two lines of subtitle, the
+# map, the legend.
 #   shapes, municipalities: of read_map_municipalities()
 #   width_mm: width of the picture
 #   label_size_pt: size of the labels of the municipalities at that width
+#   area: the area each municipality is painted on, "whole" or "urban"
 # Returns a function: picture(family) gives the lines of the SVG of a group.
-map_canvas <- function(shapes, municipalities, width_mm, label_size_pt) {
-  study_shapes <- shapes$study
+map_canvas <- function(shapes, municipalities, width_mm, label_size_pt, area) {
+  drawn <- map_area(shapes, area)
+  study_shapes <- drawn$painted
+  context_shapes <- drawn$context
   other_shapes <- shapes$others
   region_outline <- shapes$outline
-  frame <- shapes$frame
-  study_outline <- sf::st_union(sf::st_geometry(study_shapes))
-  stopifnot(identical(study_shapes$com, municipalities$com))
+  frame <- drawn$frame
+  study_outline <- sf::st_union(sf::st_geometry(shapes$study))
+  painted_outline <- sf::st_union(sf::st_geometry(study_shapes))
+  label_x <- municipalities[[drawn$label_columns[1]]]
+  label_y <- municipalities[[drawn$label_columns[2]]]
+  note <- map_area_note(area)
+  stopifnot(identical(study_shapes$com, municipalities$com),
+            is.null(context_shapes) || identical(context_shapes$com, municipalities$com),
+            length(label_x) == nrow(municipalities), !anyNA(label_x), !anyNA(label_y),
+            length(note) <= 2)
 
   unit_mm <- 10
   width <- width_mm * unit_mm
@@ -358,6 +404,14 @@ map_canvas <- function(shapes, municipalities, width_mm, label_size_pt) {
     path_data(sf::st_geometry(study_shapes)[i])
   }, "")
   stopifnot(all(nzchar(study_paths)), nzchar(backdrop_path))
+  # The whole study municipalities under their urban sectors: each one as far
+  # as the frame reaches
+  context_paths <- if (is.null(context_shapes)) character(0) else {
+    vapply(seq_len(nrow(context_shapes)), function(i) {
+      path_data(inside_frame(sf::st_geometry(context_shapes)[i]))
+    }, "")
+  }
+  stopifnot(all(nzchar(context_paths)))
 
   # Small map of the whole region with the study municipalities and the frame
   inset_width <- 330
@@ -379,6 +433,8 @@ map_canvas <- function(shapes, municipalities, width_mm, label_size_pt) {
     ".mx-title{font:700 34px Helvetica,Arial,sans-serif;fill:", ink$primary, "}",
     ".mx-subtitle{font:25px Helvetica,Arial,sans-serif;fill:", ink$secondary, "}",
     ".mx-mun{stroke:", map_colours$border, ";stroke-width:2.3;stroke-linejoin:round}",
+    ".mx-context{fill:", map_colours$context, ";stroke:", map_colours$limit,
+    ";stroke-width:1.6;stroke-linejoin:round}",
     ".mx-label{font:700 ", number(label_size_pt * 25.4 / 72 * unit_mm),
     "px Helvetica,Arial,sans-serif;text-anchor:middle;fill:", ink$primary,
     ";stroke:#ffffff;stroke-width:3.6;stroke-linejoin:round;paint-order:stroke;pointer-events:none}",
@@ -386,22 +442,27 @@ map_canvas <- function(shapes, municipalities, width_mm, label_size_pt) {
     ".mx-label.mx-label-light{fill:#ffffff;stroke:", ink$primary, ";stroke-opacity:0.55}",
     ".mx-legend-title{font:25px Helvetica,Arial,sans-serif;fill:", ink$secondary, "}",
     ".mx-legend-text{font:22px Helvetica,Arial,sans-serif;fill:", ink$primary, ";text-anchor:middle}",
-    ".mx-scale{font:20px Helvetica,Arial,sans-serif;fill:", ink$secondary, ";text-anchor:middle}"
+    ".mx-scale{font:20px Helvetica,Arial,sans-serif;fill:", ink$secondary, ";text-anchor:middle}",
+    ".mx-note{font:20px Helvetica,Arial,sans-serif;fill:", ink$secondary, ";text-anchor:end}"
   )
 
   function(family) {
-    clip <- paste0("mx-clip-", family)
+    # One picture per group and area in a page: each has its own clipping path
+    clip <- paste("mx-clip", family, area, sep = "-")
     polygons <- sprintf(
       '<path class="mx-mun" data-com="%d" fill="%s" fill-rule="evenodd" d="%s"><title>%s</title></path>',
       municipalities$com, map_colours$unpainted, study_paths, escape(municipalities$municipality)
     )
+    context <- sprintf(
+      '<path class="mx-context" fill-rule="evenodd" d="%s"><title>%s, outside its urban sector</title></path>',
+      context_paths, escape(municipalities$municipality[seq_along(context_paths)])
+    )                                    # no path, no line: the whole municipalities have no context
     labels <- sprintf('<text class="mx-label" data-com="%d" x="%s" y="%s" dy="0.35em"></text>',
-                      municipalities$com, number(to_x(municipalities$label_x)),
-                      number(to_y(municipalities$label_y)))
+                      municipalities$com, number(to_x(label_x)), number(to_y(label_y)))
     c(
       sprintf(paste0('<svg xmlns="http://www.w3.org/2000/svg" class="mx-svg" viewBox="0 0 %d %d" ',
-                     'width="%d" height="%d" role="img" data-width-mm="%d">'),
-              width, height, width, height, width_mm),
+                     'width="%d" height="%d" role="img" data-width-mm="%d" data-area="%s">'),
+              width, height, width, height, width_mm, area),
       paste0("<style>", style, "</style>"),
       sprintf('<rect class="mx-page" x="0" y="0" width="%d" height="%d" fill="#ffffff"/>', width, height),
       '<text class="mx-title" x="0" y="34"></text>',
@@ -413,17 +474,23 @@ map_canvas <- function(shapes, municipalities, width_mm, label_size_pt) {
       sprintf('<path fill="%s" fill-rule="evenodd" d="%s"/>', map_colours$backdrop, backdrop_path),
       sprintf('<path fill="none" stroke="%s" stroke-width="1.9" stroke-linejoin="round" d="%s"/>',
               map_colours$border, paste(other_paths, collapse = "")),
+      context,
       polygons,
       "</g>",
       sprintf('<g class="mx-labels">%s</g>', paste(labels, collapse = "")),
-      # Inset: the region, the study municipalities and the frame of the map
+      # Inset: the region, the study municipalities (in a lighter grey when
+      # only their urban sectors are painted), what is painted and the frame
       sprintf(paste0('<rect x="%d" y="%d" width="%d" height="%d" fill="#ffffff" stroke="%s" ',
                      'stroke-width="1.5"/>'),
               inset_left, inset_top, inset_width, inset_height, ink$axis),
       sprintf('<path fill="%s" stroke="%s" stroke-width="1" fill-rule="evenodd" d="%s"/>',
               map_colours$backdrop, ink$muted, path_data(simple(region_outline), inset_x, inset_y)),
+      if (!is.null(context_shapes)) {
+        sprintf('<path fill="%s" fill-rule="evenodd" d="%s"/>', ink$neutral,
+                path_data(simple(study_outline), inset_x, inset_y))
+      },
       sprintf('<path fill="%s" fill-rule="evenodd" d="%s"/>', ink$secondary,
-              path_data(simple(study_outline), inset_x, inset_y)),
+              path_data(simple(painted_outline), inset_x, inset_y)),
       sprintf('<rect x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" stroke-width="2"/>',
               number(inset_x(frame[["xmin"]])), number(inset_y(frame[["ymax"]])),
               number((frame[["xmax"]] - frame[["xmin"]]) * inset_scale),
@@ -436,25 +503,47 @@ map_canvas <- function(shapes, municipalities, width_mm, label_size_pt) {
       sprintf('<rect x="1" y="%d" width="%d" height="%d" fill="none" stroke="%s" stroke-width="2"/>',
               map_top, width - 2, map_height, ink$axis),
       sprintf('<g class="mx-legend" transform="translate(0 %d)"></g>', legend_top),
+      # What the area leaves out, at the right of the legend
+      sprintf('<text class="mx-note" x="%d" y="%d">%s</text>', width - 6,
+              legend_top + 10 + 26 * seq_along(note), escape(note)),
       "</svg>"
     )
   }
 }
 
-# Writes the file of one group of maps: its picture, its rows of buttons and
-# the values of each of its maps.
+# The pictures of a group of maps: one of map_canvas() for each area.
+#   areas: the areas, named, in the order of their buttons (maps$areas of
+#     config/config.yml)
+map_pictures <- function(shapes, municipalities, width_mm, label_size_pt, areas) {
+  stopifnot(length(areas) >= 1, !is.null(names(areas)), !anyDuplicated(names(areas)))
+  lapply(setNames(nm = names(areas)), function(area) {
+    map_canvas(shapes, municipalities, width_mm, label_size_pt, area)
+  })
+}
+
+# Writes the file of one group of maps: its pictures, one for each area, its
+# rows of buttons and the values of each of its maps.
 #   file: the file of HTML to write
 #   family_name: the group of maps
 #   dimensions: its rows of buttons, each a list with `id`, `label` and
 #     `options` (of map_options())
 #   default: the option of each row that the map opens with
-#   tables: of classify_maps(); picture: of map_canvas()
+#   tables: of classify_maps()
+#   pictures: one function of map_canvas() for each area, named by the area
+#   areas: the names the report gives to those areas, in the order of the
+#     buttons (maps$areas of config/config.yml)
+#   default_area: the area the map opens with
 #   municipalities: of read_map_municipalities()
 #   png_dpi: resolution of the PNG file that the report saves
-# Every choice of the reader either shows a map or is not offered. Returns the
+# Every choice of the reader either shows a map or is not offered. The values
+# of a map are the same on every area: only the picture changes. Returns the
 # number of maps of the group.
-write_map_explorer <- function(file, family_name, dimensions, default, tables, picture,
-                               municipalities, png_dpi) {
+write_map_explorer <- function(file, family_name, dimensions, default, tables, pictures, areas,
+                               default_area, municipalities, png_dpi) {
+  areas <- unlist(areas)
+  stopifnot(is.character(areas), length(areas) >= 1, !is.null(names(areas)), !anyDuplicated(names(areas)),
+            identical(names(pictures), names(areas)), all(vapply(pictures, is.function, logical(1))),
+            length(default_area) == 1, default_area %in% names(areas))
   catalogue <- tables$catalogue
   values <- tables$values
   classes <- tables$classes
@@ -488,6 +577,8 @@ write_map_explorer <- function(file, family_name, dimensions, default, tables, p
     keys = as.list(setNames(keys$map, keys$choice)),
     maps = maps,
     missing_colour = tables$missing_colour,
+    areas = map_options(areas),
+    default_area = default_area,
     file_prefix = paste0("map_", family_name),
     png_dpi = png_dpi
   )
@@ -496,7 +587,13 @@ write_map_explorer <- function(file, family_name, dimensions, default, tables, p
   html <- c(
     sprintf('<div class="map-explorer" data-family="%s">', family_name),
     '<div class="mx-controls"></div>',
-    '<div class="mx-figure">', picture(family_name), "</div>",
+    # One picture per area; the report shows the one the reader chooses
+    '<div class="mx-figure">',
+    unlist(lapply(names(pictures), function(area) {
+      c(sprintf('<div class="mx-area" data-area="%s"%s>', area, if (area == default_area) "" else " hidden"),
+        pictures[[area]](family_name), "</div>")
+    })),
+    "</div>",
     '<div class="mx-downloads"></div>',
     # The values of the map on screen: the report fills this table. The box
     # scrolls, and its name is the one the Excel file of the table is given.

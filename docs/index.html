@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Amaru Agüero Jiménez">
-<meta name="dcterms.date" content="2026-12-02">
+<meta name="dcterms.date" content="2026-12-08">
 
 <title>Heatwaves, ozone and mortality in Santiago, Chile</title>
 <style>
@@ -194,7 +194,7 @@ text-transform: uppercase; margin-left: 0.6rem; }
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 2, 2026</p>
+      <p class="date">December 8, 2026</p>
     </div>
   </div>
   
@@ -246,7 +246,7 @@ text-transform: uppercase; margin-left: 0.6rem; }
 <tr class="even">
 <td>3</td>
 <td><a href="deliverable_3_models.html">Main models, additive interaction and mortality burden</a></td>
-<td>Methodology: the models, the measures of additive interaction and the attributable burden, with their formulas; odds ratios and additive interaction with the working definitions, by cause, age and sex, and across the grid of definitions; the scenarios of the compound exposure (every heatwave definition with every ozone cut-off), with the odds ratios, each exposure at each level of the other, the interaction and the causes; excess deaths by exposure category, age group, year and municipality, and for each scenario with the attributable fractions and the part of the interaction</td>
+<td>Methodology: the models, the measures of additive interaction and the attributable burden, with their formulas; odds ratios and additive interaction with the working definitions, by cause, age and sex, and across the grid of definitions; the scenarios of the compound exposure (every heatwave definition with every ozone cut-off), with the odds ratios, each exposure at each level of the other, the interaction and the causes; the exposure with the best fit in the models of the two reference studies, and three models compared, each model and each exposure in its tab; excess deaths by exposure category, age group, year and municipality, and for each scenario with the attributable fractions and the part of the interaction</td>
 <td>Done with the working definitions; to be rerun once they are confirmed</td>
 </tr>
 <tr class="odd">
@@ -287,19 +287,19 @@ text-transform: uppercase; margin-left: 0.6rem; }
 </section>
 <section id="data-in-one-paragraph" class="level2">
 <h2 class="anchored" data-anchor-id="data-in-one-paragraph">Data in one paragraph</h2>
-<p>Temperature comes from CR2MET v2.5 (daily maximum and minimum by municipality). Ozone, PM2.5 and nitrogen dioxide come from the SINCA monitoring network, interpolated to one point per municipality by inverse distance weighting and ordinary kriging. Deaths come from the open records of the Department of Health Statistics and Information (DEIS). The exposure dataset has 144,738 municipality-days; the mortality dataset has 135,359 non-accidental deaths.</p>
+<p>Temperature comes from CR2MET v2.5: the daily maximum and minimum at one point of each municipality and, as a sensitivity analysis, those of its whole territory. Ozone, PM2.5 and nitrogen dioxide come from the SINCA monitoring network, interpolated to one point per municipality by inverse distance weighting and ordinary kriging. Deaths come from the open records of the Department of Health Statistics and Information (DEIS). The exposure dataset has 144,738 municipality-days; the mortality dataset has 135,359 non-accidental deaths.</p>
 </section>
 <section id="findings-of-the-data-checks" class="level2">
 <h2 class="anchored" data-anchor-id="findings-of-the-data-checks">Findings of the data checks</h2>
 <p>These are the points a reader of the results should know before anything else. Each is documented in the deliverable named.</p>
 <ol type="1">
 <li><strong>The reference heatwave script counts consecutive days across municipalities.</strong> In <code>HeatWave_PretermBirth_Chile</code>, the lag that defines “consecutive days” runs over rows of a table with all municipalities stacked. This project counts them within each municipality. (<a href="deliverable_1_exposure.html#sec-quality-control">Deliverable 1</a>)</li>
-<li><strong>CR2MET has no 29 February.</strong> The three leap days of the study period are filled by interpolation and flagged. (<a href="deliverable_1_exposure.html#sec-quality-control">Deliverable 1</a>)</li>
+<li><strong>The temperature is that of one point of each municipality.</strong> Since 8 December 2026 the main series is the one that the author of CR2MET extracted at a point of each municipality; until then it was the mean of the whole territory of each municipality, a series without 29 February. The two differ most in Lo Barnechea, by 10.3 °C on the days of analysis, and the working heatwave definition changes on 0.58% of the municipality-days. The coordinates of the points are to be confirmed, and the models are repeated with the other series. (<a href="deliverable_1_exposure.html#sec-temperature-series">Deliverable 1</a>, <a href="deliverable_4_sensitivity.html#sec-temperature-series">deliverable 4</a>)</li>
 <li><strong>The delivered ozone series understates the days with most ozone.</strong> Its station inputs were trimmed at the 99th percentile of the hourly values, which removes the afternoon peaks of the hottest days. (<a href="deliverable_1_exposure.html#sec-ozone-validation">Deliverable 1</a>)</li>
 <li><strong>Part of the delivered ozone series rests on imputed station values.</strong> Station-days without a validated measurement were filled by imputation; the Independencia monitor, which failed in 2016, has no validated record for most of that year. (<a href="deliverable_1_exposure.html#sec-ozone-validation">Deliverable 1</a>)</li>
 <li><strong>The plan names the daily maximum 8-hour mean (MDA8); the delivered series is a 24-hour mean.</strong> The exposure dataset now holds three ozone series: delivered, 24-hour mean rebuilt from validated records, and MDA8. (<a href="deliverable_1_exposure.html#sec-ozone-validation">Deliverable 1</a>)</li>
-<li><strong>A fixed threshold of 30 °C is not comparable across municipalities</strong>, because the CR2MET value of a municipality describes its whole territory, mountains included. (<a href="deliverable_1_exposure.html#sec-quality-control">Deliverable 1</a>)</li>
-<li><strong>The temperature of a municipality is not always that of the place where people live.</strong> Lo Barnechea has the most heatwave days of the 33 (185 with the working definition, against 130 to 183 in the others): the CR2MET series describes the whole territory of the municipality, and its hot days come in longer spells. (<a href="deliverable_1_exposure.html#sec-heatwave-municipalities">Deliverable 1</a>)</li>
+<li><strong>A fixed threshold of 30 °C depends on the municipality and on the temperature series.</strong> With the main series the days above 30 °C go from 37 to 98 a year between municipalities, on the days of analysis. From one series to the other the heatwave definitions with that threshold change on 3.5% to 5.1% of the municipality-days, against 0.71% at most for the definitions relative to each municipality. (<a href="deliverable_1_exposure.html#sec-temperature-series">Deliverable 1</a>)</li>
+<li><strong>The number of heatwave days differs between municipalities, although the threshold is a percentile of each.</strong> With the working definition, from 127 in Maipú to 175 in Lo Barnechea. Deliverable 1 takes the difference apart. (<a href="deliverable_1_exposure.html#sec-heatwave-municipalities">Deliverable 1</a>)</li>
 <li><strong>The deaths of COVID-19 do not enter the outcome.</strong> They fall outside non-accidental mortality as defined in the plan (A00-R99), and deliverable 2 leaves them out of every group it describes, all causes included. (<a href="deliverable_2_mortality.html#sec-records-exclusions">Deliverable 2</a>)</li>
 <li><strong>5 days at the end of December lack most of their death records.</strong> They have between 27% and 50% of the deaths expected. What is missing are deaths from disease (34% of those of the days around them; injuries, 78%), and other days of the last week of December have smaller losses. (<a href="deliverable_2_mortality.html#sec-records-calendar">Deliverable 2</a>)</li>
 <li><strong>Few strokes are coded as ischemic.</strong> Ischemic stroke as the plan defines it (I63) has 571 deaths, against 3,292 coded as stroke not specified as hemorrhagic or ischemic (I64). (<a href="deliverable_2_mortality.html#sec-records-causes">Deliverable 2</a>)</li>
@@ -312,12 +312,13 @@ text-transform: uppercase; margin-left: 0.6rem; }
 <h2 class="anchored" data-anchor-id="preliminary-results">Preliminary results</h2>
 <p>With the working definitions, which the principal investigator has not confirmed (heatwave hw_p95_2d, ozone above the 75th percentile of the municipality in the delivered series, lag 0). They are not findings to cite.</p>
 <ol type="1">
-<li><strong>Odds of non-accidental death against days with neither exposure:</strong> 1.07 (1.03 to 1.10) on heatwave-only days, 1.03 (1.02 to 1.05) on high-ozone-only days and 1.10 (1.06 to 1.13) on days with both. (<a href="deliverable_3_models.html#sec-models">Deliverable 3</a>)</li>
-<li><strong>No additive interaction:</strong> REOI -0.004 (-0.052 to 0.045). Across causes, age groups, sex and lags, 10 of the 264 intervals exclude zero, in both directions, about what chance alone gives. Adjustment and the choice of ozone series do not change it. (<a href="deliverable_3_models.html#sec-interaction">Deliverables 3</a> and <a href="deliverable_4_sensitivity.html#sec-sensitivity">4</a>)</li>
+<li><strong>Odds of non-accidental death against days with neither exposure:</strong> 1.07 (1.04 to 1.11) on heatwave-only days, 1.03 (1.01 to 1.05) on high-ozone-only days and 1.10 (1.07 to 1.14) on days with both. (<a href="deliverable_3_models.html#sec-models">Deliverable 3</a>)</li>
+<li><strong>No additive interaction:</strong> REOI -0.001 (-0.050 to 0.049). Across causes, age groups, sex and lags, 11 of the 264 intervals exclude zero, in both directions, about what chance alone gives. Adjustment and the choice of ozone series do not change it. (<a href="deliverable_3_models.html#sec-interaction">Deliverables 3</a> and <a href="deliverable_4_sensitivity.html#sec-sensitivity">4</a>)</li>
 <li><strong>The associations are on the day of exposure and the day after.</strong> With the four lags in one model the odds ratios at lags 2 and 3 lie between 0.99 and 1.01. (<a href="deliverable_4_sensitivity.html#sec-lag-structure">Deliverable 4</a>)</li>
-<li><strong>Over the four days after exposure the picture is less clear.</strong> With the four lags in one model the cumulative REOI is positive in 37 of the 45 combinations of heatwave definition and ozone cut-off, and its interval excludes zero in 12, mostly with the 30 °C and EHF definitions. With the working definition it has the same sign and an interval that includes zero. Exploratory. (<a href="deliverable_4_sensitivity.html#sec-lag-structure">Deliverable 4</a>)</li>
-<li><strong>The association with high ozone alone does not survive adjustment:</strong> 1.01 (0.99 to 1.02) with PM2.5, nitrogen dioxide and humidity in the model, and most of the association of ozone is shared with temperature. (<a href="deliverable_4_sensitivity.html#sec-sensitivity">Deliverable 4</a>)</li>
-<li><strong>Attributable burden:</strong> 1,800 (1,227 to 2,374) excess deaths in the warm seasons of 2009 to 2020, 1.3% of the non-accidental deaths, with unadjusted odds ratios. (<a href="deliverable_3_models.html#sec-burden">Deliverable 3</a>) With PM2.5, nitrogen dioxide and humidity in the model: 641 (8 to 1,274), 0.5% of the deaths. (<a href="deliverable_3_models.html#sec-burden-adjusted">Adjusted</a>) The number depends on the definition of the compound exposure: across the 44 scenarios of heatwave definition and ozone cut-off with enough deaths it goes from 765 to 4,037 excess deaths, 0.6% to 3.0% of the deaths. (<a href="deliverable_3_models.html#sec-burden-scenarios">Scenarios</a>)</li>
+<li><strong>Over the four days after exposure the picture is less clear.</strong> With the four lags in one model the cumulative REOI is positive in 35 of the 45 combinations of heatwave definition and ozone cut-off, and its interval excludes zero in 14, mostly with the 30 °C and EHF definitions. With the working definition it has the same sign and an interval that includes zero. Exploratory. (<a href="deliverable_4_sensitivity.html#sec-lag-structure">Deliverable 4</a>)</li>
+<li><strong>The association with high ozone alone does not survive adjustment:</strong> 1.00 (0.99 to 1.02) with PM2.5, nitrogen dioxide and humidity in the model, and most of the association of ozone is shared with temperature. (<a href="deliverable_4_sensitivity.html#sec-sensitivity">Deliverable 4</a>)</li>
+<li><strong>Attributable burden:</strong> 1,828 (1,256 to 2,400) excess deaths in the warm seasons of 2009 to 2020, 1.4% of the non-accidental deaths, with unadjusted odds ratios. (<a href="deliverable_3_models.html#sec-burden">Deliverable 3</a>) With PM2.5, nitrogen dioxide and humidity in the model: 694 (63 to 1,325), 0.5% of the deaths. (<a href="deliverable_3_models.html#sec-burden-adjusted">Adjusted</a>) The number depends on the definition of the compound exposure: across the 44 scenarios of heatwave definition and ozone cut-off with enough deaths it goes from 761 to 4,048 excess deaths, 0.6% to 3.0% of the deaths. (<a href="deliverable_3_models.html#sec-burden-scenarios">Scenarios</a>)</li>
+<li><strong>Exposure and model with the best fit.</strong> Of the 37 scenarios that can be chosen, heatwave hw_p95_2d with ozone above the 50th percentile has the lowest mean rank of fit to the daily deaths in the models of the two reference studies: number 2 in one and 3 in the other, and no scenario is the first in both. It is the heatwave definition of the working scenario with a lower ozone cut-off. For it, the case time series gives 1.10 (1.07 to 1.13) for the days with both exposures, against 1.11 (1.08 to 1.13) with the case-crossover design of the plan, with a standard error 9% smaller. Exploratory: a definition chosen by its fit is not one set beforehand. (<a href="deliverable_3_models.html#sec-choice">Deliverable 3</a>)</li>
 </ol>
 </section>
 <section id="decisions-pending" class="level2">
@@ -333,14 +334,14 @@ text-transform: uppercase; margin-left: 0.6rem; }
 </thead>
 <tbody>
 <tr class="odd">
-<td>29 February</td>
-<td>Interpolated</td>
-<td>Left missing</td>
+<td>Temperature series (<a href="deliverable_1_exposure.html#sec-points-to-settle">deliverable 1</a>)</td>
+<td>CR2MET at one point of each municipality, since 8 December 2026 (<code>temperature: series_main</code> of <code>config/config.yml</code>). The coordinates of the points and how each value was taken from the grid are to be confirmed</td>
+<td>The CR2MET series of the whole territory of each municipality, which is a sensitivity analysis of <a href="deliverable_4_sensitivity.html#sec-temperature-series">deliverable 4</a></td>
 </tr>
 <tr class="even">
-<td>Temperature of the municipalities that reach into the Andes</td>
-<td>The CR2MET series of the whole territory, as delivered</td>
-<td>Temperature at the municipal building or over the urban area, requested from the author of CR2MET (pending); models without the municipality as a sensitivity analysis</td>
+<td>29 February in the series of the whole territory, which lacks it; the main series has it</td>
+<td>Interpolated</td>
+<td>Left missing</td>
 </tr>
 <tr class="odd">
 <td>Ozone series of the main analysis</td>
@@ -370,57 +371,67 @@ text-transform: uppercase; margin-left: 0.6rem; }
 <tr class="even">
 <td>Headline definitions of the models</td>
 <td>Heatwave <code>hw_p95_2d</code>, ozone above the 75th percentile</td>
-<td>Any cell of the grid</td>
+<td>Any cell of the grid; the scenario with the best fit, reported as chosen on these data (<a href="deliverable_3_models.html#sec-choice-exposure">deliverable 3</a>)</td>
 </tr>
 <tr class="odd">
+<td>Main model</td>
+<td>Case-crossover design with conditional logistic regression, as in the plan</td>
+<td>The case time series, more precise and not told apart from it by a test (<a href="deliverable_3_models.html#sec-choice-model">deliverable 3</a>)</td>
+</tr>
+<tr class="even">
 <td>Primary lag</td>
 <td>Lag 0</td>
 <td>Lag 1, or lags 0 to 3 together</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Reference category</td>
 <td>Every non-heatwave day at or below the ozone cut-off</td>
 <td>Ozone at or below the 50th percentile, as worded in the plan</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Temperature in the continuous models</td>
 <td>Percentile within the municipality, warm season</td>
 <td>Degrees Celsius</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Age groups of the rates per 100,000, which are rates of the warm-season months</td>
 <td>0-64 and 65 or more (INE gives one group for 80 or more)</td>
 <td>Another population source for 65-84 and 85 or more</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>The warm-season months of the pandemic (2020)</td>
 <td>Kept, without the deaths of COVID-19</td>
 <td>Excluded</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Days at the end of December with too few death records</td>
 <td>Kept</td>
 <td>Models without the deaths whose referent days include one of them, as a sensitivity analysis; ask DEIS about those days</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Ischemic stroke</td>
 <td>I63, as in the plan</td>
 <td>I63 and I64 (stroke not specified); acute stroke as one group, I60 to I64</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Standard population of the age-standardised rates</td>
 <td>The 33 municipalities over the study years</td>
 <td>A national or an international standard</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Breaks in the series of the specific causes (endocrine, ill-defined, pneumonia, essential hypertension)</td>
 <td>Deaths counted by the code of the records, as they are</td>
 <td>Ask DEIS whether the certification or the coding of the underlying cause changed, and in which years</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Abbreviations of the municipalities on the maps</td>
 <td>Three letters, in <code>config/municipality_abbreviations.csv</code></td>
 <td>Others</td>
+</tr>
+<tr class="even">
+<td>Area of the maps (<a href="deliverable_1_exposure.html#sec-points-to-settle">deliverable 1</a>)</td>
+<td>Each municipality painted on its urban sector (<code>maps: default_area</code> of <code>config/config.yml</code>, set by the data analyst on 8 December 2026); the reader can change it in the maps with buttons. The source of the urban limit is to be confirmed</td>
+<td>Another urban limit</td>
 </tr>
 <tr class="odd">
 <td>Emergency visits and hospital admissions (<a href="deliverable_2_annex_morbidity.html#sec-points-to-settle">annex of deliverable 2</a>), which are not in the analysis plan</td>
@@ -1351,10 +1362,10 @@ content: attr(data-tab-title); display: block; margin: 1.2rem 0 0.6rem; font-siz
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">knitr.kable.NA =</span> <span class="st">&quot;&quot;</span>)</span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co"># A script this page reads from that has not been run is run now, after the</span></span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co"># scripts it needs: see run_missing_scripts() in Code/01_functions.R</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="fu">run_missing_scripts</span>(<span class="fu">c</span>(<span class="st">&quot;13_exposure_merge_qc.R&quot;</span>, <span class="st">&quot;18_exposure_time_series.R&quot;</span>,</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="fu">run_missing_scripts</span>(<span class="fu">c</span>(<span class="st">&quot;10_exposure_temperature.R&quot;</span>, <span class="st">&quot;13_exposure_merge_qc.R&quot;</span>, <span class="st">&quot;18_exposure_time_series.R&quot;</span>,</span>
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;20_mortality_deis.R&quot;</span>, <span class="st">&quot;22_mortality_description.R&quot;</span>, <span class="st">&quot;24_emergency_visits.R&quot;</span>, <span class="st">&quot;30_models_main.R&quot;</span>,</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;31_attributable_burden.R&quot;</span>, <span class="st">&quot;32_compound_scenarios.R&quot;</span>, <span class="st">&quot;40_sensitivity_analyses.R&quot;</span>,</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;41_distributed_lag_models.R&quot;</span>))</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;31_attributable_burden.R&quot;</span>, <span class="st">&quot;32_compound_scenarios.R&quot;</span>, <span class="st">&quot;33_exposure_model_choice.R&quot;</span>,</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;40_sensitivity_analyses.R&quot;</span>, <span class="st">&quot;41_distributed_lag_models.R&quot;</span>))</span>
 <span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>read_table <span class="ot">&lt;-</span> <span class="cf">function</span>(file) <span class="fu">fread</span>(<span class="fu">file.path</span>(dir_tables, file), <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>)</span>
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>fmt <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">digits =</span> <span class="dv">0</span>) <span class="fu">formatC</span>(x, <span class="at">format =</span> <span class="st">&quot;f&quot;</span>, <span class="at">digits =</span> digits, <span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>)</span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>flow <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;mortality_flow.csv&quot;</span>)</span>
@@ -1373,361 +1384,465 @@ content: attr(data-tab-title); display: block; margin: 1.2rem 0 0.6rem; font-siz
 <span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>reoi_main <span class="ot">&lt;-</span> reoi_all[outcome <span class="sc">==</span> <span class="st">&quot;non_accidental&quot;</span> <span class="sc">&amp;</span> subgroup <span class="sc">==</span> <span class="st">&quot;all&quot;</span> <span class="sc">&amp;</span> lag <span class="sc">==</span> lag_main,</span>
 <span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>                      <span class="fu">ci</span>(estimate, low, high, <span class="dv">3</span>)]</span>
 <span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>reoi_excluding_zero <span class="ot">&lt;-</span> reoi_all[, <span class="fu">sum</span>(low <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">|</span> high <span class="sc">&lt;</span> <span class="dv">0</span>)]</span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>adjusted <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;sensitivity_adjustment_or.csv&quot;</span>)[</span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>  outcome <span class="sc">==</span> <span class="st">&quot;non_accidental&quot;</span> <span class="sc">&amp;</span> lag <span class="sc">==</span> lag_main <span class="sc">&amp;</span> term <span class="sc">==</span> <span class="st">&quot;e01&quot;</span>]</span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>all_three <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="fu">names</span>(<span class="fu">get_param</span>(<span class="st">&quot;sensitivity&quot;</span>, <span class="st">&quot;adjustment_increments&quot;</span>)), <span class="at">collapse =</span> <span class="st">&quot; + &quot;</span>)</span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>ozone_adjusted <span class="ot">&lt;-</span> adjusted[adjustment <span class="sc">==</span> all_three, <span class="fu">ci</span>(or, or_low, or_high)]</span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>lags_or <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;lags_compound_or.csv&quot;</span>)[outcome <span class="sc">==</span> <span class="st">&quot;non_accidental&quot;</span>]</span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>later <span class="ot">&lt;-</span> lags_or[lag <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;2&quot;</span>, <span class="st">&quot;3&quot;</span>)]</span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>lags_grid <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;lags_grid.csv&quot;</span>)[outcome <span class="sc">==</span> <span class="st">&quot;non_accidental&quot;</span> <span class="sc">&amp;</span> estimable <span class="sc">==</span> <span class="cn">TRUE</span> <span class="sc">&amp;</span></span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>                                           lag <span class="sc">==</span> <span class="st">&quot;cumulative&quot;</span> <span class="sc">&amp;</span> adjustment <span class="sc">==</span> <span class="st">&quot;none&quot;</span>]</span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(lags_grid) <span class="sc">==</span> <span class="fu">uniqueN</span>(lags_grid[, .(heatwave, ozone)]))</span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>burden <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;burden_estimates.csv&quot;</span>)[</span>
-<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>  outcome <span class="sc">==</span> <span class="st">&quot;non_accidental&quot;</span> <span class="sc">&amp;</span> lag <span class="sc">==</span> lag_main <span class="sc">&amp;</span> or_source <span class="sc">==</span> <span class="st">&quot;age-specific&quot;</span> <span class="sc">&amp;</span></span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>    level <span class="sc">==</span> <span class="st">&quot;total&quot;</span> <span class="sc">&amp;</span> category <span class="sc">==</span> <span class="st">&quot;any&quot;</span>]</span>
-<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="co"># The burden in each scenario of the compound exposure with enough deaths in every category</span></span>
-<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>scenario_enough <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;scenario_effects.csv&quot;</span>)[</span>
-<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>  outcome <span class="sc">==</span> <span class="st">&quot;non_accidental&quot;</span> <span class="sc">&amp;</span> lag <span class="sc">==</span> lag_main <span class="sc">&amp;</span> enough_deaths <span class="sc">==</span> <span class="cn">TRUE</span>, .(heatwave, ozone)]</span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>scenario_burden <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;scenario_burden.csv&quot;</span>)[</span>
-<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>  outcome <span class="sc">==</span> <span class="st">&quot;non_accidental&quot;</span> <span class="sc">&amp;</span> lag <span class="sc">==</span> lag_main <span class="sc">&amp;</span> category <span class="sc">==</span> <span class="st">&quot;any&quot;</span>][</span>
-<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>    scenario_enough, on <span class="ot">=</span> .(heatwave, ozone), nomatch <span class="ot">=</span> <span class="cn">NULL</span>]</span>
-<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(scenario_burden) <span class="sc">==</span> <span class="fu">nrow</span>(scenario_enough), <span class="fu">nrow</span>(scenario_burden) <span class="sc">&gt;</span> <span class="dv">1</span>)</span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="co"># The burden with the odds ratios adjusted for the covariates of the plan and humidity</span></span>
-<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>adjusted_covariates <span class="ot">&lt;-</span> <span class="fu">names</span>(<span class="fu">get_param</span>(<span class="st">&quot;sensitivity&quot;</span>, <span class="st">&quot;adjustment_increments&quot;</span>))</span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>burden_adjusted <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;sensitivity_adjustment_burden.csv&quot;</span>)[</span>
-<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>  outcome <span class="sc">==</span> <span class="st">&quot;non_accidental&quot;</span> <span class="sc">&amp;</span> lag <span class="sc">==</span> lag_main <span class="sc">&amp;</span> category <span class="sc">==</span> <span class="st">&quot;any&quot;</span> <span class="sc">&amp;</span></span>
-<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>    adjustment <span class="sc">==</span> <span class="fu">paste</span>(adjusted_covariates, <span class="at">collapse =</span> <span class="st">&quot; + &quot;</span>)]</span>
-<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">identical</span>(adjusted_covariates, <span class="fu">c</span>(<span class="st">&quot;pm25&quot;</span>, <span class="st">&quot;no2&quot;</span>, <span class="st">&quot;hum&quot;</span>)), <span class="fu">nrow</span>(burden_adjusted) <span class="sc">==</span> <span class="dv">1</span>)</span>
-<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="co"># Heatwave days of each municipality over the study period, working definition</span></span>
-<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>heatwave_days <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;series_annual_by_municipality.csv&quot;</span>)[</span>
-<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>  <span class="sc">!</span><span class="fu">is.na</span>(com), .(<span class="at">days =</span> <span class="fu">sum</span>(heatwave_days)), by <span class="ot">=</span> municipality][<span class="fu">order</span>(<span class="sc">-</span>days)]</span>
-<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="co"># Checks of the death records (deliverable 2)</span></span>
-<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>calendar <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;mortality_calendar.csv&quot;</span>)</span>
-<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>deficit_days <span class="ot">&lt;-</span> calendar[deficit <span class="sc">==</span> <span class="cn">TRUE</span>]</span>
-<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>deficit_profile <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;mortality_deficit_profile.csv&quot;</span>)</span>
-<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>profile_pct <span class="ot">&lt;-</span> <span class="cf">function</span>(group) {</span>
-<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>  pct <span class="ot">&lt;-</span> deficit_profile[attribute <span class="sc">==</span> <span class="st">&quot;Kind of cause&quot;</span> <span class="sc">&amp;</span> <span class="fu">grepl</span>(group, value), pct_of_around]</span>
-<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">length</span>(pct) <span class="sc">==</span> <span class="dv">1</span>)</span>
-<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>  pct</span>
-<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>stroke <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;mortality_top_categories.csv&quot;</span>)[cause <span class="sc">==</span> <span class="st">&quot;cerebrovascular&quot;</span>]</span>
-<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>stroke_deaths <span class="ot">&lt;-</span> <span class="cf">function</span>(code) {</span>
-<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>  deaths <span class="ot">&lt;-</span> stroke[category <span class="sc">==</span> code, deaths]</span>
-<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">length</span>(deaths) <span class="sc">==</span> <span class="dv">1</span>)</span>
-<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>  deaths</span>
-<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>quality <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;mortality_quality_by_year.csv&quot;</span>)</span>
-<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>ill_defined_share <span class="ot">&lt;-</span> <span class="cf">function</span>(years) {</span>
-<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>  quality[year <span class="sc">%in%</span> years, <span class="dv">100</span> <span class="sc">*</span> <span class="fu">sum</span>(ill_defined) <span class="sc">/</span> <span class="fu">sum</span>(non_accidental)]</span>
-<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="co"># Deaths of a chapter of the ICD-10 in the warm-season months of a calendar year</span></span>
-<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>chapters <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;mortality_chapters.csv&quot;</span>)</span>
-<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>chapter_year <span class="ot">&lt;-</span> <span class="cf">function</span>(codes_id, year_id) {</span>
-<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>  deaths <span class="ot">&lt;-</span> chapters[codes <span class="sc">==</span> codes_id <span class="sc">&amp;</span> year <span class="sc">==</span> year_id, deaths]</span>
-<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">length</span>(deaths) <span class="sc">==</span> <span class="dv">1</span>)</span>
-<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>  deaths</span>
-<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a><span class="co"># Deaths of a category of a cause group in the first and in the last three years</span></span>
-<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>categories_by_year <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;mortality_top_categories_by_year.csv&quot;</span>)</span>
-<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>category_ends <span class="ot">&lt;-</span> <span class="cf">function</span>(cause_id, category_id) {</span>
-<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>  rows <span class="ot">&lt;-</span> categories_by_year[cause <span class="sc">==</span> cause_id <span class="sc">&amp;</span> category <span class="sc">==</span> category_id]</span>
-<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">nrow</span>(rows) <span class="sc">==</span> <span class="fu">uniqueN</span>(quality<span class="sc">$</span>year))</span>
-<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">first =</span> rows[year <span class="sc">&lt;=</span> <span class="fu">min</span>(year) <span class="sc">+</span> <span class="dv">2</span>, <span class="fu">sum</span>(deaths)], <span class="at">last =</span> rows[year <span class="sc">&gt;=</span> <span class="fu">max</span>(year) <span class="sc">-</span> <span class="dv">2</span>, <span class="fu">sum</span>(deaths)])</span>
-<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>pneumonia <span class="ot">&lt;-</span> <span class="fu">category_ends</span>(<span class="st">&quot;respiratory&quot;</span>, <span class="st">&quot;J18&quot;</span>)</span>
-<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a>essential_hypertension <span class="ot">&lt;-</span> <span class="fu">category_ends</span>(<span class="st">&quot;hypertensive&quot;</span>, <span class="st">&quot;I10&quot;</span>)</span>
-<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a><span class="co"># The yearly files of emergency visits whose dates are read with the month first (annex of</span></span>
-<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a><span class="co"># deliverable 2), and the rows whose week agrees with their date under the other reading</span></span>
-<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a>emergency_reading <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;emergency_date_reading.csv&quot;</span>)</span>
-<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a>emergency_reading[, <span class="st">`</span><span class="at">:=</span><span class="st">`</span>(<span class="at">file_year =</span> <span class="fu">sub</span>(<span class="st">&quot;^.*_([0-9]{4})_.*$&quot;</span>, <span class="st">&quot;</span><span class="sc">\\</span><span class="st">1&quot;</span>, file),</span>
-<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>                         <span class="at">other_reading_pct =</span> <span class="fu">pmin</span>(week_agrees_day_month_pct, week_agrees_month_day_pct))]</span>
-<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a>month_first_years <span class="ot">&lt;-</span> emergency_reading[reading <span class="sc">!=</span> <span class="st">&quot;day/month&quot;</span>, file_year]</span>
-<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">length</span>(month_first_years) <span class="sc">&gt;</span> <span class="dv">1</span>,</span>
-<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a>          emergency_reading[, <span class="fu">all</span>(<span class="fu">pmax</span>(week_agrees_day_month_pct, week_agrees_month_day_pct) <span class="sc">==</span> <span class="dv">100</span>)],</span>
-<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>          <span class="fu">all</span>(emergency_reading<span class="sc">$</span>other_reading_pct <span class="sc">&lt;</span> <span class="dv">200</span> <span class="sc">/</span> <span class="dv">3</span>))</span>
-<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a><span class="co"># The statements of the text about these days, and about the series of the causes</span></span>
-<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(deficit_days) <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="fu">all</span>(<span class="fu">month</span>(<span class="fu">as.Date</span>(deficit_days<span class="sc">$</span>date)) <span class="sc">==</span> <span class="dv">12</span>),</span>
-<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a>          <span class="fu">profile_pct</span>(<span class="st">&quot;^Injuries&quot;</span>) <span class="sc">&gt;</span> <span class="fu">profile_pct</span>(<span class="st">&quot;^Non-accidental&quot;</span>),</span>
-<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a>          <span class="fu">stroke_deaths</span>(<span class="st">&quot;I64&quot;</span>) <span class="sc">&gt;</span> <span class="fu">stroke_deaths</span>(<span class="st">&quot;I63&quot;</span>),</span>
-<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a>          <span class="fu">chapter_year</span>(<span class="st">&quot;E00-E90&quot;</span>, <span class="dv">2018</span>) <span class="sc">&lt;</span> <span class="fl">0.7</span> <span class="sc">*</span> <span class="fu">chapter_year</span>(<span class="st">&quot;E00-E90&quot;</span>, <span class="dv">2016</span>),</span>
-<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>          <span class="fu">chapter_year</span>(<span class="st">&quot;R00-R99&quot;</span>, <span class="dv">2018</span>) <span class="sc">&gt;</span> <span class="fl">1.3</span> <span class="sc">*</span> <span class="fu">chapter_year</span>(<span class="st">&quot;R00-R99&quot;</span>, <span class="dv">2016</span>),</span>
-<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a>          pneumonia[[<span class="st">&quot;last&quot;</span>]] <span class="sc">&gt;</span> <span class="fl">1.3</span> <span class="sc">*</span> pneumonia[[<span class="st">&quot;first&quot;</span>]],</span>
-<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a>          essential_hypertension[[<span class="st">&quot;last&quot;</span>]] <span class="sc">&gt;</span> <span class="dv">2</span> <span class="sc">*</span> essential_hypertension[[<span class="st">&quot;first&quot;</span>]])</span>
-<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a><span class="fu">## The study</span></span>
-<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a>Does a day that is both a heatwave day and a high-ozone day carry a risk of</span>
-<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>death larger than the sum of the two separate risks? The study answers it for</span>
-<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a>the 33 urban municipalities of Santiago (Santiago Province plus Puente Alto)</span>
-<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>in the warm seasons, 1 November to 31 March, of 2009 to 2020, with a</span>
-<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a>space-time-stratified case-crossover design and conditional logistic</span>
-<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a>regression.</span>
-<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>Principal investigator: Estela Blanco, Pontificia Universidad Católica de</span>
-<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a>Chile. Data analysis: Amaru Agüero Jiménez. Funded by ANID FONDECYT 11240322.</span>
-<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a><span class="fu">## Deliverables</span></span>
-<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a>One page for each deliverable of the data analysis, with one section for each</span>
-<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a>product that was requested.</span>
-<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a>::: {.no-download}</span>
-<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="pp">|</span> Deliverable <span class="pp">|</span> Content <span class="pp">|</span> State <span class="pp">|</span></span>
-<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
-<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> <span class="co">[</span><span class="ot">Data verification, quality control and maps of spatio-temporal trends</span><span class="co">](deliverable_1_exposure.html)</span> <span class="pp">|</span> Methodology: sources of the data and definition of every variable; coverage and calendars of the sources, temperature thresholds, the 15 heatwave indicators, quality rules of the air pollution series; validation of the ozone exposure against the hourly SINCA records, by leave-one-station-out cross-validation of IDW and kriging and against the CAMS reanalysis; the exposure dataset for 2009-2020 with its codebook; municipal maps of the exposures for every definition (percentile, threshold, duration, ozone series, interpolation method and cut-off), over the municipalities of the Metropolitan Region; time series of temperature, heatwaves, ozone and compound exposure, for every municipality and for their mean, and across the grid of definitions <span class="pp">|</span> Done <span class="pp">|</span></span>
-<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2 <span class="pp">|</span> <span class="co">[</span><span class="ot">Deaths dataset, case-crossover dataset and mortality summary</span><span class="co">](deliverable_2_mortality.html)</span> <span class="pp">|</span> Methodology: design, source of the death records, selection of the deaths, cause groups, checks of the records, rates and construction of the case-crossover dataset; verification of the death records (fields, cause coding, days with too few records); the clean deaths dataset with its codebook; mortality by cause, age, sex, municipality and year; deaths in time (per day, month, day of the week, rates by year, and the series of every cause group and of every chapter of the ICD-10) and in space (crude and age-standardised rates, maps for every cause, group and measure); the case-crossover dataset with its checks, the exposure at lags 0 to 3, the informative deaths and the analytic dataset ready for the models <span class="pp">|</span> Done <span class="pp">|</span></span>
-<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Annex of deliverable 2: emergency visits and hospital admissions</span><span class="co">](deliverable_2_annex_morbidity.html)</span> <span class="pp">|</span> Two sources of morbidity that are not outcomes of the analysis plan, prepared as the deaths were: the emergency visits of the public network (DEIS, 2009 to 2020) and the admissions to the public hospitals that code their discharges with diagnosis-related groups (GRD, 2019 and 2020). Sources and definitions, verification of the records, clean datasets, counts by cause, age, place and time, and the analytic datasets linked to the exposure <span class="pp">|</span> Done; not in the analysis plan <span class="pp">|</span></span>
-<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 3 <span class="pp">|</span> <span class="co">[</span><span class="ot">Main models, additive interaction and mortality burden</span><span class="co">](deliverable_3_models.html)</span> <span class="pp">|</span> Methodology: the models, the measures of additive interaction and the attributable burden, with their formulas; odds ratios and additive interaction with the working definitions, by cause, age and sex, and across the grid of definitions; the scenarios of the compound exposure (every heatwave definition with every ozone cut-off), with the odds ratios, each exposure at each level of the other, the interaction and the causes; excess deaths by exposure category, age group, year and municipality, and for each scenario with the attributable fractions and the part of the interaction <span class="pp">|</span> Done with the working definitions; to be rerun once they are confirmed <span class="pp">|</span></span>
-<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 4 <span class="pp">|</span> <span class="co">[</span><span class="ot">Sensitivity analyses and publication figures</span><span class="co">](deliverable_4_sensitivity.html)</span> <span class="pp">|</span> Methodology: what each sensitivity analysis changes, the models with all the lags and how the figures are drawn; adjustment for PM2.5, nitrogen dioxide, humidity and temperature, three ozone levels, alternative ozone series; all the lags in one model, across the grid of definitions, distributed lag non-linear model of temperature; publication figures <span class="pp">|</span> Analyses and figures done with the working definitions; final report pending <span class="pp">|</span></span>
-<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a>Three more pages repeat the analysis in Python, independently of the R code,</span>
-<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a>and compare the results with those of R.</span>
-<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a>::: {.no-download}</span>
-<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Page <span class="pp">|</span> Content <span class="pp">|</span></span>
-<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">Exposure dataset in Python</span><span class="co">](py_01_exposure.html)</span> <span class="pp">|</span> Independent rebuild of the exposure dataset, compared with R column by column <span class="pp">|</span></span>
-<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">Mortality and models in Python</span><span class="co">](py_02_models.html)</span> <span class="pp">|</span> Independent rebuild of the selection of deaths, the referent days and the regression, compared with R <span class="pp">|</span></span>
-<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">Burden, sensitivity and lags in Python</span><span class="co">](py_03_burden_sensitivity_lags.html)</span> <span class="pp">|</span> Independent rebuild of the burden, the adjusted models and the models with all the lags, compared with R <span class="pp">|</span></span>
-<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a>Every page shows its code folded next to each result, and each section names</span>
-<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a>the scripts and the files behind its tables and figures. Each table has a button</span>
-<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a>that saves it as an Excel file, and each figure a button that saves it as a</span>
-<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a>PNG at 600 dpi. The R scripts are in</span>
-<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`Code/`</span><span class="co">](https://github.com/AmaruSimonAgueroJimenez/Heatwave-ozone-mortality-Chile/tree/main/Code)</span></span>
-<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a>of the repository.</span>
-<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data in one paragraph</span></span>
-<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-175"><a href="#cb2-175" aria-hidden="true" tabindex="-1"></a>Temperature comes from CR2MET v2.5 (daily maximum and minimum by municipality).</span>
-<span id="cb2-176"><a href="#cb2-176" aria-hidden="true" tabindex="-1"></a>Ozone, PM2.5 and nitrogen dioxide come from the SINCA monitoring network,</span>
-<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a>interpolated to one point per municipality by inverse distance weighting and</span>
-<span id="cb2-178"><a href="#cb2-178" aria-hidden="true" tabindex="-1"></a>ordinary kriging. Deaths come from the open records of the Department of Health</span>
-<span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a>Statistics and Information (DEIS). The exposure dataset has</span>
-<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a><span class="in">`r fmt(alignment$rows[1])`</span> municipality-days; the mortality dataset has</span>
-<span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a><span class="in">`r fmt(flow[step == &quot;Non-accidental cause (A00-R99)&quot;, deaths])`</span> non-accidental</span>
-<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a>deaths.</span>
-<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a><span class="fu">## Findings of the data checks</span></span>
-<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a>These are the points a reader of the results should know before anything else.</span>
-<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a>Each is documented in the deliverable named.</span>
-<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**The reference heatwave script counts consecutive days across</span>
-<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a>   municipalities.** In <span class="in">`HeatWave_PretermBirth_Chile`</span>, the lag that defines</span>
-<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a>   &quot;consecutive days&quot; runs over rows of a table with all municipalities</span>
-<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a>   stacked. This project counts them within each municipality.</span>
-<span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-quality-control)</span>)</span>
-<span id="cb2-194"><a href="#cb2-194" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**CR2MET has no 29 February.** The three leap days of the study period are</span>
-<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a>   filled by interpolation and flagged. (<span class="co">[</span><span class="ot">Deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-quality-control)</span>)</span>
-<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**The delivered ozone series understates the days with most ozone.** Its</span>
-<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a>   station inputs were trimmed at the 99th percentile of the hourly values,</span>
-<span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a>   which removes the afternoon peaks of the hottest days.</span>
-<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-ozone-validation)</span>)</span>
-<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Part of the delivered ozone series rests on imputed station values.**</span>
-<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a>   Station-days without a validated measurement were filled by imputation; the</span>
-<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a>   Independencia monitor, which failed in 2016, has no validated record for</span>
-<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a>   most of that year. (<span class="co">[</span><span class="ot">Deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-ozone-validation)</span>)</span>
-<span id="cb2-204"><a href="#cb2-204" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**The plan names the daily maximum 8-hour mean (MDA8); the delivered series</span>
-<span id="cb2-205"><a href="#cb2-205" aria-hidden="true" tabindex="-1"></a>   is a 24-hour mean.** The exposure dataset now holds three ozone series:</span>
-<span id="cb2-206"><a href="#cb2-206" aria-hidden="true" tabindex="-1"></a>   delivered, 24-hour mean rebuilt from validated records, and MDA8.</span>
-<span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-ozone-validation)</span>)</span>
-<span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**A fixed threshold of 30 °C is not comparable across municipalities**,</span>
-<span id="cb2-209"><a href="#cb2-209" aria-hidden="true" tabindex="-1"></a>   because the CR2MET value of a municipality describes its whole territory,</span>
-<span id="cb2-210"><a href="#cb2-210" aria-hidden="true" tabindex="-1"></a>   mountains included. (<span class="co">[</span><span class="ot">Deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-quality-control)</span>)</span>
-<span id="cb2-211"><a href="#cb2-211" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>**The temperature of a municipality is not always that of the place where</span>
-<span id="cb2-212"><a href="#cb2-212" aria-hidden="true" tabindex="-1"></a>   people live.** <span class="in">`r heatwave_days$municipality[1]`</span> has the most heatwave days</span>
-<span id="cb2-213"><a href="#cb2-213" aria-hidden="true" tabindex="-1"></a>   of the 33 (<span class="in">`r heatwave_days$days[1]`</span> with the working definition, against</span>
-<span id="cb2-214"><a href="#cb2-214" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r min(heatwave_days$days)`</span> to <span class="in">`r heatwave_days$days[2]`</span> in the others): the</span>
-<span id="cb2-215"><a href="#cb2-215" aria-hidden="true" tabindex="-1"></a>   CR2MET series describes the whole territory of the municipality, and its</span>
-<span id="cb2-216"><a href="#cb2-216" aria-hidden="true" tabindex="-1"></a>   hot days come in longer spells.</span>
-<span id="cb2-217"><a href="#cb2-217" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-heatwave-municipalities)</span>)</span>
-<span id="cb2-218"><a href="#cb2-218" aria-hidden="true" tabindex="-1"></a><span class="ss">8. </span>**The deaths of COVID-19 do not enter the outcome.** They fall outside</span>
-<span id="cb2-219"><a href="#cb2-219" aria-hidden="true" tabindex="-1"></a>   non-accidental mortality as defined in the plan (A00-R99), and deliverable</span>
-<span id="cb2-220"><a href="#cb2-220" aria-hidden="true" tabindex="-1"></a>   2 leaves them out of every group it describes, all causes included.</span>
-<span id="cb2-221"><a href="#cb2-221" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 2</span><span class="co">](deliverable_2_mortality.html#sec-records-exclusions)</span>)</span>
-<span id="cb2-222"><a href="#cb2-222" aria-hidden="true" tabindex="-1"></a><span class="ss">9. </span>**<span class="in">`r nrow(deficit_days)`</span> days at the end of December lack most of their</span>
-<span id="cb2-223"><a href="#cb2-223" aria-hidden="true" tabindex="-1"></a>   death records.** They have between</span>
-<span id="cb2-224"><a href="#cb2-224" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(100 * min(deficit_days$ratio))`</span>% and</span>
-<span id="cb2-225"><a href="#cb2-225" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(100 * max(deficit_days$ratio))`</span>% of the deaths expected. What is</span>
-<span id="cb2-226"><a href="#cb2-226" aria-hidden="true" tabindex="-1"></a>   missing are deaths from disease (<span class="in">`r fmt(profile_pct(&quot;^Non-accidental&quot;))`</span>%</span>
-<span id="cb2-227"><a href="#cb2-227" aria-hidden="true" tabindex="-1"></a>   of those of the days around them; injuries,</span>
-<span id="cb2-228"><a href="#cb2-228" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(profile_pct(&quot;^Injuries&quot;))`</span>%), and other days of the last week of</span>
-<span id="cb2-229"><a href="#cb2-229" aria-hidden="true" tabindex="-1"></a>   December have smaller losses.</span>
-<span id="cb2-230"><a href="#cb2-230" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 2</span><span class="co">](deliverable_2_mortality.html#sec-records-calendar)</span>)</span>
-<span id="cb2-231"><a href="#cb2-231" aria-hidden="true" tabindex="-1"></a><span class="ss">10. </span>**Few strokes are coded as ischemic.** Ischemic stroke as the plan</span>
-<span id="cb2-232"><a href="#cb2-232" aria-hidden="true" tabindex="-1"></a>    defines it (I63) has <span class="in">`r fmt(stroke_deaths(&quot;I63&quot;))`</span> deaths, against</span>
-<span id="cb2-233"><a href="#cb2-233" aria-hidden="true" tabindex="-1"></a>    <span class="in">`r fmt(stroke_deaths(&quot;I64&quot;))`</span> coded as stroke not specified as</span>
-<span id="cb2-234"><a href="#cb2-234" aria-hidden="true" tabindex="-1"></a>    hemorrhagic or ischemic (I64).</span>
-<span id="cb2-235"><a href="#cb2-235" aria-hidden="true" tabindex="-1"></a>    (<span class="co">[</span><span class="ot">Deliverable 2</span><span class="co">](deliverable_2_mortality.html#sec-records-causes)</span>)</span>
-<span id="cb2-236"><a href="#cb2-236" aria-hidden="true" tabindex="-1"></a><span class="ss">11. </span>**Ill-defined causes of death grow during the period:** from</span>
-<span id="cb2-237"><a href="#cb2-237" aria-hidden="true" tabindex="-1"></a>    <span class="in">`r fmt(ill_defined_share(min(quality$year) + 0:3), 1)`</span>% of the</span>
-<span id="cb2-238"><a href="#cb2-238" aria-hidden="true" tabindex="-1"></a>    non-accidental deaths in the first four years to</span>
-<span id="cb2-239"><a href="#cb2-239" aria-hidden="true" tabindex="-1"></a>    <span class="in">`r fmt(ill_defined_share(max(quality$year) - 0:3), 1)`</span>% in the last four.</span>
-<span id="cb2-240"><a href="#cb2-240" aria-hidden="true" tabindex="-1"></a>    (<span class="co">[</span><span class="ot">Deliverable 2</span><span class="co">](deliverable_2_mortality.html#sec-records-causes)</span>)</span>
-<span id="cb2-241"><a href="#cb2-241" aria-hidden="true" tabindex="-1"></a><span class="ss">12. </span>**The series of several causes of death break from one year to the</span>
-<span id="cb2-242"><a href="#cb2-242" aria-hidden="true" tabindex="-1"></a>    next.** The deaths of the endocrine, nutritional and metabolic diseases</span>
-<span id="cb2-243"><a href="#cb2-243" aria-hidden="true" tabindex="-1"></a>    go from <span class="in">`r fmt(chapter_year(&quot;E00-E90&quot;, 2016))`</span> in the warm-season months</span>
-<span id="cb2-244"><a href="#cb2-244" aria-hidden="true" tabindex="-1"></a>    of 2016 to <span class="in">`r fmt(chapter_year(&quot;E00-E90&quot;, 2018))`</span> in those of 2018, and</span>
-<span id="cb2-245"><a href="#cb2-245" aria-hidden="true" tabindex="-1"></a>    the ill-defined causes from <span class="in">`r fmt(chapter_year(&quot;R00-R99&quot;, 2016))`</span> to</span>
-<span id="cb2-246"><a href="#cb2-246" aria-hidden="true" tabindex="-1"></a>    <span class="in">`r fmt(chapter_year(&quot;R00-R99&quot;, 2018))`</span>; among the groups of the plan, the</span>
-<span id="cb2-247"><a href="#cb2-247" aria-hidden="true" tabindex="-1"></a>    respiratory deaths rise with pneumonia and the hypertensive diseases with</span>
-<span id="cb2-248"><a href="#cb2-248" aria-hidden="true" tabindex="-1"></a>    essential hypertension. Changes like these are what a change in the</span>
-<span id="cb2-249"><a href="#cb2-249" aria-hidden="true" tabindex="-1"></a>    certification or in the coding of the cause produces. Non-accidental</span>
-<span id="cb2-250"><a href="#cb2-250" aria-hidden="true" tabindex="-1"></a>    mortality as a whole does not show them; the specific causes can.</span>
-<span id="cb2-251"><a href="#cb2-251" aria-hidden="true" tabindex="-1"></a>    (<span class="co">[</span><span class="ot">Deliverable 2</span><span class="co">](deliverable_2_mortality.html#sec-time-chapters)</span>)</span>
-<span id="cb2-252"><a href="#cb2-252" aria-hidden="true" tabindex="-1"></a><span class="ss">13. </span>**<span class="in">`r length(month_first_years)`</span> yearly files of emergency visits write</span>
-<span id="cb2-253"><a href="#cb2-253" aria-hidden="true" tabindex="-1"></a>    the day and the month exchanged.** In the public files of emergency</span>
-<span id="cb2-254"><a href="#cb2-254" aria-hidden="true" tabindex="-1"></a>    visits of <span class="in">`r paste(paste(month_first_years[-length(month_first_years)], collapse = &quot;, &quot;), &quot;and&quot;, month_first_years[length(month_first_years)])`</span>,</span>
-<span id="cb2-255"><a href="#cb2-255" aria-hidden="true" tabindex="-1"></a>    the dates whose day is 12 or less are written month/day/year. The</span>
-<span id="cb2-256"><a href="#cb2-256" aria-hidden="true" tabindex="-1"></a>    epidemiological week that every row carries shows it: in each file one</span>
-<span id="cb2-257"><a href="#cb2-257" aria-hidden="true" tabindex="-1"></a>    reading of the dates gives every row its week, and the other fails in</span>
-<span id="cb2-258"><a href="#cb2-258" aria-hidden="true" tabindex="-1"></a>    more than a third of the rows. Emergency visits are not an outcome of</span>
-<span id="cb2-259"><a href="#cb2-259" aria-hidden="true" tabindex="-1"></a>    the plan; the finding concerns whoever uses those files.</span>
-<span id="cb2-260"><a href="#cb2-260" aria-hidden="true" tabindex="-1"></a>    (<span class="co">[</span><span class="ot">Annex of deliverable 2</span><span class="co">](deliverable_2_annex_morbidity.html#sec-emergency-dates)</span>)</span>
-<span id="cb2-261"><a href="#cb2-261" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-262"><a href="#cb2-262" aria-hidden="true" tabindex="-1"></a><span class="fu">## Preliminary results</span></span>
-<span id="cb2-263"><a href="#cb2-263" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-264"><a href="#cb2-264" aria-hidden="true" tabindex="-1"></a>With the working definitions, which the principal investigator has not</span>
-<span id="cb2-265"><a href="#cb2-265" aria-hidden="true" tabindex="-1"></a>confirmed (heatwave <span class="in">`r get_param(&quot;models&quot;, &quot;heatwave_main&quot;)`</span>, ozone above the</span>
-<span id="cb2-266"><a href="#cb2-266" aria-hidden="true" tabindex="-1"></a><span class="in">`r get_param(&quot;models&quot;, &quot;ozone_cutoff_main&quot;)`</span>th percentile of the municipality</span>
-<span id="cb2-267"><a href="#cb2-267" aria-hidden="true" tabindex="-1"></a>in the delivered series, lag <span class="in">`r lag_main`</span>). They are not findings to cite.</span>
-<span id="cb2-268"><a href="#cb2-268" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-269"><a href="#cb2-269" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Odds of non-accidental death against days with neither exposure:**</span>
-<span id="cb2-270"><a href="#cb2-270" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r or_main(&quot;e10&quot;)`</span> on heatwave-only days, <span class="in">`r or_main(&quot;e01&quot;)`</span> on</span>
-<span id="cb2-271"><a href="#cb2-271" aria-hidden="true" tabindex="-1"></a>   high-ozone-only days and <span class="in">`r or_main(&quot;e11&quot;)`</span> on days with both.</span>
-<span id="cb2-272"><a href="#cb2-272" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 3</span><span class="co">](deliverable_3_models.html#sec-models)</span>)</span>
-<span id="cb2-273"><a href="#cb2-273" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**No additive interaction:** REOI <span class="in">`r reoi_main`</span>. Across causes, age groups,</span>
-<span id="cb2-274"><a href="#cb2-274" aria-hidden="true" tabindex="-1"></a>   sex and lags, <span class="in">`r reoi_excluding_zero`</span> of the <span class="in">`r nrow(reoi_all)`</span> intervals</span>
-<span id="cb2-275"><a href="#cb2-275" aria-hidden="true" tabindex="-1"></a>   exclude zero, in both directions, about what chance alone gives.</span>
-<span id="cb2-276"><a href="#cb2-276" aria-hidden="true" tabindex="-1"></a>   Adjustment and the choice of ozone series do not change it.</span>
-<span id="cb2-277"><a href="#cb2-277" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverables 3</span><span class="co">](deliverable_3_models.html#sec-interaction)</span> and</span>
-<span id="cb2-278"><a href="#cb2-278" aria-hidden="true" tabindex="-1"></a>   <span class="co">[</span><span class="ot">4</span><span class="co">](deliverable_4_sensitivity.html#sec-sensitivity)</span>)</span>
-<span id="cb2-279"><a href="#cb2-279" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**The associations are on the day of exposure and the day after.** With</span>
-<span id="cb2-280"><a href="#cb2-280" aria-hidden="true" tabindex="-1"></a>   the four lags in one model the odds ratios at lags 2 and 3 lie between</span>
-<span id="cb2-281"><a href="#cb2-281" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(min(later$or), 2)`</span> and <span class="in">`r fmt(max(later$or), 2)`</span>.</span>
-<span id="cb2-282"><a href="#cb2-282" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 4</span><span class="co">](deliverable_4_sensitivity.html#sec-lag-structure)</span>)</span>
-<span id="cb2-283"><a href="#cb2-283" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Over the four days after exposure the picture is less clear.** With the</span>
-<span id="cb2-284"><a href="#cb2-284" aria-hidden="true" tabindex="-1"></a>   four lags in one model the cumulative REOI is positive in</span>
-<span id="cb2-285"><a href="#cb2-285" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r lags_grid[estimate_reoi &gt; 0, .N]`</span> of the <span class="in">`r nrow(lags_grid)`</span> combinations</span>
-<span id="cb2-286"><a href="#cb2-286" aria-hidden="true" tabindex="-1"></a>   of heatwave definition and ozone cut-off, and its interval excludes zero in</span>
-<span id="cb2-287"><a href="#cb2-287" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r lags_grid[low_reoi &gt; 0, .N]`</span>, mostly with the 30 °C and EHF definitions.</span>
-<span id="cb2-288"><a href="#cb2-288" aria-hidden="true" tabindex="-1"></a>   With the working definition it has the same sign and an interval that</span>
-<span id="cb2-289"><a href="#cb2-289" aria-hidden="true" tabindex="-1"></a>   includes zero. Exploratory. (<span class="co">[</span><span class="ot">Deliverable 4</span><span class="co">](deliverable_4_sensitivity.html#sec-lag-structure)</span>)</span>
-<span id="cb2-290"><a href="#cb2-290" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**The association with high ozone alone does not survive adjustment:**</span>
-<span id="cb2-291"><a href="#cb2-291" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r ozone_adjusted`</span> with PM2.5, nitrogen dioxide and humidity in the model,</span>
-<span id="cb2-292"><a href="#cb2-292" aria-hidden="true" tabindex="-1"></a>   and most of the association of ozone is shared with temperature.</span>
-<span id="cb2-293"><a href="#cb2-293" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 4</span><span class="co">](deliverable_4_sensitivity.html#sec-sensitivity)</span>)</span>
-<span id="cb2-294"><a href="#cb2-294" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**Attributable burden:** <span class="in">`r ci(burden$excess, burden$excess_low, burden$excess_high, 0)`</span></span>
-<span id="cb2-295"><a href="#cb2-295" aria-hidden="true" tabindex="-1"></a>   excess deaths in the warm seasons of 2009 to 2020,</span>
-<span id="cb2-296"><a href="#cb2-296" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(burden$excess_pct_of_deaths, 1)`</span>% of the non-accidental deaths, with</span>
-<span id="cb2-297"><a href="#cb2-297" aria-hidden="true" tabindex="-1"></a>   unadjusted odds ratios. (<span class="co">[</span><span class="ot">Deliverable 3</span><span class="co">](deliverable_3_models.html#sec-burden)</span>)</span>
-<span id="cb2-298"><a href="#cb2-298" aria-hidden="true" tabindex="-1"></a>   With PM2.5, nitrogen dioxide and humidity in the model:</span>
-<span id="cb2-299"><a href="#cb2-299" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r ci(burden_adjusted$excess, burden_adjusted$excess_low, burden_adjusted$excess_high, 0)`</span>,</span>
-<span id="cb2-300"><a href="#cb2-300" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(burden_adjusted$excess_pct_of_deaths, 1)`</span>% of the deaths.</span>
-<span id="cb2-301"><a href="#cb2-301" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Adjusted</span><span class="co">](deliverable_3_models.html#sec-burden-adjusted)</span>)</span>
-<span id="cb2-302"><a href="#cb2-302" aria-hidden="true" tabindex="-1"></a>   The number depends on the definition of the compound exposure: across the</span>
-<span id="cb2-303"><a href="#cb2-303" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r nrow(scenario_burden)`</span> scenarios of heatwave definition and ozone cut-off</span>
-<span id="cb2-304"><a href="#cb2-304" aria-hidden="true" tabindex="-1"></a>   with enough deaths it goes from <span class="in">`r fmt(min(scenario_burden$excess))`</span> to</span>
-<span id="cb2-305"><a href="#cb2-305" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(max(scenario_burden$excess))`</span> excess deaths,</span>
-<span id="cb2-306"><a href="#cb2-306" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(min(scenario_burden$excess_pct_of_deaths), 1)`</span>% to</span>
-<span id="cb2-307"><a href="#cb2-307" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(max(scenario_burden$excess_pct_of_deaths), 1)`</span>% of the deaths.</span>
-<span id="cb2-308"><a href="#cb2-308" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Scenarios</span><span class="co">](deliverable_3_models.html#sec-burden-scenarios)</span>)</span>
-<span id="cb2-309"><a href="#cb2-309" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-310"><a href="#cb2-310" aria-hidden="true" tabindex="-1"></a><span class="fu">## Decisions pending</span></span>
-<span id="cb2-311"><a href="#cb2-311" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-312"><a href="#cb2-312" aria-hidden="true" tabindex="-1"></a>The pipeline runs on working values marked <span class="in">`TO CONFIRM`</span> in</span>
-<span id="cb2-313"><a href="#cb2-313" aria-hidden="true" tabindex="-1"></a><span class="in">`config/config.yml`</span>. Changing one of them and running <span class="in">`Code/run_all.R`</span> rebuilds</span>
-<span id="cb2-314"><a href="#cb2-314" aria-hidden="true" tabindex="-1"></a>everything.</span>
-<span id="cb2-315"><a href="#cb2-315" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-316"><a href="#cb2-316" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Decision <span class="pp">|</span> Working value <span class="pp">|</span> Alternatives <span class="pp">|</span></span>
-<span id="cb2-317"><a href="#cb2-317" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
-<span id="cb2-318"><a href="#cb2-318" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 29 February <span class="pp">|</span> Interpolated <span class="pp">|</span> Left missing <span class="pp">|</span></span>
-<span id="cb2-319"><a href="#cb2-319" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Temperature of the municipalities that reach into the Andes <span class="pp">|</span> The CR2MET series of the whole territory, as delivered <span class="pp">|</span> Temperature at the municipal building or over the urban area, requested from the author of CR2MET (pending); models without the municipality as a sensitivity analysis <span class="pp">|</span></span>
-<span id="cb2-320"><a href="#cb2-320" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Ozone series of the main analysis <span class="pp">|</span> Delivered 24-hour mean (<span class="in">`o3`</span>) <span class="pp">|</span> Rebuilt 24-hour mean (<span class="in">`o3obs`</span>), MDA8 (<span class="in">`o3mda8`</span>) <span class="pp">|</span></span>
-<span id="cb2-321"><a href="#cb2-321" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Status of the hourly records <span class="pp">|</span> Validated only <span class="pp">|</span> Also preliminary and not validated <span class="pp">|</span></span>
-<span id="cb2-322"><a href="#cb2-322" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Interpolation method of the main analysis <span class="pp">|</span> IDW <span class="pp">|</span> Ordinary kriging <span class="pp">|</span></span>
-<span id="cb2-323"><a href="#cb2-323" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Scope of the ozone percentiles <span class="pp">|</span> Within each municipality <span class="pp">|</span> Pooled <span class="pp">|</span></span>
-<span id="cb2-324"><a href="#cb2-324" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Kriging values below zero <span class="pp">|</span> Set to missing <span class="pp">|</span> Truncated at zero <span class="pp">|</span></span>
-<span id="cb2-325"><a href="#cb2-325" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Headline definitions of the models <span class="pp">|</span> Heatwave <span class="in">`hw_p95_2d`</span>, ozone above the 75th percentile <span class="pp">|</span> Any cell of the grid <span class="pp">|</span></span>
-<span id="cb2-326"><a href="#cb2-326" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Primary lag <span class="pp">|</span> Lag 0 <span class="pp">|</span> Lag 1, or lags 0 to 3 together <span class="pp">|</span></span>
-<span id="cb2-327"><a href="#cb2-327" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Reference category <span class="pp">|</span> Every non-heatwave day at or below the ozone cut-off <span class="pp">|</span> Ozone at or below the 50th percentile, as worded in the plan <span class="pp">|</span></span>
-<span id="cb2-328"><a href="#cb2-328" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Temperature in the continuous models <span class="pp">|</span> Percentile within the municipality, warm season <span class="pp">|</span> Degrees Celsius <span class="pp">|</span></span>
-<span id="cb2-329"><a href="#cb2-329" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Age groups of the rates per 100,000, which are rates of the warm-season months <span class="pp">|</span> 0-64 and 65 or more (INE gives one group for 80 or more) <span class="pp">|</span> Another population source for 65-84 and 85 or more <span class="pp">|</span></span>
-<span id="cb2-330"><a href="#cb2-330" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> The warm-season months of the pandemic (2020) <span class="pp">|</span> Kept, without the deaths of COVID-19 <span class="pp">|</span> Excluded <span class="pp">|</span></span>
-<span id="cb2-331"><a href="#cb2-331" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Days at the end of December with too few death records <span class="pp">|</span> Kept <span class="pp">|</span> Models without the deaths whose referent days include one of them, as a sensitivity analysis; ask DEIS about those days <span class="pp">|</span></span>
-<span id="cb2-332"><a href="#cb2-332" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Ischemic stroke <span class="pp">|</span> I63, as in the plan <span class="pp">|</span> I63 and I64 (stroke not specified); acute stroke as one group, I60 to I64 <span class="pp">|</span></span>
-<span id="cb2-333"><a href="#cb2-333" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Standard population of the age-standardised rates <span class="pp">|</span> The 33 municipalities over the study years <span class="pp">|</span> A national or an international standard <span class="pp">|</span></span>
-<span id="cb2-334"><a href="#cb2-334" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Breaks in the series of the specific causes (endocrine, ill-defined, pneumonia, essential hypertension) <span class="pp">|</span> Deaths counted by the code of the records, as they are <span class="pp">|</span> Ask DEIS whether the certification or the coding of the underlying cause changed, and in which years <span class="pp">|</span></span>
-<span id="cb2-335"><a href="#cb2-335" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Abbreviations of the municipalities on the maps <span class="pp">|</span> Three letters, in <span class="in">`config/municipality_abbreviations.csv`</span> <span class="pp">|</span> Others <span class="pp">|</span></span>
-<span id="cb2-336"><a href="#cb2-336" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Emergency visits and hospital admissions (<span class="co">[</span><span class="ot">annex of deliverable 2</span><span class="co">](deliverable_2_annex_morbidity.html#sec-points-to-settle)</span>), which are not in the analysis plan <span class="pp">|</span> Verified, described and linked to the exposure; not modelled <span class="pp">|</span> Model them as further outcomes, with their own section of the plan <span class="pp">|</span></span>
-<span id="cb2-337"><a href="#cb2-337" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-338"><a href="#cb2-338" aria-hidden="true" tabindex="-1"></a>Settled: the calculation of the temperature percentiles. The principal</span>
-<span id="cb2-339"><a href="#cb2-339" aria-hidden="true" tabindex="-1"></a>investigator refers it to the article of the reference study and to its code;</span>
-<span id="cb2-340"><a href="#cb2-340" aria-hidden="true" tabindex="-1"></a>the percentiles are computed as in that code, over all the days of the year,</span>
-<span id="cb2-341"><a href="#cb2-341" aria-hidden="true" tabindex="-1"></a>and over the years of that study they return its published thresholds</span>
-<span id="cb2-342"><a href="#cb2-342" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">Deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-thresholds-reference)</span>). The</span>
-<span id="cb2-343"><a href="#cb2-343" aria-hidden="true" tabindex="-1"></a>principal investigator confirmed on 27 November 2026 that the percentiles are</span>
-<span id="cb2-344"><a href="#cb2-344" aria-hidden="true" tabindex="-1"></a>computed over the whole period, not over the warm season only.</span>
-<span id="cb2-345"><a href="#cb2-345" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-346"><a href="#cb2-346" aria-hidden="true" tabindex="-1"></a>Settled as well: the outcome is mortality from all causes except the external</span>
-<span id="cb2-347"><a href="#cb2-347" aria-hidden="true" tabindex="-1"></a>ones. It is what the aims of the plan call all-cause mortality and what its</span>
-<span id="cb2-348"><a href="#cb2-348" aria-hidden="true" tabindex="-1"></a>list of outcomes defines as non-accidental mortality (A00-R99)</span>
-<span id="cb2-349"><a href="#cb2-349" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">Deliverable 2</span><span class="co">](deliverable_2_mortality.html#sec-methods-causes)</span>). The</span>
-<span id="cb2-350"><a href="#cb2-350" aria-hidden="true" tabindex="-1"></a>deaths coded as COVID-19 (U07) do not enter it, and deliverable 2 leaves them</span>
-<span id="cb2-351"><a href="#cb2-351" aria-hidden="true" tabindex="-1"></a>out of every group it describes, all causes included</span>
-<span id="cb2-352"><a href="#cb2-352" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">Deliverable 2</span><span class="co">](deliverable_2_mortality.html#sec-records-exclusions)</span>).</span>
-<span id="cb2-353"><a href="#cb2-353" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-354"><a href="#cb2-354" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reproducing the work</span></span>
-<span id="cb2-355"><a href="#cb2-355" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-356"><a href="#cb2-356" aria-hidden="true" tabindex="-1"></a>Two commands, from the project folder, run everything:</span>
-<span id="cb2-357"><a href="#cb2-357" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-358"><a href="#cb2-358" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-359"><a href="#cb2-359" aria-hidden="true" tabindex="-1"></a><span class="in">Rscript Code/run_all.R</span></span>
-<span id="cb2-360"><a href="#cb2-360" aria-hidden="true" tabindex="-1"></a><span class="in">python3 Code/run_python.py</span></span>
-<span id="cb2-361"><a href="#cb2-361" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-362"><a href="#cb2-362" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-363"><a href="#cb2-363" aria-hidden="true" tabindex="-1"></a>The first is the R pipeline, which in RStudio is started with the Source button</span>
-<span id="cb2-364"><a href="#cb2-364" aria-hidden="true" tabindex="-1"></a>on <span class="in">`Code/run_all.R`</span>. It installs the R packages that are missing, checks the</span>
-<span id="cb2-365"><a href="#cb2-365" aria-hidden="true" tabindex="-1"></a>inputs, runs the checks of the methods, the scripts in order and the R</span>
-<span id="cb2-366"><a href="#cb2-366" aria-hidden="true" tabindex="-1"></a>reports, and then compares every table with its copy from before the run. The</span>
-<span id="cb2-367"><a href="#cb2-367" aria-hidden="true" tabindex="-1"></a>second renders the reports written in Python, which compare their own results</span>
-<span id="cb2-368"><a href="#cb2-368" aria-hidden="true" tabindex="-1"></a>with those of R; it prepares its Python packages by itself and is not needed</span>
-<span id="cb2-369"><a href="#cb2-369" aria-hidden="true" tabindex="-1"></a>by the first. A report that is rendered on its own first runs the scripts it</span>
-<span id="cb2-370"><a href="#cb2-370" aria-hidden="true" tabindex="-1"></a>reads from that have not been run. The whole project runs from its own folder:</span>
-<span id="cb2-371"><a href="#cb2-371" aria-hidden="true" tabindex="-1"></a>the scripts find it through the RStudio project file, and no path of a</span>
-<span id="cb2-372"><a href="#cb2-372" aria-hidden="true" tabindex="-1"></a>particular computer appears in the code. Three files make a run repeatable on</span>
-<span id="cb2-373"><a href="#cb2-373" aria-hidden="true" tabindex="-1"></a>another computer:</span>
-<span id="cb2-374"><a href="#cb2-374" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-375"><a href="#cb2-375" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`Data/input_manifest.csv`</span> gives the size and checksum of every input file.</span>
-<span id="cb2-376"><a href="#cb2-376" aria-hidden="true" tabindex="-1"></a>  Each script stops if an input is missing or is not the listed file. The</span>
-<span id="cb2-377"><a href="#cb2-377" aria-hidden="true" tabindex="-1"></a>  inputs and their sources are described in <span class="in">`Data/README.md`</span>; none of the data</span>
-<span id="cb2-378"><a href="#cb2-378" aria-hidden="true" tabindex="-1"></a>  are in the repository.</span>
-<span id="cb2-379"><a href="#cb2-379" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`Output/run_environment.txt`</span> and <span class="in">`Output/run_environment_python.txt`</span></span>
-<span id="cb2-380"><a href="#cb2-380" aria-hidden="true" tabindex="-1"></a>  describe the machine that last ran each of the two, which produced the</span>
-<span id="cb2-381"><a href="#cb2-381" aria-hidden="true" tabindex="-1"></a>  tables of the repository: system, R, Quarto, Python and package versions.</span>
-<span id="cb2-382"><a href="#cb2-382" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`renv.lock`</span> and <span class="in">`requirements.txt`</span> hold a complete set of package versions,</span>
-<span id="cb2-383"><a href="#cb2-383" aria-hidden="true" tabindex="-1"></a>  those of the first machine on which the project was run. The two files above</span>
-<span id="cb2-384"><a href="#cb2-384" aria-hidden="true" tabindex="-1"></a>  list where a machine differs from them.</span>
-<span id="cb2-385"><a href="#cb2-385" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-386"><a href="#cb2-386" aria-hidden="true" tabindex="-1"></a>The pipeline has been run from the inputs on two machines: Linux with R 4.3.3,</span>
-<span id="cb2-387"><a href="#cb2-387" aria-hidden="true" tabindex="-1"></a>and macOS on Apple silicon with R 4.5.2 and the current packages. The results</span>
-<span id="cb2-388"><a href="#cb2-388" aria-hidden="true" tabindex="-1"></a>of the main analysis agree between them within a relative difference of 2e-11.</span>
-<span id="cb2-389"><a href="#cb2-389" aria-hidden="true" tabindex="-1"></a>The results built on the ordinary kriging that the project computes itself</span>
-<span id="cb2-390"><a href="#cb2-390" aria-hidden="true" tabindex="-1"></a>(the rebuilt series <span class="in">`o3obs_ok`</span> and <span class="in">`o3mda8_ok`</span>, and the cross-validation) differ</span>
-<span id="cb2-391"><a href="#cb2-391" aria-hidden="true" tabindex="-1"></a>from the third decimal of their odds ratios: on about one day in a hundred the</span>
-<span id="cb2-392"><a href="#cb2-392" aria-hidden="true" tabindex="-1"></a>kriging system is close to singular and its solution changes with rounding in</span>
-<span id="cb2-393"><a href="#cb2-393" aria-hidden="true" tabindex="-1"></a>the last digit, which the two machines do not do in the same way. Inverse</span>
-<span id="cb2-394"><a href="#cb2-394" aria-hidden="true" tabindex="-1"></a>distance weighting, used for the main analysis, gives the same values on both.</span>
-<span id="cb2-395"><a href="#cb2-395" aria-hidden="true" tabindex="-1"></a>On each machine a second run gives the tables of the first. The section</span>
-<span id="cb2-396"><a href="#cb2-396" aria-hidden="true" tabindex="-1"></a>&quot;Reproducibility&quot; of the README of the repository has the details.</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="co"># What the text says of the interaction: intervals that exclude zero in both directions, about as</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="co"># many as chance alone gives (5%); none with adjustment, and no more than chance with the other</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="co"># ozone series</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>reoi_adjusted <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;sensitivity_adjustment_interaction.csv&quot;</span>)[measure <span class="sc">==</span> <span class="st">&quot;REOI&quot;</span>]</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>reoi_series <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;sensitivity_ozone_series.csv&quot;</span>)</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(reoi_all[, <span class="fu">any</span>(low <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">&amp;</span> <span class="fu">any</span>(high <span class="sc">&lt;</span> <span class="dv">0</span>)],</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>          reoi_excluding_zero <span class="sc">&gt;=</span> <span class="fl">0.02</span> <span class="sc">*</span> <span class="fu">nrow</span>(reoi_all), reoi_excluding_zero <span class="sc">&lt;=</span> <span class="fl">0.08</span> <span class="sc">*</span> <span class="fu">nrow</span>(reoi_all),</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>          reoi_adjusted[, <span class="fu">all</span>(<span class="fu">as.numeric</span>(low) <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="fu">as.numeric</span>(high) <span class="sc">&gt;</span> <span class="dv">0</span>)],</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>          reoi_series[, <span class="fu">sum</span>(low_reoi <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">|</span> high_reoi <span class="sc">&lt;</span> <span class="dv">0</span>)] <span class="sc">&lt;=</span> <span class="fl">0.05</span> <span class="sc">*</span> <span class="fu">nrow</span>(reoi_series))</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>adjusted <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;sensitivity_adjustment_or.csv&quot;</span>)[</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>  outcome <span class="sc">==</span> <span class="st">&quot;non_accidental&quot;</span> <span class="sc">&amp;</span> lag <span class="sc">==</span> lag_main <span class="sc">&amp;</span> term <span class="sc">==</span> <span class="st">&quot;e01&quot;</span>]</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>all_three <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="fu">names</span>(<span class="fu">get_param</span>(<span class="st">&quot;sensitivity&quot;</span>, <span class="st">&quot;adjustment_increments&quot;</span>)), <span class="at">collapse =</span> <span class="st">&quot; + &quot;</span>)</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>ozone_adjusted <span class="ot">&lt;-</span> adjusted[adjustment <span class="sc">==</span> all_three, <span class="fu">ci</span>(or, or_low, or_high)]</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>  <span class="co"># the association with high ozone alone does not survive adjustment</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>  adjusted[adjustment <span class="sc">==</span> all_three, .N <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> or_low <span class="sc">&lt;</span> <span class="dv">1</span> <span class="sc">&amp;</span> or_high <span class="sc">&gt;</span> <span class="dv">1</span>],</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>  <span class="co"># most of it is shared with temperature: with temperature in the model its excess falls by more than half</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>  adjusted[adjustment <span class="sc">==</span> <span class="st">&quot;temperature&quot;</span>, or <span class="sc">-</span> <span class="dv">1</span>] <span class="sc">&lt;</span> <span class="fl">0.5</span> <span class="sc">*</span> adjusted[adjustment <span class="sc">==</span> <span class="st">&quot;none&quot;</span>, or <span class="sc">-</span> <span class="dv">1</span>]</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>lags_or <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;lags_compound_or.csv&quot;</span>)[outcome <span class="sc">==</span> <span class="st">&quot;non_accidental&quot;</span>]</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>later <span class="ot">&lt;-</span> lags_or[lag <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;2&quot;</span>, <span class="st">&quot;3&quot;</span>)]</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>lags_grid <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;lags_grid.csv&quot;</span>)[outcome <span class="sc">==</span> <span class="st">&quot;non_accidental&quot;</span> <span class="sc">&amp;</span> estimable <span class="sc">==</span> <span class="cn">TRUE</span> <span class="sc">&amp;</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>                                           lag <span class="sc">==</span> <span class="st">&quot;cumulative&quot;</span> <span class="sc">&amp;</span> adjustment <span class="sc">==</span> <span class="st">&quot;none&quot;</span>]</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>lags_working <span class="ot">&lt;-</span> lags_grid[heatwave <span class="sc">==</span> <span class="fu">unique</span>(main_or<span class="sc">$</span>heatwave) <span class="sc">&amp;</span> ozone <span class="sc">==</span> <span class="fu">unique</span>(main_or<span class="sc">$</span>ozone)]</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(lags_grid) <span class="sc">==</span> <span class="fu">uniqueN</span>(lags_grid[, .(heatwave, ozone)]),</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>          <span class="co"># the associations are on the day of exposure and the day after: with the four lags in one</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>          <span class="co"># model the days with both have an interval above 1 at lags 0 and 1, and at lags 2 and 3</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>          <span class="co"># every interval includes 1</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>          lags_or[category <span class="sc">==</span> <span class="st">&quot;e11&quot;</span> <span class="sc">&amp;</span> lag <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;0&quot;</span>, <span class="st">&quot;1&quot;</span>), .N <span class="sc">==</span> <span class="dv">2</span> <span class="sc">&amp;</span> <span class="fu">all</span>(or_low <span class="sc">&gt;</span> <span class="dv">1</span>)],</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>          <span class="fu">nrow</span>(later) <span class="sc">==</span> <span class="dv">6</span>, later[, <span class="fu">all</span>(or_low <span class="sc">&lt;</span> <span class="dv">1</span> <span class="sc">&amp;</span> or_high <span class="sc">&gt;</span> <span class="dv">1</span>)],</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>          <span class="co"># over the window: the cells above zero are mostly of the 30 C and EHF definitions, and the</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>          <span class="co"># working definition has a positive REOI with an interval that includes zero</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>          lags_grid[low_reoi <span class="sc">&gt;</span> <span class="dv">0</span>, .N <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> <span class="fu">mean</span>(<span class="fu">grepl</span>(<span class="st">&quot;^hw_(30c|ehf)_&quot;</span>, heatwave)) <span class="sc">&gt;</span> <span class="fl">0.5</span>],</span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>          <span class="fu">nrow</span>(lags_working) <span class="sc">==</span> <span class="dv">1</span>, lags_working[, estimate_reoi <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> low_reoi <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> high_reoi <span class="sc">&gt;</span> <span class="dv">0</span>])</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>burden <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;burden_estimates.csv&quot;</span>)[</span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>  outcome <span class="sc">==</span> <span class="st">&quot;non_accidental&quot;</span> <span class="sc">&amp;</span> lag <span class="sc">==</span> lag_main <span class="sc">&amp;</span> or_source <span class="sc">==</span> <span class="st">&quot;age-specific&quot;</span> <span class="sc">&amp;</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>    level <span class="sc">==</span> <span class="st">&quot;total&quot;</span> <span class="sc">&amp;</span> category <span class="sc">==</span> <span class="st">&quot;any&quot;</span>]</span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="co"># The burden in each scenario of the compound exposure with enough deaths in every category</span></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>scenario_enough <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;scenario_effects.csv&quot;</span>)[</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>  outcome <span class="sc">==</span> <span class="st">&quot;non_accidental&quot;</span> <span class="sc">&amp;</span> lag <span class="sc">==</span> lag_main <span class="sc">&amp;</span> enough_deaths <span class="sc">==</span> <span class="cn">TRUE</span>, .(heatwave, ozone)]</span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>scenario_burden <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;scenario_burden.csv&quot;</span>)[</span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>  outcome <span class="sc">==</span> <span class="st">&quot;non_accidental&quot;</span> <span class="sc">&amp;</span> lag <span class="sc">==</span> lag_main <span class="sc">&amp;</span> category <span class="sc">==</span> <span class="st">&quot;any&quot;</span>][</span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>    scenario_enough, on <span class="ot">=</span> .(heatwave, ozone), nomatch <span class="ot">=</span> <span class="cn">NULL</span>]</span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(scenario_burden) <span class="sc">==</span> <span class="fu">nrow</span>(scenario_enough), <span class="fu">nrow</span>(scenario_burden) <span class="sc">&gt;</span> <span class="dv">1</span>)</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a><span class="co"># The exposure and the design with the best fit (deliverable 3), for the outcome that decides</span></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>choice_outcome <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">get_param</span>(<span class="st">&quot;selection&quot;</span>, <span class="st">&quot;outcomes&quot;</span>))[<span class="dv">1</span>]</span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>choice_ranks <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;selection_exposures.csv&quot;</span>)[outcome <span class="sc">==</span> choice_outcome]</span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>choice_best <span class="ot">&lt;-</span> choice_ranks[best <span class="sc">==</span> <span class="cn">TRUE</span>]</span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>choice_fit <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;selection_fit.csv&quot;</span>)[</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>  outcome <span class="sc">==</span> choice_outcome <span class="sc">&amp;</span> best <span class="sc">==</span> <span class="cn">TRUE</span> <span class="sc">&amp;</span> adjustment <span class="sc">==</span> <span class="st">&quot;none&quot;</span>]</span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>choice_design <span class="ot">&lt;-</span> choice_fit[chosen <span class="sc">==</span> <span class="cn">TRUE</span>, design]</span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>choice_plan <span class="ot">&lt;-</span> choice_fit[design <span class="sc">==</span> <span class="st">&quot;case_crossover&quot;</span>]</span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>design_words <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">case_crossover =</span> <span class="st">&quot;the case-crossover design of the plan&quot;</span>,</span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>                  <span class="at">two_stage =</span> <span class="st">&quot;the time series in two stages&quot;</span>,</span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>                  <span class="at">case_time_series =</span> <span class="st">&quot;the case time series&quot;</span>)</span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(choice_best) <span class="sc">==</span> <span class="dv">1</span>, <span class="fu">length</span>(choice_design) <span class="sc">==</span> <span class="dv">1</span>, <span class="fu">nrow</span>(choice_plan) <span class="sc">==</span> <span class="dv">1</span>,</span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>          choice_outcome <span class="sc">==</span> <span class="st">&quot;non_accidental&quot;</span>, choice_design <span class="sc">%in%</span> <span class="fu">names</span>(design_words),</span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>          <span class="co"># What the text says: another design than the plan&#39;s</span></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>          choice_design <span class="sc">!=</span> <span class="st">&quot;case_crossover&quot;</span>)</span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>choice_chosen <span class="ot">&lt;-</span> choice_fit[design <span class="sc">==</span> choice_design]</span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a>choice_working <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;scenario_definitions.csv&quot;</span>)[working <span class="sc">==</span> <span class="cn">TRUE</span>]</span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>ozone_cutoff <span class="ot">&lt;-</span> <span class="cf">function</span>(flag) <span class="fu">as.integer</span>(<span class="fu">sub</span>(<span class="st">&quot;^.*_gt_p&quot;</span>, <span class="st">&quot;&quot;</span>, flag))</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(</span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>  <span class="fu">nrow</span>(choice_working) <span class="sc">==</span> <span class="dv">1</span>,</span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a>  <span class="co"># no scenario is the first in the models of both studies</span></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a>  choice_ranks[eligible <span class="sc">==</span> <span class="cn">TRUE</span>, <span class="sc">!</span><span class="fu">any</span>(rank_eligible_ma <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> rank_eligible_hu <span class="sc">==</span> <span class="dv">1</span>)],</span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a>  <span class="co"># the heatwave definition of the working scenario, with a lower ozone cut-off</span></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>  choice_best<span class="sc">$</span>heatwave <span class="sc">==</span> choice_working<span class="sc">$</span>heatwave,</span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ozone_cutoff</span>(choice_best<span class="sc">$</span>ozone) <span class="sc">&lt;</span> <span class="fu">ozone_cutoff</span>(choice_working<span class="sc">$</span>ozone),</span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>  choice_chosen<span class="sc">$</span>se_ratio_e11 <span class="sc">&lt;</span> <span class="dv">1</span></span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a><span class="co"># The burden with the odds ratios adjusted for the covariates of the plan and humidity</span></span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a>adjusted_covariates <span class="ot">&lt;-</span> <span class="fu">names</span>(<span class="fu">get_param</span>(<span class="st">&quot;sensitivity&quot;</span>, <span class="st">&quot;adjustment_increments&quot;</span>))</span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a>burden_adjusted <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;sensitivity_adjustment_burden.csv&quot;</span>)[</span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a>  outcome <span class="sc">==</span> <span class="st">&quot;non_accidental&quot;</span> <span class="sc">&amp;</span> lag <span class="sc">==</span> lag_main <span class="sc">&amp;</span> category <span class="sc">==</span> <span class="st">&quot;any&quot;</span> <span class="sc">&amp;</span></span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a>    adjustment <span class="sc">==</span> <span class="fu">paste</span>(adjusted_covariates, <span class="at">collapse =</span> <span class="st">&quot; + &quot;</span>)]</span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">identical</span>(adjusted_covariates, <span class="fu">c</span>(<span class="st">&quot;pm25&quot;</span>, <span class="st">&quot;no2&quot;</span>, <span class="st">&quot;hum&quot;</span>)), <span class="fu">nrow</span>(burden_adjusted) <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a><span class="co"># Heatwave days of each municipality over the study period, working definition</span></span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a>heatwave_days <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;series_annual_by_municipality.csv&quot;</span>)[</span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a>  <span class="sc">!</span><span class="fu">is.na</span>(com), .(<span class="at">days =</span> <span class="fu">sum</span>(heatwave_days)), by <span class="ot">=</span> municipality][<span class="fu">order</span>(<span class="sc">-</span>days)]</span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a><span class="co"># The two temperature series (deliverable 1): their levels, and the days on which</span></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a><span class="co"># the heatwave indicators of one differ from those of the other</span></span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a>series_comparison <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;temperature_series_comparison.csv&quot;</span>)</span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>series_agreement <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;temperature_series_agreement.csv&quot;</span>)[<span class="fu">is.na</span>(com)]</span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a>series_largest <span class="ot">&lt;-</span> series_comparison[<span class="fu">which.max</span>(<span class="fu">abs</span>(tmax_difference))]</span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>series_working <span class="ot">&lt;-</span> series_agreement[indicator <span class="sc">==</span> <span class="fu">get_param</span>(<span class="st">&quot;models&quot;</span>, <span class="st">&quot;heatwave_main&quot;</span>)]</span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a>series_fixed <span class="ot">&lt;-</span> series_agreement[<span class="fu">grepl</span>(<span class="st">&quot;^hw_[0-9]+c_&quot;</span>, indicator)]          <span class="co"># the fixed threshold</span></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>series_relative <span class="ot">&lt;-</span> series_agreement[<span class="sc">!</span><span class="fu">grepl</span>(<span class="st">&quot;^hw_[0-9]+c_&quot;</span>, indicator)]      <span class="co"># percentiles, excess heat factor</span></span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(series_working) <span class="sc">==</span> <span class="dv">1</span>, <span class="fu">nrow</span>(series_fixed) <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="fu">nrow</span>(series_relative) <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a>          <span class="fu">identical</span>(<span class="fu">get_param</span>(<span class="st">&quot;temperature&quot;</span>, <span class="st">&quot;series_main&quot;</span>), <span class="st">&quot;point&quot;</span>),</span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a>          <span class="fu">identical</span>(<span class="fu">unique</span>(series_comparison<span class="sc">$</span>series_other), <span class="st">&quot;municipal&quot;</span>),</span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>          <span class="co"># What the text says: the main series is the warmer one where the two differ most, and the</span></span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a>          <span class="co"># fixed threshold changes more days than any definition relative to each municipality</span></span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a>          series_largest<span class="sc">$</span>tmax_difference <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a>          <span class="fu">max</span>(series_relative<span class="sc">$</span>pct_changed) <span class="sc">&lt;</span> <span class="fu">min</span>(series_fixed<span class="sc">$</span>pct_changed))</span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a><span class="co"># Checks of the death records (deliverable 2)</span></span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a>calendar <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;mortality_calendar.csv&quot;</span>)</span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a>deficit_days <span class="ot">&lt;-</span> calendar[deficit <span class="sc">==</span> <span class="cn">TRUE</span>]</span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a>deficit_profile <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;mortality_deficit_profile.csv&quot;</span>)</span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a>profile_pct <span class="ot">&lt;-</span> <span class="cf">function</span>(group) {</span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a>  pct <span class="ot">&lt;-</span> deficit_profile[attribute <span class="sc">==</span> <span class="st">&quot;Kind of cause&quot;</span> <span class="sc">&amp;</span> <span class="fu">grepl</span>(group, value), pct_of_around]</span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">length</span>(pct) <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a>  pct</span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a>stroke <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;mortality_top_categories.csv&quot;</span>)[cause <span class="sc">==</span> <span class="st">&quot;cerebrovascular&quot;</span>]</span>
+<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a>stroke_deaths <span class="ot">&lt;-</span> <span class="cf">function</span>(code) {</span>
+<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a>  deaths <span class="ot">&lt;-</span> stroke[category <span class="sc">==</span> code, deaths]</span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">length</span>(deaths) <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a>  deaths</span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a>quality <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;mortality_quality_by_year.csv&quot;</span>)</span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a>ill_defined_share <span class="ot">&lt;-</span> <span class="cf">function</span>(years) {</span>
+<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a>  quality[year <span class="sc">%in%</span> years, <span class="dv">100</span> <span class="sc">*</span> <span class="fu">sum</span>(ill_defined) <span class="sc">/</span> <span class="fu">sum</span>(non_accidental)]</span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a><span class="co"># Deaths of a chapter of the ICD-10 in the warm-season months of a calendar year</span></span>
+<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a>chapters <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;mortality_chapters.csv&quot;</span>)</span>
+<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a>chapter_year <span class="ot">&lt;-</span> <span class="cf">function</span>(codes_id, year_id) {</span>
+<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a>  deaths <span class="ot">&lt;-</span> chapters[codes <span class="sc">==</span> codes_id <span class="sc">&amp;</span> year <span class="sc">==</span> year_id, deaths]</span>
+<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">length</span>(deaths) <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a>  deaths</span>
+<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a><span class="co"># Deaths of a category of a cause group in the first and in the last three years</span></span>
+<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a>categories_by_year <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;mortality_top_categories_by_year.csv&quot;</span>)</span>
+<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a>category_ends <span class="ot">&lt;-</span> <span class="cf">function</span>(cause_id, category_id) {</span>
+<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a>  rows <span class="ot">&lt;-</span> categories_by_year[cause <span class="sc">==</span> cause_id <span class="sc">&amp;</span> category <span class="sc">==</span> category_id]</span>
+<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">nrow</span>(rows) <span class="sc">==</span> <span class="fu">uniqueN</span>(quality<span class="sc">$</span>year))</span>
+<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">first =</span> rows[year <span class="sc">&lt;=</span> <span class="fu">min</span>(year) <span class="sc">+</span> <span class="dv">2</span>, <span class="fu">sum</span>(deaths)], <span class="at">last =</span> rows[year <span class="sc">&gt;=</span> <span class="fu">max</span>(year) <span class="sc">-</span> <span class="dv">2</span>, <span class="fu">sum</span>(deaths)])</span>
+<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a>pneumonia <span class="ot">&lt;-</span> <span class="fu">category_ends</span>(<span class="st">&quot;respiratory&quot;</span>, <span class="st">&quot;J18&quot;</span>)</span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a>essential_hypertension <span class="ot">&lt;-</span> <span class="fu">category_ends</span>(<span class="st">&quot;hypertensive&quot;</span>, <span class="st">&quot;I10&quot;</span>)</span>
+<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a><span class="co"># The yearly files of emergency visits whose dates are read with the month first (annex of</span></span>
+<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a><span class="co"># deliverable 2), and the rows whose week agrees with their date under the other reading</span></span>
+<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a>emergency_reading <span class="ot">&lt;-</span> <span class="fu">read_table</span>(<span class="st">&quot;emergency_date_reading.csv&quot;</span>)</span>
+<span id="cb2-175"><a href="#cb2-175" aria-hidden="true" tabindex="-1"></a>emergency_reading[, <span class="st">`</span><span class="at">:=</span><span class="st">`</span>(<span class="at">file_year =</span> <span class="fu">sub</span>(<span class="st">&quot;^.*_([0-9]{4})_.*$&quot;</span>, <span class="st">&quot;</span><span class="sc">\\</span><span class="st">1&quot;</span>, file),</span>
+<span id="cb2-176"><a href="#cb2-176" aria-hidden="true" tabindex="-1"></a>                         <span class="at">other_reading_pct =</span> <span class="fu">pmin</span>(week_agrees_day_month_pct, week_agrees_month_day_pct))]</span>
+<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a>month_first_years <span class="ot">&lt;-</span> emergency_reading[reading <span class="sc">!=</span> <span class="st">&quot;day/month&quot;</span>, file_year]</span>
+<span id="cb2-178"><a href="#cb2-178" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">length</span>(month_first_years) <span class="sc">&gt;</span> <span class="dv">1</span>,</span>
+<span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a>          emergency_reading[, <span class="fu">all</span>(<span class="fu">pmax</span>(week_agrees_day_month_pct, week_agrees_month_day_pct) <span class="sc">==</span> <span class="dv">100</span>)],</span>
+<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a>          <span class="fu">all</span>(emergency_reading<span class="sc">$</span>other_reading_pct <span class="sc">&lt;</span> <span class="dv">200</span> <span class="sc">/</span> <span class="dv">3</span>))</span>
+<span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a><span class="co"># The statements of the text about these days, and about the series of the causes</span></span>
+<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(deficit_days) <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="fu">all</span>(<span class="fu">month</span>(<span class="fu">as.Date</span>(deficit_days<span class="sc">$</span>date)) <span class="sc">==</span> <span class="dv">12</span>),</span>
+<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a>          <span class="fu">profile_pct</span>(<span class="st">&quot;^Injuries&quot;</span>) <span class="sc">&gt;</span> <span class="fu">profile_pct</span>(<span class="st">&quot;^Non-accidental&quot;</span>),</span>
+<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a>          <span class="fu">stroke_deaths</span>(<span class="st">&quot;I64&quot;</span>) <span class="sc">&gt;</span> <span class="fu">stroke_deaths</span>(<span class="st">&quot;I63&quot;</span>),</span>
+<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a>          <span class="fu">chapter_year</span>(<span class="st">&quot;E00-E90&quot;</span>, <span class="dv">2018</span>) <span class="sc">&lt;</span> <span class="fl">0.7</span> <span class="sc">*</span> <span class="fu">chapter_year</span>(<span class="st">&quot;E00-E90&quot;</span>, <span class="dv">2016</span>),</span>
+<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a>          <span class="fu">chapter_year</span>(<span class="st">&quot;R00-R99&quot;</span>, <span class="dv">2018</span>) <span class="sc">&gt;</span> <span class="fl">1.3</span> <span class="sc">*</span> <span class="fu">chapter_year</span>(<span class="st">&quot;R00-R99&quot;</span>, <span class="dv">2016</span>),</span>
+<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a>          pneumonia[[<span class="st">&quot;last&quot;</span>]] <span class="sc">&gt;</span> <span class="fl">1.3</span> <span class="sc">*</span> pneumonia[[<span class="st">&quot;first&quot;</span>]],</span>
+<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a>          essential_hypertension[[<span class="st">&quot;last&quot;</span>]] <span class="sc">&gt;</span> <span class="dv">2</span> <span class="sc">*</span> essential_hypertension[[<span class="st">&quot;first&quot;</span>]])</span>
+<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a><span class="fu">## The study</span></span>
+<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a>Does a day that is both a heatwave day and a high-ozone day carry a risk of</span>
+<span id="cb2-194"><a href="#cb2-194" aria-hidden="true" tabindex="-1"></a>death larger than the sum of the two separate risks? The study answers it for</span>
+<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a>the 33 urban municipalities of Santiago (Santiago Province plus Puente Alto)</span>
+<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a>in the warm seasons, 1 November to 31 March, of 2009 to 2020, with a</span>
+<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a>space-time-stratified case-crossover design and conditional logistic</span>
+<span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a>regression.</span>
+<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a>Principal investigator: Estela Blanco, Pontificia Universidad Católica de</span>
+<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a>Chile. Data analysis: Amaru Agüero Jiménez. Funded by ANID FONDECYT 11240322.</span>
+<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a><span class="fu">## Deliverables</span></span>
+<span id="cb2-204"><a href="#cb2-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-205"><a href="#cb2-205" aria-hidden="true" tabindex="-1"></a>One page for each deliverable of the data analysis, with one section for each</span>
+<span id="cb2-206"><a href="#cb2-206" aria-hidden="true" tabindex="-1"></a>product that was requested.</span>
+<span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a>::: {.no-download}</span>
+<span id="cb2-209"><a href="#cb2-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-210"><a href="#cb2-210" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="pp">|</span> Deliverable <span class="pp">|</span> Content <span class="pp">|</span> State <span class="pp">|</span></span>
+<span id="cb2-211"><a href="#cb2-211" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
+<span id="cb2-212"><a href="#cb2-212" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> <span class="co">[</span><span class="ot">Data verification, quality control and maps of spatio-temporal trends</span><span class="co">](deliverable_1_exposure.html)</span> <span class="pp">|</span> Methodology: sources of the data and definition of every variable; coverage and calendars of the sources, temperature thresholds, the 15 heatwave indicators, quality rules of the air pollution series; validation of the ozone exposure against the hourly SINCA records, by leave-one-station-out cross-validation of IDW and kriging and against the CAMS reanalysis; the exposure dataset for 2009-2020 with its codebook; municipal maps of the exposures for every definition (percentile, threshold, duration, ozone series, interpolation method and cut-off), over the municipalities of the Metropolitan Region; time series of temperature, heatwaves, ozone and compound exposure, for every municipality and for their mean, and across the grid of definitions <span class="pp">|</span> Done <span class="pp">|</span></span>
+<span id="cb2-213"><a href="#cb2-213" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2 <span class="pp">|</span> <span class="co">[</span><span class="ot">Deaths dataset, case-crossover dataset and mortality summary</span><span class="co">](deliverable_2_mortality.html)</span> <span class="pp">|</span> Methodology: design, source of the death records, selection of the deaths, cause groups, checks of the records, rates and construction of the case-crossover dataset; verification of the death records (fields, cause coding, days with too few records); the clean deaths dataset with its codebook; mortality by cause, age, sex, municipality and year; deaths in time (per day, month, day of the week, rates by year, and the series of every cause group and of every chapter of the ICD-10) and in space (crude and age-standardised rates, maps for every cause, group and measure); the case-crossover dataset with its checks, the exposure at lags 0 to 3, the informative deaths and the analytic dataset ready for the models <span class="pp">|</span> Done <span class="pp">|</span></span>
+<span id="cb2-214"><a href="#cb2-214" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Annex of deliverable 2: emergency visits and hospital admissions</span><span class="co">](deliverable_2_annex_morbidity.html)</span> <span class="pp">|</span> Two sources of morbidity that are not outcomes of the analysis plan, prepared as the deaths were: the emergency visits of the public network (DEIS, 2009 to 2020) and the admissions to the public hospitals that code their discharges with diagnosis-related groups (GRD, 2019 and 2020). Sources and definitions, verification of the records, clean datasets, counts by cause, age, place and time, and the analytic datasets linked to the exposure <span class="pp">|</span> Done; not in the analysis plan <span class="pp">|</span></span>
+<span id="cb2-215"><a href="#cb2-215" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 3 <span class="pp">|</span> <span class="co">[</span><span class="ot">Main models, additive interaction and mortality burden</span><span class="co">](deliverable_3_models.html)</span> <span class="pp">|</span> Methodology: the models, the measures of additive interaction and the attributable burden, with their formulas; odds ratios and additive interaction with the working definitions, by cause, age and sex, and across the grid of definitions; the scenarios of the compound exposure (every heatwave definition with every ozone cut-off), with the odds ratios, each exposure at each level of the other, the interaction and the causes; the exposure with the best fit in the models of the two reference studies, and three models compared, each model and each exposure in its tab; excess deaths by exposure category, age group, year and municipality, and for each scenario with the attributable fractions and the part of the interaction <span class="pp">|</span> Done with the working definitions; to be rerun once they are confirmed <span class="pp">|</span></span>
+<span id="cb2-216"><a href="#cb2-216" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 4 <span class="pp">|</span> <span class="co">[</span><span class="ot">Sensitivity analyses and publication figures</span><span class="co">](deliverable_4_sensitivity.html)</span> <span class="pp">|</span> Methodology: what each sensitivity analysis changes, the models with all the lags and how the figures are drawn; adjustment for PM2.5, nitrogen dioxide, humidity and temperature, three ozone levels, alternative ozone series; all the lags in one model, across the grid of definitions, distributed lag non-linear model of temperature; publication figures <span class="pp">|</span> Analyses and figures done with the working definitions; final report pending <span class="pp">|</span></span>
+<span id="cb2-217"><a href="#cb2-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-218"><a href="#cb2-218" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-219"><a href="#cb2-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-220"><a href="#cb2-220" aria-hidden="true" tabindex="-1"></a>Three more pages repeat the analysis in Python, independently of the R code,</span>
+<span id="cb2-221"><a href="#cb2-221" aria-hidden="true" tabindex="-1"></a>and compare the results with those of R.</span>
+<span id="cb2-222"><a href="#cb2-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-223"><a href="#cb2-223" aria-hidden="true" tabindex="-1"></a>::: {.no-download}</span>
+<span id="cb2-224"><a href="#cb2-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-225"><a href="#cb2-225" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Page <span class="pp">|</span> Content <span class="pp">|</span></span>
+<span id="cb2-226"><a href="#cb2-226" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb2-227"><a href="#cb2-227" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">Exposure dataset in Python</span><span class="co">](py_01_exposure.html)</span> <span class="pp">|</span> Independent rebuild of the exposure dataset, compared with R column by column <span class="pp">|</span></span>
+<span id="cb2-228"><a href="#cb2-228" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">Mortality and models in Python</span><span class="co">](py_02_models.html)</span> <span class="pp">|</span> Independent rebuild of the selection of deaths, the referent days and the regression, compared with R <span class="pp">|</span></span>
+<span id="cb2-229"><a href="#cb2-229" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">Burden, sensitivity and lags in Python</span><span class="co">](py_03_burden_sensitivity_lags.html)</span> <span class="pp">|</span> Independent rebuild of the burden, the adjusted models and the models with all the lags, compared with R <span class="pp">|</span></span>
+<span id="cb2-230"><a href="#cb2-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-231"><a href="#cb2-231" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-232"><a href="#cb2-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-233"><a href="#cb2-233" aria-hidden="true" tabindex="-1"></a>Every page shows its code folded next to each result, and each section names</span>
+<span id="cb2-234"><a href="#cb2-234" aria-hidden="true" tabindex="-1"></a>the scripts and the files behind its tables and figures. Each table has a button</span>
+<span id="cb2-235"><a href="#cb2-235" aria-hidden="true" tabindex="-1"></a>that saves it as an Excel file, and each figure a button that saves it as a</span>
+<span id="cb2-236"><a href="#cb2-236" aria-hidden="true" tabindex="-1"></a>PNG at 600 dpi. The R scripts are in</span>
+<span id="cb2-237"><a href="#cb2-237" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">`Code/`</span><span class="co">](https://github.com/AmaruSimonAgueroJimenez/Heatwave-ozone-mortality-Chile/tree/main/Code)</span></span>
+<span id="cb2-238"><a href="#cb2-238" aria-hidden="true" tabindex="-1"></a>of the repository.</span>
+<span id="cb2-239"><a href="#cb2-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-240"><a href="#cb2-240" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data in one paragraph</span></span>
+<span id="cb2-241"><a href="#cb2-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-242"><a href="#cb2-242" aria-hidden="true" tabindex="-1"></a>Temperature comes from CR2MET v2.5: the daily maximum and minimum at one point</span>
+<span id="cb2-243"><a href="#cb2-243" aria-hidden="true" tabindex="-1"></a>of each municipality and, as a sensitivity analysis, those of its whole</span>
+<span id="cb2-244"><a href="#cb2-244" aria-hidden="true" tabindex="-1"></a>territory.</span>
+<span id="cb2-245"><a href="#cb2-245" aria-hidden="true" tabindex="-1"></a>Ozone, PM2.5 and nitrogen dioxide come from the SINCA monitoring network,</span>
+<span id="cb2-246"><a href="#cb2-246" aria-hidden="true" tabindex="-1"></a>interpolated to one point per municipality by inverse distance weighting and</span>
+<span id="cb2-247"><a href="#cb2-247" aria-hidden="true" tabindex="-1"></a>ordinary kriging. Deaths come from the open records of the Department of Health</span>
+<span id="cb2-248"><a href="#cb2-248" aria-hidden="true" tabindex="-1"></a>Statistics and Information (DEIS). The exposure dataset has</span>
+<span id="cb2-249"><a href="#cb2-249" aria-hidden="true" tabindex="-1"></a><span class="in">`r fmt(alignment$rows[1])`</span> municipality-days; the mortality dataset has</span>
+<span id="cb2-250"><a href="#cb2-250" aria-hidden="true" tabindex="-1"></a><span class="in">`r fmt(flow[step == &quot;Non-accidental cause (A00-R99)&quot;, deaths])`</span> non-accidental</span>
+<span id="cb2-251"><a href="#cb2-251" aria-hidden="true" tabindex="-1"></a>deaths.</span>
+<span id="cb2-252"><a href="#cb2-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-253"><a href="#cb2-253" aria-hidden="true" tabindex="-1"></a><span class="fu">## Findings of the data checks</span></span>
+<span id="cb2-254"><a href="#cb2-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-255"><a href="#cb2-255" aria-hidden="true" tabindex="-1"></a>These are the points a reader of the results should know before anything else.</span>
+<span id="cb2-256"><a href="#cb2-256" aria-hidden="true" tabindex="-1"></a>Each is documented in the deliverable named.</span>
+<span id="cb2-257"><a href="#cb2-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-258"><a href="#cb2-258" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**The reference heatwave script counts consecutive days across</span>
+<span id="cb2-259"><a href="#cb2-259" aria-hidden="true" tabindex="-1"></a>   municipalities.** In <span class="in">`HeatWave_PretermBirth_Chile`</span>, the lag that defines</span>
+<span id="cb2-260"><a href="#cb2-260" aria-hidden="true" tabindex="-1"></a>   &quot;consecutive days&quot; runs over rows of a table with all municipalities</span>
+<span id="cb2-261"><a href="#cb2-261" aria-hidden="true" tabindex="-1"></a>   stacked. This project counts them within each municipality.</span>
+<span id="cb2-262"><a href="#cb2-262" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-quality-control)</span>)</span>
+<span id="cb2-263"><a href="#cb2-263" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**The temperature is that of one point of each municipality.** Since</span>
+<span id="cb2-264"><a href="#cb2-264" aria-hidden="true" tabindex="-1"></a>   8 December 2026 the main series is the one that the author of CR2MET</span>
+<span id="cb2-265"><a href="#cb2-265" aria-hidden="true" tabindex="-1"></a>   extracted at a point of each municipality; until then it was the mean of</span>
+<span id="cb2-266"><a href="#cb2-266" aria-hidden="true" tabindex="-1"></a>   the whole territory of each municipality, a series without 29 February. The</span>
+<span id="cb2-267"><a href="#cb2-267" aria-hidden="true" tabindex="-1"></a>   two differ most in <span class="in">`r series_largest$municipality`</span>, by</span>
+<span id="cb2-268"><a href="#cb2-268" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(series_largest$tmax_difference, 1)`</span> °C on the days of analysis, and</span>
+<span id="cb2-269"><a href="#cb2-269" aria-hidden="true" tabindex="-1"></a>   the working heatwave definition changes on</span>
+<span id="cb2-270"><a href="#cb2-270" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(series_working$pct_changed, 2)`</span>% of the municipality-days. The</span>
+<span id="cb2-271"><a href="#cb2-271" aria-hidden="true" tabindex="-1"></a>   coordinates of the points are to be confirmed, and the models are repeated</span>
+<span id="cb2-272"><a href="#cb2-272" aria-hidden="true" tabindex="-1"></a>   with the other series.</span>
+<span id="cb2-273"><a href="#cb2-273" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-temperature-series)</span>,</span>
+<span id="cb2-274"><a href="#cb2-274" aria-hidden="true" tabindex="-1"></a>   <span class="co">[</span><span class="ot">deliverable 4</span><span class="co">](deliverable_4_sensitivity.html#sec-temperature-series)</span>)</span>
+<span id="cb2-275"><a href="#cb2-275" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**The delivered ozone series understates the days with most ozone.** Its</span>
+<span id="cb2-276"><a href="#cb2-276" aria-hidden="true" tabindex="-1"></a>   station inputs were trimmed at the 99th percentile of the hourly values,</span>
+<span id="cb2-277"><a href="#cb2-277" aria-hidden="true" tabindex="-1"></a>   which removes the afternoon peaks of the hottest days.</span>
+<span id="cb2-278"><a href="#cb2-278" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-ozone-validation)</span>)</span>
+<span id="cb2-279"><a href="#cb2-279" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Part of the delivered ozone series rests on imputed station values.**</span>
+<span id="cb2-280"><a href="#cb2-280" aria-hidden="true" tabindex="-1"></a>   Station-days without a validated measurement were filled by imputation; the</span>
+<span id="cb2-281"><a href="#cb2-281" aria-hidden="true" tabindex="-1"></a>   Independencia monitor, which failed in 2016, has no validated record for</span>
+<span id="cb2-282"><a href="#cb2-282" aria-hidden="true" tabindex="-1"></a>   most of that year. (<span class="co">[</span><span class="ot">Deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-ozone-validation)</span>)</span>
+<span id="cb2-283"><a href="#cb2-283" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**The plan names the daily maximum 8-hour mean (MDA8); the delivered series</span>
+<span id="cb2-284"><a href="#cb2-284" aria-hidden="true" tabindex="-1"></a>   is a 24-hour mean.** The exposure dataset now holds three ozone series:</span>
+<span id="cb2-285"><a href="#cb2-285" aria-hidden="true" tabindex="-1"></a>   delivered, 24-hour mean rebuilt from validated records, and MDA8.</span>
+<span id="cb2-286"><a href="#cb2-286" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-ozone-validation)</span>)</span>
+<span id="cb2-287"><a href="#cb2-287" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**A fixed threshold of 30 °C depends on the municipality and on the</span>
+<span id="cb2-288"><a href="#cb2-288" aria-hidden="true" tabindex="-1"></a>   temperature series.** With the main series the days above 30 °C go from</span>
+<span id="cb2-289"><a href="#cb2-289" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(min(series_comparison$hot_fixed_per_year_main))`</span> to</span>
+<span id="cb2-290"><a href="#cb2-290" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(max(series_comparison$hot_fixed_per_year_main))`</span> a year between</span>
+<span id="cb2-291"><a href="#cb2-291" aria-hidden="true" tabindex="-1"></a>   municipalities, on the days of analysis. From one series to the other the</span>
+<span id="cb2-292"><a href="#cb2-292" aria-hidden="true" tabindex="-1"></a>   heatwave definitions with that threshold change on</span>
+<span id="cb2-293"><a href="#cb2-293" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(min(series_fixed$pct_changed), 1)`</span>% to</span>
+<span id="cb2-294"><a href="#cb2-294" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(max(series_fixed$pct_changed), 1)`</span>% of the municipality-days, against</span>
+<span id="cb2-295"><a href="#cb2-295" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(max(series_relative$pct_changed), 2)`</span>% at most for the definitions</span>
+<span id="cb2-296"><a href="#cb2-296" aria-hidden="true" tabindex="-1"></a>   relative to each municipality.</span>
+<span id="cb2-297"><a href="#cb2-297" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-temperature-series)</span>)</span>
+<span id="cb2-298"><a href="#cb2-298" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>**The number of heatwave days differs between municipalities, although</span>
+<span id="cb2-299"><a href="#cb2-299" aria-hidden="true" tabindex="-1"></a>   the threshold is a percentile of each.** With the working definition,</span>
+<span id="cb2-300"><a href="#cb2-300" aria-hidden="true" tabindex="-1"></a>   from <span class="in">`r min(heatwave_days$days)`</span> in <span class="in">`r heatwave_days[.N, municipality]`</span> to</span>
+<span id="cb2-301"><a href="#cb2-301" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r heatwave_days$days[1]`</span> in <span class="in">`r heatwave_days$municipality[1]`</span>. Deliverable</span>
+<span id="cb2-302"><a href="#cb2-302" aria-hidden="true" tabindex="-1"></a>   1 takes the difference apart.</span>
+<span id="cb2-303"><a href="#cb2-303" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-heatwave-municipalities)</span>)</span>
+<span id="cb2-304"><a href="#cb2-304" aria-hidden="true" tabindex="-1"></a><span class="ss">8. </span>**The deaths of COVID-19 do not enter the outcome.** They fall outside</span>
+<span id="cb2-305"><a href="#cb2-305" aria-hidden="true" tabindex="-1"></a>   non-accidental mortality as defined in the plan (A00-R99), and deliverable</span>
+<span id="cb2-306"><a href="#cb2-306" aria-hidden="true" tabindex="-1"></a>   2 leaves them out of every group it describes, all causes included.</span>
+<span id="cb2-307"><a href="#cb2-307" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 2</span><span class="co">](deliverable_2_mortality.html#sec-records-exclusions)</span>)</span>
+<span id="cb2-308"><a href="#cb2-308" aria-hidden="true" tabindex="-1"></a><span class="ss">9. </span>**<span class="in">`r nrow(deficit_days)`</span> days at the end of December lack most of their</span>
+<span id="cb2-309"><a href="#cb2-309" aria-hidden="true" tabindex="-1"></a>   death records.** They have between</span>
+<span id="cb2-310"><a href="#cb2-310" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(100 * min(deficit_days$ratio))`</span>% and</span>
+<span id="cb2-311"><a href="#cb2-311" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(100 * max(deficit_days$ratio))`</span>% of the deaths expected. What is</span>
+<span id="cb2-312"><a href="#cb2-312" aria-hidden="true" tabindex="-1"></a>   missing are deaths from disease (<span class="in">`r fmt(profile_pct(&quot;^Non-accidental&quot;))`</span>%</span>
+<span id="cb2-313"><a href="#cb2-313" aria-hidden="true" tabindex="-1"></a>   of those of the days around them; injuries,</span>
+<span id="cb2-314"><a href="#cb2-314" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(profile_pct(&quot;^Injuries&quot;))`</span>%), and other days of the last week of</span>
+<span id="cb2-315"><a href="#cb2-315" aria-hidden="true" tabindex="-1"></a>   December have smaller losses.</span>
+<span id="cb2-316"><a href="#cb2-316" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 2</span><span class="co">](deliverable_2_mortality.html#sec-records-calendar)</span>)</span>
+<span id="cb2-317"><a href="#cb2-317" aria-hidden="true" tabindex="-1"></a><span class="ss">10. </span>**Few strokes are coded as ischemic.** Ischemic stroke as the plan</span>
+<span id="cb2-318"><a href="#cb2-318" aria-hidden="true" tabindex="-1"></a>    defines it (I63) has <span class="in">`r fmt(stroke_deaths(&quot;I63&quot;))`</span> deaths, against</span>
+<span id="cb2-319"><a href="#cb2-319" aria-hidden="true" tabindex="-1"></a>    <span class="in">`r fmt(stroke_deaths(&quot;I64&quot;))`</span> coded as stroke not specified as</span>
+<span id="cb2-320"><a href="#cb2-320" aria-hidden="true" tabindex="-1"></a>    hemorrhagic or ischemic (I64).</span>
+<span id="cb2-321"><a href="#cb2-321" aria-hidden="true" tabindex="-1"></a>    (<span class="co">[</span><span class="ot">Deliverable 2</span><span class="co">](deliverable_2_mortality.html#sec-records-causes)</span>)</span>
+<span id="cb2-322"><a href="#cb2-322" aria-hidden="true" tabindex="-1"></a><span class="ss">11. </span>**Ill-defined causes of death grow during the period:** from</span>
+<span id="cb2-323"><a href="#cb2-323" aria-hidden="true" tabindex="-1"></a>    <span class="in">`r fmt(ill_defined_share(min(quality$year) + 0:3), 1)`</span>% of the</span>
+<span id="cb2-324"><a href="#cb2-324" aria-hidden="true" tabindex="-1"></a>    non-accidental deaths in the first four years to</span>
+<span id="cb2-325"><a href="#cb2-325" aria-hidden="true" tabindex="-1"></a>    <span class="in">`r fmt(ill_defined_share(max(quality$year) - 0:3), 1)`</span>% in the last four.</span>
+<span id="cb2-326"><a href="#cb2-326" aria-hidden="true" tabindex="-1"></a>    (<span class="co">[</span><span class="ot">Deliverable 2</span><span class="co">](deliverable_2_mortality.html#sec-records-causes)</span>)</span>
+<span id="cb2-327"><a href="#cb2-327" aria-hidden="true" tabindex="-1"></a><span class="ss">12. </span>**The series of several causes of death break from one year to the</span>
+<span id="cb2-328"><a href="#cb2-328" aria-hidden="true" tabindex="-1"></a>    next.** The deaths of the endocrine, nutritional and metabolic diseases</span>
+<span id="cb2-329"><a href="#cb2-329" aria-hidden="true" tabindex="-1"></a>    go from <span class="in">`r fmt(chapter_year(&quot;E00-E90&quot;, 2016))`</span> in the warm-season months</span>
+<span id="cb2-330"><a href="#cb2-330" aria-hidden="true" tabindex="-1"></a>    of 2016 to <span class="in">`r fmt(chapter_year(&quot;E00-E90&quot;, 2018))`</span> in those of 2018, and</span>
+<span id="cb2-331"><a href="#cb2-331" aria-hidden="true" tabindex="-1"></a>    the ill-defined causes from <span class="in">`r fmt(chapter_year(&quot;R00-R99&quot;, 2016))`</span> to</span>
+<span id="cb2-332"><a href="#cb2-332" aria-hidden="true" tabindex="-1"></a>    <span class="in">`r fmt(chapter_year(&quot;R00-R99&quot;, 2018))`</span>; among the groups of the plan, the</span>
+<span id="cb2-333"><a href="#cb2-333" aria-hidden="true" tabindex="-1"></a>    respiratory deaths rise with pneumonia and the hypertensive diseases with</span>
+<span id="cb2-334"><a href="#cb2-334" aria-hidden="true" tabindex="-1"></a>    essential hypertension. Changes like these are what a change in the</span>
+<span id="cb2-335"><a href="#cb2-335" aria-hidden="true" tabindex="-1"></a>    certification or in the coding of the cause produces. Non-accidental</span>
+<span id="cb2-336"><a href="#cb2-336" aria-hidden="true" tabindex="-1"></a>    mortality as a whole does not show them; the specific causes can.</span>
+<span id="cb2-337"><a href="#cb2-337" aria-hidden="true" tabindex="-1"></a>    (<span class="co">[</span><span class="ot">Deliverable 2</span><span class="co">](deliverable_2_mortality.html#sec-time-chapters)</span>)</span>
+<span id="cb2-338"><a href="#cb2-338" aria-hidden="true" tabindex="-1"></a><span class="ss">13. </span>**<span class="in">`r length(month_first_years)`</span> yearly files of emergency visits write</span>
+<span id="cb2-339"><a href="#cb2-339" aria-hidden="true" tabindex="-1"></a>    the day and the month exchanged.** In the public files of emergency</span>
+<span id="cb2-340"><a href="#cb2-340" aria-hidden="true" tabindex="-1"></a>    visits of <span class="in">`r paste(paste(month_first_years[-length(month_first_years)], collapse = &quot;, &quot;), &quot;and&quot;, month_first_years[length(month_first_years)])`</span>,</span>
+<span id="cb2-341"><a href="#cb2-341" aria-hidden="true" tabindex="-1"></a>    the dates whose day is 12 or less are written month/day/year. The</span>
+<span id="cb2-342"><a href="#cb2-342" aria-hidden="true" tabindex="-1"></a>    epidemiological week that every row carries shows it: in each file one</span>
+<span id="cb2-343"><a href="#cb2-343" aria-hidden="true" tabindex="-1"></a>    reading of the dates gives every row its week, and the other fails in</span>
+<span id="cb2-344"><a href="#cb2-344" aria-hidden="true" tabindex="-1"></a>    more than a third of the rows. Emergency visits are not an outcome of</span>
+<span id="cb2-345"><a href="#cb2-345" aria-hidden="true" tabindex="-1"></a>    the plan; the finding concerns whoever uses those files.</span>
+<span id="cb2-346"><a href="#cb2-346" aria-hidden="true" tabindex="-1"></a>    (<span class="co">[</span><span class="ot">Annex of deliverable 2</span><span class="co">](deliverable_2_annex_morbidity.html#sec-emergency-dates)</span>)</span>
+<span id="cb2-347"><a href="#cb2-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-348"><a href="#cb2-348" aria-hidden="true" tabindex="-1"></a><span class="fu">## Preliminary results</span></span>
+<span id="cb2-349"><a href="#cb2-349" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-350"><a href="#cb2-350" aria-hidden="true" tabindex="-1"></a>With the working definitions, which the principal investigator has not</span>
+<span id="cb2-351"><a href="#cb2-351" aria-hidden="true" tabindex="-1"></a>confirmed (heatwave <span class="in">`r get_param(&quot;models&quot;, &quot;heatwave_main&quot;)`</span>, ozone above the</span>
+<span id="cb2-352"><a href="#cb2-352" aria-hidden="true" tabindex="-1"></a><span class="in">`r get_param(&quot;models&quot;, &quot;ozone_cutoff_main&quot;)`</span>th percentile of the municipality</span>
+<span id="cb2-353"><a href="#cb2-353" aria-hidden="true" tabindex="-1"></a>in the delivered series, lag <span class="in">`r lag_main`</span>). They are not findings to cite.</span>
+<span id="cb2-354"><a href="#cb2-354" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-355"><a href="#cb2-355" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Odds of non-accidental death against days with neither exposure:**</span>
+<span id="cb2-356"><a href="#cb2-356" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r or_main(&quot;e10&quot;)`</span> on heatwave-only days, <span class="in">`r or_main(&quot;e01&quot;)`</span> on</span>
+<span id="cb2-357"><a href="#cb2-357" aria-hidden="true" tabindex="-1"></a>   high-ozone-only days and <span class="in">`r or_main(&quot;e11&quot;)`</span> on days with both.</span>
+<span id="cb2-358"><a href="#cb2-358" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 3</span><span class="co">](deliverable_3_models.html#sec-models)</span>)</span>
+<span id="cb2-359"><a href="#cb2-359" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**No additive interaction:** REOI <span class="in">`r reoi_main`</span>. Across causes, age groups,</span>
+<span id="cb2-360"><a href="#cb2-360" aria-hidden="true" tabindex="-1"></a>   sex and lags, <span class="in">`r reoi_excluding_zero`</span> of the <span class="in">`r nrow(reoi_all)`</span> intervals</span>
+<span id="cb2-361"><a href="#cb2-361" aria-hidden="true" tabindex="-1"></a>   exclude zero, in both directions, about what chance alone gives.</span>
+<span id="cb2-362"><a href="#cb2-362" aria-hidden="true" tabindex="-1"></a>   Adjustment and the choice of ozone series do not change it.</span>
+<span id="cb2-363"><a href="#cb2-363" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverables 3</span><span class="co">](deliverable_3_models.html#sec-interaction)</span> and</span>
+<span id="cb2-364"><a href="#cb2-364" aria-hidden="true" tabindex="-1"></a>   <span class="co">[</span><span class="ot">4</span><span class="co">](deliverable_4_sensitivity.html#sec-sensitivity)</span>)</span>
+<span id="cb2-365"><a href="#cb2-365" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**The associations are on the day of exposure and the day after.** With</span>
+<span id="cb2-366"><a href="#cb2-366" aria-hidden="true" tabindex="-1"></a>   the four lags in one model the odds ratios at lags 2 and 3 lie between</span>
+<span id="cb2-367"><a href="#cb2-367" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(min(later$or), 2)`</span> and <span class="in">`r fmt(max(later$or), 2)`</span>.</span>
+<span id="cb2-368"><a href="#cb2-368" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 4</span><span class="co">](deliverable_4_sensitivity.html#sec-lag-structure)</span>)</span>
+<span id="cb2-369"><a href="#cb2-369" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Over the four days after exposure the picture is less clear.** With the</span>
+<span id="cb2-370"><a href="#cb2-370" aria-hidden="true" tabindex="-1"></a>   four lags in one model the cumulative REOI is positive in</span>
+<span id="cb2-371"><a href="#cb2-371" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r lags_grid[estimate_reoi &gt; 0, .N]`</span> of the <span class="in">`r nrow(lags_grid)`</span> combinations</span>
+<span id="cb2-372"><a href="#cb2-372" aria-hidden="true" tabindex="-1"></a>   of heatwave definition and ozone cut-off, and its interval excludes zero in</span>
+<span id="cb2-373"><a href="#cb2-373" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r lags_grid[low_reoi &gt; 0, .N]`</span>, mostly with the 30 °C and EHF definitions.</span>
+<span id="cb2-374"><a href="#cb2-374" aria-hidden="true" tabindex="-1"></a>   With the working definition it has the same sign and an interval that</span>
+<span id="cb2-375"><a href="#cb2-375" aria-hidden="true" tabindex="-1"></a>   includes zero. Exploratory. (<span class="co">[</span><span class="ot">Deliverable 4</span><span class="co">](deliverable_4_sensitivity.html#sec-lag-structure)</span>)</span>
+<span id="cb2-376"><a href="#cb2-376" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**The association with high ozone alone does not survive adjustment:**</span>
+<span id="cb2-377"><a href="#cb2-377" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r ozone_adjusted`</span> with PM2.5, nitrogen dioxide and humidity in the model,</span>
+<span id="cb2-378"><a href="#cb2-378" aria-hidden="true" tabindex="-1"></a>   and most of the association of ozone is shared with temperature.</span>
+<span id="cb2-379"><a href="#cb2-379" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 4</span><span class="co">](deliverable_4_sensitivity.html#sec-sensitivity)</span>)</span>
+<span id="cb2-380"><a href="#cb2-380" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**Attributable burden:** <span class="in">`r ci(burden$excess, burden$excess_low, burden$excess_high, 0)`</span></span>
+<span id="cb2-381"><a href="#cb2-381" aria-hidden="true" tabindex="-1"></a>   excess deaths in the warm seasons of 2009 to 2020,</span>
+<span id="cb2-382"><a href="#cb2-382" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(burden$excess_pct_of_deaths, 1)`</span>% of the non-accidental deaths, with</span>
+<span id="cb2-383"><a href="#cb2-383" aria-hidden="true" tabindex="-1"></a>   unadjusted odds ratios. (<span class="co">[</span><span class="ot">Deliverable 3</span><span class="co">](deliverable_3_models.html#sec-burden)</span>)</span>
+<span id="cb2-384"><a href="#cb2-384" aria-hidden="true" tabindex="-1"></a>   With PM2.5, nitrogen dioxide and humidity in the model:</span>
+<span id="cb2-385"><a href="#cb2-385" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r ci(burden_adjusted$excess, burden_adjusted$excess_low, burden_adjusted$excess_high, 0)`</span>,</span>
+<span id="cb2-386"><a href="#cb2-386" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(burden_adjusted$excess_pct_of_deaths, 1)`</span>% of the deaths.</span>
+<span id="cb2-387"><a href="#cb2-387" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Adjusted</span><span class="co">](deliverable_3_models.html#sec-burden-adjusted)</span>)</span>
+<span id="cb2-388"><a href="#cb2-388" aria-hidden="true" tabindex="-1"></a>   The number depends on the definition of the compound exposure: across the</span>
+<span id="cb2-389"><a href="#cb2-389" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r nrow(scenario_burden)`</span> scenarios of heatwave definition and ozone cut-off</span>
+<span id="cb2-390"><a href="#cb2-390" aria-hidden="true" tabindex="-1"></a>   with enough deaths it goes from <span class="in">`r fmt(min(scenario_burden$excess))`</span> to</span>
+<span id="cb2-391"><a href="#cb2-391" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(max(scenario_burden$excess))`</span> excess deaths,</span>
+<span id="cb2-392"><a href="#cb2-392" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(min(scenario_burden$excess_pct_of_deaths), 1)`</span>% to</span>
+<span id="cb2-393"><a href="#cb2-393" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(max(scenario_burden$excess_pct_of_deaths), 1)`</span>% of the deaths.</span>
+<span id="cb2-394"><a href="#cb2-394" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Scenarios</span><span class="co">](deliverable_3_models.html#sec-burden-scenarios)</span>)</span>
+<span id="cb2-395"><a href="#cb2-395" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>**Exposure and model with the best fit.** Of the</span>
+<span id="cb2-396"><a href="#cb2-396" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r choice_ranks[, sum(eligible)]`</span> scenarios that can be chosen, heatwave</span>
+<span id="cb2-397"><a href="#cb2-397" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r choice_best$heatwave`</span> with ozone above the</span>
+<span id="cb2-398"><a href="#cb2-398" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r ozone_cutoff(choice_best$ozone)`</span>th percentile has the lowest mean rank</span>
+<span id="cb2-399"><a href="#cb2-399" aria-hidden="true" tabindex="-1"></a>   of fit to the daily deaths in the models of the two reference studies:</span>
+<span id="cb2-400"><a href="#cb2-400" aria-hidden="true" tabindex="-1"></a>   number <span class="in">`r choice_best$rank_eligible_ma`</span> in one and</span>
+<span id="cb2-401"><a href="#cb2-401" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r choice_best$rank_eligible_hu`</span> in the other, and no scenario is the</span>
+<span id="cb2-402"><a href="#cb2-402" aria-hidden="true" tabindex="-1"></a>   first in both. It is the heatwave definition of the working scenario with</span>
+<span id="cb2-403"><a href="#cb2-403" aria-hidden="true" tabindex="-1"></a>   a lower ozone cut-off. For it, <span class="in">`r design_words[[choice_design]]`</span> gives</span>
+<span id="cb2-404"><a href="#cb2-404" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r ci(choice_chosen$or_e11, choice_chosen$or_low_e11, choice_chosen$or_high_e11)`</span></span>
+<span id="cb2-405"><a href="#cb2-405" aria-hidden="true" tabindex="-1"></a>   for the days with both exposures, against</span>
+<span id="cb2-406"><a href="#cb2-406" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r ci(choice_plan$or_e11, choice_plan$or_low_e11, choice_plan$or_high_e11)`</span></span>
+<span id="cb2-407"><a href="#cb2-407" aria-hidden="true" tabindex="-1"></a>   with the case-crossover design of the plan, with a standard error</span>
+<span id="cb2-408"><a href="#cb2-408" aria-hidden="true" tabindex="-1"></a>   <span class="in">`r fmt(100 * (1 - choice_chosen$se_ratio_e11), 0)`</span>% smaller. Exploratory:</span>
+<span id="cb2-409"><a href="#cb2-409" aria-hidden="true" tabindex="-1"></a>   a definition chosen by its fit is not one set beforehand.</span>
+<span id="cb2-410"><a href="#cb2-410" aria-hidden="true" tabindex="-1"></a>   (<span class="co">[</span><span class="ot">Deliverable 3</span><span class="co">](deliverable_3_models.html#sec-choice)</span>)</span>
+<span id="cb2-411"><a href="#cb2-411" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-412"><a href="#cb2-412" aria-hidden="true" tabindex="-1"></a><span class="fu">## Decisions pending</span></span>
+<span id="cb2-413"><a href="#cb2-413" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-414"><a href="#cb2-414" aria-hidden="true" tabindex="-1"></a>The pipeline runs on working values marked <span class="in">`TO CONFIRM`</span> in</span>
+<span id="cb2-415"><a href="#cb2-415" aria-hidden="true" tabindex="-1"></a><span class="in">`config/config.yml`</span>. Changing one of them and running <span class="in">`Code/run_all.R`</span> rebuilds</span>
+<span id="cb2-416"><a href="#cb2-416" aria-hidden="true" tabindex="-1"></a>everything.</span>
+<span id="cb2-417"><a href="#cb2-417" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-418"><a href="#cb2-418" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Decision <span class="pp">|</span> Working value <span class="pp">|</span> Alternatives <span class="pp">|</span></span>
+<span id="cb2-419"><a href="#cb2-419" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb2-420"><a href="#cb2-420" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Temperature series (<span class="co">[</span><span class="ot">deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-points-to-settle)</span>) <span class="pp">|</span> CR2MET at one point of each municipality, since 8 December 2026 (<span class="in">`temperature: series_main`</span> of <span class="in">`config/config.yml`</span>). The coordinates of the points and how each value was taken from the grid are to be confirmed <span class="pp">|</span> The CR2MET series of the whole territory of each municipality, which is a sensitivity analysis of <span class="co">[</span><span class="ot">deliverable 4</span><span class="co">](deliverable_4_sensitivity.html#sec-temperature-series)</span> <span class="pp">|</span></span>
+<span id="cb2-421"><a href="#cb2-421" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 29 February in the series of the whole territory, which lacks it; the main series has it <span class="pp">|</span> Interpolated <span class="pp">|</span> Left missing <span class="pp">|</span></span>
+<span id="cb2-422"><a href="#cb2-422" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Ozone series of the main analysis <span class="pp">|</span> Delivered 24-hour mean (<span class="in">`o3`</span>) <span class="pp">|</span> Rebuilt 24-hour mean (<span class="in">`o3obs`</span>), MDA8 (<span class="in">`o3mda8`</span>) <span class="pp">|</span></span>
+<span id="cb2-423"><a href="#cb2-423" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Status of the hourly records <span class="pp">|</span> Validated only <span class="pp">|</span> Also preliminary and not validated <span class="pp">|</span></span>
+<span id="cb2-424"><a href="#cb2-424" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Interpolation method of the main analysis <span class="pp">|</span> IDW <span class="pp">|</span> Ordinary kriging <span class="pp">|</span></span>
+<span id="cb2-425"><a href="#cb2-425" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Scope of the ozone percentiles <span class="pp">|</span> Within each municipality <span class="pp">|</span> Pooled <span class="pp">|</span></span>
+<span id="cb2-426"><a href="#cb2-426" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Kriging values below zero <span class="pp">|</span> Set to missing <span class="pp">|</span> Truncated at zero <span class="pp">|</span></span>
+<span id="cb2-427"><a href="#cb2-427" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Headline definitions of the models <span class="pp">|</span> Heatwave <span class="in">`hw_p95_2d`</span>, ozone above the 75th percentile <span class="pp">|</span> Any cell of the grid; the scenario with the best fit, reported as chosen on these data (<span class="co">[</span><span class="ot">deliverable 3</span><span class="co">](deliverable_3_models.html#sec-choice-exposure)</span>) <span class="pp">|</span></span>
+<span id="cb2-428"><a href="#cb2-428" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Main model <span class="pp">|</span> Case-crossover design with conditional logistic regression, as in the plan <span class="pp">|</span> The case time series, more precise and not told apart from it by a test (<span class="co">[</span><span class="ot">deliverable 3</span><span class="co">](deliverable_3_models.html#sec-choice-model)</span>) <span class="pp">|</span></span>
+<span id="cb2-429"><a href="#cb2-429" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Primary lag <span class="pp">|</span> Lag 0 <span class="pp">|</span> Lag 1, or lags 0 to 3 together <span class="pp">|</span></span>
+<span id="cb2-430"><a href="#cb2-430" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Reference category <span class="pp">|</span> Every non-heatwave day at or below the ozone cut-off <span class="pp">|</span> Ozone at or below the 50th percentile, as worded in the plan <span class="pp">|</span></span>
+<span id="cb2-431"><a href="#cb2-431" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Temperature in the continuous models <span class="pp">|</span> Percentile within the municipality, warm season <span class="pp">|</span> Degrees Celsius <span class="pp">|</span></span>
+<span id="cb2-432"><a href="#cb2-432" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Age groups of the rates per 100,000, which are rates of the warm-season months <span class="pp">|</span> 0-64 and 65 or more (INE gives one group for 80 or more) <span class="pp">|</span> Another population source for 65-84 and 85 or more <span class="pp">|</span></span>
+<span id="cb2-433"><a href="#cb2-433" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> The warm-season months of the pandemic (2020) <span class="pp">|</span> Kept, without the deaths of COVID-19 <span class="pp">|</span> Excluded <span class="pp">|</span></span>
+<span id="cb2-434"><a href="#cb2-434" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Days at the end of December with too few death records <span class="pp">|</span> Kept <span class="pp">|</span> Models without the deaths whose referent days include one of them, as a sensitivity analysis; ask DEIS about those days <span class="pp">|</span></span>
+<span id="cb2-435"><a href="#cb2-435" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Ischemic stroke <span class="pp">|</span> I63, as in the plan <span class="pp">|</span> I63 and I64 (stroke not specified); acute stroke as one group, I60 to I64 <span class="pp">|</span></span>
+<span id="cb2-436"><a href="#cb2-436" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Standard population of the age-standardised rates <span class="pp">|</span> The 33 municipalities over the study years <span class="pp">|</span> A national or an international standard <span class="pp">|</span></span>
+<span id="cb2-437"><a href="#cb2-437" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Breaks in the series of the specific causes (endocrine, ill-defined, pneumonia, essential hypertension) <span class="pp">|</span> Deaths counted by the code of the records, as they are <span class="pp">|</span> Ask DEIS whether the certification or the coding of the underlying cause changed, and in which years <span class="pp">|</span></span>
+<span id="cb2-438"><a href="#cb2-438" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Abbreviations of the municipalities on the maps <span class="pp">|</span> Three letters, in <span class="in">`config/municipality_abbreviations.csv`</span> <span class="pp">|</span> Others <span class="pp">|</span></span>
+<span id="cb2-439"><a href="#cb2-439" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Area of the maps (<span class="co">[</span><span class="ot">deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-points-to-settle)</span>) <span class="pp">|</span> Each municipality painted on its urban sector (<span class="in">`maps: default_area`</span> of <span class="in">`config/config.yml`</span>, set by the data analyst on 8 December 2026); the reader can change it in the maps with buttons. The source of the urban limit is to be confirmed <span class="pp">|</span> Another urban limit <span class="pp">|</span></span>
+<span id="cb2-440"><a href="#cb2-440" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Emergency visits and hospital admissions (<span class="co">[</span><span class="ot">annex of deliverable 2</span><span class="co">](deliverable_2_annex_morbidity.html#sec-points-to-settle)</span>), which are not in the analysis plan <span class="pp">|</span> Verified, described and linked to the exposure; not modelled <span class="pp">|</span> Model them as further outcomes, with their own section of the plan <span class="pp">|</span></span>
+<span id="cb2-441"><a href="#cb2-441" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-442"><a href="#cb2-442" aria-hidden="true" tabindex="-1"></a>Settled: the calculation of the temperature percentiles. The principal</span>
+<span id="cb2-443"><a href="#cb2-443" aria-hidden="true" tabindex="-1"></a>investigator refers it to the article of the reference study and to its code;</span>
+<span id="cb2-444"><a href="#cb2-444" aria-hidden="true" tabindex="-1"></a>the percentiles are computed as in that code, over all the days of the year,</span>
+<span id="cb2-445"><a href="#cb2-445" aria-hidden="true" tabindex="-1"></a>and over the years of that study they return its published thresholds</span>
+<span id="cb2-446"><a href="#cb2-446" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">Deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-thresholds-reference)</span>). The</span>
+<span id="cb2-447"><a href="#cb2-447" aria-hidden="true" tabindex="-1"></a>principal investigator confirmed on 27 November 2026 that the percentiles are</span>
+<span id="cb2-448"><a href="#cb2-448" aria-hidden="true" tabindex="-1"></a>computed over the whole period, not over the warm season only.</span>
+<span id="cb2-449"><a href="#cb2-449" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-450"><a href="#cb2-450" aria-hidden="true" tabindex="-1"></a>Settled as well: the outcome is mortality from all causes except the external</span>
+<span id="cb2-451"><a href="#cb2-451" aria-hidden="true" tabindex="-1"></a>ones. It is what the aims of the plan call all-cause mortality and what its</span>
+<span id="cb2-452"><a href="#cb2-452" aria-hidden="true" tabindex="-1"></a>list of outcomes defines as non-accidental mortality (A00-R99)</span>
+<span id="cb2-453"><a href="#cb2-453" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">Deliverable 2</span><span class="co">](deliverable_2_mortality.html#sec-methods-causes)</span>). The</span>
+<span id="cb2-454"><a href="#cb2-454" aria-hidden="true" tabindex="-1"></a>deaths coded as COVID-19 (U07) do not enter it, and deliverable 2 leaves them</span>
+<span id="cb2-455"><a href="#cb2-455" aria-hidden="true" tabindex="-1"></a>out of every group it describes, all causes included</span>
+<span id="cb2-456"><a href="#cb2-456" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">Deliverable 2</span><span class="co">](deliverable_2_mortality.html#sec-records-exclusions)</span>).</span>
+<span id="cb2-457"><a href="#cb2-457" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-458"><a href="#cb2-458" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reproducing the work</span></span>
+<span id="cb2-459"><a href="#cb2-459" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-460"><a href="#cb2-460" aria-hidden="true" tabindex="-1"></a>Two commands, from the project folder, run everything:</span>
+<span id="cb2-461"><a href="#cb2-461" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-462"><a href="#cb2-462" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-463"><a href="#cb2-463" aria-hidden="true" tabindex="-1"></a><span class="in">Rscript Code/run_all.R</span></span>
+<span id="cb2-464"><a href="#cb2-464" aria-hidden="true" tabindex="-1"></a><span class="in">python3 Code/run_python.py</span></span>
+<span id="cb2-465"><a href="#cb2-465" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-466"><a href="#cb2-466" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-467"><a href="#cb2-467" aria-hidden="true" tabindex="-1"></a>The first is the R pipeline, which in RStudio is started with the Source button</span>
+<span id="cb2-468"><a href="#cb2-468" aria-hidden="true" tabindex="-1"></a>on <span class="in">`Code/run_all.R`</span>. It installs the R packages that are missing, checks the</span>
+<span id="cb2-469"><a href="#cb2-469" aria-hidden="true" tabindex="-1"></a>inputs, runs the checks of the methods, the scripts in order and the R</span>
+<span id="cb2-470"><a href="#cb2-470" aria-hidden="true" tabindex="-1"></a>reports, and then compares every table with its copy from before the run. The</span>
+<span id="cb2-471"><a href="#cb2-471" aria-hidden="true" tabindex="-1"></a>second renders the reports written in Python, which compare their own results</span>
+<span id="cb2-472"><a href="#cb2-472" aria-hidden="true" tabindex="-1"></a>with those of R; it prepares its Python packages by itself and is not needed</span>
+<span id="cb2-473"><a href="#cb2-473" aria-hidden="true" tabindex="-1"></a>by the first. A report that is rendered on its own first runs the scripts it</span>
+<span id="cb2-474"><a href="#cb2-474" aria-hidden="true" tabindex="-1"></a>reads from that have not been run. The whole project runs from its own folder:</span>
+<span id="cb2-475"><a href="#cb2-475" aria-hidden="true" tabindex="-1"></a>the scripts find it through the RStudio project file, and no path of a</span>
+<span id="cb2-476"><a href="#cb2-476" aria-hidden="true" tabindex="-1"></a>particular computer appears in the code. Three files make a run repeatable on</span>
+<span id="cb2-477"><a href="#cb2-477" aria-hidden="true" tabindex="-1"></a>another computer:</span>
+<span id="cb2-478"><a href="#cb2-478" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-479"><a href="#cb2-479" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`Data/input_manifest.csv`</span> gives the size and checksum of every input file.</span>
+<span id="cb2-480"><a href="#cb2-480" aria-hidden="true" tabindex="-1"></a>  Each script stops if an input is missing or is not the listed file. The</span>
+<span id="cb2-481"><a href="#cb2-481" aria-hidden="true" tabindex="-1"></a>  inputs and their sources are described in <span class="in">`Data/README.md`</span>; none of the data</span>
+<span id="cb2-482"><a href="#cb2-482" aria-hidden="true" tabindex="-1"></a>  are in the repository.</span>
+<span id="cb2-483"><a href="#cb2-483" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`Output/run_environment.txt`</span> and <span class="in">`Output/run_environment_python.txt`</span></span>
+<span id="cb2-484"><a href="#cb2-484" aria-hidden="true" tabindex="-1"></a>  describe the machine that last ran each of the two, which produced the</span>
+<span id="cb2-485"><a href="#cb2-485" aria-hidden="true" tabindex="-1"></a>  tables of the repository: system, R, Quarto, Python and package versions.</span>
+<span id="cb2-486"><a href="#cb2-486" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`renv.lock`</span> and <span class="in">`requirements.txt`</span> hold a complete set of package versions,</span>
+<span id="cb2-487"><a href="#cb2-487" aria-hidden="true" tabindex="-1"></a>  those of the first machine on which the project was run. The two files above</span>
+<span id="cb2-488"><a href="#cb2-488" aria-hidden="true" tabindex="-1"></a>  list where a machine differs from them.</span>
+<span id="cb2-489"><a href="#cb2-489" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-490"><a href="#cb2-490" aria-hidden="true" tabindex="-1"></a>The pipeline has been run from the inputs on two machines: Linux with R 4.3.3,</span>
+<span id="cb2-491"><a href="#cb2-491" aria-hidden="true" tabindex="-1"></a>and macOS on Apple silicon with R 4.5.2 and the current packages. The results</span>
+<span id="cb2-492"><a href="#cb2-492" aria-hidden="true" tabindex="-1"></a>of the main analysis agree between them within a relative difference of 2e-11.</span>
+<span id="cb2-493"><a href="#cb2-493" aria-hidden="true" tabindex="-1"></a>The results built on the ordinary kriging that the project computes itself</span>
+<span id="cb2-494"><a href="#cb2-494" aria-hidden="true" tabindex="-1"></a>(the rebuilt series <span class="in">`o3obs_ok`</span> and <span class="in">`o3mda8_ok`</span>, and the cross-validation) differ</span>
+<span id="cb2-495"><a href="#cb2-495" aria-hidden="true" tabindex="-1"></a>from the third decimal of their odds ratios: on about one day in a hundred the</span>
+<span id="cb2-496"><a href="#cb2-496" aria-hidden="true" tabindex="-1"></a>kriging system is close to singular and its solution changes with rounding in</span>
+<span id="cb2-497"><a href="#cb2-497" aria-hidden="true" tabindex="-1"></a>the last digit, which the two machines do not do in the same way. Inverse</span>
+<span id="cb2-498"><a href="#cb2-498" aria-hidden="true" tabindex="-1"></a>distance weighting, used for the main analysis, gives the same values on both.</span>
+<span id="cb2-499"><a href="#cb2-499" aria-hidden="true" tabindex="-1"></a>On each machine a second run gives the tables of the first. The section</span>
+<span id="cb2-500"><a href="#cb2-500" aria-hidden="true" tabindex="-1"></a>&quot;Reproducibility&quot; of the README of the repository has the details.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

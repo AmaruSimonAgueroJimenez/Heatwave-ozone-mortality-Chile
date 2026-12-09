@@ -1,67 +1,67 @@
 com,municipality,p90,p95,p99,season_rule
-13101,Santiago,31.287,32.297,34.08332,all_year
-13101,Santiago,32.49,33.343,34.7614,warm_season
-13102,Cerrillos,31.908,32.949,34.79878,all_year
-13102,Cerrillos,33.143,34.027,35.5248,warm_season
-13103,Cerro Navia,32.3336,33.3531,35.17286,all_year
-13103,Cerro Navia,33.538,34.375,35.9108,warm_season
-13104,Conchalí,31.6062,32.59,34.39358,all_year
-13104,Conchalí,32.806,33.639,35.1086,warm_season
-13105,El Bosque,31.089,32.1253,34.02986,all_year
-13105,El Bosque,32.362,33.236,34.6768,warm_season
-13106,Estación Central,31.993,32.9946,34.85116,all_year
-13106,Estación Central,33.227,34.08,35.5552,warm_season
-13107,Huechuraba,30.1298,31.107,32.875,all_year
-13107,Huechuraba,31.314,32.12,33.65,warm_season
-13108,Independencia,31.3758,32.367,34.16916,all_year
-13108,Independencia,32.588,33.418,34.8816,warm_season
-13109,La Cisterna,31.1272,32.1483,34.01786,all_year
-13109,La Cisterna,32.365,33.225,34.6506,warm_season
-13110,La Florida,27.8332,28.8323,30.68372,all_year
-13110,La Florida,29.056,29.897,31.4834,warm_season
-13111,La Granja,30.7814,31.8213,33.69244,all_year
-13111,La Granja,32.022,32.875,34.3608,warm_season
-13112,La Pintana,30.4474,31.4859,33.38274,all_year
-13112,La Pintana,31.703,32.565,34.0368,warm_season
-13113,La Reina,29.816,30.787,32.61744,all_year
-13113,La Reina,31.021,31.853,33.3764,warm_season
-13114,Las Condes,26.6802,27.6413,29.42572,all_year
-13114,Las Condes,27.874,28.73,30.1932,warm_season
-13115,Lo Barnechea,19.218,20.2566,22.03586,all_year
-13115,Lo Barnechea,20.475,21.274,22.8348,warm_season
-13116,Lo Espejo,31.5166,32.5406,34.39786,all_year
-13116,Lo Espejo,32.757,33.626,35.0846,warm_season
-13117,Lo Prado,31.9082,32.9219,34.73688,all_year
-13117,Lo Prado,33.104,33.968,35.469,warm_season
-13118,Macul,31.2284,32.2423,34.05244,all_year
-13118,Macul,32.469,33.275,34.8134,warm_season
-13119,Maipú,31.858,32.9033,34.74272,all_year
-13119,Maipú,33.116,33.993,35.5126,warm_season
-13120,Ñuñoa,31.0398,32.0386,33.825,all_year
-13120,Ñuñoa,32.271,33.077,34.604,warm_season
-13121,Pedro Aguirre Cerda,31.7822,32.783,34.67318,all_year
-13121,Pedro Aguirre Cerda,33.022,33.877,35.289,warm_season
-13122,Peñalolén,27.8218,28.7983,30.65372,all_year
-13122,Peñalolén,29.035,29.866,31.439,warm_season
-13123,Providencia,30.6552,31.6366,33.41658,all_year
-13123,Providencia,31.857,32.668,34.2132,warm_season
-13124,Pudahuel,31.1756,32.1989,34.04988,all_year
-13124,Pudahuel,32.411,33.275,34.8044,warm_season
-13125,Quilicura,32.281,33.2533,35.10658,all_year
-13125,Quilicura,33.481,34.321,35.8194,warm_season
-13126,Quinta Normal,31.868,32.8783,34.72186,all_year
-13126,Quinta Normal,33.11,33.938,35.4166,warm_season
-13127,Recoleta,30.6216,31.6163,33.40002,all_year
-13127,Recoleta,31.835,32.638,34.1456,warm_season
-13128,Renca,32.1436,33.1486,34.9973,all_year
-13128,Renca,33.36,34.19,35.7068,warm_season
-13129,San Joaquín,31.1366,32.1583,33.99672,all_year
-13129,San Joaquín,32.373,33.205,34.687,warm_season
-13130,San Miguel,31.1922,32.1983,34.06004,all_year
-13130,San Miguel,32.415,33.272,34.6746,warm_season
-13131,San Ramón,30.917,31.951,33.84822,all_year
-13131,San Ramón,32.159,33.022,34.4692,warm_season
-13132,Vitacura,29.5904,30.5656,32.32674,all_year
-13132,Vitacura,30.776,31.605,33.1088,warm_season
-13201,Puente Alto,29.6026,30.6193,32.4589,all_year
-13201,Puente Alto,30.843,31.667,33.3014,warm_season
+13101,Santiago,31.07,32.07,33.86,all_year
+13101,Santiago,32.28,33.112,34.56,warm_season
+13102,Cerrillos,31.93,32.96,34.8078,all_year
+13102,Cerrillos,33.16,34.03,35.52,warm_season
+13103,Cerro Navia,32.208,33.22,35.04,all_year
+13103,Cerro Navia,33.41,34.25,35.7812,warm_season
+13104,Conchalí,31.42,32.409,34.2178,all_year
+13104,Conchalí,32.612,33.436,34.9112,warm_season
+13105,El Bosque,31,32.03,33.9078,all_year
+13105,El Bosque,32.262,33.136,34.5812,warm_season
+13106,Estación Central,31.77,32.75,34.61,all_year
+13106,Estación Central,33.002,33.856,35.2824,warm_season
+13107,Huechuraba,30.21,31.17,32.9578,all_year
+13107,Huechuraba,31.4,32.2,33.6912,warm_season
+13108,Independencia,31.058,32.06,33.85,all_year
+13108,Independencia,32.28,33.09,34.5448,warm_season
+13109,La Cisterna,31.19,32.21,34.09,all_year
+13109,La Cisterna,32.44,33.29,34.73,warm_season
+13110,La Florida,30.72,31.76,33.5934,all_year
+13110,La Florida,31.99,32.786,34.3812,warm_season
+13111,La Granja,30.74,31.78,33.6756,all_year
+13111,La Granja,32,32.84,34.3224,warm_season
+13112,La Pintana,30.4,31.459,33.33,all_year
+13112,La Pintana,31.66,32.52,34.0436,warm_season
+13113,La Reina,30.218,31.19,33,all_year
+13113,La Reina,31.432,32.236,33.77,warm_season
+13114,Las Condes,30.49,31.47,33.2278,all_year
+13114,Las Condes,31.71,32.5,34.06,warm_season
+13115,Lo Barnechea,29.53,30.49,32.23,all_year
+13115,Lo Barnechea,30.73,31.576,33.04,warm_season
+13116,Lo Espejo,31.7,32.73,34.5978,all_year
+13116,Lo Espejo,32.94,33.826,35.3112,warm_season
+13117,Lo Prado,32.108,33.12,34.9634,all_year
+13117,Lo Prado,33.32,34.17,35.6812,warm_season
+13118,Macul,31.17,32.189,33.99,all_year
+13118,Macul,32.42,33.226,34.7536,warm_season
+13119,Maipú,32.27,33.31,35.1678,all_year
+13119,Maipú,33.502,34.386,35.8948,warm_season
+13120,Ñuñoa,31.01,32.019,33.8078,all_year
+13120,Ñuñoa,32.24,33.046,34.6012,warm_season
+13121,Pedro Aguirre Cerda,31.47,32.47,34.33,all_year
+13121,Pedro Aguirre Cerda,32.7,33.56,34.9512,warm_season
+13122,Peñalolén,30.418,31.409,33.24,all_year
+13122,Peñalolén,31.65,32.446,34,warm_season
+13123,Providencia,30.67,31.66,33.4378,all_year
+13123,Providencia,31.88,32.686,34.24,warm_season
+13124,Pudahuel,32.3,33.32,35.1578,all_year
+13124,Pudahuel,33.51,34.37,35.9124,warm_season
+13125,Quilicura,32.288,33.27,35.1178,all_year
+13125,Quilicura,33.492,34.322,35.7848,warm_season
+13126,Quinta Normal,31.87,32.89,34.72,all_year
+13126,Quinta Normal,33.11,33.95,35.4212,warm_season
+13127,Recoleta,30.66,31.64,33.4278,all_year
+13127,Recoleta,31.87,32.67,34.18,warm_season
+13128,Renca,31.888,32.89,34.7078,all_year
+13128,Renca,33.12,33.926,35.4012,warm_season
+13129,San Joaquín,31.25,32.259,34.0956,all_year
+13129,San Joaquín,32.482,33.312,34.76,warm_season
+13130,San Miguel,31.31,32.319,34.15,all_year
+13130,San Miguel,32.54,33.376,34.8,warm_season
+13131,San Ramón,30.88,31.92,33.7978,all_year
+13131,San Ramón,32.13,32.996,34.4312,warm_season
+13132,Vitacura,30.07,31.07,32.8056,all_year
+13132,Vitacura,31.272,32.076,33.6112,warm_season
+13201,Puente Alto,30.35,31.39,33.23,all_year
+13201,Puente Alto,31.61,32.43,34.0324,warm_season

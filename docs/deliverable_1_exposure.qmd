@@ -65,6 +65,7 @@ method$durations <- unlist(get_param("temperature", "min_consecutive_days"))
 method$absolute_c <- get_param("temperature", "absolute_threshold_celsius")
 method$ehf_percentile <- get_param("temperature", "ehf_reference_percentile")
 method$ehf_days <- get_param("temperature", "ehf_acclimatisation_days")
+method$ehf_zero <- get_param("temperature", "ehf_zero_tolerance")
 method$heatwave_main <- get_param("models", "heatwave_main")
 method$ozone_main <- paste0(get_param("air_pollution", "ozone_series_main"), "_",
                             get_param("air_pollution", "interpolation_method_main"))
@@ -96,7 +97,28 @@ method$share_hot_study <- 100 * mean(method_days$hot_p95)
 method$share_heatwave_study <- 100 * mean(method_days[[method$heatwave_main]])
 method$stations_per_day <- range(method_days$o3_n_stations)
 
-# The CR2MET municipal file: header (code, latitude, longitude, area) and series
+# The two temperature series of the configuration: the main one, which is the
+# series of the exposure dataset, and the other one
+method$temperature <- get_param("temperature")
+method$series_main <- temperature_series_names()[1]
+method$series_other <- temperature_series_names()[-1]
+# The text of this page is written for the point series as the main one
+stopifnot(identical(method$series_main, "point"), identical(method$series_other, "municipal"))
+series_label <- function(series) tolower(method$temperature$series[[series]]$label)
+method_series <- lapply(setNames(nm = temperature_series_names()), function(series) {
+  read_temperature_series(series, method$municipalities)
+})
+method$series_dates <- lapply(method_series, function(x) range(x[temp_filled == FALSE, date]))
+method$series_filled <- vapply(method_series, function(x) x[temp_filled == TRUE, uniqueN(date)], integer(1))
+method_comparison <- fread(file.path(dir_tables, "temperature_series_comparison.csv"), encoding = "UTF-8")
+stopifnot(nrow(method_comparison) == nrow(method$municipalities),
+          all(method_comparison$series_main == method$series_main))
+# Municipalities whose mean maximum temperature differs by more than 1 degree
+# between the two series, from the largest difference
+method$series_apart <- method_comparison[abs(tmax_difference) > 1][order(-abs(tmax_difference))]
+
+# The file of the series of the whole territory: header (code, latitude,
+# longitude, area) and series
 method_header <- fread(input_path("cr2met_tmax"), header = FALSE, nrows = 4)
 method_cr2met <- data.table(com = as.integer(unlist(method_header[1, -(1:3)])),
                             latitude = as.numeric(unlist(method_header[2, -(1:3)])),
@@ -110,10 +132,8 @@ stopifnot(nrow(method_cr2met) == nrow(method$municipalities))
 method$largest <- method_cr2met[which.max(area_km2)]
 method$cells_departure <- max(abs(method_cr2met$cells - round(method_cr2met$cells)))
 
-method_tmax <- read_cr2met(input_path("cr2met_tmax"), "tmax", method$municipalities$code)
-method$cr2met_first <- min(method_tmax$date)
-method$cr2met_last <- max(method_tmax$date)
-method_tmax <- fill_calendar(method_tmax, "tmax", handling = get_param("temperature", "leap_day_handling"))
+# The main series, for the shares of days above its thresholds
+method_tmax <- method_series[[method$series_main]][, .(com, date, tmax, temp_filled)]
 method_tmax[, warm := is_warm_season(date, get_param("study", "warm_season_months"))]
 method_thresholds <- fread(file.path(dir_tables, "temperature_thresholds.csv"), encoding = "UTF-8")
 method_tmax <- merge(method_tmax,
@@ -147,6 +167,15 @@ method_maps <- fread(file.path(dir_tables, "map_catalogue.csv"), encoding = "UTF
 method$maps <- nrow(method_maps)
 method$map_rules <- get_param("maps")
 method$region_municipalities <- method$map_rules$region_municipalities
+# The urban sectors, the area a map can be limited to
+method_sectors <- fread(file.path(dir_tables, "urban_sector_areas.csv"), encoding = "UTF-8")
+stopifnot(setequal(method_sectors$com, method$municipalities$code),
+          method$map_rules$default_area %in% names(method$map_rules$areas))
+method$sectors_whole <- sum(method_sectors$urban_in_whole)
+method$sectors_part <- sum(!method_sectors$urban_in_whole)
+method$urban_km2 <- sum(method_sectors$urban_km2)
+method$area_km2 <- sum(method_sectors$area_km2)
+method$area_default <- method$map_rules$areas[[method$map_rules$default_area]]
 
 # The delivered air pollution file
 method_delivered <- fread(input_path(paste0("sinca_", get_param("air_pollution", "series_version_main"))),
@@ -154,7 +183,7 @@ method_delivered <- fread(input_path(paste0("sinca_", get_param("air_pollution",
 method$delivered_rows <- nrow(method_delivered)
 method$delivered_first <- min(as.Date(method_delivered$date))
 method$delivered_last <- max(as.Date(method_delivered$date))
-rm(method_delivered, method_exposure, method_tmax, method_reference)
+rm(method_delivered, method_exposure, method_tmax, method_reference, method_series)
 ```
 
 *Scripts of this deliverable: `Code/10_exposure_temperature.R` to
@@ -221,12 +250,14 @@ files, and this page only reads and shows those files:
 
 | Source | Producer and version | Content | Period of the files | How it reached the project | Used for |
 |:-----|:-------|:-----------|:-----|:-----|:------|
-| CR2MET, municipal series | Center for Climate and Resilience Research (CR)2, Universidad de Chile; version 2.5 (Boisier, 2023) | Daily maximum and minimum temperature, one series per municipality (`r method$cr2met_municipalities` municipalities of Chile) | `r format(method$cr2met_first)` to `r format(method$cr2met_last)` | Delivered by the project team | Temperature and heatwave indicators |
+| CR2MET, series at one point of each municipality | Center for Climate and Resilience Research (CR)2, Universidad de Chile; version 2.5, computed by its author for this project (J. P. Boisier; received on 3 December 2026) | Daily maximum and minimum temperature at one point of each of the `r nrow(method$municipalities)` municipalities, at the coordinates that the project team sent to the author. The files do not carry the coordinates | `r format(method$series_dates$point[1])` to `r format(method$series_dates$point[2])` | Sent by the author to the project team | Temperature and heatwave indicators: the main series since 8 December 2026 |
+| CR2MET, series of the whole territory of each municipality | Center for Climate and Resilience Research (CR)2, Universidad de Chile; version 2.5 (Boisier, 2023) | Daily maximum and minimum temperature, one series per municipality (`r method$cr2met_municipalities` municipalities of Chile) | `r format(method$series_dates$municipal[1])` to `r format(method$series_dates$municipal[2])` | Delivered by the project team | The main series until 8 December 2026. Now: check of the percentiles against the reference study, which used it, and sensitivity analysis of the models ([deliverable 4](deliverable_4_sensitivity.html#sec-temperature-series)) |
 | Interpolated SINCA series, versions `opr` and `all` | Project team, with the code of `pollution-interpolation-kriging-idw`; version received on 16 November 2026 | Daily ozone, PM2.5, PM10, nitrogen dioxide, relative humidity, temperature and wind by municipality: value by IDW, value by ordinary kriging with its variance, number of stations | `r format(method$delivered_first)` to `r format(method$delivered_last)` | Delivered by the project team | Ozone (24-hour mean), PM2.5, nitrogen dioxide and humidity of each municipality |
 | Hourly SINCA records | National Air Quality Information System (SINCA), Ministry of the Environment of Chile, <https://sinca.mma.gob.cl> | Hourly ozone of the `r nrow(method$stations)` stations of the Metropolitan Region listed in `config/stations.csv`, each record with its validation status | `r method$hourly_period[1]` to `r method$hourly_period[2]` (period asked for in the download) | Downloaded from the SINCA site, one file per station | Ozone rebuilt from the measurements; validation |
 | Station series and coordinates, target points, municipal polygons | Repository `pollution-interpolation-kriging-idw`, folder `Data`, commit `da97422` | Station series used by the interpolation, with the coordinates of the stations; one target point per municipality; polygons of the 33 municipalities | 2009 to 2020 | Public repository of the project team | Interpolation and validation; the polygons, for the maps of the next deliverables |
 | Thresholds of the reference study | Repository `HeatWave_PretermBirth_Chile`, commit `09fb489`, file `Output/Descriptives/Ref_tmin_tmax_com_1980_2021.xlsx` | 90th, 95th and 99th percentiles of the daily maximum temperature of the 33 municipalities | `r paste(method$published_years, collapse = " to ")` | Public repository of the research team; the 99 values are kept in `config/heatwave_thresholds_reference.csv` | Check of the calculation of the percentiles |
 | Outlines of the municipalities of the Metropolitan Region | R package `chilemapas`, version 0.3.1 (Vargas), from data of the National Statistics Institute and of the Undersecretariat of Regional Development | Simplified polygons of the `r method$region_municipalities` municipalities of the region; referential, without geodetic precision | Not dated | Data file of the package; the polygons of the region are kept in `config/metropolitan_region.geojson` | Maps of this deliverable. Nothing is computed from them |
+| Urban limit of Greater Santiago | File `ComunasGS.shp` of the data analyst. By its metadata it was made in April 2020 by clipping the municipal division of the country (División Político Administrativa, of the National Statistics Institute and of the Undersecretariat of Regional Development) with an urban limit; the metadata do not name the source of that limit ([Points to settle](#sec-points-to-settle)) | Urban part of the municipalities of Greater Santiago: the `r nrow(method$municipalities)` of the study and San Bernardo | April 2020 | Kept with the inputs of the project; the urban sectors cut from it are in `config/urban_sectors.geojson` | The area a map can be limited to. Nothing is computed from it |
 | CAMS global reanalysis (EAC4) | Copernicus Atmosphere Monitoring Service, ECMWF (Inness and others, 2019) | Ozone every 3 hours, cells of `r get_param("reanalysis", "cell_size_degrees")` degrees | `r month_year(method$cams_months[1])` to `r month_year(method$cams_months[length(method$cams_months)])`, one file per month | Copernicus Atmosphere Monitoring Service | Independent comparison of the ozone series |
 
 : Sources of the data of this deliverable. {#tbl-sources}
@@ -258,28 +289,57 @@ minimum temperature for continental Chile, on a regular grid of 0.05 degrees.
 It is built with statistical models calibrated on quality-controlled station
 records and fed with variables of the ERA5 reanalysis, topographic parameters
 and land-surface temperature estimated from satellite (Boisier, 2023). The
-project works with the series of that product by municipality.
+project has two series of that product for each municipality
+(`temperature: series` in `config/config.yml`), and both go through the same
+calculation.
 
-**What a municipal value is.** The header of the municipal files gives, for
-each municipality, its code, a latitude, a longitude and an area. For the 33
-municipalities of the study every one of those areas is a whole number of
-cells of 0.01 degrees, to within `r fmt(method$cells_departure, 2)` of a cell
-(the areas are given to 0.1 km²): `r method$largest$municipality` has
+**The main series: one point of each municipality.** The temperature of the
+grid at one point of each municipality, computed by the author of CR2MET at
+the coordinates that the project team sent him. The principal investigator
+requested it as a temperature of the place where people live, and on
+3 December 2026 asked to go ahead with it. Since 8 December 2026 it is the
+series of the exposure dataset and of every model
+(`temperature: series_main`). The files hold
+`r format(method$series_dates$point[1])` to
+`r format(method$series_dates$point[2])`, with the days of 29 February. They
+do not say which coordinates were used, nor whether the value is that of the
+nearest cell or an interpolation between cells: this is to be confirmed with
+the author ([Points to settle](#sec-points-to-settle)).
+
+**The other series: the whole territory of each municipality.** The header of
+its files gives, for each municipality, its code, a latitude, a longitude and
+an area. For the 33 municipalities of the study every one of those areas is a
+whole number of cells of 0.01 degrees, to within
+`r fmt(method$cells_departure, 2)` of a cell (the areas are given to
+0.1 km²): `r method$largest$municipality` has
 `r fmt(round(method$largest$cells))` cells, `r fmt(method$largest$area_km2)` km².
-This indicates that the municipal series were computed over a mask of the
-whole territory of each municipality, drawn on a grid of 0.01 degrees. The
-files do not say with which rule; this report takes each value as the mean
-over the territory, which is how the values behave: the municipalities that
-reach into the Andes are much colder than their urban area. The rule should be
-confirmed with the team that produced the files
-([Points to settle](#sec-points-to-settle)); its consequences are in
-[Why the number of heatwave days differs between municipalities](#sec-heatwave-municipalities).
+This indicates that the series were computed over a mask of the whole
+territory of each municipality, drawn on a grid of 0.01 degrees. The files do
+not say with which rule; this report takes each value as the mean over the
+territory, which is how the values behave. This was the main series until
+8 December 2026. It is kept for two uses: the check of the percentiles
+against the reference study, whose thresholds were computed from it
+([Temperature thresholds](#sec-thresholds)), and a sensitivity analysis of
+the models ([deliverable 4](deliverable_4_sensitivity.html#sec-temperature-series)).
 
-**Calendar.** The municipal files have no 29 February. Those days are filled
-with the mean of 28 February and 1 March and marked in the column
-`temp_filled`; they are left out of the percentile calculations
-([CR2MET has no 29 February](#sec-leap-days)). Whether the calendar is aligned
-with that of the air pollution data is checked separately
+**How much they differ.** Over the days of analysis the mean maximum
+temperature of the two series differs by more than 1 °C in
+`r nrow(method$series_apart)` of the `r nrow(method$municipalities)`
+municipalities:
+`r paste(sprintf("%s (%s °C)", method$series_apart$municipality, sprintf("%+.1f", method$series_apart$tmax_difference)), collapse = ", ")`,
+the series of the `r series_label(method$series_main)` minus the other. In
+the rest the difference is between
+`r sprintf("%+.2f", min(method_comparison[abs(tmax_difference) <= 1, tmax_difference]))` and
+`r sprintf("%+.2f", max(method_comparison[abs(tmax_difference) <= 1, tmax_difference]))` °C.
+The comparison, municipality by municipality and indicator by indicator, is
+in [The two temperature series](#sec-temperature-series).
+
+**Calendar.** The files of the whole territory have no 29 February; those of
+the points have it. A day absent from a series is filled with the mean of
+28 February and 1 March and marked in the column `temp_filled`, and it is
+left out of the percentile calculations
+([29 February in the two series](#sec-leap-days)). Whether the calendar is
+aligned with that of the air pollution data is checked separately
 ([Are the two calendars aligned?](#sec-calendar-alignment)).
 
 ## Heatwave definitions
@@ -318,16 +378,17 @@ code. This project follows that code (`HeatWave_PretermBirth_Chile`,
 One thing differs from that code: the reference years are
 `r paste(method$reference_years, collapse = " to ")`, as the analysis plan of
 this study sets, where the code takes
-`r paste(method$published_years, collapse = " to ")`. The days of 29 February,
-which the municipal files do not have and this project fills in, are left out
-of the calculation, so that the percentiles come from the same days as in the
-code.
+`r paste(method$published_years, collapse = " to ")`. A day of 29 February
+that a series does not have and this project fills in is left out of the
+calculation, so that the percentiles come from the same days as in the code.
 
 The calculation is checked against the reference every time script 10 runs:
-applied to the years `r paste(method$published_years, collapse = " to ")`, it
-has to return the thresholds published in the reference repository, and the
-script stops if it does not. The `r nrow(method_check)` values agree: the
-largest difference is `r tiny(method$check_largest)` °C
+applied to the series of the whole territory, which is the one the reference
+study used, over the years
+`r paste(method$published_years, collapse = " to ")`, it has to return the
+thresholds published in the reference repository, and the script stops if it
+does not. The `r nrow(method_check)` values agree: the largest difference is
+`r tiny(method$check_largest)` °C
 ([Temperature thresholds](#sec-thresholds)). The maps of every percentile are
 in [Maps by definition](#sec-maps-definitions).
 
@@ -365,7 +426,13 @@ municipality over the reference period. A day is a heatwave day when
 $\mathrm{EHF}_{m,t} > 0$, for $n = 2, 3, 4$. The original index uses a
 three-day mean and compares it with the `r method$ehf_days` days before it;
 here, as in the reference code, the same formulas are applied to the three
-durations, and the two means end on the same day.
+durations, and the two means end on the same day. One rule is added to that
+code: a factor within `r format(method$ehf_zero, scientific = FALSE)` of zero
+is zero. The main temperature series comes in hundredths of a degree, so the
+factor is exactly zero on some days
+([Heatwave indicators](#sec-heatwave-indicators)), and without the rule the
+rounding error of the computer would decide whether such a day is a heatwave
+day.
 
 | Threshold | 2 days | 3 days | 4 days |
 |:----------|:-----|:-----|:-----|
@@ -561,8 +628,9 @@ defect.*
 |:-----|:--------------|:-------|
 | Inputs | Every input file is the one listed in the manifest (size and checksum) | All the scripts |
 | Coverage | Each source has exactly one row per municipality and day, for the same days, with no repeated and no missing rows | [Coverage](#sec-coverage) |
-| Calendar of the temperature | The only gaps are the 29 February days; any other gap stops the script | [CR2MET has no 29 February](#sec-leap-days) |
+| Calendar of the temperature | The only gaps of a series are days of 29 February; any other gap stops the script | [29 February in the two series](#sec-leap-days) |
 | Alignment of the calendars | Day-to-day changes of CR2MET temperature and of station temperature agree best with no shift, in leap years as in the others | [Are the two calendars aligned?](#sec-calendar-alignment) |
+| The two temperature series | The same calculation on both; temperatures, thresholds and heatwave indicators of one against the other | [The two temperature series](#sec-temperature-series) |
 | Thresholds | Thresholds of each municipality; the same calculation over the years of the reference repository returns its published thresholds | [Temperature thresholds](#sec-thresholds) |
 | Heatwave indicators | The 15 indicators exist; consecutive days are counted within each municipality; comparison with the reference script; differences between municipalities | [Heatwave indicators](#sec-heatwave-indicators), [Consecutive days](#sec-consecutive-days), [Heatwave days by municipality](#sec-heatwave-municipalities) |
 | Delivered air pollution | Missing values, values below zero, values with too few stations; agreement of IDW and kriging; versions `opr` and `all` | [Delivered series](#sec-delivered-series) |
@@ -618,6 +686,23 @@ municipality; `Code/19_exposure_maps.R` for the maps of every definition.*
   `r nrow(method$municipalities)` study municipalities are coloured and drawn
   over the rest of the Metropolitan Region, in grey, with the outlines of its
   other municipalities. Only the study municipalities carry a label.
+- **Urban sectors.** A map can be limited to the urban sector of each
+  municipality: the part of its polygon inside the urban limit of Greater
+  Santiago. `r method$sectors_part` of the `r nrow(method$municipalities)`
+  municipalities extend beyond that limit, towards the Andes or to the north
+  and to the west of the city, and their urban sector is a part of their
+  territory; the other `r method$sectors_whole` are inside it and are painted
+  whole. The urban sectors add up to `r fmt(method$urban_km2)` km² of the
+  `r fmt(method$area_km2)` km² of the `r nrow(method$municipalities)`
+  municipalities ([Study area](#sec-maps-study-area)). The value of a
+  municipality is the same on either area: nothing is computed from the
+  sectors, and only the surface the value is painted on changes. In
+  [Maps by definition](#sec-maps-definitions) the reader chooses the area, and
+  the maps open with the `r tolower(method$area_default)`; the other maps of
+  this page are drawn on that same area, which is `maps: default_area` of
+  `config/config.yml`. `Code/09_urban_sectors.R` cut the sectors into
+  `config/urban_sectors.geojson`; the source of the urban limit is to be
+  confirmed ([Points to settle](#sec-points-to-settle)).
 - **A map for every definition.** Script 19 prepares a map for each way of
   computing the exposures: the temperature thresholds of each percentile and
   season rule, the hot days and the heatwave days of each threshold and
@@ -625,8 +710,8 @@ municipality; `Code/19_exposure_maps.R` for the maps of every definition.*
   method, and the days with both exposures for each pair of definitions,
   `r fmt(method$maps)` maps in all. In
   [Maps by definition](#sec-maps-definitions) the reader chooses the
-  definition, and whether each study municipality is labelled with its
-  abbreviation, with its value or not at all. The map on screen can be saved
+  definition, the area, and whether each study municipality is labelled with
+  its abbreviation, with its value or not at all. The map on screen can be saved
   as a PNG at `r get_param("figures", "png_dpi")` dpi or as SVG.
 - **Classes.** A map paints its values by class: one class per value when the
   map has up to `r method$map_rules$classes_of_single_values` different
@@ -638,7 +723,9 @@ municipality; `Code/19_exposure_maps.R` for the maps of every definition.*
   simplified and referential, without geodetic precision: they are used to
   draw, and no value is computed from them. `Code/06_region_polygons.R` cut
   them from the data file of the package into
-  `config/metropolitan_region.geojson`.
+  `config/metropolitan_region.geojson`. The urban sectors are cut from these
+  same polygons, so the borders between municipalities are the same on the
+  two areas, and only the urban limit comes from the other source.
 - **Abbreviations.** Three letters for each study municipality, listed in
   [Study area](#sec-maps-study-area). They are working values of
   `config/municipality_abbreviations.csv`.
@@ -673,7 +760,7 @@ change in the code, in the inputs or in `config/config.yml`, it is
 
 | Script | Reads | Writes | Sections of this page |
 |:-------|:------|:--------------|:------|
-| `Code/10_exposure_temperature.R` | CR2MET municipal files; `config/heatwave_thresholds_reference.csv` | `Data/Derived/exposure_temperature.csv`; `Output/Tables/temperature_thresholds.csv`, `temperature_thresholds_reference.csv` | Temperature thresholds; heatwave indicators |
+| `Code/10_exposure_temperature.R` | CR2MET files of the two temperature series; `config/heatwave_thresholds_reference.csv` | `Data/Derived/exposure_temperature.csv` (main series), `exposure_temperature_alternative.csv` (the other series); `Output/Tables/temperature_thresholds.csv`, `temperature_thresholds_reference.csv`, `temperature_series_comparison.csv`, `temperature_series_agreement.csv` | Temperature thresholds; heatwave indicators; the two temperature series |
 | `Code/11_exposure_air_pollution.R` | Delivered SINCA series, versions `opr` and `all` | `Data/Derived/exposure_air_pollution.csv`, `exposure_air_pollution_all.csv`; `Output/Tables/air_pollution_qc.csv` | Delivered series |
 | `Code/12_ozone_station_series.R` | Hourly SINCA records; station coordinates and target points | `Data/Derived/ozone_station_daily.csv`, `ozone_rebuilt_municipal.csv`; `Output/Tables/ozone_station_hourly_status.csv`, `ozone_rebuilt_qc.csv` | Rebuilt ozone; validation |
 | `Code/13_exposure_merge_qc.R` | The three datasets above | `Data/Derived/exposure_2009_2020.csv`; `Output/Tables/exposure_alignment.csv`, `temporal_alignment_lags.csv`, `ozone_cutoffs.csv`, `compound_frequency_by_municipality.csv`, `compound_frequency_by_year.csv`, `exposure_codebook.csv` | Coverage; calendars; exposure dataset; maps; compound exposure |
@@ -682,7 +769,7 @@ change in the code, in the inputs or in `config/config.yml`, it is
 | `Code/16_reanalysis_comparison.R` | CAMS files; `interpolation_points.csv`; the exposure dataset | `Data/Derived/cams_ozone_daily.csv`, `cams_city_daily.csv`; `Output/Tables/validation_cams_cells.csv`, `validation_cams_correlation.csv` | Validation: the CAMS reanalysis |
 | `Code/17_validation_summary.R` | `ozone_station_daily.csv`; the exposure dataset; the cross-validation predictions; the data author's station series | Nine tables `Output/Tables/validation_*.csv` | Validation, parts A, B and C |
 | `Code/18_exposure_time_series.R` | The exposure dataset | `Output/Tables/series_daily_all_municipalities.csv`, `series_monthly_by_municipality.csv`, `series_annual_by_municipality.csv`; seven figures `Output/Figures/series_*`, each as PDF and as PNG at `r get_param("figures", "png_dpi")` dpi | Series of every municipality |
-| `Code/19_exposure_maps.R` | The exposure dataset; `temperature_thresholds.csv`, `ozone_cutoffs.csv`, `compound_frequency_by_municipality.csv`; `config/metropolitan_region.geojson`, `config/municipality_abbreviations.csv` | `Output/Tables/map_catalogue.csv`, `map_values.csv`; `Output/Figures/map_study_area`, as PDF and as PNG; the four files `Output/Figures/maps_*.html` that this page includes | Maps by definition |
+| `Code/19_exposure_maps.R` | The exposure dataset; `temperature_thresholds.csv`, `ozone_cutoffs.csv`, `compound_frequency_by_municipality.csv`; `config/metropolitan_region.geojson`, `config/urban_sectors.geojson`, `config/municipality_abbreviations.csv` | `Output/Tables/map_catalogue.csv`, `map_values.csv`, `urban_sector_areas.csv`; `Output/Figures/map_study_area`, as PDF and as PNG; the four files `Output/Figures/maps_*.html` that this page includes | Maps by definition |
 
 : Scripts of this deliverable, with what each one reads and writes. {#tbl-workflow}
 
@@ -697,8 +784,10 @@ in a script. The code of every script is in [R scripts](#sec-scripts).
 Outside the pipeline, `Code/06_region_polygons.R` records how the polygons of
 the region, which are part of the repository, were cut from the data file of
 `chilemapas`; it checks the file in place against that data file when it is
-run. In the page, `docs/_maps.html` paints the maps by definition and
-`docs/_tabs.html` opens the tab of a link.
+run. `Code/09_urban_sectors.R` does the same for the urban sectors of
+`config/urban_sectors.geojson` and their source polygons. In the page,
+`docs/_maps.html` paints the maps by definition and `docs/_tabs.html` opens
+the tab of a link.
 
 ## Software
 
@@ -723,15 +812,25 @@ version column by column ([Exposure dataset in Python](py_01_exposure.html)).
 
 []{#sec-methods-limits .tab-anchor}
 
-- **Temperature is a value for the whole municipal territory, ozone a value
-  at one point.** In the municipalities that reach into the Andes the
-  temperature series describes the mountain more than the place where people
-  live, while ozone is interpolated to the municipal building.
-  `r method$largest$municipality` is the extreme case
-  ([Why the number of heatwave days differs between municipalities](#sec-heatwave-municipalities)).
-  Temperature series at the municipal building and over the urban area of
-  each municipality have been requested from the author of CR2MET
-  ([Points to settle](#sec-points-to-settle)).
+- **Temperature and ozone are values at one point of each municipality.**
+  The temperature is that of the grid of CR2MET at the point of the
+  municipality, and ozone is interpolated to the municipal building. The
+  files of the temperature do not carry the coordinates of their points, so
+  that the two are the same place is to be confirmed
+  ([Points to settle](#sec-points-to-settle)). The series in use before was
+  the mean of the whole territory of each municipality, which in
+  `r method$sectors_part` municipalities includes land beyond the urban limit
+  ([The two temperature series](#sec-temperature-series)). The series at the
+  point is one place: the temperature inside a large municipality varies, and
+  the series does not show it.
+- **The choice of the temperature series moves the levels more than the
+  days.** In `r method$series_apart$municipality[1]` the two series differ by
+  `r sprintf("%.1f", abs(method$series_apart$tmax_difference[1]))` °C, and
+  the definitions with a fixed threshold change with them; the percentile
+  definitions, which are relative to each series, change on few days
+  ([The two temperature series](#sec-temperature-series)). The models are
+  repeated with the other series in
+  [deliverable 4](deliverable_4_sensitivity.html#sec-temperature-series).
 - **The percentile thresholds come from a period that contains the study
   years.** Days above the threshold are
   `r fmt(method$share_hot_during / method$share_hot_before, 1)` times as
@@ -856,42 +955,63 @@ with no repeated and no missing rows.
 
 []{#sec-calendars .tab-anchor}
 
-### CR2MET has no 29 February {#sec-leap-days .unnumbered}
+### 29 February in the two series {#sec-leap-days .unnumbered}
 
-*Computed in this page from the CR2MET file, with `read_cr2met()`. The days
-are filled by `fill_calendar()` in `Code/10_exposure_temperature.R`.*
+*Computed in this page from the files of the two series, with
+`read_temperature_series()`. A day absent from a series is filled by
+`fill_calendar()`, in `Code/10_exposure_temperature.R`.*
 
 ```{r}
-#| label: leap-days
-one <- read_cr2met(input_path("cr2met_tmax"), "tmax", study_municipalities()$code[1])
-calendar <- seq(min(one$date), max(one$date), by = "day")
-absent <- calendar[!calendar %in% one$date]
-in_study <- absent[year(absent) >= 2009 & year(absent) <= 2020]
+#| label: tbl-leap-days
+#| tbl-cap: "Calendar of the two temperature series: days of the files, calendar days between the first and the last, and days of 29 February that the files do not have."
+study_years <- get_param("study", "years")
+leap_days <- rbindlist(lapply(temperature_series_names(), function(series) {
+  one <- read_temperature_series(series, study_municipalities()[1])
+  absent <- one[temp_filled == TRUE, date]
+  stopifnot(all(format(absent, "%m-%d") == "02-29"))        # fill_calendar() accepts no other gap
+  data.table(series = series, label = get_param("temperature", "series")[[series]]$label,
+             first = format(min(one[temp_filled == FALSE, date])),
+             last = format(max(one[temp_filled == FALSE, date])),
+             days_in_file = one[temp_filled == FALSE, .N], calendar_days = nrow(one),
+             absent = length(absent),
+             absent_in_study = sum(year(absent) >= study_years[1] & year(absent) <= study_years[2]))
+}))
+main_series <- temperature_series_names()[1]
+leap_main <- leap_days[series == main_series]
+leap_other <- leap_days[series != main_series]
+kable(leap_days[, !"series"], format.args = list(big.mark = ","),
+      col.names = c("Series", "First day", "Last day", "Days in the files", "Calendar days",
+                    "Days of 29 February absent", "Of them, in the study years"))
 ```
 
-The CR2MET municipal files have `r fmt(nrow(one))` days between
-`r format(min(one$date))` and `r format(max(one$date))`, against
-`r fmt(length(calendar))` calendar days. The `r length(absent)` absent days are
-all 29 February (`r paste(format(absent, "%Y"), collapse = ", ")`); three fall in
-the study period (`r paste(format(in_study), collapse = ", ")`), which leaves
-`r length(in_study) * n_mun` municipality-days without temperature.
+The files of the main series, the `r tolower(leap_main$label)`, hold
+`r fmt(leap_main$days_in_file)` of the `r fmt(leap_main$calendar_days)`
+calendar days between their first and their last day:
+`r if (leap_main$absent == 0) "no day is absent, the days of 29 February included" else sprintf("%d days of 29 February are absent", leap_main$absent)`.
+The files of the `r tolower(leap_other$label)` lack
+`r leap_other$absent` days, all of 29 February; `r leap_other$absent_in_study`
+of them fall in the study years, which is
+`r leap_other$absent_in_study * n_mun` municipality-days without temperature
+in that series.
 
 The configuration sets `leap_day_handling` to
-"`r get_param("temperature", "leap_day_handling")`": the pipeline fills those
-days with the mean of 28 February and 1 March and marks them in `temp_filled`.
-They are left out of the percentile calculations.
+"`r get_param("temperature", "leap_day_handling")`": the pipeline fills an
+absent day with the mean of 28 February and 1 March and marks it in
+`temp_filled`. Those days are left out of the percentile calculations. The
+exposure dataset, built from the main series, has
+`r fmt(exposure[, sum(temp_filled)])` filled municipality-days.
 
 ### Are the two calendars aligned? {#sec-calendar-alignment .unnumbered}
 
 *Script: `Code/13_exposure_merge_qc.R`. Table:
 `Output/Tables/temporal_alignment_lags.csv`.*
 
-A file with 365 days per year could also be shifted by one day after each
-29 February. The check below correlates the day-to-day change of the CR2MET
-maximum temperature with the day-to-day change of the SINCA station
-temperature, moved between two days earlier and two days later. Aligned
-calendars give the highest correlation at a shift of zero, in leap years as in
-the others.
+A series could be shifted by one day against the calendar, for example after
+each 29 February in a file with 365 days per year. The check below correlates
+the day-to-day change of the maximum temperature of the main series with the
+day-to-day change of the SINCA station temperature, moved between two days
+earlier and two days later. Aligned calendars give the highest correlation at
+a shift of zero, in leap years as in the others.
 
 ```{r}
 #| label: fig-lags
@@ -913,8 +1033,8 @@ ggplot(lags, aes(factor(shift_days), correlation)) +
 kable(dcast(lags, period ~ shift_days, value.var = "correlation"), digits = 3)
 ```
 
-The correlation peaks at a shift of zero in both periods: CR2MET dates are
-calendar dates and the only difference is the missing 29 February.
+The correlation peaks at a shift of zero in both periods: the dates of the
+main series are calendar dates.
 
 ## Temperature thresholds
 
@@ -964,15 +1084,21 @@ kable(wide[order(com)], digits = 1,
                     "P95 warm", "P99 all year", "P99 warm"))
 ```
 
-The CR2MET municipal values describe the whole territory of the municipality
-([Temperature](#sec-methods-temperature)). Municipalities that reach into the
-Andes are therefore colder than their urban area: the 95th percentile ranges from
+With the series of the `r series_label(method$series_main)`
+([Temperature](#sec-methods-temperature)) the 95th percentile ranges from
 `r sprintf("%.1f", min(thresholds[season_rule == "all_year", p95]))` °C
 (`r thresholds[season_rule == "all_year"][which.min(p95), municipality]`) to
 `r sprintf("%.1f", max(thresholds[season_rule == "all_year", p95]))` °C
-(`r thresholds[season_rule == "all_year"][which.max(p95), municipality]`). A
-fixed threshold of 30 °C means very different things across municipalities,
-while the percentile thresholds adapt to each one.
+(`r thresholds[season_rule == "all_year"][which.max(p95), municipality]`):
+`r sprintf("%.1f", diff(range(thresholds[season_rule == "all_year", p95])))` °C
+between the municipalities. With the series of the
+`r series_label(method$series_other)` the range was
+`r sprintf("%.1f", min(method_comparison$p95_other))` to
+`r sprintf("%.1f", max(method_comparison$p95_other))` °C
+([The two temperature series](#sec-temperature-series)). The percentile
+thresholds adapt to each municipality; a fixed threshold of 30 °C is the same
+for all, and how often it is exceeded differs between them
+([Points to settle](#sec-points-to-settle)).
 
 ### The calculation against the published thresholds {#sec-thresholds-reference .unnumbered}
 
@@ -980,40 +1106,45 @@ The principal investigator refers the calculation of the percentiles to the
 reference article and to its code. That repository publishes the thresholds
 of the 33 municipalities, computed over all the days of
 `r paste(get_param("temperature", "reference_thresholds_years"), collapse = " to ")`
-(`Output/Descriptives/Ref_tmin_tmax_com_1980_2021.xlsx`). Script 10 applies
-its own calculation to those years and compares the two; it stops if they
-differ by more than
+(`Output/Descriptives/Ref_tmin_tmax_com_1980_2021.xlsx`) from the series of
+the whole territory of each municipality. Script 10 applies its own
+calculation to that series and those years and compares the two; it stops if
+they differ by more than
 `r formatC(get_param("temperature", "reference_thresholds_tolerance"), format = "e", digits = 0)` °C.
 
 ```{r}
 #| label: tbl-thresholds-reference
-#| tbl-cap: "Thresholds published in the reference repository (all the days of 1980-2021), the same calculation done by script 10, and the thresholds of this study (all the days of 1990-2020). Degrees Celsius; lowest and highest of the 33 municipalities."
+#| tbl-cap: "Thresholds published in the reference repository (series of the whole territory, all the days of 1980-2021), the same calculation done by script 10, the same series over the reference years of this study (1990-2020), and the thresholds of this study (main series, 1990-2020). Degrees Celsius; lowest and highest of the 33 municipalities."
 reference_check <- read_table("temperature_thresholds_reference.csv")
 stopifnot(nrow(reference_check) == n_mun * uniqueN(reference_check$percentile))
 span <- function(x, digits) sprintf(paste0("%.", digits, "f to %.", digits, "f"), min(x), max(x))
+years_shift <- reference_check[, reference_series - published]
+stopifnot(all(years_shift > 0))                       # the text below says "higher"
 kable(reference_check[, .(municipalities = .N, published = span(published, 1),
                           largest = formatC(max(abs(difference)), format = "e", digits = 0),
-                          this_study = span(this_study, 1),
-                          shift = span(this_study_minus_published, 2)),
+                          same_series = span(reference_series, 1),
+                          this_study = span(this_study, 1)),
                       by = .(percentile = toupper(percentile))],
       align = "lrrrrr",
       col.names = c("Percentile", "Municipalities", "Published, 1980-2021",
-                    "Largest difference of the recomputed value", "This study, 1990-2020",
-                    "This study minus published"))
+                    "Largest difference of the recomputed value",
+                    "Same series, 1990-2020", "This study: main series, 1990-2020"))
 ```
 
 The recomputed thresholds are the published ones: the largest of the
 `r nrow(reference_check)` differences is
 `r formatC(max(abs(reference_check$difference)), format = "e", digits = 0)` °C,
 the precision of the computer. The percentiles of this study are therefore
-computed as in the reference. Their values are
-`r sprintf("%.2f", min(reference_check$this_study_minus_published))` to
-`r sprintf("%.2f", max(reference_check$this_study_minus_published))` °C higher
-than the published ones because the reference years are not the same:
+computed as in the reference. Two things then separate the thresholds of
+this study from the published ones. The reference years:
 `r paste(get_param("temperature", "percentile_reference_years"), collapse = " to ")`,
 as the analysis plan sets, instead of
-`r paste(get_param("temperature", "reference_thresholds_years"), collapse = " to ")`.
-The comparison of every municipality is in
+`r paste(get_param("temperature", "reference_thresholds_years"), collapse = " to ")`,
+which on the same series gives thresholds
+`r sprintf("%.2f", min(years_shift))` to `r sprintf("%.2f", max(years_shift))` °C
+higher. And the series: this study takes the
+`r series_label(method$series_main)`, whose thresholds are in the last
+column. The comparison of every municipality is in
 `Output/Tables/temperature_thresholds_reference.csv`.
 
 ## Heatwave indicators
@@ -1065,12 +1196,39 @@ ggplot(hw_table, aes(duration, per_municipality_year)) +
   labs(x = "Minimum duration", y = "Days per municipality and year")
 ```
 
+```{r}
+#| label: ehf-zero
+# Days whose excess heat factor is zero up to the rounding error of the
+# computer: the rule of the definitions says that none is a heatwave day
+ehf_zero <- rbindlist(lapply(grep("^ehf_[0-9]+d$", names(exposure), value = TRUE), function(v) {
+  factor_of_day <- exposure[[v]]
+  flag <- exposure[[sub("^ehf_", "hw_ehf_", v)]]
+  at_zero <- !is.na(factor_of_day) & abs(factor_of_day) <= method$ehf_zero
+  data.table(indicator = sub("^ehf_", "hw_ehf_", v), days = sum(at_zero), flagged = sum(flag[at_zero]),
+             smallest = min(abs(factor_of_day[!is.na(factor_of_day) & !at_zero])))
+}))
+stopifnot(nrow(ehf_zero) == 3, all(ehf_zero$flagged == 0), all(ehf_zero$smallest > 1000 * method$ehf_zero))
+all_but_last <- function(x) paste(x[-length(x)], collapse = ", ")
+ehf_windows <- sub("^hw_ehf_([0-9]+)d$", "\\1", ehf_zero$indicator)
+```
+
+**A factor of zero is not a heatwave day.** The excess heat factor is zero,
+up to the rounding error of the computer, on `r all_but_last(ehf_zero$days)`
+and `r ehf_zero$days[nrow(ehf_zero)]` municipality-days of the dataset with
+n = `r all_but_last(ehf_windows)` and `r ehf_windows[length(ehf_windows)]`;
+none is flagged ([Heatwave definitions](#sec-methods-heatwaves)). The
+smallest factor that is not zero is
+`r format(signif(min(ehf_zero$smallest), 1), scientific = FALSE)`, so the
+rule cannot take a positive factor for zero.
+
 ## Consecutive days
 
 []{#sec-consecutive-days .tab-anchor}
 
-*Computed in this page from the CR2MET file and the thresholds of
-`Code/10_exposure_temperature.R`.*
+*Computed in this page from the file of the series of the whole territory,
+which is the one the reference script reads, and its thresholds
+(`Output/Tables/temperature_thresholds_reference.csv`, of
+`Code/10_exposure_temperature.R`).*
 
 **Consecutive days must be counted within each municipality.** The reference
 script (`HeatWave_PretermBirth_Chile`, `Code/2.0 HW_process_data.R`)
@@ -1078,18 +1236,21 @@ builds the indicators with `lag()` on a table that holds all municipalities
 stacked and sorted by date. As published, the previous row of a municipality is
 therefore another municipality on the same day, not the same municipality on the
 previous day. The chunk below applies that logic and the within-municipality
-logic to the same temperatures and thresholds.
+logic to the same temperatures and thresholds: those of the series that the
+script reads, whichever is the main series of this study.
 
 ```{r}
 #| label: tbl-reference-lag
-#| tbl-cap: "Heatwave days (> P95) in the 33 municipalities, warm seasons 2009-2020: lag over stacked rows against lag within municipality."
+#| tbl-cap: "Heatwave days (> P95) in the 33 municipalities, warm seasons 2009-2020, series of the whole territory: lag over stacked rows against lag within municipality."
 # All municipalities of the Metropolitan Region, in the column order of the file
 raw <- fread(input_path("cr2met_tmax"), header = FALSE)
 file_codes <- as.integer(unlist(raw[1, -(1:3)]))
 rm_codes <- file_codes[file_codes >= 13000 & file_codes < 14000]
 stacked <- read_cr2met(input_path("cr2met_tmax"), "tmax", rm_codes)
 stacked[, file_order := match(com, rm_codes)]
-p95 <- thresholds[season_rule == get_param("temperature", "percentile_season"), .(com, p95)]
+# Thresholds of that same series over the reference years of this study
+p95 <- reference_check[percentile == "p95", .(com, p95 = reference_series)]
+stopifnot(nrow(p95) == n_mun, get_param("temperature", "series_of_reference_study") == "municipal")
 stacked <- merge(stacked, p95, by = "com", all.x = TRUE)
 stacked[, hot := as.integer(tmax > p95)]
 
@@ -1135,9 +1296,8 @@ reused.
 []{#sec-heatwave-municipalities .tab-anchor}
 
 *Computed in this page from the exposure dataset
-(`Code/13_exposure_merge_qc.R`), the thresholds of
-`Code/10_exposure_temperature.R`, the header of the CR2MET file and the target
-points of the interpolation. The indicator is computed again here with
+(`Code/13_exposure_merge_qc.R`) and the thresholds of
+`Code/10_exposure_temperature.R`. The indicator is computed again here with
 `consecutive_flag()` and has to equal the one of the dataset.*
 
 **Why the number of heatwave days differs between municipalities.** The
@@ -1170,58 +1330,36 @@ season_days <- calendar[in_study_period == TRUE & warm_season == TRUE]
 spells <- season_days[hot_p95 == 1, .(days = .N, first = min(date), last = max(date)),
                       by = .(com, spell)]
 
-# Territory behind the temperature series, and distance from its centre to the
-# point where ozone is interpolated. The header of the CR2MET file gives the
-# code, the latitude, the longitude (to 0.01 degrees, about 1 km) and the area
-# of each municipality.
-cr2met_header <- fread(input_path("cr2met_tmax"), header = FALSE, nrows = 4)
-territory <- data.table(com = as.integer(unlist(cr2met_header[1, -(1:3)])),
-                        latitude = as.numeric(unlist(cr2met_header[2, -(1:3)])),
-                        longitude = as.numeric(unlist(cr2met_header[3, -(1:3)])),
-                        area_km2 = as.numeric(unlist(cr2met_header[4, -(1:3)])))
-territory <- merge(study_municipalities()[, .(com = code, municipality = name)], territory, by = "com")
-ozone_points <- new.env()
-load(input_path("interpolation_locations"), envir = ozone_points)
-ozone_points <- ozone_points$interpol
-stopifnot(setequal(ozone_points$comuna, territory$municipality))
-centres <- sf::st_transform(sf::st_as_sf(territory, coords = c("longitude", "latitude"), crs = 4326),
-                            sf::st_crs(ozone_points))
-territory[, distance_km := as.numeric(sf::st_distance(
-  centres, ozone_points[match(municipality, ozone_points$comuna), ], by_element = TRUE)) / 1000]
-
 by_municipality <- Reduce(function(a, b) merge(a, b, by = "com"), list(
   season_days[, .(tmax = mean(tmax), hot_days = sum(hot_p95), hw_2d = sum(hw_p95_2d),
                   hw_3d = sum(hw_p95_3d), hw_4d = sum(hw_p95_4d), hw_other_2d = sum(hw_other_2d),
                   sd_change = sd(change)), by = .(com, municipality)],
   spells[, .(spells = .N, mean_length = mean(days), longest = max(days)), by = com],
-  thresholds[season_rule == main_rule, .(com, p95)],
-  territory[, .(com, area_km2, distance_km)]))
+  thresholds[season_rule == main_rule, .(com, p95)]))
 stopifnot(nrow(by_municipality) == n_mun, !anyNA(by_municipality))
 setorder(by_municipality, -hw_2d)
 most <- by_municipality[1]
 fewest <- by_municipality[.N]
 longest_spell <- spells[com == most$com][which.max(days)]
-others <- by_municipality[com != most$com]
-# Series more than 2 °C colder than the median municipality
-colder <- by_municipality[com != most$com & tmax < median(tmax) - 2][order(tmax), municipality]
-# Quoted in "Points to settle", at the end of the page
-andes_point <- sprintf(
-  "In %s it is %s °C colder than in the median municipality and gives the most heatwave days of the 33: %d, against %d to %d in the others",
-  most$municipality, fmt(median(by_municipality$tmax) - most$tmax, 1), most$hw_2d,
-  min(others$hw_2d), max(others$hw_2d))
+# How the heatwave days go with the length of the hot spells and with how much
+# the temperature changes from one day to the next
+length_correlation <- cor(by_municipality$hw_2d, by_municipality$mean_length)
+change_correlation <- cor(by_municipality$hw_2d, by_municipality$sd_change)
+# Statements of the text that the table must bear out
+stopifnot(length_correlation > 0.8, change_correlation < -0.5,
+          most$hw_4d / fewest$hw_4d > most$hw_2d / fewest$hw_2d)
 ```
 
 ```{r}
 #| label: tbl-heatwave-municipalities
-#| tbl-cap: "Days above the 95th percentile and heatwave days by municipality, warm seasons 2009-2020, with the territory behind each temperature series. Municipalities in order of heatwave days."
+#| tbl-cap: "Days above the 95th percentile and heatwave days by municipality, warm seasons 2009-2020. Municipalities in order of heatwave days."
 kableExtra::scroll_box(
   kableExtra::kable_styling(
-    kable(by_municipality[, .(municipality, area_km2, distance_km, tmax, p95, hot_days, spells,
+    kable(by_municipality[, .(municipality, tmax, p95, hot_days, spells,
                               mean_length, longest, hw_2d, hw_3d, hw_4d, hw_other_2d, sd_change)],
-          format = "html", digits = c(0, 1, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 0, 2),
+          format = "html", digits = c(0, 1, 1, 0, 0, 2, 0, 0, 0, 0, 0, 2),
           format.args = list(big.mark = ","),
-          col.names = c("Municipality", "Territory of the temperature series (km²)",
-                        "From its centre to the ozone point (km)", "Mean maximum temperature (°C)",
+          col.names = c("Municipality", "Mean maximum temperature (°C)",
                         "95th percentile (°C)", "Days above the 95th percentile", "Hot spells",
                         "Mean length of the spells (days)", "Longest spell (days)",
                         "Heatwave days, 2 days or more", "3 days or more", "4 days or more",
@@ -1259,42 +1397,185 @@ ggplot(by_municipality, aes(mean_length, hw_2d)) +
   `r fewest$hot_days` hot days in `r fewest$spells` spells of
   `r fmt(fewest$mean_length, 2)` days, none longer than `r fewest$longest` days.
   Across the 33 municipalities, the heatwave days and the mean length of the
-  spells have a correlation of `r fmt(cor(by_municipality$hw_2d, by_municipality$mean_length), 2)`.
-- **The difference grows with the duration.** With two days or more:
+  spells have a correlation of `r fmt(length_correlation, 2)`.
+- **The ratio grows with the duration.** With two days or more:
   `r most$hw_2d` heatwave days in `r most$municipality` against
-  `r fewest$hw_2d` in `r fewest$municipality`; with four or more:
-  `r most$hw_4d` against `r fewest$hw_4d`.
+  `r fewest$hw_2d` in `r fewest$municipality`,
+  `r fmt(most$hw_2d / fewest$hw_2d, 1)` times as many; with four or more:
+  `r most$hw_4d` against `r fewest$hw_4d`,
+  `r fmt(most$hw_4d / fewest$hw_4d, 1)` times.
 - **It does not come from the season of the percentile.** With the threshold
   from `r rule_label[[other_rule]]`, which is not the rule in use, the
   heatwave days are between
   `r min(by_municipality$hw_other_2d)` and `r max(by_municipality$hw_other_2d)`,
   and `r by_municipality[which.max(hw_other_2d), municipality]` still has the
   most.
-
-**Why `r most$municipality`.** Its series is the coldest by far (mean maximum
-`r fmt(most$tmax, 1)` °C, against `r fmt(min(others$tmax), 1)` to
-`r fmt(max(others$tmax), 1)` °C in the others) and the one that changes least
-from one day to the next: the standard deviation of the day-to-day change is
-`r fmt(most$sd_change, 2)` °C, against `r fmt(min(others$sd_change), 2)` to
-`r fmt(max(others$sd_change), 2)` °C. A hot day is therefore followed more
-often by another hot day. The series describes a territory of
-`r fmt(most$area_km2)` km², `r fmt(most$area_km2 / max(others$area_km2), 0)`
-times the next largest, and the point where the ozone of the municipality is
-interpolated is `r fmt(most$distance_km, 1)` km from the centre of that
-territory (the median of the 33 municipalities is
-`r fmt(median(by_municipality$distance_km), 1)` km). The reading that follows
-is an interpretation, not a result: a value for a large mountain territory
-follows the slow changes of the air mass, and misses the day-to-day changes
-of the valley floor, where the people of the municipality live.
+- **It goes with how much the temperature changes from one day to the next.**
+  The standard deviation of the day-to-day change of the maximum temperature
+  is between `r fmt(min(by_municipality$sd_change), 2)` °C
+  (`r by_municipality[which.min(sd_change), municipality]`) and
+  `r fmt(max(by_municipality$sd_change), 2)` °C
+  (`r by_municipality[which.max(sd_change), municipality]`), and its
+  correlation with the heatwave days is `r fmt(change_correlation, 2)`: where
+  the temperature changes less, a hot day is followed more often by another
+  hot day.
 
 **What it means for the analysis.** Within a municipality the indicator is
-consistent: it marks the days that are hot for that series, and the health
-analysis compares days of the same municipality. What is not assured is that
-a heatwave day of the series is a heatwave day where people live. This
-concerns `r most$municipality` above all, and to a smaller degree the other
-series that are more than 2 °C colder than the median municipality
-(`r paste(colder, collapse = ", ")`). The options are in
-[Points to settle](#sec-points-to-settle).
+consistent: it marks the days that are hot for that municipality, and the
+health analysis compares days of the same municipality. The differences of
+the table are differences between municipalities in how their hot days are
+grouped, not in how many they have. How the count changes with the other
+temperature series, which was the main one until 8 December 2026, is in
+[The two temperature series](#sec-temperature-series).
+
+## The two temperature series
+
+[]{#sec-temperature-series .tab-anchor}
+
+*Script: `Code/10_exposure_temperature.R`, which applies the same calculation
+to the two series. Tables: `Output/Tables/temperature_series_comparison.csv`
+and `temperature_series_agreement.csv`. The territory of each municipality in
+the series of the whole territory comes from the header of its file. What
+the two series are: [Temperature](#sec-methods-temperature).*
+
+The main series is the `r series_label(method$series_main)`; the other one,
+the `r series_label(method$series_other)`, was the main series until
+8 December 2026. The tables put one against the other on the
+`r fmt(nrow(analysis))` municipality-days of analysis.
+
+```{r}
+#| label: series-comparison
+series_comparison <- read_table("temperature_series_comparison.csv")
+series_agreement <- read_table("temperature_series_agreement.csv")
+stopifnot(nrow(series_comparison) == n_mun, uniqueN(series_comparison$series_other) == 1,
+          all(series_comparison$days == n_days),
+          setequal(series_agreement$indicator, hw_columns))
+# Territory behind the series of the whole territory: the header of its file
+# gives the code, the latitude, the longitude and the area of each municipality
+cr2met_header <- fread(input_path("cr2met_tmax"), header = FALSE, nrows = 4)
+territory <- data.table(com = as.integer(unlist(cr2met_header[1, -(1:3)])),
+                        territory_km2 = as.numeric(unlist(cr2met_header[4, -(1:3)])))
+series_comparison <- merge(series_comparison, territory, by = "com")
+stopifnot(nrow(series_comparison) == n_mun)
+setorder(series_comparison, -tmax_difference)
+apart <- series_comparison[abs(tmax_difference) > 1]
+close <- series_comparison[abs(tmax_difference) <= 1]
+largest <- series_comparison[which.max(abs(tmax_difference))]
+# The municipalities whose territory extends beyond the urban limit
+# (Output/Tables/urban_sector_areas.csv of Code/19_exposure_maps.R)
+beyond_urban <- read_table("urban_sector_areas.csv")[urban_in_whole == FALSE, com]
+together <- series_agreement[is.na(com)]
+working <- together[indicator == method$heatwave_main]
+relative <- together[!grepl("^hw_[0-9]+c_", indicator)]      # percentiles and excess heat factor
+fixed <- together[grepl("^hw_[0-9]+c_", indicator)]          # the fixed threshold
+working_by_municipality <- series_agreement[!is.na(com) & indicator == method$heatwave_main]
+fixed_column <- paste0("hot_", get_param("temperature", "absolute_threshold_celsius"), "c")
+# Statements of the text that the tables must bear out
+stopifnot(nrow(apart) >= 1, all(apart$tmax_difference > 0), all(apart$com %in% beyond_urban),
+          nrow(relative) + nrow(fixed) == length(hw_columns), nrow(fixed) > 0,
+          max(relative$pct_changed) < min(fixed$pct_changed), max(relative$pct_changed) < 1,
+          method$heatwave_main %in% relative$indicator, nrow(working) == 1,
+          min(series_comparison$tmax_correlation) > 0.95,
+          max(abs(apart$p95_main - apart$p95_other - apart$tmax_difference)) < 0.5)
+```
+
+```{r}
+#| label: fig-series-comparison
+#| fig-cap: !expr 'sprintf("Mean maximum temperature of the days of analysis: the series of the %s minus the series of the %s, by municipality.", series_label(method$series_main), series_label(method$series_other))'
+#| fig-height: 6
+# Values of this figure: tbl-series-comparison
+ggplot(series_comparison, aes(tmax_difference, factor(municipality, levels = rev(municipality)))) +
+  geom_vline(xintercept = 0, colour = ink$axis, linewidth = 0.4) +
+  geom_segment(aes(x = 0, xend = tmax_difference, yend = factor(municipality, levels = rev(municipality))),
+               colour = ramp_orange[3], linewidth = 0.6) +
+  geom_point(size = 2, colour = ramp_orange[5]) +
+  labs(x = "Difference in the mean maximum temperature (°C)", y = NULL)
+```
+
+```{r}
+#| label: tbl-series-comparison
+#| tbl-cap: !expr 'sprintf("The two temperature series on the days of analysis, by municipality: mean of the daily maximum and minimum temperature, correlation of the daily maximum, 95th percentile of the reference years and days above 30 °C per year. Main: the %s. Other: the %s, with the area of that territory. Municipalities in order of the difference in the maximum temperature.", series_label(method$series_main), series_label(method$series_other))'
+kableExtra::scroll_box(
+  kableExtra::kable_styling(
+    kable(series_comparison[, .(municipality, tmax_main, tmax_other, tmax_difference, tmax_correlation,
+                                tmin_difference, p95_main, p95_other, hot_fixed_per_year_main,
+                                hot_fixed_per_year_other, territory_km2)],
+          format = "html", digits = c(0, 1, 1, 2, 3, 2, 1, 1, 1, 1, 1),
+          format.args = list(big.mark = ","),
+          col.names = c("Municipality", "Maximum, main (°C)", "Maximum, other (°C)",
+                        "Maximum, main minus other (°C)", "Correlation of the daily maximum",
+                        "Minimum, main minus other (°C)", "95th percentile, main (°C)",
+                        "95th percentile, other (°C)", "Days above 30 °C per year, main",
+                        "Days above 30 °C per year, other", "Territory of the other series (km²)")),
+    bootstrap_options = c("striped", "condensed"), font_size = 12),
+  height = "420px"
+)
+```
+
+```{r}
+#| label: tbl-series-agreement
+#| tbl-cap: "Heatwave days of the 33 municipalities on the days of analysis under each definition, with the main series and with the other one: days flagged by each, by both and by only one, share of the municipality-days whose flag changes, and kappa."
+kable(together[, .(indicator, days_main, days_other, both, only_main, only_other, pct_changed, kappa)],
+      digits = c(0, 0, 0, 0, 0, 0, 2, 3), format.args = list(big.mark = ","),
+      col.names = c("Indicator", "Heatwave days, main series", "Other series", "Both",
+                    "Only the main series", "Only the other series",
+                    "Municipality-days whose flag changes, %", "Kappa"))
+```
+
+```{r}
+#| label: tbl-series-agreement-municipality
+#| tbl-cap: !expr 'sprintf("Heatwave days of the working definition (%s) by municipality, with the main series and with the other one. Municipalities in order of the days whose flag changes.", method$heatwave_main)'
+kableExtra::scroll_box(
+  kableExtra::kable_styling(
+    kable(working_by_municipality[order(-(only_main + only_other)),
+                                  .(municipality, days_main, days_other, both, only_main, only_other, kappa)],
+          format = "html", digits = c(0, 0, 0, 0, 0, 0, 3),
+          col.names = c("Municipality", "Heatwave days, main series", "Other series", "Both",
+                        "Only the main series", "Only the other series", "Kappa")),
+    bootstrap_options = c("striped", "condensed"), font_size = 12),
+  height = "380px"
+)
+```
+
+- **The level differs in `r nrow(apart)` municipalities.** The mean maximum
+  temperature of the main series is more than 1 °C above that of the other
+  series in
+  `r paste(sprintf("%s (%s °C)", apart$municipality, sprintf("%+.1f", apart$tmax_difference)), collapse = ", ")`.
+  All of them are municipalities whose territory extends beyond the urban
+  limit ([Study area](#sec-maps-study-area)). In the other
+  `r nrow(close)` the difference is between
+  `r sprintf("%+.2f", min(close$tmax_difference))` and
+  `r sprintf("%+.2f", max(close$tmax_difference))` °C.
+- **The days move together.** Within each municipality the daily maximum
+  temperatures of the two series have a correlation between
+  `r fmt(min(series_comparison$tmax_correlation), 3)` and
+  `r fmt(max(series_comparison$tmax_correlation), 3)`, and the 95th percentile
+  moves with the mean: in `r largest$municipality` it goes from
+  `r fmt(largest$p95_other, 1)` to `r fmt(largest$p95_main, 1)` °C.
+- **The definitions relative to each series change on few days.** The working
+  definition flags `r fmt(working$days_main)` municipality-days with the main
+  series and `r fmt(working$days_other)` with the other one; the flag changes
+  on `r fmt(working$only_main + working$only_other)` of the
+  `r fmt(working$days)` municipality-days (`r fmt(working$pct_changed, 2)`%),
+  and kappa is `r fmt(working$kappa, 3)`. Over the percentile definitions and
+  those of the excess heat factor, the flag changes on
+  `r fmt(min(relative$pct_changed), 2)`% to `r fmt(max(relative$pct_changed), 2)`%
+  of the municipality-days.
+- **The fixed threshold changes more.** With 30 °C the flag changes on
+  `r fmt(min(fixed$pct_changed), 1)`% to `r fmt(max(fixed$pct_changed), 1)`%
+  of the municipality-days. In `r largest$municipality` the days above 30 °C
+  go from `r fmt(largest$hot_fixed_per_year_other, 1)` to
+  `r fmt(largest$hot_fixed_per_year_main, 1)` per year.
+- **Where the working definition changes.** The municipalities with most
+  changed flags are
+  `r paste(sprintf("%s (%d)", working_by_municipality[order(-(only_main + only_other))][1:3, municipality], working_by_municipality[order(-(only_main + only_other))][1:3, only_main + only_other]), collapse = ", ")`.
+
+**What it means for the analysis.** The two series nearly agree on which days
+are hot in a municipality, and differ on how hot the municipality is. The
+working definition of the models is relative to each municipality, so its
+exposure changes on few days; whether the estimates change is answered by
+fitting the models with the two series, which is done in
+[deliverable 4](deliverable_4_sensitivity.html#sec-temperature-series).
 
 ## Delivered series
 
@@ -1978,15 +2259,18 @@ ozone_main <- paste0(get_param("air_pollution", "ozone_series_main"), "_",
 cutoff_main <- get_param("models", "ozone_cutoff_main")
 ozone_flag_main <- paste0(ozone_main, "_gt_p", cutoff_main)
 
-# The study municipalities, coloured, over the rest of the region in grey
+# The study municipalities, coloured, over the rest of the region in grey. Each
+# one is painted on the area that maps$default_area of config/config.yml
+# names: its urban sector or its whole territory
 map_rules <- get_param("maps")
-map_shapes <- read_map_shapes(here::here(map_rules$region_polygons_file), map_rules$region_municipalities,
-                              study_municipalities()$code, map_rules$margin_km,
-                              get_param("interpolation", "crs_epsg"))
-# (map_of_values() is in Code/02_plot_style.R, shared with deliverable 2)
+map_area_shown <- map_rules$default_area
+map_shapes <- read_map_municipalities(map_rules, get_param("interpolation", "crs_epsg"))$shapes
+# (map_of_values() is in Code/02_plot_style.R, shared with deliverables 2 and 3)
 map_values <- function(values, value_column, title, legend, hue = "blue", digits = 1) {
-  map_of_values(map_shapes, values, value_column, title, legend, hue, digits)
+  map_of_values(map_shapes, map_area_shown, values, value_column, title, legend, hue, digits)
 }
+# What the caption of a map says about that area (nothing for the whole municipalities)
+area_caption <- map_area_caption(map_area_shown)
 fmt <- function(x, digits = 0) formatC(x, format = "f", digits = digits, big.mark = ",")
 
 # The maps by definition: what Code/19_exposure_maps.R wrote for each group.
@@ -2032,7 +2316,7 @@ definition and the grid of definitions cover every combination.
 *Script: `Code/19_exposure_maps.R`. Tables: `Output/Tables/map_catalogue.csv`
 (what each map shows, its unit and its classes) and `map_values.csv` (the
 value of every municipality on every map). The script also writes the files
-`Output/Figures/maps_*.html`, which hold the picture and the values of each
+`Output/Figures/maps_*.html`, which hold the pictures and the values of each
 group of maps; `docs/_maps.html` paints them here. How the maps are made:
 [Maps and time series](#sec-methods-series).*
 
@@ -2041,17 +2325,23 @@ maps, in four groups.
 
 - **The buttons** above a map choose the definition it shows. The map opens
   with the working definitions.
+- **Area** paints each study municipality on its urban sector or on its whole
+  territory ([Study area](#sec-maps-study-area)). The values are the same on
+  the two areas: one per municipality. The map opens with the
+  `r tolower(map_rules$areas[[map_rules$default_area]])`.
 - **Labels** writes on each study municipality its abbreviation, its value,
   or nothing. The abbreviations are in [Study area](#sec-maps-study-area).
 - **What is drawn.** The `r nrow(study_municipalities())` study municipalities
   are coloured. The rest of the Metropolitan Region is in grey, with the
   outlines of its other municipalities, which have no values and no labels.
-  The small map at the top left shows the region, the study municipalities and
-  the frame of the map.
+  On the urban sectors, the rest of each study municipality is in a lighter
+  grey, inside its limit. The small map at the top left shows the region, the
+  study municipalities, what is painted and the frame of the map.
 - **Values.** Pointing at a municipality gives its name and its value, and
   **Values of this map** lists them under the map.
-- **Files.** The buttons under the map save it as it is on screen, with or
-  without labels: a PNG at `r get_param("figures", "png_dpi")` dpi, or SVG.
+- **Files.** The buttons under the map save it as it is on screen, on the
+  area and with the labels chosen: a PNG at
+  `r get_param("figures", "png_dpi")` dpi, or SVG.
 
 ```{r}
 #| label: maps-script
@@ -2068,22 +2358,31 @@ raw_html(here::here("docs", "_maps.html"))
 
 ```{r}
 #| label: fig-study-area
-#| fig-cap: "The 33 study municipalities, with the abbreviations of the maps, over the other municipalities of the Metropolitan Region. File `map_study_area.png`."
+#| fig-cap: "The 33 study municipalities, with the abbreviations of the maps, and the urban sector of each one in a darker blue, over the other municipalities of the Metropolitan Region. File `map_study_area.png`."
 #| out-width: "100%"
 knitr::include_graphics(file.path(dir_figures, "map_study_area.png"))
 ```
 
 ```{r}
 #| label: tbl-abbreviations
-#| tbl-cap: "Abbreviations of the study municipalities on the maps."
+#| tbl-cap: "Study municipalities on the maps: abbreviation, area of the municipality and area of its urban sector. The areas are those of the polygons of the maps, which are simplified outlines: approximate values."
 abbreviations <- merge(study_municipalities(),
                        fread(here::here(map_rules$abbreviations_file), encoding = "UTF-8"),
                        by = "code")
 stopifnot(nrow(abbreviations) == nrow(study_municipalities()), !anyDuplicated(abbreviations$abbreviation))
+# The urban sectors: Output/Tables/urban_sector_areas.csv of Code/19_exposure_maps.R
+sector_areas <- read_table("urban_sector_areas.csv")
+abbreviations <- merge(abbreviations, sector_areas[, .(code = com, area_km2, urban_km2, urban_pct, urban_in_whole)],
+                       by = "code")
+stopifnot(nrow(abbreviations) == nrow(study_municipalities()))
+sectors_part <- abbreviations[urban_in_whole == FALSE][order(urban_pct)]
 kableExtra::scroll_box(
   kableExtra::kable_styling(
-    kable(abbreviations[order(code), .(code, name, abbreviation)], format = "html",
-          col.names = c("Code", "Municipality", "Abbreviation")),
+    kable(abbreviations[order(code), .(code = as.character(code), name, abbreviation, area_km2, urban_km2,
+                                       urban_pct)],
+          format = "html", digits = 1, format.args = list(big.mark = ","), align = "lllrrr",
+          col.names = c("Code", "Municipality", "Abbreviation", "Area, km²", "Urban sector, km²",
+                        "Urban sector, % of the area")),
     bootstrap_options = c("striped", "condensed"), font_size = 12),
   height = "380px"
 )
@@ -2094,6 +2393,20 @@ The abbreviations are working values, in
 one word, the initial of the first word and the first two letters of the
 second for a name of two words, and the initials of a longer name. Santiago is
 STG.
+
+**Urban sectors.** The urban sector of a municipality is the part of its
+polygon inside the urban limit of Greater Santiago
+([Maps and time series](#sec-methods-series)). In
+`r sum(abbreviations$urban_in_whole)` municipalities it is the whole polygon.
+In the other `r nrow(sectors_part)` it is a part:
+`r paste(sprintf("%s (%s%%)", sectors_part$name, fmt(sectors_part$urban_pct, 1)), collapse = ", ")`
+of the area of the municipality. Together the urban sectors are
+`r fmt(sum(abbreviations$urban_km2))` km² of the
+`r fmt(sum(abbreviations$area_km2))` km² of the
+`r nrow(abbreviations)` municipalities
+(`r fmt(100 * sum(abbreviations$urban_km2) / sum(abbreviations$area_km2), 1)`%).
+A map limited to the urban sectors shows the same values over that smaller
+surface, so that the territory outside the urban limit does not fill the map.
 
 ### Temperature
 
@@ -2178,8 +2491,9 @@ raw_html(file.path(dir_figures, "maps_compound.html"))
 
 *Computed in this page from the exposure dataset
 (`Code/13_exposure_merge_qc.R`), with the working definitions. The maps are
-drawn over the polygons of the region, as the
-[maps by definition](#sec-maps-definitions).*
+drawn over the polygons of the region, on the
+`r tolower(map_rules$areas[[map_area_shown]])`, as the
+[maps by definition](#sec-maps-definitions) open.*
 
 ```{r}
 #| label: tbl-descriptive
@@ -2207,7 +2521,7 @@ kable(descriptive, digits = 1, format.args = list(big.mark = ","),
 
 ```{r}
 #| label: fig-map-single
-#| fig-cap: "Mean maximum temperature, heatwave days per year and mean ozone by municipality, warm seasons 2009-2020."
+#| fig-cap: !expr 'paste0("Mean maximum temperature, heatwave days per year and mean ozone by municipality, warm seasons 2009-2020.", area_caption)'
 #| fig-height: 9
 #| fig-width: 9
 by_mun <- analysis[, .(
@@ -2364,7 +2678,7 @@ of the days would have both; the observed share is `r fmt(100 * p_both, 1)`%,
 
 ```{r}
 #| label: fig-map-compound
-#| fig-cap: "Compound exposure by municipality, working definitions, warm seasons 2009-2020. Left: days per year with a heatwave and high ozone. Right: share of heatwave days that are also high-ozone days."
+#| fig-cap: !expr 'paste0("Compound exposure by municipality, working definitions, warm seasons 2009-2020. Left: days per year with a heatwave and high ozone. Right: share of heatwave days that are also high-ozone days.", area_caption)'
 #| fig-height: 4.8
 #| fig-width: 9
 compound_mun <- analysis[!is.na(category), .(
@@ -2536,6 +2850,8 @@ monthly_reference <- monthly_mean[, .(year, month, tmax_mean = tmax, o3_mean = o
 follows <- merge(monthly_municipal, monthly_reference, by = c("year", "month"))[
   , .(tmax = cor(tmax, tmax_mean), o3 = cor(o3, o3_mean), mda8 = cor(mda8, mda8_mean),
       tmax_difference = mean(tmax - tmax_mean)), by = municipality]
+# The text says that the municipality that follows the mean least is also colder than it
+stopifnot(follows[which.min(tmax), tmax_difference] < 0)
 # The municipality and year with most high-ozone days
 most_ozone <- annual_municipal[which.max(high_ozone_days)]
 most_ozone_other_years <- annual_municipal[com == most_ozone$com & year != most_ozone$year]
@@ -2818,8 +3134,11 @@ figure_values(series_annual[order(municipality, year)],
 
 # Points to settle {#sec-points-to-settle}
 
-1. **29 February.** CR2MET has no leap days. They are filled by interpolation
-   and flagged; the alternative is to leave them empty.
+1. **29 February.** The series of the whole territory has no leap days: they
+   are filled by interpolation and flagged, and the alternative is to leave
+   them empty. The main series, at the point of each municipality, has them,
+   so this no longer touches the main results
+   ([29 February in the two series](#sec-leap-days)).
 2. **Calculation of the percentiles: settled.** The principal investigator
    refers it to the reference article and to its code. The percentiles are
    computed as in that code, over all the days of the year, and over the same
@@ -2836,8 +3155,9 @@ figure_values(series_annual[order(municipality, year)],
 3. **Heatwave indicators of the reference repository.** Its script counts
    consecutive days across stacked municipalities. This project counts them
    within each municipality ([Consecutive days](#sec-consecutive-days)).
-4. **Fixed threshold of 30 °C.** With area-mean temperatures it is exceeded on
-   `r hot30_most` and on `r hot30_least`.
+4. **Fixed threshold of 30 °C.** It is exceeded on `r hot30_most` and on
+   `r hot30_least`. It is also the definition that depends most on the
+   temperature series ([The two temperature series](#sec-temperature-series)).
 5. **Ozone metric and inputs.** The delivered series is a 24-hour mean built on
    trimmed and imputed station series; the plan names the MDA8. See the
    [validation of the ozone exposure](#sec-ozone-validation).
@@ -2846,33 +3166,43 @@ figure_values(series_annual[order(municipality, year)],
 7. **Three buffer days of December 2008.** The monitoring network of PM2.5 and
    NO2 was smaller before 2009; those days only feed the lags of the first
    deaths of January 2009.
-8. **Temperature of the municipalities that reach into the Andes.** The CR2MET
-   series of a municipality describes its whole territory. `r andes_point`
-   ([why](#sec-heatwave-municipalities)). The options: keep the series as it
-   is; use a temperature of the place where people live; or repeat the models
-   without that municipality as a sensitivity analysis, as the reference
-   repository does for Lo Barnechea (its scripts `9.0` and `9.1`). For the
-   second option, the principal investigator has asked the author of CR2MET
-   for the daily maximum, minimum and mean temperature at the municipal
-   building of each municipality and over its urban area. A test file with
-   daily precipitation at those points, 1980 to 2025, arrived on 27 November
-   2026: it names the 33 municipalities of the study and, unlike the
-   municipal files, it has the days of 29 February. The temperature series
-   are pending; when they arrive, the heatwave indicators will be computed
-   from them as well, so that every result can be compared between the two
-   series.
-9. **How the municipal CR2MET series were built.** The files do not say with
-   which rule the grid was summarised over each territory
-   ([Temperature](#sec-methods-temperature)). It should be confirmed with the
-   team that produced them; the request of point 8 is the occasion to ask,
-   and to ask the same of the new series (which coordinates, and whether the
-   value is that of the nearest cell or an interpolation).
+8. **Temperature series: the point of each municipality, since 8 December
+   2026.** Until then the temperature was the series of the whole territory
+   of each municipality, which in `r largest$municipality` is
+   `r fmt(largest$tmax_difference, 1)` °C colder than the series at the
+   point. The principal investigator requested from the author of CR2MET the
+   temperature at the municipal building of each municipality and over its
+   urban area; the series at the points arrived on 3 December 2026, when she
+   asked to go ahead with them, and they are now the main series
+   ([Temperature](#sec-methods-temperature)). The series of the whole
+   territory is kept as a sensitivity analysis
+   ([deliverable 4](deliverable_4_sensitivity.html#sec-temperature-series)).
+   To confirm with the principal investigator: that the point series is the
+   main one for every deliverable. The series for the polygons of the urban
+   areas arrived on 7 December 2026 and are not used: the polygons are
+   smaller than a cell of the grid, so the author interpolated the grid at
+   the centre of each one, a municipality has several of them, and the files
+   give no weights to combine them.
+9. **How the temperature series were built.** The files of the points do not
+   carry the coordinates of the points, nor say whether each value is that of
+   the nearest cell of the grid or an interpolation between cells; the files
+   of the whole territory do not say with which rule the grid was summarised
+   over each territory ([Temperature](#sec-methods-temperature)). Both are to
+   be confirmed with the author of CR2MET, together with whether the point of
+   each municipality is the place where its ozone is interpolated.
 10. **One ozone series to check.** `r ozone_point`
     ([What the series show](#sec-series-findings)).
 11. **Abbreviations of the municipalities on the maps.** The three letters of
     each municipality are working values
     ([Study area](#sec-maps-study-area)); others can be set in
     `config/municipality_abbreviations.csv`.
+12. **Urban sectors of the maps.** The maps open with the
+    `r tolower(map_rules$areas[[map_rules$default_area]])`, and the reader
+    can change the area ([Maps and time series](#sec-methods-series)). To
+    settle: the source of the urban limit. The file it comes from is of
+    April 2020 and its metadata do not name it. The polygons of the urban
+    areas for which the author of CR2MET computed the series of point 8 could
+    replace it, but the files of those series do not carry their outlines.
 
 # R scripts {#sec-scripts}
 
@@ -2886,7 +3216,7 @@ folded below.
 
 | Script | Purpose |
 |---|---|
-| `Code/10_exposure_temperature.R` | The 15 heatwave indicators by municipality and day, from CR2MET. |
+| `Code/10_exposure_temperature.R` | The 15 heatwave indicators by municipality and day, from CR2MET: the main temperature series and, with the same calculation, the other one. |
 | `Code/11_exposure_air_pollution.R` | Daily ozone, PM2.5, NO2 and humidity by municipality, from the delivered interpolated SINCA series. |
 | `Code/12_ozone_station_series.R` | Ozone rebuilt from the hourly SINCA records: 24-hour mean and MDA8 by station, interpolated to the municipalities. |
 | `Code/13_exposure_merge_qc.R` | Exposure dataset 2009-2020, alignment checks, ozone categories, compound exposure frequencies. |
@@ -2895,8 +3225,9 @@ folded below.
 | `Code/16_reanalysis_comparison.R` | Ozone series against the CAMS EAC4 reanalysis. |
 | `Code/17_validation_summary.R` | Tables of the ozone validation: station inputs, cross-validation, delivered against rebuilt series. |
 | `Code/18_exposure_time_series.R` | Time series of every municipality and of their mean over the whole study period: three tables and seven figures. |
-| `Code/19_exposure_maps.R` | Maps of the exposure for every definition, over the municipalities of the region: two tables, the map of the study area and the maps that this page paints. |
+| `Code/19_exposure_maps.R` | Maps of the exposure for every definition, over the municipalities of the region, on the urban sectors or on the whole municipalities: three tables, the map of the study area and the maps that this page paints. |
 | `Code/06_region_polygons.R` | Outside the pipeline: how the polygons of the Metropolitan Region were cut from the data file of `chilemapas`. |
+| `Code/09_urban_sectors.R` | Outside the pipeline: how the urban sector of each study municipality was cut from the polygons of the urban limit of Greater Santiago. |
 | `Code/00_setup.R` | Packages, folders, parameters and checks of the inputs, shared by the scripts. |
 | `Code/01_functions.R` | Functions shared by the scripts. |
 | `Code/02_plot_style.R` | Style of the figures and the function that writes figure files. |
@@ -2970,6 +3301,12 @@ What each script reads and writes is in
 #| eval: false
 #| file: ../Code/06_region_polygons.R
 #| code-summary: "Code/06_region_polygons.R"
+```
+
+```{r}
+#| eval: false
+#| file: ../Code/09_urban_sectors.R
+#| code-summary: "Code/09_urban_sectors.R"
 ```
 
 ```{r}

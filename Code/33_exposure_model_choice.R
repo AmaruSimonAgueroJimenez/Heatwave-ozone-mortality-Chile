@@ -1,0 +1,677 @@
+# 33_exposure_model_choice.R
+# Which definition of the compound exposure fits the deaths best under the
+# models of the two reference studies, and which model estimates its
+# association best. Every scenario of script 32 (heatwave definition and ozone
+# cut-off) is fitted, at the lag of models: lag_main, with three models:
+#   case_crossover     conditional logistic regression on the time-stratified
+#                      case-crossover design, without covariates: the model of
+#                      the plan and of Ma and others (2025)
+#   two_stage          quasi-Poisson time series of each municipality, pooled by
+#                      meta-analysis, with humidity and PM2.5: the model of Hu
+#                      and others (2025)
+#   case_time_series   conditional quasi-Poisson regression with one stratum per
+#                      municipality, year and month and the day of the week as
+#                      a covariate: a model of another type (Gasparrini, 2021)
+# and each of the three also with the covariates of the others, so that the
+# designs can be compared like for like.
+#
+# Inputs
+#   Data/Derived/case_crossover.csv        (script 21), the deaths of each day
+#   Data/Derived/exposure_2009_2020.csv    (script 13)
+#   Output/Tables/scenario_definitions.csv, scenario_effects.csv   (script 32), as checks
+# Outputs
+#   Output/Tables/selection_fit.csv                every outcome, design, adjustment and scenario
+#   Output/Tables/selection_exposures.csv          ranks of the scenarios, and the one chosen
+#   Output/Tables/selection_stability.csv          the ranks with one warm season left out
+#   Output/Tables/selection_negative_control.csv   the exposure of a later day in each model
+#   Output/Tables/selection_seasons.csv            the warm seasons and their time terms
+#   Output/Tables/selection_covariates.csv         knots of the covariate splines
+#
+# Data: for municipality m and day t of the warm seasons, the deaths Y_mt and
+# the categories E10, E01, E11 of the scenario on the day whose exposure is
+# used (reference E00).
+#
+# Models, each with coefficients b10, b01, b11 (log odds ratios or log rate
+# ratios; with daily risks this small the two agree):
+#   case_crossover     Y_mt of a stratum s (municipality, year, month, day of
+#                      the week), given their total, are multinomial with
+#                      probabilities proportional to exp(b'E_mt + g'Z_mt).
+#                      It is the conditional logistic regression of scripts 30
+#                      and 32 written for daily counts (Armstrong and others,
+#                      2014); the script stops if its odds ratios differ from
+#                      those of script 32.
+#   case_time_series   the same with strata of municipality, year and month,
+#                      and the day of the week among the covariates; standard
+#                      errors multiplied by the square root of the dispersion.
+#   two_stage          for each municipality, quasi-Poisson regression
+#                        log E(Y_mt) = b_m'E_mt + season + ns(day of the season)
+#                                      + day of the week + g_m'Z_mt
+#                      and then b_m ~ N(b, S_m + Psi) over the municipalities,
+#                      by restricted maximum likelihood.
+#   Z: nothing, or natural cubic splines of the covariates of selection: covariates.
+#
+# Fit of a scenario within a model, on the scale of the deviance (the lower
+# the better; every scenario of a model is fitted to the same deaths):
+#   case_crossover     AIC  = -2 log L + 2 p
+#   case_time_series   QAIC = -2 log L / phi0 + 2 p
+#   two_stage          QAIC = sum over m of (deviance_m / phi0_m + 2 p_m)
+# with p the number of coefficients and phi0 the dispersion of the model
+# without the exposure terms. Akaike weights follow from the differences.
+#
+# Exposure chosen: among the scenarios whose categories have deaths in every
+# municipality and at least scenarios: min_deaths_per_category deaths in all,
+# the one with the lowest mean rank in the models of the two studies; a tie
+# goes to the better rank in the model of the plan. The ranks are computed
+# again leaving out one warm season at a time.
+#
+# Model chosen, for each scenario and set of covariates: the design of the
+# plan (case_crossover), unless another design is more precise for every
+# combination of the three coefficients and a Hausman test does not tell its
+# estimates from those of the plan (selection: hausman_level). Among the
+# designs that pass, the one with the smallest standard error of b11.
+#
+# Negative control: the categories of the scenario selection:
+# negative_control_lead_days later enter each model next to those of the day.
+# They cannot cause the deaths of the day: an odds ratio away from one points
+# to confounding that the model leaves, or to exposure that the categories of
+# the day do not capture.
+
+source(here::here("Code", "00_setup.R"))
+source(here::here("Code", "01_functions.R"))
+
+started <- Sys.time()
+elapsed <- function() sprintf("%.0f s", as.numeric(difftime(Sys.time(), started, units = "secs")))
+
+conf_level <- get_param("models", "conf_level")
+lag_main <- get_param("models", "lag_main")
+heatwave_main <- get_param("models", "heatwave_main")
+method_main <- get_param("air_pollution", "interpolation_method_main")
+ozone_flag_main <- paste0(get_param("air_pollution", "ozone_series_main"), "_", method_main,
+                          "_gt_p", get_param("models", "ozone_cutoff_main"))
+min_deaths <- get_param("scenarios", "min_deaths_per_category")
+age_labels <- unlist(get_param("mortality", "age_labels"))
+rules <- get_param("selection")
+outcomes <- unlist(rules$outcomes)
+covariates <- unlist(rules$covariates)
+lead_days <- rules$negative_control_lead_days
+municipalities <- study_municipalities()
+categories <- c("e10", "e01", "e11")
+z <- stats::qnorm(1 - (1 - conf_level) / 2)
+stopifnot(length(outcomes) >= 1, !anyDuplicated(outcomes),
+          all(outcomes %in% names(get_param("mortality", "cause_groups"))),
+          length(covariates) >= 1, rules$covariate_spline_df >= 2, rules$time_df_per_month > 0,
+          rules$hausman_level > 0, rules$hausman_level < 1, lead_days >= 1, min_deaths >= 1)
+
+# The designs, the sets of covariates, and the models as each study specifies them
+designs <- c("case_crossover", "two_stage", "case_time_series")
+adjusted <- paste(covariates, collapse = "_")
+adjustments <- c("none", adjusted)
+models <- data.table(model = c("ma", "hu", "other"), design = designs,
+                     adjustment = c("none", adjusted, "none"))
+design_of <- setNames(models$design, models$model)
+
+# ---- 1. Days, deaths, exposure and covariates -----------------------------------
+
+definitions <- fread(file.path(dir_tables, "scenario_definitions.csv"), encoding = "UTF-8")
+scenarios <- definitions[, .(heatwave, ozone, working)]
+stopifnot(nrow(scenarios) > 1, anyDuplicated(scenarios[, .(heatwave, ozone)]) == 0,
+          sum(scenarios$working) == 1,
+          scenarios[working == TRUE, heatwave == heatwave_main & ozone == ozone_flag_main])
+heatwaves <- unique(scenarios$heatwave)
+ozone_flags <- unique(scenarios$ozone)
+covariate_series <- paste0(covariates, "_", method_main)
+# Every day that defines the later exposure comes after the day of death: the
+# longest definition counts its days back, and the excess heat factor averages
+# three days
+longest_definition <- max(as.integer(sub("^hw_.*_([0-9]+)d$", "\\1", heatwaves)))
+if (lead_days <= lag_main + longest_definition + 2) {
+  stop("selection: negative_control_lead_days (", lead_days, ") is too short for the lag ", lag_main,
+       " and heatwave definitions of up to ", longest_definition, " days: the later exposure would ",
+       "use days up to the day of death.", call. = FALSE)
+}
+
+variables <- c(heatwaves, ozone_flags, covariate_series)
+exposure <- fread(derived_path("exposure_2009_2020.csv"), encoding = "UTF-8",
+                  select = c("com", "date", "year", "in_study_period", "warm_season", variables))
+exposure[, date := as.Date(date)]
+# The values of the day `lag_main` days before each day, and those of the day
+# `lead_days` after that one (a negative lag is a later day)
+shifted <- lagged_exposure(exposure[, c("com", "date", variables), with = FALSE], variables,
+                           c(lag_main, lag_main - lead_days))
+days <- merge(exposure[in_study_period == TRUE & warm_season == TRUE, .(com, date, year)], shifted,
+              by = c("com", "date"))
+setorder(days, com, date)
+codes <- sort(unique(days$com))
+n_municipalities <- length(codes)
+dates <- days[com == codes[1], date]
+n_days <- nrow(days)
+stopifnot(setequal(codes, municipalities$code), n_days == n_municipalities * length(dates),
+          all(days$com == rep(codes, each = length(dates))),
+          all(days$date == rep(dates, times = n_municipalities)),       # the same days in every municipality
+          all(days$year == data.table::year(days$date)))
+days[, `:=`(month = data.table::month(date), weekday = data.table::wday(date))]
+days[, stratum_weekday := .GRP, by = .(com, year, month, weekday)]   # of the case-crossover design
+days[, stratum_month := .GRP, by = .(com, year, month)]
+rows_of <- split(seq_len(n_days), days$com)                           # the days of each municipality
+all_rows <- rep(TRUE, n_days)
+all_dates <- rep(TRUE, length(dates))
+
+# Deaths of every day, by outcome: the days of death of the case-crossover dataset
+cc <- fread(derived_path("case_crossover.csv"), encoding = "UTF-8",
+            select = c("com", "case_date", "case", outcomes))
+cc[, case_date := as.Date(case_date)]
+deaths <- lapply(setNames(outcomes, outcomes), function(outcome) {
+  case_rows <- cc[select_case_rows(cc, outcome, "all", age_labels) & case == 1]
+  x <- merge(days[, .(com, date)], case_rows[, .(deaths = .N), by = .(com, date = case_date)],
+             by = c("com", "date"), all.x = TRUE)
+  x[is.na(deaths), deaths := 0L]
+  setorder(x, com, date)
+  stopifnot(sum(x$deaths) == nrow(case_rows),              # every death falls on a study day
+            all(x$com == days$com), all(x$date == days$date))
+  x$deaths
+})
+rm(cc)
+
+# The three exposed categories of a scenario, `lag` days before each day
+category_matrix <- function(heatwave, ozone, lag) {
+  category <- compound_category(days[[paste0(heatwave, "_lag", lag)]],
+                                days[[paste0(ozone, "_lag", lag)]])
+  cbind(e10 = as.integer(category == "E10"), e01 = as.integer(category == "E01"),
+        e11 = as.integer(category == "E11"))
+}
+exposure_of <- lapply(seq_len(nrow(scenarios)), function(i) {
+  E <- category_matrix(scenarios$heatwave[i], scenarios$ozone[i], lag_main)
+  if (anyNA(E)) stop("The exposure of a study day is not known at lag ", lag_main, ".", call. = FALSE)
+  E
+})
+# The same days as script 32 counts for each scenario (it counts them at lag 0)
+if (lag_main == 0) {
+  counted <- t(vapply(exposure_of, colSums, numeric(3)))
+  stopifnot(all(counted == as.matrix(definitions[, .(days_e10, days_e01, days_e11)])),
+            all(definitions$municipality_days == n_days))
+}
+
+# Day of the week, as indicators
+weekday_levels <- sort(unique(days$weekday))
+weekday <- stats::model.matrix(~ factor(days$weekday, levels = weekday_levels))[, -1, drop = FALSE]
+colnames(weekday) <- paste0("weekday", weekday_levels[-1])
+weekday_one <- weekday[rows_of[[1]], , drop = FALSE]        # the same in every municipality
+
+# Covariates: natural cubic splines with knots at equally spaced quantiles of
+# the study days, the same basis in every municipality and model
+spline_df <- rules$covariate_spline_df
+covariate_knots <- list()
+covariate_terms <- NULL
+for (covariate in covariates) {
+  series <- paste0(covariate, "_", method_main)
+  value <- days[[paste0(series, "_lag", lag_main)]]
+  if (anyNA(value)) {
+    stop("The covariate ", series, " has no value on ", sum(is.na(value)), " study days at lag ",
+         lag_main, ": the two-stage model needs it on every day.", call. = FALSE)
+  }
+  knots <- unname(stats::quantile(value, seq_len(spline_df - 1) / spline_df))
+  covariate_terms <- cbind(covariate_terms,
+                           spline_basis(value, knots, range(value), paste0(covariate, "_s")))
+  covariate_knots[[covariate]] <- data.table(
+    covariate = covariate, series = series, lag = lag_main, spline_df = spline_df,
+    knot = seq_along(knots), quantile = seq_len(spline_df - 1) / spline_df, value = knots,
+    boundary_low = min(value), boundary_high = max(value)
+  )
+}
+covariate_knots <- rbindlist(covariate_knots)
+
+# Time of the two-stage model: a level and a spline for each warm season
+time_terms <- season_time_basis(dates, rules$time_df_per_month)
+seasons <- attr(time_terms, "seasons")
+season_of_date <- attr(time_terms, "season")
+season_of_row <- rep(season_of_date, times = n_municipalities)
+stopifnot(qr(cbind(time_terms, weekday_one))$rank == ncol(time_terms) + ncol(weekday_one))
+message(sprintf("%d municipality-days, %d scenarios, %d warm seasons; time terms of the two-stage model: %d",
+                n_days, nrow(scenarios), nrow(seasons), ncol(time_terms)))
+
+# ---- 2. The three designs --------------------------------------------------------
+
+# Conditional designs. `E` is the matrix of the exposure terms, or NULL for the
+# model without them; `rows` the days used.
+conditional_fit <- function(design, y, E, adjustment, rows) {
+  Z <- if (adjustment != "none") covariate_terms
+  if (design == "case_crossover") {
+    X <- cbind(E, Z)
+    stratum <- days$stratum_weekday
+  } else {
+    X <- cbind(E, weekday, Z)
+    stratum <- days$stratum_month
+  }
+  if (is.null(X)) X <- matrix(0, n_days, 0)
+  fit_conditional_poisson(y[rows], X[rows, , drop = FALSE], stratum[rows])
+}
+# AIC of the conditional logistic regression; QAIC of the conditional
+# quasi-Poisson regression, with the dispersion of its model without exposure
+conditional_criterion <- function(design, fit, without_exposure) {
+  parameters <- length(fit$coefficients)
+  if (design == "case_crossover") return(-2 * fit$loglik + 2 * parameters)
+  -2 * fit$loglik / without_exposure$dispersion + 2 * parameters
+}
+
+# Two-stage design. Terms other than the exposure for municipality j on the
+# dates kept; the terms of a season that is left out have no day and are dropped.
+base_matrix <- function(j, adjustment, keep) {
+  B <- cbind(time_terms, weekday_one,
+             if (adjustment != "none") covariate_terms[rows_of[[j]], , drop = FALSE])
+  B <- B[keep, , drop = FALSE]
+  B[, colSums(B != 0) > 0, drop = FALSE]
+}
+first_stage_without_exposure <- function(y, adjustment, keep) {
+  lapply(seq_len(n_municipalities), function(j) {
+    fit_first_stage(y[rows_of[[j]]][keep], matrix(0L, sum(keep), 0), base_matrix(j, adjustment, keep),
+                    start = NULL)
+  })
+}
+first_stage <- function(y, E, adjustment, keep, without_exposure) {
+  lapply(seq_len(n_municipalities), function(j) {
+    rows <- rows_of[[j]][keep]
+    fit_first_stage(y[rows], E[rows, , drop = FALSE], base_matrix(j, adjustment, keep),
+                    start = without_exposure[[j]]$base_coefficients)
+  })
+}
+quasi_aic <- function(fits, without_exposure) {
+  sum(vapply(seq_along(fits), function(j) {
+    fits[[j]]$deviance / without_exposure[[j]]$dispersion + 2 * fits[[j]]$parameters
+  }, numeric(1)))
+}
+# Pooled coefficients of the terms `terms` over the municipalities where every
+# term of the first stage is estimable
+pool_first_stage <- function(fits, terms) {
+  estimable <- Filter(function(fit) fit$estimable, fits)
+  logged <- with_warnings(pool_coefficients(
+    lapply(estimable, function(fit) fit$coefficients[terms]),
+    lapply(estimable, function(fit) fit$covariance[terms, terms])
+  ))
+  c(logged$value, list(warnings = paste(unique(logged$warnings), collapse = " | ")))
+}
+
+# The models without the exposure terms, for every outcome and set of covariates
+without_exposure <- lapply(setNames(outcomes, outcomes), function(outcome) {
+  lapply(setNames(adjustments, adjustments), function(adjustment) {
+    y <- deaths[[outcome]]
+    list(case_crossover = conditional_fit("case_crossover", y, NULL, adjustment, all_rows),
+         case_time_series = conditional_fit("case_time_series", y, NULL, adjustment, all_rows),
+         two_stage = first_stage_without_exposure(y, adjustment, all_dates))
+  })
+})
+null_criteria <- rbindlist(lapply(outcomes, function(outcome) {
+  rbindlist(lapply(adjustments, function(adjustment) {
+    fits <- without_exposure[[outcome]][[adjustment]]
+    data.table(
+      outcome = outcome, adjustment = adjustment, design = designs,
+      criterion_null = c(
+        conditional_criterion("case_crossover", fits$case_crossover, fits$case_crossover),
+        quasi_aic(fits$two_stage, fits$two_stage),
+        conditional_criterion("case_time_series", fits$case_time_series, fits$case_time_series)
+      )
+    )
+  }))
+}))
+message("Models without exposure fitted: ", elapsed())
+
+# ---- 3. Every outcome, scenario, design and set of covariates --------------------
+
+# Odds ratios with their intervals and the measures of additive interaction,
+# from the three coefficients and their covariance matrix
+describe <- function(beta, covariance) {
+  se <- sqrt(diag(covariance))
+  out <- list()
+  for (term in categories) {
+    out[[paste0("log_or_", term)]] <- beta[[term]]
+    out[[paste0("se_", term)]] <- se[[term]]
+    out[[paste0("or_", term)]] <- exp(beta[[term]])
+    out[[paste0("or_low_", term)]] <- exp(beta[[term]] - z * se[[term]])
+    out[[paste0("or_high_", term)]] <- exp(beta[[term]] + z * se[[term]])
+  }
+  out$cov_e10_e01 <- covariance["e10", "e01"]
+  out$cov_e10_e11 <- covariance["e10", "e11"]
+  out$cov_e01_e11 <- covariance["e01", "e11"]
+  interaction <- additive_interaction(beta[categories], covariance[categories, categories], conf_level)
+  for (k in seq_len(nrow(interaction))) {
+    name <- tolower(interaction$measure[k])
+    out[[name]] <- interaction$estimate[k]
+    out[[paste0(name, "_low")]] <- interaction$low[k]
+    out[[paste0(name, "_high")]] <- interaction$high[k]
+  }
+  out
+}
+# Comparison of a design with that of the plan: ratio of the standard errors
+# and Hausman test, with the covariance matrix that each model reports
+against_plan <- function(plan, other) {
+  test <- hausman_test(plan$beta, other$beta, plan$covariance, other$covariance)
+  ratio <- sqrt(diag(other$covariance)) / sqrt(diag(plan$covariance))
+  list(se_ratio_e10 = ratio[["e10"]], se_ratio_e01 = ratio[["e01"]], se_ratio_e11 = ratio[["e11"]],
+       hausman_defined = test$defined, hausman_statistic = test$statistic,
+       hausman_df = test$df, hausman_p = test$p_value)
+}
+
+jobs <- CJ(outcome = outcomes, scenario = seq_len(nrow(scenarios)), sorted = FALSE)
+fit_scenario <- function(job) {
+  outcome <- jobs$outcome[job]
+  i <- jobs$scenario[job]
+  y <- deaths[[outcome]]
+  E <- exposure_of[[i]]
+  by_municipality <- rowsum(E * y, days$com)             # deaths of each category in each municipality
+  in_category <- colSums(by_municipality)
+  label <- list(outcome = outcome, heatwave = scenarios$heatwave[i], ozone = scenarios$ozone[i],
+                deaths = sum(y), deaths_e00 = sum(y) - sum(in_category),
+                deaths_e10 = in_category[["e10"]], deaths_e01 = in_category[["e01"]],
+                deaths_e11 = in_category[["e11"]],
+                municipalities_estimable = sum(rowSums(by_municipality > 0) == length(categories)))
+  # A category without deaths has no odds ratio; the two-stage model needs the
+  # three categories in every municipality
+  in_all <- all(in_category > 0)
+  in_every_municipality <- label$municipalities_estimable == n_municipalities
+  rows <- list()
+  for (adjustment in adjustments) {
+    null <- without_exposure[[outcome]][[adjustment]]
+    estimate <- list()
+    for (design in c("case_crossover", "case_time_series")) {
+      row <- c(label, list(design = design, adjustment = adjustment, estimable = in_all,
+                           criterion_name = if (design == "case_crossover") "AIC" else "QAIC"))
+      if (in_all) {
+        fit <- conditional_fit(design, y, E, adjustment, all_rows)
+        # Conditional logistic regression has no dispersion; the conditional
+        # quasi-Poisson regression multiplies its covariance by it
+        scale <- if (design == "case_crossover") 1 else fit$dispersion
+        estimate[[design]] <- list(beta = fit$coefficients[categories],
+                                   covariance = scale * fit$covariance[categories, categories])
+        row <- c(row, list(parameters = length(fit$coefficients), loglik = fit$loglik,
+                           dispersion = fit$dispersion,
+                           criterion = conditional_criterion(design, fit, null[[design]])),
+                 describe(estimate[[design]]$beta, estimate[[design]]$covariance))
+      }
+      rows[[length(rows) + 1]] <- row
+    }
+    first <- first_stage(y, E, adjustment, all_dates, null$two_stage)
+    dispersion <- vapply(first, `[[`, numeric(1), "dispersion")
+    row <- c(label, list(design = "two_stage", adjustment = adjustment, estimable = in_every_municipality,
+                         criterion_name = "QAIC",
+                         parameters = sum(vapply(first, `[[`, numeric(1), "parameters")),
+                         deviance = sum(vapply(first, `[[`, numeric(1), "deviance")),
+                         dispersion = stats::median(dispersion), dispersion_min = min(dispersion),
+                         dispersion_max = max(dispersion),
+                         criterion = quasi_aic(first, null$two_stage)))
+    stopifnot(sum(vapply(first, `[[`, logical(1), "estimable")) == label$municipalities_estimable)
+    if (in_every_municipality) {
+      pooled <- pool_first_stage(first, categories)
+      estimate$two_stage <- list(beta = pooled$coefficients, covariance = pooled$covariance)
+      row <- c(row, describe(pooled$coefficients, pooled$covariance),
+               list(tau_e10 = pooled$tau[["e10"]], tau_e01 = pooled$tau[["e01"]],
+                    tau_e11 = pooled$tau[["e11"]], heterogeneity_p = pooled$q_p,
+                    fit_warnings = pooled$warnings))
+    }
+    rows[[length(rows) + 1]] <- row
+    # The other designs against that of the plan, with the same covariates
+    for (design in setdiff(names(estimate), "case_crossover")) {
+      position <- length(rows) - if (design == "two_stage") 0 else 1
+      stopifnot(rows[[position]]$design == design)
+      rows[[position]] <- c(rows[[position]], against_plan(estimate$case_crossover, estimate[[design]]))
+    }
+  }
+  rbindlist(rows, fill = TRUE)
+}
+fit <- rbindlist(run_parallel(seq_len(nrow(jobs)), fit_scenario, "Scenario fit"), fill = TRUE)
+stopifnot(nrow(fit) == nrow(jobs) * length(designs) * length(adjustments),
+          anyDuplicated(fit[, .(outcome, design, adjustment, heatwave, ozone)]) == 0,
+          fit[estimable == TRUE, !anyNA(or_e11)], fit[estimable == FALSE, all(is.na(or_e11))],
+          !anyNA(fit[design == "two_stage", criterion]))
+message("Scenarios fitted: ", elapsed())
+
+# The case-crossover design without covariates is the compound model of script
+# 32: same deaths in each category, same odds ratios and same REOI
+effects <- fread(file.path(dir_tables, "scenario_effects.csv"), encoding = "UTF-8")[
+  lag == lag_main & outcome %in% outcomes]
+same <- merge(fit[design == "case_crossover" & adjustment == "none"], effects,
+              by = c("outcome", "heatwave", "ozone"), suffixes = c("", "_32"))
+stopifnot(nrow(same) == nrow(jobs), all(same$estimable == same$estimable_32),
+          same[, all(deaths_e10 == deaths_e10_32 & deaths_e01 == deaths_e01_32 &
+                       deaths_e11 == deaths_e11_32 & deaths == deaths_32)])
+# Differences in units of the standard error: the two programs stop their
+# iterations at different points, which shows where a category has few deaths
+in_standard_errors <- same[estimable == TRUE, max(
+  abs(log_or_e10 - log(as.numeric(or_e10_32))) / se_e10,
+  abs(log_or_e01 - log(as.numeric(or_e01_32))) / se_e01,
+  abs(log_or_e11 - log(as.numeric(or_e11_32))) / se_e11,
+  abs(reoi - as.numeric(estimate_reoi)) / ((reoi_high - reoi_low) / (2 * z))
+)]
+message(sprintf("Largest difference with the odds ratios and the REOI of script 32: %.1e standard errors",
+                in_standard_errors))
+stopifnot(in_standard_errors < 1e-4)
+
+# ---- 4. Fit of the scenarios within each model, and the exposure chosen ----------
+
+fit <- merge(fit, null_criteria, by = c("outcome", "design", "adjustment"), sort = FALSE)
+fit[, enough_deaths := deaths_e10 >= min_deaths & deaths_e01 >= min_deaths & deaths_e11 >= min_deaths]
+fit[, eligible := enough_deaths & municipalities_estimable == n_municipalities]
+ranked <- function(criterion, among) {
+  out <- rep(NA_integer_, length(criterion))
+  use <- among & !is.na(criterion)
+  out[use] <- frank(criterion[use], ties.method = "min")
+  out
+}
+fit[, `:=`(
+  delta = criterion - min(criterion, na.rm = TRUE),
+  delta_null = criterion - criterion_null,
+  weight = { w <- rep(NA_real_, .N); w[!is.na(criterion)] <- akaike_weights(criterion[!is.na(criterion)]); w },
+  rank = ranked(criterion, rep(TRUE, .N)),
+  rank_eligible = ranked(criterion, eligible)
+), by = .(outcome, design, adjustment)]
+stopifnot(fit[eligible == TRUE, all(estimable) && !anyNA(rank_eligible)],
+          fit[, uniqueN(eligible), by = .(outcome, heatwave, ozone)][, all(V1 == 1)])
+
+# Ranks of the scenarios in the three models, as each study specifies its own
+rank_columns <- function(d, by) {
+  wide <- dcast(merge(d, models, by = c("design", "adjustment")),
+                stats::as.formula(paste(paste(by, collapse = " + "), "~ model")),
+                value.var = c("criterion", "delta", "weight", "rank", "rank_eligible"))
+  wide[]
+}
+# The scenario chosen: lowest mean rank in the models of the two studies among
+# the eligible scenarios; a tie goes to the better rank in the model of the plan
+choose <- function(eligible, rank_ma, rank_hu) {
+  mean_rank <- (rank_ma + rank_hu) / 2
+  best <- rep(FALSE, length(eligible))
+  candidates <- which(eligible)
+  best[candidates[order(mean_rank[candidates], rank_ma[candidates])[1]]] <- TRUE
+  list(mean_rank = mean_rank, best = best)
+}
+exposures <- rank_columns(fit, c("outcome", "heatwave", "ozone"))
+exposures <- merge(unique(fit[, .(outcome, heatwave, ozone, deaths_e10, deaths_e01, deaths_e11,
+                                  municipalities_estimable, enough_deaths, eligible)]),
+                   exposures, by = c("outcome", "heatwave", "ozone"), sort = FALSE)
+exposures <- merge(exposures, scenarios, by = c("heatwave", "ozone"), sort = FALSE)
+exposures[, c("mean_rank_studies", "best") := choose(eligible, rank_eligible_ma, rank_eligible_hu),
+          by = outcome]
+stopifnot(nrow(exposures) == nrow(jobs), exposures[, sum(best), by = outcome][, all(V1 == 1)],
+          exposures[best == TRUE, all(eligible)])
+# Whether the scenario chosen shares its mean rank with another
+exposures[, tied := eligible & mean_rank_studies == mean_rank_studies[best], by = outcome]
+
+deciding <- outcomes[1]
+best_scenario <- exposures[outcome == deciding & best == TRUE]
+message(sprintf("Exposure chosen for %s mortality: %s with %s (ranks %d and %d of %d eligible scenarios)",
+                deciding, best_scenario$heatwave, best_scenario$ozone, best_scenario$rank_eligible_ma,
+                best_scenario$rank_eligible_hu, exposures[outcome == deciding, sum(eligible)]))
+
+# ---- 5. The same ranks with one warm season left out ------------------------------
+
+# Criteria of the three models for the deciding outcome without the days of
+# one season (0: every day, as a check of this part against part 3)
+criteria_without <- function(season) {
+  keep_rows <- season_of_row != season
+  keep_dates <- season_of_date != season
+  y <- deaths[[deciding]]
+  null <- list(ma = conditional_fit("case_crossover", y, NULL, "none", keep_rows),
+               other = conditional_fit("case_time_series", y, NULL, "none", keep_rows),
+               hu = first_stage_without_exposure(y, adjusted, keep_dates))
+  rbindlist(lapply(seq_len(nrow(scenarios)), function(i) {
+    E <- exposure_of[[i]]
+    out <- data.table(season_left_out = season, heatwave = scenarios$heatwave[i],
+                      ozone = scenarios$ozone[i], criterion_ma = NA_real_, criterion_hu = NA_real_,
+                      criterion_other = NA_real_)
+    if (all(colSums(E[keep_rows, , drop = FALSE] * y[keep_rows]) > 0)) {
+      out$criterion_ma <- conditional_criterion(
+        "case_crossover", conditional_fit("case_crossover", y, E, "none", keep_rows), null$ma)
+      out$criterion_other <- conditional_criterion(
+        "case_time_series", conditional_fit("case_time_series", y, E, "none", keep_rows), null$other)
+    }
+    out$criterion_hu <- quasi_aic(first_stage(y, E, adjusted, keep_dates, null$hu), null$hu)
+    out
+  }))
+}
+stability <- rbindlist(run_parallel(c(0L, seasons$season), criteria_without, "Leave one season out"))
+# With every day, the criteria of part 3
+whole <- merge(stability[season_left_out == 0], exposures[outcome == deciding],
+               by = c("heatwave", "ozone"), suffixes = c("", "_all"))
+relative_difference <- function(a, b) max(abs(a / b - 1), na.rm = TRUE)
+stopifnot(nrow(whole) == nrow(scenarios),
+          identical(is.na(whole$criterion_ma), is.na(whole$criterion_ma_all)),
+          relative_difference(whole$criterion_ma, whole$criterion_ma_all) < 1e-10,
+          relative_difference(whole$criterion_hu, whole$criterion_hu_all) < 1e-10,
+          relative_difference(whole$criterion_other, whole$criterion_other_all) < 1e-10)
+stability <- stability[season_left_out != 0]
+stability <- merge(stability, exposures[outcome == deciding, .(heatwave, ozone, eligible)],
+                   by = c("heatwave", "ozone"), sort = FALSE)
+stability <- merge(stability, seasons[, .(season_left_out = season, first_day, last_day, days)],
+                   by = "season_left_out", sort = FALSE)
+for (model in models$model) {
+  criterion <- paste0("criterion_", model)
+  stability[, (paste0("delta_", model)) := get(criterion) - min(get(criterion), na.rm = TRUE),
+            by = season_left_out]
+  stability[, (paste0("rank_eligible_", model)) := ranked(get(criterion), eligible), by = season_left_out]
+}
+stability[, c("mean_rank_studies", "best") := choose(eligible, rank_eligible_ma, rank_eligible_hu),
+          by = season_left_out]
+stopifnot(stability[eligible == TRUE, !anyNA(rank_eligible_ma) && !anyNA(rank_eligible_hu)],
+          stability[, sum(best), by = season_left_out][, all(V1 == 1)])
+# How often each scenario comes first when a season is left out
+first_counts <- stability[, .(
+  seasons_best = sum(best),
+  seasons_first_ma = sum(rank_eligible_ma == 1, na.rm = TRUE),
+  seasons_first_hu = sum(rank_eligible_hu == 1, na.rm = TRUE),
+  seasons_first_other = sum(rank_eligible_other == 1, na.rm = TRUE),
+  worst_rank_ma = max(rank_eligible_ma), worst_rank_hu = max(rank_eligible_hu),
+  worst_rank_other = max(rank_eligible_other)
+), by = .(heatwave, ozone)]
+first_counts[, outcome := deciding]
+exposures <- merge(exposures, first_counts, by = c("outcome", "heatwave", "ozone"), all.x = TRUE,
+                   sort = FALSE)
+message("Seasons left out: ", elapsed())
+
+# ---- 6. The design chosen for each scenario and set of covariates ----------------
+
+fit[design != "case_crossover" & estimable == TRUE,
+    replaces_plan := hausman_defined & hausman_p >= rules$hausman_level]
+fit[, chosen := {
+  passing <- which(!is.na(replaces_plan) & replaces_plan)
+  out <- rep(FALSE, .N)
+  if (!estimable[design == "case_crossover"]) {
+    out                                                      # no estimate, no choice
+  } else {
+    out[if (length(passing) > 0) passing[which.min(se_e11[passing])] else which(design == "case_crossover")] <- TRUE
+    out
+  }
+}, by = .(outcome, adjustment, heatwave, ozone)]
+stopifnot(fit[, sum(chosen), by = .(outcome, adjustment, heatwave, ozone)][, all(V1 <= 1)],
+          fit[design == "case_crossover" & estimable == TRUE,
+              .N] == fit[chosen == TRUE, .N])
+best_design <- fit[outcome == deciding & adjustment == "none" & chosen == TRUE &
+                     heatwave == best_scenario$heatwave & ozone == best_scenario$ozone, design]
+message(sprintf("Design chosen for that exposure, without covariates: %s", best_design))
+
+# ---- 7. Negative control: the exposure of a later day -----------------------------
+
+negative_control <- function(i) {
+  y <- deaths[[deciding]]
+  E <- exposure_of[[i]]
+  later <- category_matrix(scenarios$heatwave[i], scenarios$ozone[i], lag_main - lead_days)
+  later_terms <- paste0("later_", categories)
+  colnames(later) <- later_terms
+  known <- stats::complete.cases(later)                  # the last days have no later exposure
+  both <- cbind(E, later)
+  result <- function(model, beta, covariance, days_used, units) {
+    se <- sqrt(diag(covariance))
+    data.table(model = model, term = categories, or = exp(beta), or_low = exp(beta - z * se),
+               or_high = exp(beta + z * se), se = se, z = beta / se,
+               p_value = 2 * stats::pnorm(-abs(beta / se)), days = days_used, municipalities = units)
+  }
+  rows <- list()
+  for (model in c("ma", "other")) {
+    design <- design_of[[model]]
+    fitted <- conditional_fit(design, y, both, "none", all_rows)
+    scale <- if (design == "case_crossover") 1 else fitted$dispersion
+    rows[[model]] <- result(model, fitted$coefficients[later_terms],
+                            scale * fitted$covariance[later_terms, later_terms], fitted$days,
+                            n_municipalities)
+  }
+  # Two stages: the days with a later exposure; the municipalities where the
+  # six categories have deaths are pooled
+  first <- lapply(seq_len(n_municipalities), function(j) {
+    keep <- known[rows_of[[j]]]
+    rows_j <- rows_of[[j]][keep]
+    base <- base_matrix(j, adjusted, keep)
+    null <- fit_first_stage(y[rows_j], matrix(0L, length(rows_j), 0), base, start = NULL)
+    fit_first_stage(y[rows_j], both[rows_j, , drop = FALSE], base, start = null$base_coefficients)
+  })
+  pooled <- pool_first_stage(first, later_terms)
+  rows$hu <- result("hu", pooled$coefficients, pooled$covariance, sum(known), pooled$units)
+  cbind(heatwave = scenarios$heatwave[i], ozone = scenarios$ozone[i], lead_days = lead_days,
+        rbindlist(rows[models$model]))
+}
+controlled <- unique(c(which(scenarios$heatwave == best_scenario$heatwave &
+                               scenarios$ozone == best_scenario$ozone), which(scenarios$working)))
+negative <- rbindlist(run_parallel(controlled, negative_control, "Negative control"))
+negative[, outcome := deciding]
+negative <- merge(negative, scenarios, by = c("heatwave", "ozone"), sort = FALSE)
+negative[, best := heatwave == best_scenario$heatwave & ozone == best_scenario$ozone]
+message("Negative control fitted: ", elapsed())
+
+# ---- 8. Tables -------------------------------------------------------------------
+
+fit <- merge(fit, exposures[, .(outcome, heatwave, ozone, working, best)],
+             by = c("outcome", "heatwave", "ozone"), sort = FALSE)
+fit[, design := factor(design, levels = designs)]
+setorder(fit, outcome, design, adjustment, heatwave, ozone)
+fit[, design := as.character(design)]
+leading <- c("outcome", "design", "adjustment", "heatwave", "ozone", "working", "best", "deaths",
+             "deaths_e00", "deaths_e10", "deaths_e01", "deaths_e11", "municipalities_estimable",
+             "estimable", "enough_deaths", "eligible", "criterion_name", "parameters", "loglik",
+             "deviance", "dispersion", "dispersion_min", "dispersion_max", "criterion",
+             "criterion_null", "delta_null", "delta", "weight", "rank", "rank_eligible")
+setcolorder(fit, leading)
+setorder(exposures, outcome, heatwave, ozone)
+setcolorder(exposures, c("outcome", "heatwave", "ozone", "working", "best", "tied", "eligible",
+                         "enough_deaths", "municipalities_estimable", "mean_rank_studies"))
+setorder(stability, season_left_out, heatwave, ozone)
+setcolorder(stability, c("season_left_out", "first_day", "last_day", "days", "heatwave", "ozone",
+                         "eligible", "best", "mean_rank_studies"))
+setcolorder(negative, c("outcome", "heatwave", "ozone", "working", "best", "lead_days", "model"))
+
+fwrite(fit, file.path(dir_tables, "selection_fit.csv"))
+fwrite(exposures, file.path(dir_tables, "selection_exposures.csv"))
+fwrite(stability, file.path(dir_tables, "selection_stability.csv"))
+fwrite(negative, file.path(dir_tables, "selection_negative_control.csv"))
+fwrite(seasons, file.path(dir_tables, "selection_seasons.csv"))
+fwrite(covariate_knots, file.path(dir_tables, "selection_covariates.csv"))
+
+cat("\nFit of the scenarios for", deciding, "mortality, lag", lag_main,
+    ": the five with the lowest mean rank in the models of the two studies\n")
+print(exposures[outcome == deciding & eligible == TRUE][order(mean_rank_studies, rank_eligible_ma)][
+  1:5, .(heatwave, ozone, rank_ma = rank_eligible_ma, rank_hu = rank_eligible_hu,
+         rank_other = rank_eligible_other, delta_ma = round(delta_ma, 1), delta_hu = round(delta_hu, 1),
+         seasons_best)])
+cat("\nThe three designs for that exposure\n")
+print(fit[outcome == deciding & best == TRUE,
+          .(design, adjustment, or_e10 = round(or_e10, 3), or_e01 = round(or_e01, 3),
+            or_e11 = round(or_e11, 3), se_e11 = round(se_e11, 4), hausman_p = round(hausman_p, 3),
+            chosen)])
+cat("\nNegative control (", lead_days, "days later )\n")
+print(negative[, .(heatwave, ozone, model, term, or = round(or, 3), or_low = round(or_low, 3),
+                   or_high = round(or_high, 3))])
+message("Wrote the tables of the choice of exposure and model: ", elapsed())

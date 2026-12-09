@@ -16,6 +16,8 @@
 #                        exposure of the days with the most deaths
 #   config/icd10_chapters.csv               chapters of the ICD-10
 #   config/metropolitan_region.geojson      polygons of the maps
+#   config/urban_sectors.geojson            urban sectors, the area a map can
+#                                           be limited to (Code/09)
 #   config/municipality_abbreviations.csv   labels of the maps
 # Outputs, in Output/Tables
 #   mortality_fields.csv              completeness of each field of the records
@@ -57,7 +59,7 @@
 #   mortality_maps_values.csv         the value of every municipality on every map
 #   deaths_codebook.csv               variables of the deaths dataset
 # Outputs, in Output/Figures
-#   maps_mortality.html               the picture and the values of the maps,
+#   maps_mortality.html               the pictures and the values of the maps,
 #                                     which docs/deliverable_2_mortality.qmd includes
 #
 # The outcome of the study is non-accidental mortality (A00-R99): all causes
@@ -781,8 +783,11 @@ tables <- classify_maps(maps$collected(), mapped$municipalities, map_rules$class
 fwrite(tables$catalogue, file.path(dir_tables, "mortality_maps_catalogue.csv"))
 fwrite(tables$values, file.path(dir_tables, "mortality_maps_values.csv"))
 
-picture <- map_canvas(mapped$shapes, mapped$municipalities, figure_rules$width_double_mm,
-                      map_rules$label_size_pt)
+# One picture for each area a map can be limited to: the urban sectors and the
+# whole municipalities (maps$areas of config/config.yml)
+map_areas <- unlist(map_rules$areas)
+pictures <- map_pictures(mapped$shapes, mapped$municipalities, figure_rules$width_double_mm,
+                         map_rules$label_size_pt, map_areas)
 n_maps <- write_map_explorer(
   file.path(dir_figures, "maps_mortality.html"), "mortality",
   dimensions = list(
@@ -793,7 +798,7 @@ n_maps <- write_map_explorer(
          options = map_options(vapply(measures, `[[`, "", "label")))
   ),
   default = c("non_accidental", "all", "standardised"),
-  tables, picture, mapped$municipalities, figure_rules$png_dpi
+  tables, pictures, map_areas, map_rules$default_area, mapped$municipalities, figure_rules$png_dpi
 )
 
 # ---- 8. Codebook of the deaths dataset ---------------------------------------

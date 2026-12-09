@@ -1,14 +1,18 @@
 <!--
-  Maps by definition, for the pages that include the files maps_*.html written
-  by Code/19_exposure_maps.R.
+  Maps that the reader chooses, for the pages that include the files
+  maps_*.html written by Code/19_exposure_maps.R and
+  Code/22_mortality_description.R.
 
-  Each of those files holds one picture of the map (SVG), without colours, and
-  the values of every map of its group. This script adds the rows of buttons,
-  paints the municipalities with the map the reader chooses and writes its
-  title, its legend and the labels: the abbreviation of each study
-  municipality, its value, or nothing, in white on the dark colours. The
-  classes and the colours come from the script in R; here each value is only
-  put in its class.
+  Each of those files holds the pictures of the map (SVG), without colours,
+  one for each area a map can be limited to (the urban sector of each
+  municipality or the whole municipalities), and the values of every map of
+  its group. This script adds the rows of buttons, shows the picture of the
+  area the reader chooses, paints the municipalities with the map the reader
+  chooses and writes its title, its legend and the labels: the abbreviation
+  of each study municipality, its value, or nothing, in white on the dark
+  colours. The classes and the colours come from the script in R; here each
+  value is only put in its class. A municipality has the same value on every
+  area: only the surface it is painted on changes.
 
   The map on screen is saved as a PNG at the resolution of the project (the
   picture is drawn again at that size, with the fonts of the browser) or as
@@ -28,6 +32,7 @@
   .mx-option[aria-pressed="true"] { color: #ffffff; background: #0d366b; border-color: #0d366b; }
   .mx-row-unused .mx-row-label, .mx-row-unused .mx-option { opacity: 0.45; }
   .mx-figure svg { display: block; width: 100%; height: auto; }
+  .mx-area[hidden] { display: none; }
   .mx-downloads { display: flex; justify-content: flex-end; gap: 0.4rem; margin: 0.2rem 0 0.4rem; }
   .mx-message { font-size: 0.82rem; color: #983b13; margin: 0.2rem 0; }
   .mx-values { margin: 0.2rem 0 0.9rem; font-size: 0.9rem; }
@@ -95,7 +100,28 @@
 
   function setUp(root) {
     var data = JSON.parse(root.querySelector(".mx-data").textContent);
-    var picture = root.querySelector("svg.mx-svg");
+    // A file of maps written before the maps had areas cannot be painted: it says so
+    if (!data.areas || !data.default_area) {
+      var stale = document.createElement("p");
+      stale.className = "mx-message";
+      stale.textContent = "These maps were written by an earlier version of the scripts. " +
+        "Run Code/run_all.R to write them again.";
+      root.insertBefore(stale, root.firstChild);
+      return;
+    }
+    // The pictures of the group, one per area: only that of the area chosen is
+    // shown and painted
+    var frames = {};
+    Array.prototype.forEach.call(root.querySelectorAll(".mx-area"), function (frame) {
+      frames[frame.getAttribute("data-area")] = frame;
+    });
+    data.areas.forEach(function (option) {
+      if (!frames[option.id] || !frames[option.id].querySelector("svg.mx-svg")) {
+        throw new Error("No picture of the maps for the area " + option.id);
+      }
+    });
+    var area = data.default_area;
+    var picture = frames[area].querySelector("svg.mx-svg");
     var controls = root.querySelector(".mx-controls");
     var choice = data.default.slice();
     var labels = LABELS[0].id;
@@ -173,6 +199,9 @@
         function (id) { choice[index] = id; repair(index); });
       row.dimension = index;
     });
+    if (data.areas.length > 1) {
+      addRow("Area", data.areas, function (id) { return area === id; }, function (id) { area = id; });
+    }
     addRow("Labels", LABELS, function (id) { return labels === id; }, function (id) { labels = id; });
 
     function drawLegend(map) {
@@ -203,7 +232,14 @@
     function draw() {
       var id = mapId(choice);
       var map = data.maps[id];
+      var areaLabel = "";
+      data.areas.forEach(function (option) {
+        frames[option.id].hidden = option.id !== area;
+        if (option.id === area) areaLabel = option.label;
+      });
+      picture = frames[area].querySelector("svg.mx-svg");
       root.setAttribute("data-map", id);
+      root.setAttribute("data-area", area);
       root.setAttribute("data-labels", labels);
       rows.forEach(function (row) {
         row.buttons.forEach(function (control, k) {
@@ -226,7 +262,8 @@
       Array.prototype.forEach.call(picture.querySelectorAll(".mx-subtitle"), function (line) {
         line.textContent = map.subtitle[Number(line.getAttribute("data-line")) - 1] || "";
       });
-      picture.setAttribute("aria-label", map.title + ". " + map.subtitle.join(". "));
+      picture.setAttribute("aria-label", map.title + ". " + map.subtitle.join(". ") + ". Area: " +
+                           areaLabel + ".");
       caption.textContent = [map.title].concat(map.subtitle).join(". ") + ".";
       heading.lastChild.textContent = map.unit;
 
@@ -251,7 +288,7 @@
     // ---- Saving the map on screen ---------------------------------------------
 
     function fileName(extension) {
-      return data.file_prefix + "_" + root.getAttribute("data-map") +
+      return data.file_prefix + "_" + root.getAttribute("data-map") + "_" + area +
         (labels === "none" ? "" : "_" + labels + "s") + "." + extension;
     }
     function pictureText(widthPixels, heightPixels) {
