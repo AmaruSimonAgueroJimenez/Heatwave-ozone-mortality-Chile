@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Amaru Agüero Jiménez">
-<meta name="dcterms.date" content="2026-12-09">
+<meta name="dcterms.date" content="2026-12-10">
 
 <title>Deliverable 2: deaths dataset, case-crossover dataset and mortality summary</title>
 <style>
@@ -425,7 +425,7 @@ text-transform: uppercase; margin-left: 0.6rem; }
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 9, 2026</p>
+      <p class="date">December 10, 2026</p>
     </div>
   </div>
   
@@ -49319,8 +49319,8 @@ Table 56: The warm-season days with the most non-accidental deaths in the 33 mu
 <p>A specific cause in a small municipality has few deaths: its rate moves with a handful of them, and the intervals are in <a href="#sec-space-rates">Rates by municipality</a>.</p>
 <!--
   Maps that the reader chooses, for the pages that include the files
-  maps_*.html written by Code/19_exposure_maps.R and
-  Code/22_mortality_description.R.
+  maps_*.html written by Code/19_exposure_maps.R,
+  Code/22_mortality_description.R and Code/34_result_maps.R.
 
   Each of those files holds the pictures of the map (SVG), without colours,
   one for each area a map can be limited to (the urban sector of each
@@ -53973,6 +53973,11 @@ ok   the ICD-10 chapters: 22 ranges of codes that do not overlap
 ok   classify_maps: with few different values each value is a class; no value, no class 
 ok   classify_maps: with many values, intervals closed on the left that hold every value as shown 
 ok   classify_maps: the catalogue names the choices of the reader that show each map 
+ok   classify_maps, signed: zero is a limit, no class holds both signs, blue below and orange above 
+ok   classify_maps, signed: with few values, zero is grey and the colour deepens away from zero 
+ok   classify_maps, signed: values of one sign take the colours of that hue, the darkest furthest from zero 
+ok   classify_maps: numbers that round to zero are one class of zero, written without a sign 
+ok   signed_class_colours refuses a class with values of both signs 
 ok   write_map_explorer: one picture per area, shown only for the area the maps open with 
 ok   write_map_explorer refuses an area without a picture, and to open with an area that is not offered 
 ok   new_map_collection refuses a map that lacks a municipality, and a name used twice 

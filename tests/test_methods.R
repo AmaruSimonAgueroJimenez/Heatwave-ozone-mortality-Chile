@@ -889,6 +889,53 @@ check("classify_maps: with many values, intervals closed on the left that hold e
 check("classify_maps: the catalogue names the choices of the reader that show each map",
       identical(toy_tables$catalogue[map == "many", choices], "b;c") &&
       identical(toy_tables$catalogue[map == "few", choices], "a"))
+# Maps whose values can be negative: orange above zero, blue below it
+signed_collection <- new_map_collection(toy_codes)
+signed_collection$add("two_sides", "toy", "a", "Two sides", "one line", "units", 1, "signed",
+                      data.table(com = toy_codes, value = c(-7.2, -3.1, -0.4, 0.6, 1.9, 2.2, 4.8, 11.5)))
+signed_collection$add("few_signed", "toy", "b", "Few values", "one line", "units", 0, "signed",
+                      data.table(com = toy_codes, value = c(-2, -1, -1, 0, 0, 1, 1, 1)))
+signed_collection$add("above", "toy", "c", "Above zero", "one line", "units", 1, "signed",
+                      data.table(com = toy_codes, value = seq(0.04, 7.46, length.out = 8)))
+signed_collection$add("above_orange", "toy", "d", "Above zero", "one line", "units", 1, "orange",
+                      data.table(com = toy_codes, value = seq(0.04, 7.46, length.out = 8)))
+signed_collection$add("below", "toy", "e", "Below zero", "one line", "units", 1, "signed",
+                      data.table(com = toy_codes, value = -seq(0.04, 7.46, length.out = 8)))
+signed_tables <- classify_maps(signed_collection$collected(), toy_municipalities, max_values = 4,
+                               classes_target = 4, family_order = "toy")
+two_sides <- signed_tables$classes$two_sides
+two_below <- which(two_sides$limits[-1] <= 0)
+two_above <- which(two_sides$limits[-length(two_sides$limits)] >= 0)
+two_depth <- max(length(two_below), length(two_above))
+shades_of <- function(ramp, n) tolower(if (n == 1) ramp[4] else grDevices::colorRampPalette(ramp)(n))
+check("classify_maps, signed: zero is a limit, no class holds both signs, blue below and orange above",
+      two_sides$kind == "intervals" && 0 %in% two_sides$limits &&
+      length(two_below) + length(two_above) == length(two_sides$limits) - 1 &&
+      identical(two_sides$colours[two_below],
+                rev(shades_of(ramp_blue, two_depth)[seq_along(two_below)])) &&
+      identical(two_sides$colours[two_above], shades_of(ramp_orange, two_depth)[seq_along(two_above)]))
+few_signed <- signed_tables$classes$few_signed
+check("classify_maps, signed: with few values, zero is grey and the colour deepens away from zero",
+      few_signed$kind == "values" && identical(few_signed$limits, c(-2, -1, 0, 1)) &&
+      identical(few_signed$colours, tolower(c(rev(shades_of(ramp_blue, 2)), map_zero_colour,
+                                              shades_of(ramp_orange, 2)[1]))))
+check("classify_maps, signed: values of one sign take the colours of that hue, the darkest furthest from zero",
+      identical(signed_tables$classes$above$colours, signed_tables$classes$above_orange$colours) &&
+      identical(signed_tables$classes$below$colours,
+                rev(shades_of(ramp_blue, length(signed_tables$classes$below$colours)))) &&
+      identical(signed_tables$classes$below$limits, -rev(signed_tables$classes$above$limits)))
+signed_collection_zero <- new_map_collection(toy_codes)
+signed_collection_zero$add("near_zero", "toy", "a", "Near zero", "one line", "units", 1, "signed",
+                           data.table(com = toy_codes, value = c(-0.04, -0.03, -0.02, -0.01, -0.01, 0, 0.01, 0.02)))
+near_zero <- classify_maps(signed_collection_zero$collected(), toy_municipalities, max_values = 4,
+                           classes_target = 4, family_order = "toy")
+check("classify_maps: numbers that round to zero are one class of zero, written without a sign",
+      identical(near_zero$classes$near_zero$labels, "0.0") &&
+      identical(near_zero$classes$near_zero$colours, tolower(map_zero_colour)) &&
+      all(near_zero$values$class == 1L) && !any(grepl("-", format(near_zero$values$shown), fixed = TRUE)))
+check("signed_class_colours refuses a class with values of both signs",
+      stopped(signed_class_colours("intervals", c(-1, 1, 3))) &&
+      !stopped(signed_class_colours("intervals", c(-1, 0, 3))))
 # The file of a group of maps: one picture per area
 toy_file <- file.path(tempdir(), "maps_toy.html")
 toy_picture <- function(area) function(family) sprintf('<svg class="mx-svg" data-area="%s"></svg>', area)

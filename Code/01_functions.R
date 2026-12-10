@@ -712,6 +712,8 @@ valid_rounded_polygons <- function(geometry, decimals, speck_m2, crs_m) {
 # map), what the map says of itself and its values. `collected()` returns the
 # three tables: catalogue, values and selection.
 #   codes: the codes of the study municipalities
+#   hue of a map: "orange" or "blue" for a quantity; "signed" for one that can
+#     be negative, painted orange above zero and blue below it
 new_map_collection <- function(codes) {
   catalogue <- list()
   values <- list()
@@ -721,7 +723,7 @@ new_map_collection <- function(codes) {
     stopifnot(
       !map %in% names(catalogue), identical(names(by_municipality), c("com", "value")),
       setequal(by_municipality$com, codes), !anyDuplicated(by_municipality$com),
-      length(subtitle) %in% 1:2, hue %in% c("orange", "blue"),
+      length(subtitle) %in% 1:2, hue %in% c("orange", "blue", "signed"),
       nzchar(missing_label) || !anyNA(by_municipality$value)
     )
     catalogue[[map]] <<- data.table::data.table(

@@ -75,6 +75,9 @@ scale_fill_magnitude <- function(..., hue = c("blue", "orange")) {
 # urban sectors, the rest of each study municipality and its limit
 map_colours <- list(backdrop = "#e4e3dd", border = "#ffffff", unpainted = "#d9d8d2",
                     context = "#f1f0ec", limit = "#898781")
+# On a map whose values can be negative, the class of the value zero: a grey
+# darker than the rest of a municipality around its urban sector
+map_zero_colour <- "#d5d3cb"
 
 # What a map limited to an area says about it, under the map or in the caption
 # of its figure: two short lines for the urban sectors, nothing for the whole
@@ -245,6 +248,37 @@ map_options <- function(labels) {
   unname(Map(function(id, label) list(id = id, label = label), names(labels), labels))
 }
 
+# The colours of the classes of a map whose values can be negative (hue
+# "signed"): orange above zero and blue below it, darker the further from
+# zero, with the same depth of colour at the same distance in classes on both
+# sides. A class holds values of one sign only; the class of the value zero is
+# a light grey. With values of one sign the colours are those of a map of that
+# hue.
+#   kind, limits: of the classes, as classify_maps() computes them
+signed_class_colours <- function(kind, limits) {
+  stopifnot(length(kind) == 1, kind %in% c("values", "intervals"), length(limits) >= 1,
+            !anyNA(limits), !is.unsorted(limits, strictly = TRUE))
+  if (kind == "values") {
+    lower <- limits
+    upper <- limits
+  } else {
+    stopifnot(length(limits) >= 2)
+    lower <- limits[-length(limits)]
+    upper <- limits[-1]
+  }
+  # The round limits of the intervals include zero when the values lie on both sides of it
+  stopifnot(all(lower >= 0 | upper <= 0))
+  side <- ifelse(upper > 0, 1L, ifelse(lower < 0, -1L, 0L))
+  n_above <- sum(side == 1L)
+  n_below <- sum(side == -1L)
+  depth <- max(n_above, n_below, 1L)
+  shades <- function(ramp) if (depth == 1) ramp[4] else grDevices::colorRampPalette(ramp)(depth)
+  colours <- rep(map_zero_colour, length(side))
+  colours[side == 1L] <- shades(ramp_orange)[seq_len(n_above)]
+  colours[side == -1L] <- rev(shades(ramp_blue)[seq_len(n_below)])
+  colours
+}
+
 # The classes and the colours of every map.
 #   collected: the tables of new_map_collection()$collected()
 #   municipalities: of read_map_municipalities()
@@ -256,7 +290,8 @@ map_options <- function(labels) {
 # a class; with more, the classes are intervals with round limits, closed on
 # the left, the last one closed on both sides. The values and the limits are
 # written with their decimals and read back, so that the report, which reads
-# them as text, puts every municipality in the class computed here.
+# them as text, puts every municipality in the class computed here. A map of
+# hue "signed" takes its colours from signed_class_colours().
 # Returns `catalogue` (one row per map, with its classes and the choices that
 # show it), `values` (one row per map and municipality: the value, the value
 # as the map shows it, its class and its colour), `classes`, `selection` and
@@ -271,6 +306,7 @@ classify_maps <- function(collected, municipalities, max_values, classes_target,
   as_shown <- function(x, digits) {
     shown <- rep(NA_real_, length(x))
     shown[!is.na(x)] <- as.numeric(formatC(x[!is.na(x)], format = "f", digits = digits))
+    shown[!is.na(shown) & shown == 0] <- 0     # a small negative number is shown as 0, not as -0
     shown
   }
   ramps <- list(orange = ramp_orange, blue = ramp_blue)
@@ -302,8 +338,12 @@ classify_maps <- function(collected, municipalities, max_values, classes_target,
     n_classes <- if (kind == "values") length(limits) else length(limits) - 1
     stopifnot(all(map_class[!is.na(map_shown)] %in% seq_len(n_classes)),
               identical(is.na(map_class), is.na(map_shown)))
-    ramp <- ramps[[entry$hue]]
-    colours <- if (n_classes == 1) ramp[4] else grDevices::colorRampPalette(ramp)(n_classes)
+    if (entry$hue == "signed") {
+      colours <- signed_class_colours(kind, limits)
+    } else {
+      ramp <- ramps[[entry$hue]]
+      colours <- if (n_classes == 1) ramp[4] else grDevices::colorRampPalette(ramp)(n_classes)
+    }
     classes[[entry$map]] <- list(kind = kind, limits = limits, labels = labels,
                                  colours = tolower(colours))
     data.table::set(values, rows, "shown", map_shown)

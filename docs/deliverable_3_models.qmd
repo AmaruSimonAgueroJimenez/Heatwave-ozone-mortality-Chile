@@ -8,8 +8,10 @@ date: today
 Third deliverable of the data analysis: the main models, the additive
 interaction between heatwaves and high ozone, the scenarios of the compound
 exposure, the exposure and the model with the best fit, the subgroups, and
-the attributable mortality burden with its attributable fractions. The results are preliminary: they use working
-definitions that the principal investigator has not confirmed.
+the attributable mortality burden with its attributable fractions, and the
+maps of the exposure and of the attributable deaths by municipality. The
+results are preliminary: they use working definitions that the principal
+investigator has not confirmed.
 
 ::: {.no-download}
 
@@ -18,9 +20,10 @@ definitions that the principal investigator has not confirmed.
 | Tables of the individual, joint and interaction models | [Main models and additive interaction](#sec-models) |
 | Measures of additive synergy (REOI) | [Additive interaction](#sec-interaction), [by cause of death](#sec-causes) and [across the grid of definitions](#sec-grid) |
 | Interaction matrices across threshold scenarios | [Scenarios of the compound exposure](#sec-scenarios): odds ratios, each exposure at each level of the other, interaction and causes, for every definition |
-| Best exposure and best model | [Best exposure and best model](#sec-choice): the scenario with the best fit in the models of the two reference studies, and three models compared, each model and each exposure in its tab. [Each model for each cause of death](#sec-causes-models): the odds ratios and the attributable deaths of the exposure chosen, one tab per model and per cause |
+| Best exposure and best model | [Best exposure and best model](#sec-choice): the scenario with the best fit in the models of the two reference studies, and three models compared, each model and each exposure in its tab. [Each model for each cause of death](#sec-causes-models): the odds ratios and the attributable deaths of the exposure chosen, one tab per model and per cause [Every scenario in each model](#sec-scenario-models): the odds ratios and the excess deaths of every scenario in the three models, for every cause of death |
 | Vulnerability by subgroups | [Vulnerability by subgroups: age and sex](#sec-subgroups) |
 | Mortality burden | [Attributable mortality burden](#sec-burden), [with adjusted odds ratios](#sec-burden-adjusted), and [in each scenario](#sec-burden-scenarios) with the attributable fractions |
+| Maps of the exposure and of the results | [Maps: the exposure and what the models give](#sec-maps): heatwaves, ozone, the days of each category and the deaths each model attributes to them, by municipality, each map with its table |
 | Decisions pending | [Points to settle](#sec-settle) |
 | Initial figures | The figures of each section |
 | Commented scripts | [R scripts](#sec-scripts) |
@@ -35,7 +38,8 @@ definitions and the methods.
 page. The long parts are divided into tabs, under their title: one tab per
 section, so that only one section is on screen at a time. Some sections have
 tabs of their own: one per model, per scenario of the compound exposure, per
-cause of death or per breakdown of the burden. A link to a section opens its tab. The tables
+cause of death or per breakdown of the burden. On the maps, buttons choose
+what is shown. A link to a section opens its tab. The tables
 and the figures can be downloaded: each table has an **Excel** button above
 it, and each figure a **PNG, 600 dpi** button below it.
 
@@ -51,9 +55,10 @@ library(knitr)
 options(knitr.kable.NA = "")
 # A script this page reads from that has not been run is run now, after the
 # scripts it needs: see run_missing_scripts() in Code/01_functions.R
-run_missing_scripts(c("13_exposure_merge_qc.R",
+run_missing_scripts(c("13_exposure_merge_qc.R", "19_exposure_maps.R",
   "21_case_crossover_dataset.R", "30_models_main.R", "31_attributable_burden.R",
-  "32_compound_scenarios.R", "33_exposure_model_choice.R", "40_sensitivity_analyses.R"))
+  "32_compound_scenarios.R", "33_exposure_model_choice.R", "34_result_maps.R",
+  "40_sensitivity_analyses.R"))
 # Every number quoted in the methodology is computed here, from the
 # configuration and the outputs of the scripts
 whole <- function(x) formatC(x, format = "f", digits = 0, big.mark = ",")
@@ -602,6 +607,31 @@ case-crossover fits differ from those of the
 [scenarios](#sec-methods-scenarios) for any cause, or if the burden differs
 from that of the scenarios for the outcomes it shares with them.
 
+**Every scenario in each model.** The same two estimates of the deaths are
+computed for every scenario with the odds ratios of each design and set of
+covariates that gives an estimate for it, for the two outcomes of the
+choice. The days of each category and the deaths expected and observed on
+them do not depend on the model, so the models differ in the deaths only
+through their odds ratios. The script stops if these deaths differ from
+those of the [scenarios](#sec-methods-scenarios) for the case-crossover
+design without covariates, which is their model.
+
+**Every scenario for every cause of death.** The fits of every scenario and
+the deaths attributable to it are repeated for each of the other cause
+groups, with the same three designs and sets of covariates. Nothing is
+chosen or compared for them, so the first stage of the two-stage model is
+fitted only where its pooled estimate exists: where every municipality has
+deaths of the cause in the three categories. With a handful of deaths of a
+cause in a category a conditional model can have no finite estimate, when
+every death of the strata that carry information falls on days of that
+category; that fit is recorded as not estimable. As everywhere on the page,
+a scenario is drawn and quoted for a cause when the model gives an estimate
+and every category has at least `r method$min_deaths` deaths of that cause. The
+script stops if these fits differ from those of the exposure chosen
+([every cause of death](#sec-causes-models)) or, where every category has
+that many deaths, from those of the [scenarios](#sec-methods-scenarios) for
+the case-crossover design without covariates.
+
 ## Attributable mortality burden
 
 []{#sec-methods-burden .tab-anchor}
@@ -720,6 +750,27 @@ one odds ratio for all ages. The breakdowns by calendar year
 and by municipality use the lag set in the configuration
 (lag `r method$lag_main`).
 
+**By municipality, on the maps.** For municipality $m$ the two estimates use
+its own days and deaths and the odds ratios of the model, which are the same
+for every municipality,
+
+$$ED_{m,c} = E_{m,c}\,(OR_c - 1), \qquad AN_{m,c} = D_{m,c}\,\frac{OR_c - 1}{OR_c},$$
+
+with $E_{m,c}$ the deaths expected in the municipality on the days of
+category $c$ at its own rate of the days with neither exposure, and $D_{m,c}$
+those observed. The municipalities add up to the total. The
+[maps](#sec-maps) show $ED_{m,c}$, the same per 100,000 inhabitants and year
+(the inhabitants of the municipality summed over the study years), its share
+of the deaths of the cause in the municipality, and $AN_{m,c}$: for the
+working definitions with the model of the plan (script 31) and, for the
+exposure with the best fit, with the model of each study and with the model
+of another type for every cause they estimate (script 33, which stops if
+its numbers by municipality differ from those of script 32 for the outcomes
+of the burden). Script 34 draws them, with the days of each category from
+the exposure dataset; it stops if those days differ between the scripts. A
+map whose values can be negative is painted orange above zero and blue below
+it (`signed_class_colours()` of `Code/02_plot_style.R`).
+
 ## Reference studies and what is replicated
 
 []{#sec-methods-reference-studies .tab-anchor}
@@ -801,7 +852,9 @@ change in the code, in the inputs or in `config/config.yml`, it is
 | `Code/30_models_main.R` | `Data/Derived/case_crossover.csv`, `exposure_lagged.csv` | `Output/Tables/models_main_or.csv`, `models_main_interaction.csv`, `models_grid.csv`, `models_ozone_continuous.csv` | Main models and additive interaction; causes; subgroups; grid of definitions; continuous ozone |
 | `Code/31_attributable_burden.R` | The same two datasets; `Data/Derived/exposure_2009_2020.csv`; `models_main_or.csv`; INE population projections | `Output/Tables/burden_estimates.csv`, `burden_odds_ratios.csv`, `burden_baseline_rates.csv`, `burden_population.csv` | Attributable mortality burden |
 | `Code/32_compound_scenarios.R` | The same two datasets; `Data/Derived/exposure_2009_2020.csv`; `burden_population.csv`; as checks, `compound_frequency_by_year.csv`, `models_main_or.csv`, `models_grid.csv` and `burden_estimates.csv` | `Output/Tables/scenario_definitions.csv`, `scenario_effects.csv`, `scenario_burden.csv`, `scenario_burden_by_year.csv`, `scenario_burden_by_municipality.csv`, `scenario_compound_parts.csv` | Scenarios of the compound exposure; the burden in each scenario |
-| `Code/33_exposure_model_choice.R` | `Data/Derived/case_crossover.csv`, `exposure_2009_2020.csv`; as checks, `scenario_definitions.csv` and `scenario_effects.csv` | `Output/Tables/selection_fit.csv`, `selection_exposures.csv`, `selection_stability.csv`, `selection_negative_control.csv`, `selection_seasons.csv`, `selection_covariates.csv`, `selection_causes.csv`, `selection_causes_burden.csv` | Best exposure and best model; each model for each cause of death |
+| `Code/33_exposure_model_choice.R` | `Data/Derived/case_crossover.csv`, `exposure_2009_2020.csv`; `burden_population.csv`; as checks, `scenario_definitions.csv`, `scenario_effects.csv`, `scenario_burden.csv` and `scenario_burden_by_municipality.csv` | `Output/Tables/selection_fit.csv`, `selection_exposures.csv`, `selection_stability.csv`, `selection_negative_control.csv`, `selection_seasons.csv`, `selection_covariates.csv`, `selection_causes.csv`, `selection_causes_burden.csv`, `selection_causes_burden_by_municipality.csv`, `selection_burden.csv`, `selection_scenario_causes.csv`, `selection_scenario_causes_burden.csv` | Best exposure and best model; each model for each cause of death; every scenario in each model, for every cause; maps |
+| `Code/34_result_maps.R` | `Output/Tables/compound_frequency_by_municipality.csv`, `burden_estimates.csv`, `selection_causes.csv`, `selection_causes_burden_by_municipality.csv`; the polygons of the maps | `Output/Tables/result_maps_catalogue.csv`, `result_maps_values.csv`; `Output/Figures/maps_categories.html`, `maps_attributable.html` | Maps |
+| `Code/19_exposure_maps.R`, of [deliverable 1](deliverable_1_exposure.html) | The exposure dataset and the tables of the thresholds | Of its outputs, this page reads `Output/Tables/map_catalogue.csv`, `map_values.csv` and `Output/Figures/maps_heatwave.html`, `maps_ozone.html` | Maps |
 | `Code/40_sensitivity_analyses.R`, of [deliverable 4](deliverable_4_sensitivity.html) | The same two datasets; `Data/Derived/exposure_2009_2020.csv`; as a check, `burden_estimates.csv` | Of its tables, this page reads `Output/Tables/sensitivity_adjustment_burden.csv` and `sensitivity_adjustment_interaction.csv` | The burden with adjusted odds ratios |
 | `tests/test_methods.R` | Nothing: small examples built in the script | The list of checks | Checks |
 
@@ -3700,6 +3753,734 @@ stopifnot(nrow(rule_by_cause) == length(cause_order),
 
 ::::::
 
+# Every scenario in each model {#sec-scenario-models}
+
+*Script: `Code/33_exposure_model_choice.R`. Tables:
+`Output/Tables/selection_fit.csv` (the odds ratios of every scenario in each
+design and set of covariates) and `selection_burden.csv` (the deaths
+attributable to each of them), for the outcomes of the choice;
+`selection_scenario_causes.csv` and `selection_scenario_causes_burden.csv`,
+the same for every cause of death. The models:
+[Choice of the exposure and of the model](#sec-methods-choice); the deaths:
+[Attributable mortality burden](#sec-methods-burden) of the methodology.*
+
+```{r}
+#| label: setup-scenario-models
+#| include: false
+scenario_deaths <- read_table("selection_burden.csv")
+scenario_deaths[model == "", model := NA_character_]     # a fit that is not the model of a study has no name
+number_columns <- grep("^(expected|excess|attributable)", names(scenario_deaths), value = TRUE)
+scenario_deaths[, (number_columns) := lapply(.SD, as.numeric), .SDcols = number_columns]
+part_ids <- names(category_labels)
+scenario_years <- get_param("study", "years")
+# The deaths are those of the fits with an estimate, one row per category and one for the three together
+stopifnot(setequal(scenario_deaths$outcome, c(deciding, checking)),
+          setequal(scenario_deaths$category, c(part_ids, "any")),
+          nrow(scenario_deaths) == selection[estimable == TRUE, .N] * (length(part_ids) + 1),
+          setequal(scenario_deaths[!is.na(model), model], choice_models$model),
+          anyDuplicated(scenario_deaths[, .(outcome, design, adjustment, heatwave, ozone, category)]) == 0)
+
+# The scenarios of one model for the outcome that decides, in the order of the definitions
+all_scenarios <- choice_days[, .(heatwave, ozone)]
+scenario_fits <- function(which_model) {
+  out <- model_rows(which_model)[all_scenarios, on = .(heatwave, ozone), nomatch = NULL]
+  stopifnot(nrow(out) == nrow(all_scenarios))
+  out
+}
+# Drawn and quoted, as in the scenarios of the model of the plan: an estimate,
+# and enough deaths in every exposed category
+scenario_models_drawn <- function(which_model) scenario_fits(which_model)[estimable == TRUE & enough_deaths == TRUE]
+scenario_model_deaths <- function(which_model) {
+  out <- scenario_deaths[outcome == deciding & model == which_model]
+  stopifnot(nrow(out) == scenario_fits(which_model)[estimable == TRUE, .N] * (length(part_ids) + 1))
+  out
+}
+drawn_deaths <- function(which_model) {
+  merge(scenario_model_deaths(which_model), scenario_models_drawn(which_model)[, .(heatwave, ozone)],
+        by = c("heatwave", "ozone"))
+}
+# The model of the plan in this part is the model of the scenarios of the page
+plan_again <- merge(scenario_models_drawn("ma"), scenario_drawn, by = c("heatwave", "ozone"),
+                    suffixes = c("", "_32"))
+stopifnot(nrow(plan_again) == nrow(scenario_drawn), nrow(scenario_models_drawn("ma")) == nrow(scenario_drawn),
+          max(abs(plan_again$or_e11 - plan_again$or_e11_32)) < 1e-5,
+          max(abs(plan_again$or_e10 - plan_again$or_e10_32) / plan_again$or_e10_32) < 1e-5)
+
+# One row per scenario and category, for the figures
+odds_long <- function(d) {
+  long <- rbindlist(lapply(part_ids, function(term) {
+    data.table(heatwave = d$heatwave, ozone = d$ozone, category = category_factor(term),
+               or = d[[paste0("or_", term)]], low = d[[paste0("or_low_", term)]],
+               high = d[[paste0("or_high_", term)]])
+  }))
+  long[, `:=`(definition = heatwave_factor(heatwave), cutoff = cutoff_label(ozone))]
+  long
+}
+or_figure_of <- function(drawn) {
+  long <- odds_long(drawn)
+  ggplot(long, aes(or, definition, colour = category)) +
+    geom_vline(xintercept = 1, colour = ink$axis) +
+    geom_pointrange(aes(xmin = low, xmax = high), position = position_dodge(width = 0.7),
+                    linewidth = 0.5, size = 0.25) +
+    facet_wrap(~cutoff, nrow = 1, drop = FALSE) +
+    scale_colour_manual(values = colour_compound[levels(long$category)]) +
+    scale_x_log10() +
+    scale_y_discrete(limits = rev, drop = FALSE) +
+    labs(x = "Odds ratio (log scale)", y = NULL, colour = NULL)
+}
+scenario_or_figure <- function(which_model) or_figure_of(scenario_models_drawn(which_model))
+deaths_figure_of <- function(deaths_drawn) {
+  by_part <- deaths_drawn[category != "any"]
+  by_part[, `:=`(category = category_factor(category), definition = heatwave_factor(heatwave),
+                 cutoff = cutoff_label(ozone))]
+  ggplot(by_part, aes(excess, definition, colour = category)) +
+    geom_vline(xintercept = 0, colour = ink$axis) +
+    geom_pointrange(aes(xmin = excess_low, xmax = excess_high), position = position_dodge(width = 0.7),
+                    linewidth = 0.5, size = 0.25) +
+    facet_wrap(~cutoff, nrow = 1, drop = FALSE) +
+    scale_colour_manual(values = colour_compound[levels(by_part$category)]) +
+    scale_x_continuous(labels = scales::comma) +
+    scale_y_discrete(limits = rev, drop = FALSE) +
+    labs(x = "Excess deaths", y = NULL, colour = NULL)
+}
+scenario_deaths_figure <- function(which_model) deaths_figure_of(drawn_deaths(which_model))
+# The tables of a model: every scenario, with what keeps one out of the figure
+not_drawn <- function(d) {
+  stopifnot(uniqueN(d$design) == 1)
+  no_estimate <- if (d$design[1] == "two_stage") {
+    sprintf("no estimate: deaths in the three categories in %d of the %d municipalities",
+            d$municipalities_estimable, n_municipalities)
+  } else {
+    fifelse(pmin(d$deaths_e10, d$deaths_e01, d$deaths_e11) == 0, "no estimate: a category has no deaths",
+            "no finite estimate")
+  }
+  # A model that was tried and could not be fitted says so (fit_warnings of the script)
+  could_not <- !d$estimable & !is.na(d$fit_warnings) & nzchar(as.character(d$fit_warnings))
+  if (d$design[1] == "two_stage") no_estimate[could_not] <- "no estimate: the model could not be fitted"
+  fifelse(!d$estimable, no_estimate,
+          fifelse(!d$enough_deaths, sprintf("fewer than %d deaths in a category", min_deaths), ""))
+}
+or_table_of <- function(d, ...) {
+  table <- d[, .(
+    heatwave = heatwave_label(heatwave), cutoff = paste0("P", cutoff_of(ozone)),
+    deaths_e10, deaths_e01, deaths_e11,
+    e10 = fifelse(estimable, est_ci(or_e10, or_low_e10, or_high_e10), ""),
+    e01 = fifelse(estimable, est_ci(or_e01, or_low_e01, or_high_e01), ""),
+    e11 = fifelse(estimable, est_ci(or_e11, or_low_e11, or_high_e11), ""),
+    reoi = fifelse(estimable, est_ci(reoi, reoi_low, reoi_high), ""),
+    note = not_drawn(d)
+  )]
+  scroll_table(table, format.args = list(big.mark = ","), align = "llrrrlllll",
+               col.names = c("Heatwave", "Ozone above", "Deaths, heatwave only",
+                             "Deaths, high ozone only", "Deaths, both", "Heatwave only",
+                             "High ozone only", "Both", "REOI", "Not in the figure"), ...)
+}
+scenario_or_table <- function(which_model) or_table_of(scenario_fits(which_model))
+# `deaths`: the rows of the deaths of the fits of `d` with an estimate (at least one)
+deaths_table_of <- function(d, deaths, share = "% of all deaths", ...) {
+  wide <- dcast(deaths, heatwave + ozone ~ category,
+                value.var = c("exposure_days", "excess", "excess_low", "excess_high", "excess_pct_of_deaths"))
+  wide <- wide[d[, .(heatwave, ozone)], on = .(heatwave, ozone)]
+  written <- function(estimate, low, high) fifelse(is.na(estimate), "", deaths_ci(estimate, low, high))
+  table <- wide[, .(
+    heatwave = heatwave_label(heatwave), cutoff = paste0("P", cutoff_of(ozone)),
+    e10 = written(excess_e10, excess_low_e10, excess_high_e10),
+    e01 = written(excess_e01, excess_low_e01, excess_high_e01),
+    e11 = written(excess_e11, excess_low_e11, excess_high_e11),
+    any = written(excess_any, excess_low_any, excess_high_any),
+    pct = excess_pct_of_deaths_any, note = not_drawn(d)
+  )]
+  scroll_table(table, digits = c(0, 0, 0, 0, 0, 0, 2, 0), format.args = list(big.mark = ","),
+               align = "llllllrl",
+               col.names = c("Heatwave", "Ozone above", "Heatwave only", "High ozone only", "Both",
+                             "Any of the three", share, "Not in the figure"), ...)
+}
+scenario_deaths_table <- function(which_model) {
+  deaths_table_of(scenario_fits(which_model), scenario_model_deaths(which_model))
+}
+# One line per model for the summary
+scenario_summary <- rbindlist(lapply(choice_models$model, function(m) {
+  d <- scenario_models_drawn(m)
+  any_deaths <- drawn_deaths(m)[category == "any"]
+  data.table(
+    model = choice_models[model == m, tab], estimated = scenario_fits(m)[estimable == TRUE, .N],
+    drawn = nrow(d), e10 = range_text(d$or_e10), e01 = range_text(d$or_e01), e11 = range_text(d$or_e11),
+    above_one = sprintf("%d, %d, %d", sum(d$or_low_e10 > 1), sum(d$or_low_e01 > 1), sum(d$or_low_e11 > 1)),
+    reoi_away = sum(d$reoi_low > 0 | d$reoi_high < 0),
+    deaths = sprintf("%s to %s", num(min(any_deaths$excess)), num(max(any_deaths$excess))),
+    deaths_above = sum(any_deaths$excess_low > 0)
+  )
+}))
+models_not_all <- choice_models$model[vapply(choice_models$model, function(m) {
+  scenario_fits(m)[estimable == TRUE, .N] < nrow(all_scenarios)
+}, logical(1))]
+scenario_model_captions <- function(which_model, what) {
+  shown <- switch(
+    what,
+    or = sprintf("Odds ratios of non-accidental death on heatwave-only, high-ozone-only and compound days in each scenario, lag %d, each against the days with neither.", lag_main),
+    deaths = sprintf("Excess non-accidental deaths attributed to heatwave-only, high-ozone-only and compound days in each scenario, warm seasons %d-%d, lag %d.",
+                     scenario_years[1], scenario_years[2], lag_main)
+  )
+  sprintf("%s Model: %s. Bars are 95%% confidence intervals. Scenarios without an estimate or with fewer than %d deaths in a category are not drawn.",
+          shown, model_full_name(which_model), min_deaths)
+}
+stopifnot(deciding == "non_accidental", nrow(scenario_summary) == nrow(choice_models),
+          all(scenario_summary$drawn > 0))
+
+# ---- Every cause of death: the same fits and deaths for each cause group ----
+cause_scenarios <- read_table("selection_scenario_causes.csv")
+cause_scenario_deaths <- read_table("selection_scenario_causes_burden.csv")
+cause_scenarios[model == "", model := NA_character_]
+cause_scenario_deaths[model == "", model := NA_character_]
+# Very wide confidence limits are written as long integers; read them as numbers
+wide_columns <- grep("^(log_or|se|or|cov|reoi|ap|s|tau|se_ratio)(_|$)", names(cause_scenarios), value = TRUE)
+cause_scenarios[, (wide_columns) := lapply(.SD, as.numeric), .SDcols = wide_columns]
+wide_columns <- grep("^(expected|excess|attributable)", names(cause_scenario_deaths), value = TRUE)
+cause_scenario_deaths[, (wide_columns) := lapply(.SD, as.numeric), .SDcols = wide_columns]
+other_causes <- setdiff(cause_order, deciding)
+stopifnot(
+  setequal(cause_scenarios$outcome, cause_order), length(other_causes) > 0,
+  nrow(cause_scenarios) == length(cause_order) * nrow(all_scenarios) * length(design_names) *
+    length(adjustment_names),
+  anyDuplicated(cause_scenarios[, .(outcome, design, adjustment, heatwave, ozone)]) == 0,
+  nrow(cause_scenario_deaths) == cause_scenarios[estimable == TRUE, .N] * (length(part_ids) + 1),
+  cause_scenarios[estimable == TRUE, !anyNA(or_e11)]
+)
+# For the outcome that decides they are the fits and the deaths of this part
+same_fits <- merge(cause_scenarios[outcome == deciding], selection[outcome == deciding],
+                   by = c("design", "adjustment", "heatwave", "ozone"), suffixes = c("", "_choice"))
+same_deaths <- merge(cause_scenario_deaths[outcome == deciding], scenario_deaths[outcome == deciding],
+                     by = c("design", "adjustment", "heatwave", "ozone", "category"),
+                     suffixes = c("", "_choice"))
+stopifnot(nrow(same_fits) == selection[outcome == deciding, .N],
+          all(same_fits$estimable == same_fits$estimable_choice),
+          same_fits[estimable == TRUE, max(abs(or_e10 - or_e10_choice), abs(or_e01 - or_e01_choice),
+                                           abs(or_e11 - or_e11_choice), abs(reoi - reoi_choice))] < 1e-9,
+          nrow(same_deaths) == scenario_deaths[outcome == deciding, .N],
+          same_deaths[, max(abs(excess - excess_choice), abs(excess_low - excess_low_choice))] < 1e-6)
+# and, for the exposure chosen, those of the part before, cause by cause
+same_causes <- merge(cause_scenarios[heatwave == chosen_exposure$heatwave & ozone == chosen_exposure$ozone],
+                     cause_models, by = c("outcome", "design", "adjustment"), suffixes = c("", "_cause"))
+stopifnot(nrow(same_causes) == nrow(cause_models), all(same_causes$estimable == same_causes$estimable_cause),
+          same_causes[estimable == TRUE, max(abs(or_e10 - or_e10_cause), abs(or_e01 - or_e01_cause),
+                                             abs(or_e11 - or_e11_cause))] < 1e-9)
+
+# The scenarios of one model for one cause, in the order of the definitions; those drawn; their deaths
+cause_scenario_rows <- function(which_model, cause) {
+  m <- choice_models[model == which_model]
+  out <- cause_scenarios[outcome == cause & design == m$design & adjustment == m$adjustment][
+    all_scenarios, on = .(heatwave, ozone), nomatch = NULL]
+  stopifnot(nrow(out) == nrow(all_scenarios))
+  out
+}
+cause_scenario_drawn <- function(which_model, cause) {
+  cause_scenario_rows(which_model, cause)[estimable == TRUE & enough_deaths == TRUE]
+}
+cause_scenario_burden <- function(which_model, cause) {
+  m <- choice_models[model == which_model]
+  out <- cause_scenario_deaths[outcome == cause & design == m$design & adjustment == m$adjustment]
+  stopifnot(nrow(out) == cause_scenario_rows(which_model, cause)[estimable == TRUE, .N] * (length(part_ids) + 1))
+  out
+}
+drawn_burden <- function(which_model, cause) {
+  merge(cause_scenario_burden(which_model, cause),
+        cause_scenario_drawn(which_model, cause)[, .(heatwave, ozone)], by = c("heatwave", "ozone"))
+}
+# One line per cause and model
+cause_scenario_summary <- rbindlist(lapply(cause_order, function(cause) {
+  rbindlist(lapply(choice_models$model, function(m) {
+    d <- cause_scenario_rows(m, cause)
+    drawn <- d[estimable == TRUE & enough_deaths == TRUE]
+    any_deaths <- drawn_burden(m, cause)[category == "any"]
+    some <- nrow(drawn) > 0
+    data.table(
+      outcome = cause, model = m, deaths = d$deaths[1], estimated = d[estimable == TRUE, .N], drawn = nrow(drawn),
+      e10 = if (some) range_text(drawn$or_e10) else "", e01 = if (some) range_text(drawn$or_e01) else "",
+      e11 = if (some) range_text(drawn$or_e11) else "",
+      above_one = if (some) {
+        sprintf("%d, %d, %d", sum(drawn$or_low_e10 > 1), sum(drawn$or_low_e01 > 1), sum(drawn$or_low_e11 > 1))
+      } else "",
+      above_one_e11 = sum(drawn$or_low_e11 > 1),
+      reoi_above = sum(drawn$reoi_low > 0), reoi_below = sum(drawn$reoi_high < 0),
+      deaths_range = if (some) sprintf("%s to %s", num(min(any_deaths$excess)), num(max(any_deaths$excess))) else "",
+      deaths_above = sum(any_deaths$excess_low > 0)
+    )
+  }))
+}))
+# For the outcome that decides, the summary of the three models above
+stopifnot(identical(cause_scenario_summary[outcome == deciding, drawn], scenario_summary$drawn),
+          identical(cause_scenario_summary[outcome == deciding, e11], scenario_summary$e11),
+          identical(cause_scenario_summary[outcome == deciding, deaths_range], scenario_summary$deaths))
+
+# One tab per cause for a model: the odds ratios and the excess deaths of every
+# scenario for that cause, each in its tab with a figure and a table
+scenario_cause_card <- function(which_model, cause) {
+  m <- choice_models[model == which_model]
+  d <- cause_scenario_rows(which_model, cause)
+  drawn <- d[estimable == TRUE & enough_deaths == TRUE]
+  line <- cause_scenario_summary[outcome == cause & model == which_model]
+  id <- gsub("_", "-", paste0(which_model, "-", cause))
+  name <- cause_in_sentence(cause)
+  cat(sprintf("\n\n### %s\n\n[]{#sec-scenario-models-%s .tab-anchor}\n\n", cause_labels[[cause]], id))
+  cat(sprintf("**%s mortality**: %s deaths in the warm seasons. %s gives an estimate in %d of the %d scenarios",
+              cause_labels[[cause]], num(d$deaths[1]), first_capital(model_full_name(which_model)),
+              line$estimated, nrow(d)))
+  if (line$estimated == 0) {
+    cat(if (m$design != "two_stage") {
+      ": no scenario has a finite estimate for this cause.\n\n"
+    } else if (max(d$municipalities_estimable) < n_municipalities) {
+      sprintf(paste0(": it needs deaths of the cause in the three categories in every municipality, and the ",
+                     "scenario with the most has them in %d of the %d.\n\n"),
+              max(d$municipalities_estimable), n_municipalities)
+    } else {
+      paste0(": the series of a municipality has too few deaths of this cause for the terms of time of the ",
+             "model, whose first stage does not converge.\n\n")
+    })
+    return(invisible(NULL))
+  }
+  if (nrow(drawn) == 0) {
+    cat(sprintf(paste0(", none of them with at least %d deaths in every category: nothing is drawn, and the ",
+                       "tables keep the estimates.\n\n"), min_deaths))
+  } else {
+    cat(sprintf(paste0(", and %d have at least %d deaths in every category and are drawn. Across them the odds ",
+                       "ratio of the days with both exposures goes from %s, and its interval lies above one in ",
+                       "%d; the REOI interval lies above zero in %s and below zero in %s. The excess deaths of ",
+                       "the three categories together go from %s, with the interval above zero in %d.\n\n"),
+                nrow(drawn), min_deaths, line$e11, line$above_one_e11, none_or(line$reoi_above),
+                none_or(line$reoi_below), line$deaths_range, line$deaths_above))
+  }
+  note <- sprintf("Model: %s. Bars are 95%% confidence intervals. Scenarios without an estimate or with fewer than %d deaths in a category are not drawn.",
+                  model_full_name(which_model), min_deaths)
+  figure <- function(what, plot, caption) {
+    if (nrow(drawn) == 0) return(invisible(NULL))
+    open_block(sprintf('data-download-name="fig-scenario-models-%s-%s"', what, id))
+    print(plot)
+    cat(sprintf("\n\n[%s %s]{.figure-caption}\n\n", caption, note))
+    close_block()
+  }
+  # The tables as raw HTML, so that nothing inside a cell is read as markdown
+  table <- function(what, html) {
+    open_block(sprintf('data-download-name="tbl-scenario-models-%s-%s"', what, id))
+    cat("```{=html}\n")
+    cat(html)
+    cat("\n```")
+    close_block()
+  }
+  open_block(tabs, 4)
+  cat(sprintf("#### Odds ratios\n\n[]{#sec-scenario-models-%s-or .tab-anchor}\n\n", id))
+  figure("or", or_figure_of(drawn),
+         sprintf("Odds ratios of %s death on heatwave-only, high-ozone-only and compound days in each scenario, lag %d, each against the days with neither.",
+                 name, lag_main))
+  table("or", or_table_of(d, caption = sprintf(
+    "Odds ratios and REOI (95%% confidence interval) of %s death in each scenario, lag %d, with the deaths on the days of each category. Model: %s.",
+    name, lag_main, model_full_name(which_model))))
+  cat(sprintf("\n\n#### Excess deaths\n\n[]{#sec-scenario-models-%s-deaths .tab-anchor}\n\n", id))
+  figure("deaths", deaths_figure_of(drawn_burden(which_model, cause)),
+         sprintf("Excess %s deaths attributed to heatwave-only, high-ozone-only and compound days in each scenario, warm seasons %d-%d, lag %d.",
+                 name, scenario_years[1], scenario_years[2], lag_main))
+  table("deaths", deaths_table_of(d, cause_scenario_burden(which_model, cause),
+                                  share = "% of the deaths of the cause", caption = sprintf(
+    "Excess %s deaths (95%% confidence interval) attributed to each category and to the three together in each scenario, lag %d. Model: %s.",
+    name, lag_main, model_full_name(which_model))))
+  close_block(4)
+}
+# What the text says of the causes
+causes_drawn_in <- function(m) cause_scenario_summary[model == m & drawn > 0, outcome]
+causes_estimated_in <- function(m) cause_scenario_summary[model == m & estimated > 0, outcome]
+conditional_fits <- cause_scenarios[design != "two_stage" & deaths_e10 > 0 & deaths_e01 > 0 & deaths_e11 > 0]
+stopifnot(
+  # The two conditional models draw the same scenarios of every cause
+  identical(cause_scenario_summary[model == "ma", drawn], cause_scenario_summary[model == "other", drawn]),
+  # and every scenario with enough deaths has its estimate in both
+  cause_scenarios[design != "two_stage" & enough_deaths == TRUE, all(estimable)],
+  # The two-stage model has an estimate for fewer causes than they do
+  length(causes_estimated_in("hu")) < length(causes_estimated_in("ma")), deciding %in% causes_estimated_in("hu")
+)
+```
+
+::: {.callout-important}
+## Preliminary
+
+Working definitions, one lag and the scenarios of a grid that are not
+independent of one another. The three models differ in their design and, the
+two-stage one, also in its covariates.
+:::
+
+:::::: {.panel-tabset .nav-pills}
+
+## What is shown
+
+[]{#sec-scenario-models-what .tab-anchor}
+
+The figures of the scenarios, which the page gives for the model of the plan
+([odds ratios](#sec-scenario-or), [excess deaths](#sec-scenario-excess)), are
+repeated here for the three models, each as its study specifies it:
+`r in_a_row(vapply(choice_models$model, model_full_name, ""))`, at lag
+`r lag_main`, over the `r nrow(all_scenarios)` scenarios:
+`r uniqueN(all_scenarios$heatwave)` heatwave definitions by
+`r uniqueN(all_scenarios$ozone)` ozone cut-offs. The tab of each model opens
+on `r choice_cause[[deciding]]` mortality, the outcome of the summary below
+and of the comparison of the three models, and has one tab for each of the
+other `r length(other_causes)` causes of death, with the same two figures
+and tables.
+
+- **Odds ratios** of the heatwave-only, high-ozone-only and compound days,
+  each against the days with neither.
+- **Excess deaths** attributed to each category with those odds ratios: the
+  days, and the deaths expected on them, are the same for the three models,
+  so the models differ in the deaths only through their odds ratios.
+- A scenario is drawn when the model gives an estimate for it and every
+  category has at least `r min_deaths` deaths; the tables keep every
+  scenario. `r if (length(models_not_all) == 0) "The three models estimate every scenario." else sprintf("The %s needs deaths in the three categories in every municipality, and estimates %d of the %d scenarios.", in_a_row(vapply(models_not_all, model_full_name, "")), scenario_fits(models_not_all[1])[estimable == TRUE, .N], nrow(all_scenarios))`
+
+```{r}
+#| label: tbl-scenario-models-summary
+#| tbl-cap: !expr 'sprintf("Every scenario in each model, %s mortality, lag %d: scenarios with an estimate and drawn, range of the odds ratios across the scenarios drawn, scenarios whose interval lies above one (heatwave only, high ozone only, both), scenarios whose interval of the REOI excludes zero, range of the excess deaths of the three categories together and scenarios where their interval lies above zero.", choice_cause[[deciding]], lag_main)'
+kable(scenario_summary, align = "lrrlllcrlr",
+      col.names = c("Model", "With an estimate", "Drawn", "Heatwave only", "High ozone only", "Both",
+                    "Interval above one", "REOI away from zero", "Excess deaths, the three together",
+                    "Interval above zero"))
+```
+
+**Every cause of death.** The same summary for each cause. A cause with few
+deaths has few scenarios with `r min_deaths` deaths in every category:
+`r in_a_row(sprintf("%s has %d", cause_in_sentence(cause_scenario_summary[model == "ma"][order(drawn)][1:3, outcome]), cause_scenario_summary[model == "ma"][order(drawn)][1:3, drawn]))`
+of the `r nrow(all_scenarios)` in the case-crossover model. The two-stage
+model, which needs deaths of the cause in the three categories in every
+municipality, has an estimate in some scenario for
+`r length(causes_estimated_in("hu"))` of the `r length(cause_order)` causes
+(`r cause_names_of(causes_estimated_in("hu"))`).
+
+```{r}
+#| label: tbl-scenario-models-causes
+#| tbl-cap: !expr 'sprintf("Every scenario in each model, by cause of death, lag %d: deaths of the cause, scenarios with an estimate and drawn (at least %d deaths in every category), range of the odds ratios across the scenarios drawn, scenarios whose interval lies above one (heatwave only, high ozone only, both), scenarios whose interval of the REOI lies above zero and below zero, range of the excess deaths of the three categories together and scenarios where their interval lies above zero.", lag_main, min_deaths)'
+scroll_table(
+  cause_scenario_summary[, .(cause = cause_labels[outcome], model = choice_models$short[match(model, choice_models$model)],
+                             deaths, estimated, drawn, e10, e01, e11, above_one,
+                             reoi = fifelse(drawn > 0, sprintf("%d, %d", reoi_above, reoi_below), ""),
+                             deaths_range, deaths_above = fifelse(drawn > 0, as.character(deaths_above), ""))],
+  height = "520px", format.args = list(big.mark = ","), align = "llrrrlllcclr",
+  col.names = c("Cause", "Model", "Deaths", "With an estimate", "Drawn", "Heatwave only", "High ozone only",
+                "Both", "Interval above one", "REOI above, below zero", "Excess deaths, the three together",
+                "Interval above zero")
+)
+```
+
+## The three models side by side
+
+[]{#sec-scenario-models-compare .tab-anchor}
+
+```{r}
+#| label: scenario-models-compare-text
+#| include: false
+side_or <- rbindlist(lapply(choice_models$model, function(m) {
+  scenario_models_drawn(m)[, .(model = m, heatwave, ozone, or = or_e11, low = or_low_e11, high = or_high_e11)]
+}))
+side_deaths <- rbindlist(lapply(choice_models$model, function(m) {
+  drawn_deaths(m)[category == "any", .(model = m, heatwave, ozone, excess, excess_low, excess_high,
+                                       excess_pct_of_deaths)]
+}))
+with_labels <- function(d) {
+  d[, `:=`(definition = heatwave_factor(heatwave), cutoff = cutoff_label(ozone),
+           model_name = factor(choice_models$short[match(model, choice_models$model)],
+                               levels = choice_models$short))]
+  d
+}
+side_or <- with_labels(side_or)
+side_deaths <- with_labels(side_deaths)
+# The scenarios that the three models draw, to compare them like for like
+in_all <- side_or[, .N, by = .(heatwave, ozone)][N == nrow(choice_models), .(heatwave, ozone)]
+wide_or <- dcast(side_or[in_all, on = .(heatwave, ozone)], heatwave + ozone ~ model, value.var = "or")
+wide_deaths <- dcast(side_deaths[in_all, on = .(heatwave, ozone)], heatwave + ozone ~ model, value.var = "excess")
+lowest_or <- names(which.max(vapply(choice_models$model, function(m) {
+  sum(wide_or[[m]] == do.call(pmin, wide_or[, choice_models$model, with = FALSE]))
+}, numeric(1))))
+lowest_or_n <- sum(wide_or[[lowest_or]] == do.call(pmin, wide_or[, choice_models$model, with = FALSE]))
+lowest_deaths_n <- sum(wide_deaths[[lowest_or]] == do.call(pmin, wide_deaths[, choice_models$model, with = FALSE]))
+conditional <- choice_models[design != "two_stage", model]
+largest_gap <- max(abs(wide_or[[conditional[1]]] - wide_or[[conditional[2]]]))
+stopifnot(nrow(in_all) > 0, length(conditional) == 2,
+          choice_models[model == lowest_or, adjustment != "none"],
+          all(choice_models[model %in% conditional, adjustment == "none"]),
+          lowest_or_n > nrow(in_all) / 2, lowest_deaths_n > nrow(in_all) / 2)
+```
+
+The odds ratio of the days with both exposures and the excess deaths of the
+three categories together, scenario by scenario, in the three models. In the
+`r nrow(in_all)` scenarios that the three draw, the
+`r model_full_name(lowest_or)` gives the lowest odds ratio of the days with
+both in `r lowest_or_n` and the fewest excess deaths in `r lowest_deaths_n`:
+it is the model with covariates. Between the two models without covariates,
+the odds ratio of the days with both differs by `r num(largest_gap, 3)` at
+most.
+
+```{r}
+#| label: fig-scenario-models-compare-or
+#| fig-cap: !expr 'sprintf("Odds ratio of %s death on the days with a heatwave and high ozone in each scenario, by model, lag %d. Bars are 95%% confidence intervals. Scenarios that a model does not draw are left out for that model.", choice_cause[[deciding]], lag_main)'
+#| fig-height: 7.4
+ggplot(side_or, aes(or, definition, shape = model_name)) +
+  geom_vline(xintercept = 1, colour = ink$axis) +
+  geom_pointrange(aes(xmin = low, xmax = high), position = position_dodge(width = 0.7),
+                  linewidth = 0.45, size = 0.3, colour = colour_compound[[category_labels[["e11"]]]]) +
+  facet_wrap(~cutoff, nrow = 1, drop = FALSE) +
+  scale_shape_manual(values = model_shapes) +
+  scale_x_log10() +
+  scale_y_discrete(limits = rev, drop = FALSE) +
+  labs(x = "Odds ratio of the days with both (log scale)", y = NULL, shape = NULL)
+```
+
+```{r}
+#| label: tbl-scenario-models-compare-or
+#| tbl-cap: !expr 'sprintf("Odds ratio (95%% confidence interval) of %s death on the days with a heatwave and high ozone in each scenario, by model, lag %d.", choice_cause[[deciding]], lag_main)'
+side_table <- function(d, written) {
+  d <- copy(d)[, value := written]
+  wide <- dcast(d, heatwave + ozone ~ model, value.var = "value")
+  wide <- wide[all_scenarios, on = .(heatwave, ozone)]
+  out <- wide[, .(heatwave = heatwave_label(heatwave), cutoff = paste0("P", cutoff_of(ozone)))]
+  for (m in choice_models$model) set(out, j = m, value = fifelse(is.na(wide[[m]]), "not drawn", wide[[m]]))
+  scroll_table(out, align = "lllll", col.names = c("Heatwave", "Ozone above", choice_models$short))
+}
+side_table(side_or, est_ci(side_or$or, side_or$low, side_or$high))
+```
+
+```{r}
+#| label: fig-scenario-models-compare-deaths
+#| fig-cap: !expr 'sprintf("Excess %s deaths attributed to the three categories together in each scenario, by model, warm seasons %d-%d, lag %d. Bars are 95%% confidence intervals. Scenarios that a model does not draw are left out for that model.", choice_cause[[deciding]], scenario_years[1], scenario_years[2], lag_main)'
+#| fig-height: 7.4
+ggplot(side_deaths, aes(excess, definition, shape = model_name)) +
+  geom_vline(xintercept = 0, colour = ink$axis) +
+  geom_pointrange(aes(xmin = excess_low, xmax = excess_high), position = position_dodge(width = 0.7),
+                  linewidth = 0.45, size = 0.3, colour = ramp_blue[6]) +
+  facet_wrap(~cutoff, nrow = 1, drop = FALSE) +
+  scale_shape_manual(values = model_shapes) +
+  scale_x_continuous(labels = scales::comma) +
+  scale_y_discrete(limits = rev, drop = FALSE) +
+  labs(x = "Excess deaths, the three categories together", y = NULL, shape = NULL)
+```
+
+```{r}
+#| label: tbl-scenario-models-compare-deaths
+#| tbl-cap: !expr 'sprintf("Excess %s deaths (95%% confidence interval) attributed to the three categories together in each scenario, by model, lag %d.", choice_cause[[deciding]], lag_main)'
+side_table(side_deaths, deaths_ci(side_deaths$excess, side_deaths$excess_low, side_deaths$excess_high))
+```
+
+`r cause_model_tab("ma")`
+
+[]{#sec-scenario-models-ma .tab-anchor}
+
+`r first_capital(model_full_name("ma"))`, the model of the scenarios of the
+rest of the page: `r nrow(scenario_models_drawn("ma"))` of the
+`r nrow(all_scenarios)` scenarios drawn.
+
+::::: {.panel-tabset .nav-pills}
+
+### `r cause_labels[[deciding]]`
+
+[]{#sec-scenario-models-ma-non-accidental .tab-anchor}
+
+:::: {.panel-tabset .nav-pills}
+
+#### Odds ratios
+
+[]{#sec-scenario-models-ma-or .tab-anchor}
+
+```{r}
+#| label: fig-scenario-models-or-ma
+#| fig-cap: !expr 'scenario_model_captions("ma", "or")'
+#| fig-height: 7.4
+scenario_or_figure("ma")
+```
+
+```{r}
+#| label: tbl-scenario-models-or-ma
+#| tbl-cap: !expr 'sprintf("Odds ratios and REOI (95%% confidence interval) of non-accidental death in each scenario, lag %d, with the deaths on the days of each category. Model: %s.", lag_main, model_full_name("ma"))'
+scenario_or_table("ma")
+```
+
+#### Excess deaths
+
+[]{#sec-scenario-models-ma-deaths .tab-anchor}
+
+```{r}
+#| label: fig-scenario-models-deaths-ma
+#| fig-cap: !expr 'scenario_model_captions("ma", "deaths")'
+#| fig-height: 7.4
+scenario_deaths_figure("ma")
+```
+
+```{r}
+#| label: tbl-scenario-models-deaths-ma
+#| tbl-cap: !expr 'sprintf("Excess non-accidental deaths (95%% confidence interval) attributed to each category and to the three together in each scenario, lag %d. Model: %s.", lag_main, model_full_name("ma"))'
+scenario_deaths_table("ma")
+```
+
+::::
+
+```{r}
+#| label: scenario-cause-tabs-ma
+#| results: asis
+#| echo: false
+#| fig-height: 7.4
+for (cause in other_causes) scenario_cause_card("ma", cause)
+```
+
+:::::
+
+`r cause_model_tab("hu")`
+
+[]{#sec-scenario-models-hu .tab-anchor}
+
+`r first_capital(model_full_name("hu"))`:
+`r nrow(scenario_models_drawn("hu"))` of the `r nrow(all_scenarios)`
+scenarios drawn. Its odds ratio is the mean of the municipalities, pooled
+with a random effect.
+
+::::: {.panel-tabset .nav-pills}
+
+### `r cause_labels[[deciding]]`
+
+[]{#sec-scenario-models-hu-non-accidental .tab-anchor}
+
+:::: {.panel-tabset .nav-pills}
+
+#### Odds ratios
+
+[]{#sec-scenario-models-hu-or .tab-anchor}
+
+```{r}
+#| label: fig-scenario-models-or-hu
+#| fig-cap: !expr 'scenario_model_captions("hu", "or")'
+#| fig-height: 7.4
+scenario_or_figure("hu")
+```
+
+```{r}
+#| label: tbl-scenario-models-or-hu
+#| tbl-cap: !expr 'sprintf("Odds ratios and REOI (95%% confidence interval) of non-accidental death in each scenario, lag %d, with the deaths on the days of each category. Model: %s.", lag_main, model_full_name("hu"))'
+scenario_or_table("hu")
+```
+
+#### Excess deaths
+
+[]{#sec-scenario-models-hu-deaths .tab-anchor}
+
+```{r}
+#| label: fig-scenario-models-deaths-hu
+#| fig-cap: !expr 'scenario_model_captions("hu", "deaths")'
+#| fig-height: 7.4
+scenario_deaths_figure("hu")
+```
+
+```{r}
+#| label: tbl-scenario-models-deaths-hu
+#| tbl-cap: !expr 'sprintf("Excess non-accidental deaths (95%% confidence interval) attributed to each category and to the three together in each scenario, lag %d. Model: %s.", lag_main, model_full_name("hu"))'
+scenario_deaths_table("hu")
+```
+
+::::
+
+```{r}
+#| label: scenario-cause-tabs-hu
+#| results: asis
+#| echo: false
+#| fig-height: 7.4
+for (cause in other_causes) scenario_cause_card("hu", cause)
+```
+
+:::::
+
+`r cause_model_tab("other")`
+
+[]{#sec-scenario-models-other .tab-anchor}
+
+`r first_capital(model_full_name("other"))`:
+`r nrow(scenario_models_drawn("other"))` of the `r nrow(all_scenarios)`
+scenarios drawn.
+
+::::: {.panel-tabset .nav-pills}
+
+### `r cause_labels[[deciding]]`
+
+[]{#sec-scenario-models-other-non-accidental .tab-anchor}
+
+:::: {.panel-tabset .nav-pills}
+
+#### Odds ratios
+
+[]{#sec-scenario-models-other-or .tab-anchor}
+
+```{r}
+#| label: fig-scenario-models-or-other
+#| fig-cap: !expr 'scenario_model_captions("other", "or")'
+#| fig-height: 7.4
+scenario_or_figure("other")
+```
+
+```{r}
+#| label: tbl-scenario-models-or-other
+#| tbl-cap: !expr 'sprintf("Odds ratios and REOI (95%% confidence interval) of non-accidental death in each scenario, lag %d, with the deaths on the days of each category. Model: %s.", lag_main, model_full_name("other"))'
+scenario_or_table("other")
+```
+
+#### Excess deaths
+
+[]{#sec-scenario-models-other-deaths .tab-anchor}
+
+```{r}
+#| label: fig-scenario-models-deaths-other
+#| fig-cap: !expr 'scenario_model_captions("other", "deaths")'
+#| fig-height: 7.4
+scenario_deaths_figure("other")
+```
+
+```{r}
+#| label: tbl-scenario-models-deaths-other
+#| tbl-cap: !expr 'sprintf("Excess non-accidental deaths (95%% confidence interval) attributed to each category and to the three together in each scenario, lag %d. Model: %s.", lag_main, model_full_name("other"))'
+scenario_deaths_table("other")
+```
+
+::::
+
+```{r}
+#| label: scenario-cause-tabs-other
+#| results: asis
+#| echo: false
+#| fig-height: 7.4
+for (cause in other_causes) scenario_cause_card("other", cause)
+```
+
+:::::
+
+## Limits
+
+[]{#sec-scenario-models-limits .tab-anchor}
+
+- **Design and covariates together.** Each model is the one of its study:
+  the two-stage model carries humidity and PM2.5 and the other two carry no
+  covariates, so a difference between it and them is not the difference
+  between the designs. [The model chosen](#sec-choice-model) compares the
+  designs like for like, with and without covariates.
+- **Scenarios without an estimate.** The two-stage model needs deaths in the
+  three categories in every municipality; the scenarios it cannot estimate
+  are those with the fewest heatwave days.
+- **The scenarios are not independent.** They share days and deaths: counting
+  the scenarios whose interval lies above one is a description of the grid,
+  not a test.
+- **Excess deaths follow the days.** A scenario with a lower ozone cut-off
+  has more exposed days and more deaths attributed to it with the same odds
+  ratios ([the burden in each scenario](#sec-burden-scenarios)).
+- **Many causes, and causes inside causes.** The causes are
+  `r length(cause_order)` groups that are parts of one another, each over the
+  same `r nrow(all_scenarios)` scenarios, without correction for multiple
+  comparisons: the counts of intervals above one or away from zero describe
+  the grid and are not tests. For the causes with few deaths the scenarios
+  drawn are those with the most exposed days, and their intervals are wide.
+- **One lag.** Lag `r lag_main`; `Output/Tables/selection_scenario_causes.csv`
+  and `selection_scenario_causes_burden.csv` also hold the two sets of
+  covariates of every design.
+
+::::::
+
 # Attributable mortality burden {#sec-burden}
 
 *Script: `Code/31_attributable_burden.R`. Tables:
@@ -4605,6 +5386,416 @@ odds ratio for all ages gives the same total as the odds ratios by age group.
 
 ::::::
 
+# Maps: the exposure and what the models give {#sec-maps}
+
+*Scripts: `Code/34_result_maps.R`, with the deaths by municipality of
+`Code/31_attributable_burden.R` and `Code/33_exposure_model_choice.R`, and
+`Code/19_exposure_maps.R` for the maps of the heatwaves and of the ozone.
+Tables: `Output/Tables/result_maps_catalogue.csv` (what each map of this part
+shows, its unit and its classes) and `result_maps_values.csv` (the value of
+every municipality on every map); `burden_estimates.csv` and
+`selection_causes_burden_by_municipality.csv`, with the intervals of the
+deaths in each municipality; `map_catalogue.csv` and `map_values.csv` of
+deliverable 1. The scripts also write the files `Output/Figures/maps_*.html`,
+which hold the pictures and the values of each group of maps;
+`docs/_maps.html` paints them here. The numbers behind the maps:
+[Attributable mortality burden](#sec-methods-burden) of the methodology.*
+
+```{r}
+#| label: setup-maps
+#| include: false
+source(here::here("Code", "00_setup.R"))
+source(here::here("Code", "01_functions.R"))
+source(here::here("Code", "02_plot_style.R"))
+library(knitr)
+options(knitr.kable.NA = "")
+
+result_catalogue <- read_table("result_maps_catalogue.csv")
+result_values <- read_table("result_maps_values.csv")
+exposure_catalogue <- read_table("map_catalogue.csv")
+exposure_values <- read_table("map_values.csv")
+map_rules <- get_param("maps")
+lag_main <- get_param("models", "lag_main")
+heatwave_main <- get_param("models", "heatwave_main")
+cutoff_main <- get_param("models", "ozone_cutoff_main")
+study_years <- get_param("study", "years")
+ozone_main <- paste(get_param("air_pollution", "ozone_series_main"),
+                    get_param("air_pollution", "interpolation_method_main"), sep = "_")
+ozone_cutoffs <- unlist(get_param("air_pollution", "ozone_percentile_cutoffs"))
+map_municipalities <- study_municipalities()
+maps_in <- function(group, catalogue = result_catalogue) catalogue[family == group, .N]
+stopifnot(maps_in("categories") > 0, maps_in("attributable") > 0,
+          maps_in("heatwave", exposure_catalogue) > 0, maps_in("ozone", exposure_catalogue) > 0)
+
+# The value of every municipality on the map that a choice of the reader shows
+# (one option of each row of buttons, joined by "|"), from the tables of a script
+map_shown <- function(choice, group, catalogue = result_catalogue) {
+  shows <- vapply(strsplit(catalogue$choices, ";", fixed = TRUE), function(keys) choice %in% keys, logical(1))
+  shown <- catalogue[family == group & shows, map]
+  stopifnot(length(shown) == 1)
+  shown
+}
+values_of <- function(choice, group, catalogue = result_catalogue, values = result_values) {
+  out <- values[map == map_shown(choice, group, catalogue), .(com, municipality, value)][order(com)]
+  stopifnot(nrow(out) == nrow(map_municipalities), !anyDuplicated(out$com))
+  out
+}
+# Several maps side by side: one row per municipality, one column per choice
+side_by_side <- function(choices, group, catalogue = result_catalogue, values = result_values) {
+  columns <- lapply(choices, function(choice) values_of(choice, group, catalogue, values)$value)
+  cbind(values_of(choices[[1]], group, catalogue, values)[, .(municipality)], as.data.table(columns))
+}
+# The lowest and the highest municipality of a map, for a sentence
+extremes <- function(d, digits = 1) {
+  d <- d[!is.na(value)]
+  list(low = num(min(d$value), digits), low_name = d[which.min(value), municipality],
+       high = num(max(d$value), digits), high_name = d[which.max(value), municipality])
+}
+# The exposure of the maps of the best fit is the exposure chosen in the page
+best_fit_is_working <- chosen_exposure$heatwave == working_exposure$heatwave &&
+  chosen_exposure$ozone == working_exposure$ozone
+exposure_shown <- if (best_fit_is_working) "working" else "chosen"
+stopifnot(working_exposure$heatwave == heatwave_main, cutoff_of(working_exposure$ozone) == cutoff_main,
+          any(grepl(paste0(exposure_shown, "|e11|days"), result_catalogue$choices, fixed = TRUE)))
+```
+
+:::::: {.panel-tabset .nav-pills}
+
+## What the maps show
+
+[]{#sec-maps-what .tab-anchor}
+
+The independent variables and the results of the models, municipality by
+municipality, in four groups of maps:
+
+::: {.no-download}
+
+| Tab | Maps | What they show |
+|---|---|---|
+| [Heatwaves](#sec-maps-heatwaves) | `r maps_in("heatwave", exposure_catalogue)` | Hot days and heatwave days per year, for every threshold and number of consecutive days |
+| [Ozone](#sec-maps-ozone) | `r maps_in("ozone", exposure_catalogue)` | Mean ozone and the cut-offs of the high-ozone days, for every series |
+| [Days of each category](#sec-maps-categories) | `r maps_in("categories")` | The days the models compare: heatwave only, high ozone only and both, for the working definitions and for the exposure with the best fit |
+| [Attributable deaths](#sec-maps-attributable) | `r maps_in("attributable")` | The deaths each model attributes to those days, for each cause it estimates |
+
+:::
+
+- **The buttons** above a map choose what it shows. **Area** paints each
+  study municipality on its urban sector or on its whole territory; the value
+  is that of the whole municipality on either area, and the map opens with
+  the `r tolower(map_rules$areas[[map_rules$default_area]])`. **Labels**
+  writes on each study municipality its abbreviation, its value, or nothing.
+  The rest of the Metropolitan Region is in grey.
+- **Map and table.** Pointing at a municipality gives its name and its value.
+  **Values of this map**, under each map, lists the municipalities with the
+  value on screen, and its **Excel** button saves the list. Each tab ends
+  with a table of its main maps side by side.
+- **Files.** The buttons under a map save it as it is on screen: a PNG at
+  `r get_param("figures", "png_dpi")` dpi, or SVG.
+- **A choice without a map.** A model does not estimate every cause: when the
+  buttons ask for a map that does not exist, the nearest choice that has one
+  is shown.
+- **Colours.** The maps of the days go from light to dark. The maps of the
+  deaths are orange where the number is above zero and blue where it is
+  below: a category with an odds ratio below one takes deaths away.
+
+::: {.callout-note}
+## What a map of attributable deaths says
+
+Every model gives one odds ratio per category for the whole city; the
+two-stage model, the mean of the municipalities. The deaths attributed to a
+municipality are that odds ratio applied to its own exposed days and to its
+own deaths of ordinary days. So a map of attributable deaths shows where the
+exposed days and the baseline mortality are, which mostly reflects the age of
+the population. It is not a map of where heat or ozone do more harm.
+:::
+
+```{r}
+#| label: maps-painter
+#| echo: false
+#| results: asis
+raw_html(here::here("docs", "_maps.html"))
+```
+
+## Heatwaves
+
+[]{#sec-maps-heatwaves .tab-anchor}
+
+```{r}
+#| label: maps-heatwave-text
+#| include: false
+heatwave_threshold <- sub("^hw_(.*)_[0-9]+d$", "\\1", heatwave_main)
+heatwave_days_map <- exposure_values[map == heatwave_main, .(com, municipality, value)][order(com)]
+hot_days_map <- exposure_values[map == paste0("hot_", heatwave_threshold), .(com, municipality, value)][order(com)]
+stopifnot(nrow(heatwave_days_map) == nrow(map_municipalities), nrow(hot_days_map) == nrow(map_municipalities),
+          identical(heatwave_days_map$com, hot_days_map$com),
+          all(heatwave_days_map$value <= hot_days_map$value))
+heatwave_range <- extremes(heatwave_days_map)
+```
+
+Days per year over the warm seasons of the study, for each threshold and
+number of consecutive days: the maps of
+[deliverable 1](deliverable_1_exposure.html#sec-maps-heatwaves). The map
+opens with the working definition, `r heatwave_label(heatwave_main)`,
+`r if (chosen_exposure$heatwave == heatwave_main) "which is also the heatwave definition of the exposure with the best fit" else paste0("and the exposure with the best fit uses ", heatwave_label(chosen_exposure$heatwave))`.
+With it the municipalities go from `r heatwave_range$low` heatwave days per
+year (`r heatwave_range$low_name`) to `r heatwave_range$high`
+(`r heatwave_range$high_name`).
+
+```{r}
+#| label: maps-heatwave
+#| echo: false
+#| results: asis
+raw_html(file.path(dir_figures, "maps_heatwave.html"))
+```
+
+```{r}
+#| label: tbl-maps-heatwave
+#| tbl-cap: !expr 'sprintf("Hot days and heatwave days per year by municipality, warm seasons of %d to %d, working definition (%s).", study_years[1], study_years[2], heatwave_label(heatwave_main))'
+heatwave_table <- data.table(municipality = heatwave_days_map$municipality, hot = hot_days_map$value,
+                             heatwave = heatwave_days_map$value)
+figure_values(heatwave_table[order(-heatwave)],
+              c(municipality = "Municipality", hot = "Hot days per year, above the threshold",
+                heatwave = sprintf("Heatwave days per year (%s)", heatwave_label(heatwave_main))))
+```
+
+## Ozone
+
+[]{#sec-maps-ozone .tab-anchor}
+
+```{r}
+#| label: maps-ozone-text
+#| include: false
+ozone_map <- function(statistic) {
+  out <- exposure_values[map == paste(ozone_main, statistic, sep = "_"), .(com, municipality, value)][order(com)]
+  stopifnot(nrow(out) == nrow(map_municipalities))
+  out
+}
+ozone_table <- data.table(municipality = ozone_map("mean")$municipality, mean = ozone_map("mean")$value)
+for (p in ozone_cutoffs) set(ozone_table, j = paste0("p", p), value = ozone_map(paste0("p", p))$value)
+cutoff_range <- extremes(ozone_map(paste0("p", cutoff_main)))
+stopifnot(cutoff_main %in% ozone_cutoffs)
+```
+
+Mean of the warm seasons and the cut-offs of the high-ozone days, for each
+ozone series: the maps of
+[deliverable 1](deliverable_1_exposure.html#sec-maps-ozone). The map opens
+with the cut-off of the working definitions, the `r cutoff_main`th percentile
+of the working series. A day has high ozone when it is above the percentile
+of its own municipality, so the high-ozone days are about the same share of
+the days everywhere, and what differs between municipalities is the level
+they have to pass: from `r cutoff_range$low` ppb (`r cutoff_range$low_name`)
+to `r cutoff_range$high` ppb (`r cutoff_range$high_name`).
+
+```{r}
+#| label: maps-ozone
+#| echo: false
+#| results: asis
+raw_html(file.path(dir_figures, "maps_ozone.html"))
+```
+
+```{r}
+#| label: tbl-maps-ozone
+#| tbl-cap: !expr 'sprintf("Ozone by municipality, working series, warm seasons of %d to %d: mean and percentiles of each municipality, in ppb. The percentiles are the cut-offs of the high-ozone days.", study_years[1], study_years[2])'
+figure_values(ozone_table[order(-get(paste0("p", cutoff_main)))],
+              c(municipality = "Municipality", mean = "Mean",
+                setNames(paste0("P", ozone_cutoffs), paste0("p", ozone_cutoffs))))
+```
+
+## Days of each category
+
+[]{#sec-maps-categories .tab-anchor}
+
+```{r}
+#| label: maps-categories-text
+#| include: false
+category_ids <- c("e10", "e01", "e11")
+days_table <- function(exposure) {
+  side_by_side(setNames(paste(exposure, category_ids, "days", sep = "|"), category_ids), "categories")
+}
+working_days_map <- days_table("working")
+chosen_days_map <- days_table(exposure_shown)
+both_range <- extremes(values_of("working|e11|days", "categories"))
+only_range <- extremes(values_of("working|e10|days", "categories"))
+# By construction the high-ozone days are about the same share of the days in every municipality
+ozone_share <- values_of("working|oz|share", "categories")$value
+stopifnot(identical(working_days_map$municipality, chosen_days_map$municipality),
+          diff(range(ozone_share)) < 1, abs(mean(ozone_share) - (100 - cutoff_main)) < 1)
+ozone_share_text <- if (diff(range(ozone_share)) < 0.05) {
+  sprintf("%s%%", num(mean(ozone_share), 1))
+} else {
+  sprintf("%s%% to %s%%", num(min(ozone_share), 1), num(max(ozone_share), 1))
+}
+```
+
+The days the models compare with the days of neither exposure: heatwave days
+without high ozone, high-ozone days without a heatwave and days with both.
+They are shown for the working definitions (`r working_name`)
+`r if (best_fit_is_working) "which are also the exposure with the best fit" else paste0("and for the exposure with the best fit (", chosen_name, ")")`,
+as days per year or as a share of the warm-season days, with the three
+categories together and each exposure whatever the other.
+
+With the working definitions the days with both exposures go from
+`r both_range$low` per year (`r both_range$low_name`) to `r both_range$high`
+(`r both_range$high_name`), and the heatwave days without high ozone from
+`r only_range$low` (`r only_range$low_name`) to `r only_range$high`
+(`r only_range$high_name`). All the high-ozone days are
+`r ozone_share_text` of the days in every municipality: the cut-off is its
+own percentile.
+
+```{r}
+#| label: maps-categories
+#| echo: false
+#| results: asis
+raw_html(file.path(dir_figures, "maps_categories.html"))
+```
+
+```{r}
+#| label: tbl-maps-categories
+#| tbl-cap: !expr 'sprintf("Days per year in each category of the compound exposure by municipality, warm seasons of %d to %d: working definitions (%s)%s.", study_years[1], study_years[2], working_name, if (best_fit_is_working) "" else sprintf(" and exposure with the best fit (%s)", chosen_name))'
+days_both <- if (best_fit_is_working) working_days_map else {
+  cbind(working_days_map, chosen_days_map[, .(best_e10 = e10, best_e01 = e01, best_e11 = e11)])
+}
+days_headers <- c(municipality = "Municipality", e10 = "Working: heatwave only",
+                  e01 = "Working: high ozone only", e11 = "Working: both",
+                  best_e10 = "Best fit: heatwave only", best_e01 = "Best fit: high ozone only",
+                  best_e11 = "Best fit: both")
+figure_values(days_both[order(-e11)], days_headers[names(days_both)])
+```
+
+## Attributable deaths
+
+[]{#sec-maps-attributable .tab-anchor}
+
+```{r}
+#| label: maps-attributable-text
+#| include: false
+death_categories <- c(any = "the three together", e10 = "heatwave only", e01 = "high ozone only",
+                      e11 = "both")
+# Working definitions, model of the plan: the outcome that decides
+plan_rates <- side_by_side(setNames(paste("plan", deciding, names(death_categories), "rate", sep = "|"),
+                                    names(death_categories)), "attributable")
+plan_counts <- values_of(paste("plan", deciding, "any", "excess", sep = "|"), "attributable")
+plan_share <- values_of(paste("plan", deciding, "any", "share", sep = "|"), "attributable")
+plan_table <- cbind(plan_rates, excess = plan_counts$value, share = plan_share$value)
+plan_range <- extremes(values_of(paste("plan", deciding, "any", "rate", sep = "|"), "attributable"), 2)
+# The map of this page for the working definitions is the map of the burden by municipality
+stopifnot(identical(plan_table$municipality, by_municipality[order(com), municipality]),
+          max(abs(plan_table$any - by_municipality[order(com), excess_per_100k])) < 1e-9,
+          abs(sum(plan_table$excess) - any_total$excess) < 1e-4)
+
+# Exposure with the best fit: the models that estimate the outcome that decides
+models_drawn <- choice_models$model[vapply(choice_models$model, function(m) {
+  any(grepl(paste(m, deciding, "any", "rate", sep = "|"), result_catalogue$choices, fixed = TRUE))
+}, logical(1))]
+model_rates <- side_by_side(setNames(paste(models_drawn, deciding, "any", "rate", sep = "|"), models_drawn),
+                            "attributable")
+model_counts <- side_by_side(setNames(paste(models_drawn, deciding, "any", "excess", sep = "|"),
+                                      paste0(models_drawn, "_deaths")), "attributable")
+models_table <- cbind(model_rates, model_counts[, -"municipality"])
+# The models give the municipalities the same order, at different levels
+rank_correlations <- cor(as.matrix(model_rates[, models_drawn, with = FALSE]), method = "spearman")
+lowest_correlation <- min(rank_correlations)
+chosen_rate_range <- extremes(values_of(paste(chosen_model, deciding, "any", "rate", sep = "|"), "attributable"), 2)
+causes_mapped <- unique(vapply(strsplit(result_catalogue[family == "attributable", choices], "|", fixed = TRUE),
+                               `[[`, "", 2))
+stopifnot(length(models_drawn) %in% 2:3, chosen_model %in% models_drawn, lowest_correlation > 0.9,
+          all(causes_mapped %in% names(cause_labels)))
+```
+
+The deaths that each model attributes to the days of each category, in each
+municipality:
+
+- **Working definitions, model of the plan.** The burden of
+  [Excess deaths, 2009-2020](#sec-burden-municipality), for
+  `r paste(tolower(cause_labels[unlist(get_param("burden", "outcomes"))]), collapse = " and ")`
+  mortality, with its odds ratios by age group.
+- **Exposure with the best fit**, in the model of each study and in the model
+  of another type ([each model for each cause of death](#sec-causes-models)),
+  for the `r length(causes_mapped)` causes with a map: a model has a map of a
+  cause when it gives an estimate for it with enough deaths in every category.
+
+Each is shown as excess deaths per 100,000 inhabitants and year, as excess
+deaths over the `r diff(study_years) + 1` years, as a share of the deaths of
+the cause in the municipality, and as the attributable number
+([formulas](#sec-methods-burden)); for the three categories together and for
+each one.
+
+With the working definitions the excess `r choice_cause[[deciding]]` deaths
+go from `r plan_range$low` per 100,000 inhabitants and year
+(`r plan_range$low_name`) to `r plan_range$high` (`r plan_range$high_name`).
+With the exposure of the best fit and the
+`r tolower(design_names[[chosen_design]])` they go from
+`r chosen_rate_range$low` (`r chosen_rate_range$low_name`) to
+`r chosen_rate_range$high` (`r chosen_rate_range$high_name`). The
+`r c("two", "three")[length(models_drawn) - 1]` models give the municipalities almost the same
+order (rank correlation of `r num(lowest_correlation, 3)` or more between two
+of them) at different levels, those of their odds ratios: the map changes
+with the model through its legend more than through its pattern.
+
+```{r}
+#| label: maps-attributable
+#| echo: false
+#| results: asis
+raw_html(file.path(dir_figures, "maps_attributable.html"))
+```
+
+```{r}
+#| label: tbl-maps-attributable-plan
+#| tbl-cap: !expr 'sprintf("Excess %s deaths by municipality, working definitions and model of the plan, lag %d: per 100,000 inhabitants and year for the three categories together and for each one, excess deaths of %d to %d and their share of the deaths of the municipality.", choice_cause[[deciding]], lag_main, study_years[1], study_years[2])'
+figure_values(plan_table[order(-any)],
+              c(municipality = "Municipality", any = "Per 100,000: the three together",
+                e10 = "Per 100,000: heatwave only", e01 = "Per 100,000: high ozone only",
+                e11 = "Per 100,000: both", excess = "Excess deaths", share = "% of the deaths"),
+              digits = 2)
+```
+
+```{r}
+#| label: tbl-maps-attributable-models
+#| tbl-cap: !expr 'sprintf("Excess %s deaths by municipality with the exposure of the best fit (%s), the three categories together, lag %d, in each model: per 100,000 inhabitants and year, and excess deaths of %d to %d.", choice_cause[[deciding]], chosen_name, lag_main, study_years[1], study_years[2])'
+model_names <- setNames(design_names[choice_models[match(models_drawn, model), design]], models_drawn)
+figure_values(models_table[order(-get(chosen_model))],
+              c(municipality = "Municipality",
+                setNames(paste0(model_names, ": per 100,000"), models_drawn),
+                setNames(paste0(model_names, ": excess deaths"), paste0(models_drawn, "_deaths"))),
+              digits = 2)
+```
+
+The intervals of the deaths of each municipality are in
+`Output/Tables/burden_estimates.csv` (`level` is `municipality`) and in
+`Output/Tables/selection_causes_burden_by_municipality.csv`.
+
+## Limits
+
+[]{#sec-maps-limits .tab-anchor}
+
+- **Not maps of vulnerability.** The odds ratios are those of the whole
+  city, so the municipalities differ on the maps of the deaths only through
+  their exposed days, their baseline mortality and their inhabitants. Whether
+  the association itself differs between municipalities is what the two-stage
+  model tests ([the model chosen](#sec-choice-model)); its estimates by
+  municipality are not mapped.
+- **Crude rates.** The deaths per 100,000 inhabitants are not standardised by
+  age: a municipality with an older population has more deaths on ordinary
+  days and more attributed deaths.
+- **Point estimates.** A map paints one number per municipality without its
+  interval, and the intervals of a single municipality are wide. The tables
+  named above hold them.
+- **Relative definitions.** The ozone cut-off is a percentile of each
+  municipality, so the high-ozone days are the same share of the days
+  everywhere by construction, and the heat thresholds that are percentiles
+  are also those of each municipality: the maps of the days compare each
+  municipality with its own usual values. The levels of temperature and of
+  ozone are in the maps of
+  [deliverable 1](deliverable_1_exposure.html#sec-maps-definitions).
+- **Causes and models.** The causes are parts of one another, and the
+  exposure with the best fit was chosen with `r choice_cause[[deciding]]`
+  mortality ([limits of that part](#sec-causes-limits)). A cause that a model
+  does not draw has no map in it.
+- **Preliminary.** Working definitions and one lag, as in the rest of the
+  page.
+
+::::::
+
 # Points to settle {#sec-settle}
 
 Decisions that belong to the principal investigator, with what this page
@@ -4658,7 +5849,9 @@ folded below.
 | `Code/30_models_main.R` | Conditional logistic regression, compound exposure and additive interaction, by cause, age and sex, and over the grid of definitions. |
 | `Code/31_attributable_burden.R` | Excess deaths attributable to heatwave only, high ozone only and both, by municipality, year and age group. |
 | `Code/32_compound_scenarios.R` | Every scenario of the compound exposure (heatwave definition and ozone cut-off), for every cause: odds ratios, each exposure at each level of the other, additive interaction, attributable fractions and attributable deaths, with the days with both exposures split into heatwave, ozone and interaction. |
-| `Code/33_exposure_model_choice.R` | Every scenario fitted with the models of the two reference studies and with a model of another type: fit of each scenario within each model, the exposure chosen and its stability with one warm season left out, the designs compared with the same covariates, and the exposure of a later day as a negative control. Then the exposure chosen in each model for every cause of death, with the deaths attributable to it. |
+| `Code/33_exposure_model_choice.R` | Every scenario fitted with the models of the two reference studies and with a model of another type: fit of each scenario within each model, the exposure chosen and its stability with one warm season left out, the designs compared with the same covariates, and the exposure of a later day as a negative control. Then the exposure chosen in each model for every cause of death, with the deaths attributable to it, in all and in each municipality, and the deaths attributable to every scenario in each model, for every cause of death. |
+| `Code/34_result_maps.R` | The maps of the days of each category of the compound exposure and of the deaths each model attributes to them, by municipality: what each map shows, its values and the files that `docs/_maps.html` paints. |
+| `Code/19_exposure_maps.R` | The maps of the heatwaves and of the ozone. Its code is in [deliverable 1](deliverable_1_exposure.html#sec-scripts). |
 | `Code/40_sensitivity_analyses.R` | The burden with the odds ratios of the adjusted models. Its code is in [deliverable 4](deliverable_4_sensitivity.html#sec-scripts). |
 
 :::
@@ -4685,6 +5878,12 @@ folded below.
 #| eval: false
 #| file: ../Code/33_exposure_model_choice.R
 #| code-summary: "Code/33_exposure_model_choice.R"
+```
+
+```{r}
+#| eval: false
+#| file: ../Code/34_result_maps.R
+#| code-summary: "Code/34_result_maps.R"
 ```
 
 ```{r}

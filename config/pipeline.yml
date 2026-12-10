@@ -259,7 +259,7 @@
     - Output/Tables/scenario_compound_parts.csv
 
 33_exposure_model_choice.R:
-  needs: [13_exposure_merge_qc.R, 21_case_crossover_dataset.R, 32_compound_scenarios.R]
+  needs: [13_exposure_merge_qc.R, 21_case_crossover_dataset.R, 31_attributable_burden.R, 32_compound_scenarios.R]
   writes:
     - Output/Tables/selection_fit.csv
     - Output/Tables/selection_exposures.csv
@@ -269,6 +269,18 @@
     - Output/Tables/selection_covariates.csv
     - Output/Tables/selection_causes.csv
     - Output/Tables/selection_causes_burden.csv
+    - Output/Tables/selection_causes_burden_by_municipality.csv
+    - Output/Tables/selection_burden.csv
+    - Output/Tables/selection_scenario_causes.csv
+    - Output/Tables/selection_scenario_causes_burden.csv
+
+34_result_maps.R:
+  needs: [13_exposure_merge_qc.R, 31_attributable_burden.R, 33_exposure_model_choice.R]
+  writes:
+    - Output/Tables/result_maps_catalogue.csv
+    - Output/Tables/result_maps_values.csv
+    - Output/Figures/maps_categories.html
+    - Output/Figures/maps_attributable.html
 
 40_sensitivity_analyses.R:
   needs: [10_exposure_temperature.R, 11_exposure_air_pollution.R, 13_exposure_merge_qc.R, 21_case_crossover_dataset.R, 30_models_main.R, 31_attributable_burden.R]
