@@ -442,6 +442,11 @@ sensitivity:
   # the days at one cut-off; this analysis keeps three ozone levels, with the
   # days at or below this percentile as reference.                 TO CONFIRM
   low_ozone_cutoff: 50
+  # Not in the plan: the headline model is fitted again on the deaths before
+  # the pandemic. The strata of the warm-season months from this date on
+  # (March, November and December 2020) are left out. COVID-19 deaths are
+  # not part of the outcomes in any case.                          TO CONFIRM
+  pandemic_start: "2020-03-01"
 
 distributed_lags:
   # All the lags of design$lags_days enter the same model, one coefficient per

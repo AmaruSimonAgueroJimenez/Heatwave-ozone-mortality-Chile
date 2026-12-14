@@ -7,24 +7,30 @@ date: today
 
 Fourth deliverable of the data analysis: the sensitivity analyses and the
 figures for publication. The results are preliminary: they use working
-definitions that the principal investigator has not confirmed.
+definitions that the principal investigator has not confirmed. They are
+given for those definitions and for the exposure and the model that
+[deliverable 3](deliverable_3_models.html#sec-choice) marks as those of best
+fit.
 
 ::: {.no-download}
 
 | Requested | Where |
 |---|---|
-| Sensitivity analyses | [Sensitivity analyses](#sec-sensitivity) and [Lag structure: all the lags in one model](#sec-lag-structure) |
+| Sensitivity analyses | [Sensitivity analyses](#sec-sensitivity), [Lag structure: all the lags in one model](#sec-lag-structure) and, for the exposure and the model of best fit, [The exposure and the model chosen in deliverable 3](#sec-chosen) |
 | Publication figures, PDF and PNG | [Publication figures](#sec-publication-figures) |
-| Final technical report | Pending |
+| Final technical report | Pending. What is left to decide before it is in [Points to settle](#sec-settle) |
 | Documented GitHub repository | [README](https://github.com/AmaruSimonAgueroJimenez/Heatwave-ozone-mortality-Chile#readme) of the repository and [R scripts](#sec-scripts) |
 
 :::
 
-The tables and the figures of this page can be downloaded: each table has an
-**Excel** button above it, and each figure a **PNG, 600 dpi** button below it.
-Each part names the scripts and the files behind its tables and figures. The
-[Methodology](#sec-methodology), which opens the page, describes the data, the
-definitions and the methods.
+**How to read this page.** The list on the left goes to the parts of the
+page. The long parts are divided into tabs, under their title: one tab per
+section, so that only one section is on screen at a time. A link to a section
+opens its tab. The tables and the figures can be downloaded: each table has
+an **Excel** button above it, and each figure a **PNG, 600 dpi** button below
+it. Each part names the scripts and the files behind its tables and figures.
+The [Methodology](#sec-methodology), which opens the page, describes the
+data, the definitions and the methods.
 
 # Methodology {#sec-methodology}
 
@@ -39,7 +45,8 @@ options(knitr.kable.NA = "")
 # A script this page reads from that has not been run is run now, after the
 # scripts it needs: see run_missing_scripts() in Code/01_functions.R
 run_missing_scripts(c("10_exposure_temperature.R", "13_exposure_merge_qc.R",
-  "21_case_crossover_dataset.R", "30_models_main.R", "40_sensitivity_analyses.R",
+  "21_case_crossover_dataset.R", "22_mortality_description.R", "30_models_main.R",
+  "33_exposure_model_choice.R", "40_sensitivity_analyses.R",
   "41_distributed_lag_models.R", "50_figures_publication.R"))
 # Every number quoted in the methodology is computed here, from the
 # configuration and the outputs of the scripts
@@ -90,6 +97,32 @@ method$tmax_means <- method_tmax[in_study_period == TRUE & warm_season == TRUE,
                                  .(mean = mean(tmax)), by = com][, range(mean)]
 stopifnot(!anyNA(method$tmax_means))
 rm(method_tmax)
+# The days with few death records (deliverable 2) and the start of the pandemic
+method$flagged_days <- as.Date(method_table("mortality_deficit_days.csv", select = "date")$date)
+method$pandemic_start <- as.Date(get_param("sensitivity", "pandemic_start"))
+# The text names the warm-season months that the period before the pandemic leaves out
+stopifnot(length(method$flagged_days) > 0, method$pandemic_start == as.Date("2020-03-01"))
+# The exposure and the design that deliverable 3 marks as those of best fit
+method$deciding <- unlist(get_param("selection", "outcomes"))[1]
+method_choice <- method_table("selection_exposures.csv")[outcome == method$deciding & best == TRUE]
+stopifnot(nrow(method_choice) == 1, method$deciding %in% method$outcomes)
+# The limits say that the exposure chosen is the first in neither of the two models that rank it
+stopifnot(method_choice$rank_eligible_ma > 1, method_choice$rank_eligible_hu > 1)
+method$heatwave_chosen <- method_choice$heatwave
+method$ozone_chosen <- method_choice$ozone
+method$cutoff_chosen <- as.integer(sub("^.*_gt_p", "", method$ozone_chosen))
+method$same_heatwave <- method$heatwave_chosen == method$heatwave_main
+method$design_names <- c(case_crossover = "case-crossover", two_stage = "two-stage time series",
+                         case_time_series = "case time series")
+method_designs <- method_table("selection_fit.csv",
+                               select = c("outcome", "design", "adjustment", "heatwave", "ozone", "chosen"))[
+  outcome == method$deciding & heatwave == method$heatwave_chosen & ozone == method$ozone_chosen &
+    adjustment == "none"]
+method$design_chosen <- method_designs[chosen == TRUE, design]
+stopifnot(length(method$design_chosen) == 1, setequal(method_designs$design, names(method$design_names)))
+method$choice_covariates <- unlist(get_param("selection", "covariates"))
+method$choice_spline_df <- get_param("selection", "covariate_spline_df")
+stopifnot(setequal(method$choice_covariates, c("hum", "pm25")))    # the text names them
 method$figures <- length(list.files(dir_figures, pattern = "^figure_.*\\.pdf$"))
 stopifnot(method$figures > 0)        # written by Code/50_figures_publication.R
 rm(method_lag_grid)
@@ -101,7 +134,11 @@ rm(method_lag_grid)
 writes, and every part of the page names the scripts and the files behind its
 tables and figures.*
 
-## Aim {#sec-methods-aim}
+:::::: {.panel-tabset .nav-pills}
+
+## Aim
+
+[]{#sec-methods-aim .tab-anchor}
 
 The models of [deliverable 3](deliverable_3_models.html#sec-methodology) rest
 on choices: what the model is adjusted for, which category is the reference,
@@ -111,7 +148,15 @@ those choices and shows how far the odds ratios and the additive interaction
 move with each. It also draws the figures for publication from the saved
 results.
 
-## Starting point {#sec-methods-start}
+Two analyses change the deaths and not the model: the days whose death
+records are incomplete and the months of the pandemic. And since
+[deliverable 3](deliverable_3_models.html#sec-choice) compares the scenarios
+of the compound exposure and three models, the analyses are repeated for the
+exposure and the model that it marks as those of best fit.
+
+## Starting point
+
+[]{#sec-methods-start .tab-anchor}
 
 Every analysis starts from the compound model of deliverable 3, with the
 working definitions: heatwave `r method$heatwave_main`
@@ -124,11 +169,21 @@ Lemeshow, 1992; Knol and VanderWeele, 2012) are those of
 [deliverable 3](deliverable_3_models.html#sec-methodology), built with the
 same functions (`Code/01_functions.R`). One element changes at a time.
 
-## Sensitivity analyses {#sec-methods-sensitivity}
+**A second starting point.** Among the scenarios of the compound exposure,
+[deliverable 3](deliverable_3_models.html#sec-choice-exposure) marks the one
+with the best fit: heatwave `r heatwave_label(method$heatwave_chosen)` with
+ozone above the `r method$cutoff_chosen`th percentile.
+`r if (method$same_heatwave) "It has the heatwave definition of the working definitions and another ozone cut-off." else "Both its heatwave definition and its ozone cut-off differ from the working ones."`
+The analyses that depend on the definition are run a second time from it:
+[The exposure and the model chosen](#sec-methods-chosen).
+
+## Sensitivity analyses
+
+[]{#sec-methods-sensitivity .tab-anchor}
 
 *Script: `Code/40_sensitivity_analyses.R`.*
 
-### Adjustment for other pollutants and humidity {#sec-methods-adjustment}
+### Adjustment for other pollutants and humidity {#sec-methods-adjustment .unnumbered}
 
 The linear predictor of the compound model gains continuous covariates $z$,
 each at the same lag $k$ as the exposure:
@@ -148,7 +203,7 @@ $$\eta_{m,t} = \beta_{10}\,E10_{m,t-k} + \beta_{01}\,E01_{m,t-k} + \beta_{11}\,E
   have all the covariates, so that a change of the odds ratios is a change of
   the model and not of the deaths.
 
-### Adjustment for temperature {#sec-methods-temperature}
+### Adjustment for temperature {#sec-methods-temperature .unnumbered}
 
 This analysis is not in the plan. The heatwave indicator is a threshold on
 temperature and ozone is higher on hot days, so part of the odds ratio of
@@ -174,7 +229,7 @@ a smooth function $f$ of the daily maximum, at the same lag as the exposure:
 The form of the temperature term is a proposal, marked `TO CONFIRM` in
 `config/config.yml`.
 
-### Reference category: three ozone levels {#sec-methods-reference}
+### Reference category: three ozone levels {#sec-methods-reference .unnumbered}
 
 The plan words the reference as a day without heatwave and with low ozone, at
 or below the `r method$low_cutoff`th percentile, and the exposed category as
@@ -192,7 +247,7 @@ The interaction measures are computed twice: for high against low ozone, from
 $E_{1L}$, $E_{0H}$ and $E_{1H}$, and for medium against low ozone, from
 $E_{1L}$, $E_{0M}$ and $E_{1M}$.
 
-### Ozone series {#sec-methods-ozone-series}
+### Ozone series {#sec-methods-ozone-series .unnumbered}
 
 The headline model is fitted with each of the `r length(method$series)` ozone
 series: the delivered series in its two versions, the 24-hour mean rebuilt
@@ -202,7 +257,7 @@ IDW and by ordinary kriging
 cut-off is always the `r method$cutoff_main`th percentile of the municipality
 in that series.
 
-### Temperature series {#sec-methods-temperature-series}
+### Temperature series {#sec-methods-temperature-series .unnumbered}
 
 The project has two series of daily temperature for each municipality
 ([deliverable 1](deliverable_1_exposure.html#sec-methods-temperature)). The
@@ -217,7 +272,93 @@ with the indicators of each series, for each of the
 ozone flag, the same deaths and the same referent days. Only the heatwave
 indicator changes.
 
-## Lag structure {#sec-methods-lags}
+### Days with few death records {#sec-methods-flagged .unnumbered}
+
+This analysis is not in the plan.
+[Deliverable 2](deliverable_2_mortality.html#sec-records-calendar) flags
+`r length(method$flagged_days)` days whose deaths are far below those of the
+days around them
+(`r paste(format(method$flagged_days, "%Y-%m-%d"), collapse = ", ")`): part
+of their death records is missing from the file. Their exposure is known, so
+they enter the model as days with fewer deaths than they had. In the
+case-crossover design a stratum $s$ is a municipality and a day of death with
+its referent days, the days of the same weekday in the same month. Write
+$D_s$ for the days of the stratum and $F$ for the flagged days. The headline
+model is fitted again on the strata that hold none of them,
+
+$$S^{*} = \{\, s : D_s \cap F = \emptyset \,\},$$
+
+that is, without the deaths of the flagged days and without the deaths that
+have a flagged day among their referent days. Nothing else changes: the
+exposure, the lag and the terms of the model are those of the headline
+model.
+
+### Study period: before the pandemic {#sec-methods-period .unnumbered}
+
+This analysis is not in the plan. The deaths coded as COVID-19 are not part
+of any outcome
+([deliverable 2](deliverable_2_mortality.html#sec-records-exclusions)), but
+the warm-season months of the pandemic are in the study period. The headline
+model is fitted again on the strata whose day of death is before
+`r format(method$pandemic_start, "%Y-%m-%d")` (`sensitivity: pandemic_start`
+of `config/config.yml`, marked `TO CONFIRM`): the warm-season months of
+March, November and December 2020 are left out. A stratum lies within one
+month, so no stratum is split.
+
+## The exposure and the model chosen
+
+[]{#sec-methods-chosen .tab-anchor}
+
+*Scripts: `Code/40_sensitivity_analyses.R`, `Code/41_distributed_lag_models.R`
+and, of deliverable 3, `Code/33_exposure_model_choice.R`.*
+
+[Deliverable 3](deliverable_3_models.html#sec-choice) ranks the scenarios of
+the compound exposure by their fit in the models of the two reference
+studies and compares three models. For
+`r tolower(cause_labels[[method$deciding]])` mortality at lag `r method$lag_main` it marks:
+
+- **Exposure.** Heatwave `r heatwave_label(method$heatwave_chosen)` with
+  ozone above the `r method$cutoff_chosen`th percentile of the municipality in
+  the delivered series. The working definitions are heatwave
+  `r heatwave_label(method$heatwave_main)` with ozone above the
+  `r method$cutoff_main`th.
+- **Model.** The `r method$design_names[[method$design_chosen]]`
+  `r if (method$design_chosen == "case_crossover") "design, which is that of the plan" else "model; the plan fits the case-crossover design"`.
+
+That choice was made with the data of this study, so it is not a definition
+fixed in advance. This deliverable asks the same questions of it as of the
+working definitions, to show whether the reading changes:
+
+| Analysis | For the exposure chosen | Model |
+|:------------|:---------------------------|:--------------|
+| Adjustment for PM2.5, nitrogen dioxide, humidity and temperature | Fitted again, same covariates and same deaths rule | Case-crossover, as in the [adjustment](#sec-methods-adjustment) |
+| Attributable deaths with the adjusted odds ratios | Computed again on the days of the exposure chosen | The same |
+| Ozone series | Fitted again with every series, at the cut-off of the exposure chosen | The same |
+| Temperature series | Fitted again with every heatwave definition and the ozone flag of the exposure chosen | The same |
+| Days with few death records, period before the pandemic | Fitted for both exposures | The same |
+| All the lags in one model | The rows of the exposure chosen in the grid of the [lag structure](#sec-methods-lags) | The same |
+| Design and covariates | The three designs of deliverable 3, each without covariates and with humidity and PM2.5 | Case-crossover, two-stage time series and case time series |
+| Reference category | Not repeated: with its three ozone levels it already holds the two cut-offs | |
+
+: What is repeated for the exposure and the model chosen in deliverable 3. {#tbl-chosen-analyses}
+
+**Design and covariates.** The three designs are described in
+[deliverable 3](deliverable_3_models.html#sec-methods-choice). There the
+covariates are those of Hu and others (2025): humidity and PM2.5, each as a
+natural cubic spline with `r method$choice_spline_df` degrees of freedom. In
+the [adjustment](#sec-methods-adjustment) of this deliverable they are
+linear terms, with nitrogen dioxide as a third one, as the plan words it. The
+two forms answer the same question and are shown side by side.
+
+**Checks.** `Code/40_sensitivity_analyses.R` stops if the days and the
+observed and expected deaths of the exposure chosen differ from those that
+`Code/33_exposure_model_choice.R` gives that scenario, or if its fits with
+the series of the exposure dataset differ from those of the definition grid
+of `Code/30_models_main.R`.
+
+## Lag structure
+
+[]{#sec-methods-lags .tab-anchor}
 
 *Script: `Code/41_distributed_lag_models.R`; functions
 `combine_coefficients()`, `local_percentile()` and `spline_basis()` of
@@ -261,7 +402,9 @@ cumulative, and the cumulative curve along the temperature scale.
 **Ozone.** A linear term per `r method$ozone_step` ppb at every lag, alone
 and together with the temperature term.
 
-## Publication figures {#sec-methods-figures}
+## Publication figures
+
+[]{#sec-methods-figures .tab-anchor}
 
 *Script: `Code/50_figures_publication.R`; style and `write_figure()` in
 `Code/02_plot_style.R`.*
@@ -273,7 +416,9 @@ the pages. Each is written as a PDF, in vector form, and as a PNG at
 in most journals. `Output/Figures/figures_session_info.txt` records the
 software that drew them.
 
-## Checks {#sec-methods-checks}
+## Checks
+
+[]{#sec-methods-checks .tab-anchor}
 
 | Check | What it shows |
 |:----------------|:----------------|
@@ -286,9 +431,15 @@ software that drew them.
 
 In the scripts: the three ozone levels are checked to be nested (a day above
 the high cut-off is above the low one), fits with a warning from the optimiser
-are counted, and a category without deaths is marked as not estimable.
+are counted, and a category without deaths is marked as not estimable. The
+fits with every stratum, in the analyses of the days with few records and of
+the period, are checked against the definition grid of deliverable 3 for both
+exposures; whole strata are kept or left out; and the days and the deaths of
+the exposure chosen are checked against those of deliverable 3.
 
-## Workflow and scripts {#sec-methods-workflow}
+## Workflow and scripts
+
+[]{#sec-methods-workflow .tab-anchor}
 
 `Code/run_all.R` runs the scripts in order, each in a new R session, and then
 renders the pages. A page that is rendered on its own first runs the scripts
@@ -302,9 +453,9 @@ change in the code, in the inputs or in `config/config.yml`, it is
 
 | Script | Reads | Writes | Parts of this page |
 |:-------|:------|:--------------|:------|
-| `Code/40_sensitivity_analyses.R` | `Data/Derived/case_crossover.csv`, `exposure_lagged.csv`, `exposure_2009_2020.csv`, `exposure_air_pollution_all.csv`, `exposure_temperature_alternative.csv`; `Output/Tables/models_grid.csv`; as a check, `burden_estimates.csv` | `Output/Tables/sensitivity_adjustment_or.csv`, `sensitivity_adjustment_interaction.csv`, `sensitivity_adjustment_burden.csv`, `sensitivity_reference_or.csv`, `sensitivity_reference_interaction.csv`, `sensitivity_ozone_series.csv`, `sensitivity_temperature_series.csv` | Sensitivity analyses; the burden with adjusted odds ratios is shown in [deliverable 3](deliverable_3_models.html#sec-burden-adjusted) |
+| `Code/40_sensitivity_analyses.R` | `Data/Derived/case_crossover.csv`, `exposure_lagged.csv`, `exposure_2009_2020.csv`, `exposure_air_pollution_all.csv`, `exposure_temperature_alternative.csv`; `Output/Tables/models_grid.csv`, `mortality_deficit_days.csv`, `selection_exposures.csv`; as checks, `burden_estimates.csv` and `selection_burden.csv` | `Output/Tables/sensitivity_adjustment_or.csv`, `sensitivity_adjustment_interaction.csv`, `sensitivity_adjustment_burden.csv`, `sensitivity_reference_or.csv`, `sensitivity_reference_interaction.csv`, `sensitivity_ozone_series.csv`, `sensitivity_temperature_series.csv` | Sensitivity analyses; the burden with adjusted odds ratios is shown in [deliverable 3](deliverable_3_models.html#sec-burden-adjusted) |
 | `Code/41_distributed_lag_models.R` | `case_crossover.csv`, `exposure_lagged.csv`, `exposure_2009_2020.csv` | `Output/Tables/lags_compound_or.csv`, `lags_compound_interaction.csv`, `lags_grid.csv`, `lags_temperature_or.csv`, `lags_temperature_curve.csv`, `lags_ozone_or.csv` | Lag structure |
-| `Code/50_figures_publication.R` | The tables of `Output/Tables`; the polygons of the maps, in `config/` | The files `figure_*` of `Output/Figures`, as PDF and PNG; `figures_session_info.txt` | Publication figures |
+| `Code/50_figures_publication.R` | The tables of `Output/Tables`, those of `Code/33_exposure_model_choice.R` among them; the polygons of the maps, in `config/` | The files `figure_*` of `Output/Figures`, as PDF and PNG; `figures_session_info.txt` | Publication figures |
 | `tests/test_methods.R` | Nothing: small examples built in the script | The list of checks | Method checks |
 
 : Scripts of this deliverable, with what each one reads and writes. {#tbl-workflow}
@@ -315,7 +466,9 @@ Shared code: `Code/00_setup.R`, `Code/01_functions.R` and
 `Code/02_plot_style.R`. All the parameters are in `config/config.yml`. The
 code of every script is in [R scripts](#sec-scripts).
 
-## Limits {#sec-methods-limits}
+## Limits
+
+[]{#sec-methods-limits .tab-anchor}
 
 - **Exploratory.** The grid over the definitions and the lags gives hundreds
   of intervals on definitions that share most of their days. A positive
@@ -331,8 +484,22 @@ code of every script is in [R scripts](#sec-scripts).
   ratios are less precise than in the single-lag models; the cumulative odds
   ratio is the stable summary.
 - **Working definitions.** As in deliverable 3.
+- **The exposure chosen.** It is the scenario of best fit in these data, among
+  scenarios that share most of their days, and it is the first in neither of
+  the two models that rank it
+  ([deliverable 3](deliverable_3_models.html#sec-choice-exposure)). Its
+  results are optimistic to the extent that the choice used the same deaths.
+- **Days with few records.** The rule that flags them is that of deliverable
+  2 and marks only the days with the largest deficit; days with a smaller
+  deficit stay. Leaving strata out removes the days known to be incomplete,
+  not the cause of the missing records.
+- **Not done.** The mediation of the heatwave effect by ozone (secondary aim
+  of the plan), humidity from a source other than the delivered series, and
+  the final technical report ([Points to settle](#sec-settle)).
 
-## References {#sec-methods-references}
+## References
+
+[]{#sec-methods-references .tab-anchor}
 
 - Gasparrini, A., Armstrong, B., and Kenward, M. G. (2010). Distributed lag
   non-linear models. *Statistics in Medicine*, 29(21), 2224-2234.
@@ -343,13 +510,16 @@ code of every script is in [R scripts](#sec-scripts).
   analyses of effect modification and interaction. *International Journal of
   Epidemiology*, 41(2), 514-520.
 
+::::::
+
 # Sensitivity analyses {#sec-sensitivity}
 
 *Script: `Code/40_sensitivity_analyses.R`. Tables:
 `Output/Tables/sensitivity_adjustment_or.csv`,
 `sensitivity_adjustment_interaction.csv`, `sensitivity_reference_or.csv`,
-`sensitivity_reference_interaction.csv`, `sensitivity_ozone_series.csv` and
-`sensitivity_temperature_series.csv`.*
+`sensitivity_reference_interaction.csv`, `sensitivity_ozone_series.csv`,
+`sensitivity_temperature_series.csv`, `sensitivity_flagged_days.csv` and
+`sensitivity_period.csv`.*
 
 ```{r}
 #| label: setup-sensitivity
@@ -388,6 +558,8 @@ series_fits <- as_numeric_columns(read_table("sensitivity_ozone_series.csv"),
                                   "^(estimate|low|high|or)_")
 temperature_fits <- as_numeric_columns(read_table("sensitivity_temperature_series.csv"),
                                        "^(estimate|low|high|or)_")
+flagged_fits <- as_numeric_columns(read_table("sensitivity_flagged_days.csv"), "^(estimate|low|high|or)_")
+period_fits <- as_numeric_columns(read_table("sensitivity_period.csv"), "^(estimate|low|high|or)_")
 
 pollutant_labels <- c(pm25 = "PM2.5", no2 = "NO2", hum = "relative humidity",
                       temperature = "temperature")
@@ -403,6 +575,87 @@ or_of <- function(adjustment_value, term_value) {
   headline[adjustment == adjustment_value & term == term_value, ci(or, or_low, or_high)]
 }
 all_pollutants <- paste(names(increments), collapse = " + ")
+
+# The analyses that change the deaths and not the model: one fit with all the
+# strata and one without part of them, for the working exposure and for the
+# exposure chosen in deliverable 3 (column definition)
+variant_labels <- c(all = "All the strata", without_flagged = "Without the strata with a flagged day",
+                    before_pandemic = "Deaths before the pandemic")
+stopifnot(identical(unique(flagged_fits$variant), c("all", "without_flagged")),
+          identical(unique(period_fits$variant), c("all", "before_pandemic")),
+          setequal(flagged_fits$definition, c("working", "chosen")),
+          setequal(period_fits$definition, c("working", "chosen")))
+variant_figure <- function(fits, definition_value, outcome_value = "non_accidental") {
+  d <- fits[definition == definition_value & outcome == outcome_value]
+  long <- rbindlist(lapply(names(category_labels), function(term) {
+    d[, .(lag, variant, category = category_factor(term), or = get(paste0("or_", term)),
+          low = get(paste0("or_low_", term)), high = get(paste0("or_high_", term)))]
+  }))
+  shown <- variant_labels[unique(d$variant)]
+  long[, `:=`(variant_label = factor(variant_labels[variant], levels = rev(shown)),
+              lag_label = factor(paste("Lag", lag), levels = rev(paste("Lag", sort(unique(lag))))))]
+  ggplot(long, aes(or, lag_label, colour = variant_label)) +
+    geom_vline(xintercept = 1, colour = ink$axis) +
+    geom_pointrange(aes(xmin = low, xmax = high), position = position_dodge(width = 0.6),
+                    linewidth = 0.5, size = 0.3) +
+    facet_wrap(~category, nrow = 1) +
+    # All the strata in the blue of the headline model of this page, the other fit in orange
+    scale_colour_manual(values = setNames(c(ramp_blue[6], ramp_orange[5]), unname(shown)),
+                        guide = guide_legend(reverse = TRUE)) +
+    labs(x = "Odds ratio", y = NULL, colour = NULL) +
+    theme(legend.position = "bottom")
+}
+variant_table <- function(fits, definition_value) {
+  d <- fits[definition == definition_value]
+  kable(d[, .(cause = cause_labels[outcome], lag, variant = variant_labels[variant], strata, deaths,
+              e10 = ci(or_e10, or_low_e10, or_high_e10), e01 = ci(or_e01, or_low_e01, or_high_e01),
+              e11 = ci(or_e11, or_low_e11, or_high_e11), reoi = ci(estimate_reoi, low_reoi, high_reoi))],
+        format.args = list(big.mark = ","), align = "lrlrrllll",
+        col.names = c("Cause", "Lag", "Fitted on", "Strata", "Deaths", category_labels[["e10"]],
+                      category_labels[["e01"]], category_labels[["e11"]], "REOI"))
+}
+# How far the fit without part of the strata is from the fit with all of them
+variant_change <- function(fits, definition_value) {
+  d <- fits[definition == definition_value]
+  measures <- c("or_e10", "or_e01", "or_e11", "or_low_e10", "or_low_e01", "or_low_e11",
+                "estimate_reoi", "low_reoi", "high_reoi")
+  wide <- dcast(d, outcome + lag ~ fifelse(variant == "all", "all", "part"), value.var = measures)
+  list(
+    fits = nrow(wide),
+    or = wide[, max(abs(c(or_e10_part - or_e10_all, or_e01_part - or_e01_all, or_e11_part - or_e11_all)))],
+    reoi = wide[, max(abs(estimate_reoi_part - estimate_reoi_all))],
+    # Intervals of an odds ratio that lie above one in one fit and not in the other
+    or_sides = wide[, sum((or_low_e10_all > 1) != (or_low_e10_part > 1)) +
+                      sum((or_low_e01_all > 1) != (or_low_e01_part > 1)) +
+                      sum((or_low_e11_all > 1) != (or_low_e11_part > 1))],
+    reoi_all = wide[, sum(low_reoi_all > 0 | high_reoi_all < 0)],
+    reoi_part = wide[, sum(low_reoi_part > 0 | high_reoi_part < 0)],
+    # What the fit without part of the strata leaves out, at the headline lag
+    left_out = d[variant != "all" & lag == lag_main,
+                 .(strata = strata_dropped, deaths = deaths_dropped,
+                   share = 100 * deaths_dropped / (deaths + deaths_dropped)), by = outcome]
+  )
+}
+# The sentence that reads those numbers
+variant_reading <- function(change) {
+  sprintf(paste0("Across the %d fits (two causes, four lags) the odds ratios move by at most %s and the REOI by ",
+                 "at most %s. The interval of an odds ratio lies above one in one fit and not in the other in ",
+                 "%s of the %d intervals, and the interval of the REOI excludes zero in %s of the fits with all ",
+                 "the strata and in %s of the fits without them. %s"),
+          change$fits, fmt(change$or, 3), fmt(change$reoi, 3),
+          if (change$or_sides == 0) "none" else as.character(change$or_sides), 3 * change$fits,
+          if (change$reoi_all == 0) "none" else as.character(change$reoi_all),
+          if (change$reoi_part == 0) "none" else as.character(change$reoi_part),
+          if (change$or_sides == 0 && change$reoi_all == change$reoi_part) {
+            "No interval changes side: the reading of the model is the same."
+          } else {
+            "The table shows the intervals that change side."
+          })
+}
+ozone_flag_main <- paste0(get_param("air_pollution", "ozone_series_main"), "_",
+                          get_param("air_pollution", "interpolation_method_main"), "_gt_p", cutoff_main)
+stopifnot(flagged_fits[definition == "working", all(heatwave == heatwave_main & ozone == ozone_flag_main)],
+          period_fits[definition == "working", all(heatwave == heatwave_main & ozone == ozone_flag_main)])
 ```
 
 ::: {.callout-warning}
@@ -415,7 +668,11 @@ ozone above the `r cutoff_main`th percentile of the municipality in the
 delivered series. One element changes at a time.
 :::
 
+:::::: {.panel-tabset .nav-pills}
+
 ## Adjustment for other pollutants and humidity
+
+[]{#sec-adjustment .tab-anchor}
 
 The compound model is refitted with PM2.5, nitrogen dioxide and relative
 humidity as continuous covariates, each at the same lag as the exposure, one
@@ -485,7 +742,7 @@ kable(covariates[order(adjusted_for), .(adjusted_for, covariate, value)],
       col.names = c("Model", "Covariate", "Odds ratio (95% CI)"))
 ```
 
-### Interaction after adjustment
+### Interaction after adjustment {.unnumbered}
 
 ```{r}
 #| label: fig-adjustment-reoi
@@ -529,6 +786,8 @@ and of those of the next section, is in
 
 ## Adjustment for temperature
 
+[]{#sec-adjustment-temperature .tab-anchor}
+
 This analysis is not in the plan. The heatwave indicator is a threshold on
 temperature, and ozone is higher on hot days, so part of the odds ratio of
 high-ozone days may be temperature below the heatwave threshold. The compound
@@ -562,6 +821,8 @@ ratio of `r or_of("temperature", "e11")`, heatwave-only days
 `r or_of("temperature", "e01")`.
 
 ## Reference category: three ozone levels
+
+[]{#sec-reference .tab-anchor}
 
 The plan words the reference category as "non-heatwave day and low ozone
 (at or below the 50th percentile)" and the exposed categories with ozone above
@@ -612,6 +873,8 @@ The conclusion does not change. Heatwave days with low ozone are few
 the headline model.
 
 ## Ozone series
+
+[]{#sec-ozone-series .tab-anchor}
 
 The same model with each ozone series of the exposure dataset: the delivered
 series in its two versions (values within the operational period of each
@@ -668,7 +931,9 @@ high ozone
 ([validation of the ozone exposure](deliverable_1_exposure.html#sec-ozone-validation))
 but not the answer to the interaction question.
 
-## Temperature series {#sec-temperature-series}
+## Temperature series
+
+[]{#sec-temperature-series .tab-anchor}
 
 The same model with the heatwave indicators of each temperature series: the
 main one, the `r temperature_series_label(method$temperature_main)`, which is
@@ -807,12 +1072,96 @@ The 95% interval of the REOI
 `r temperature_range[is_main == FALSE, excluding_zero]` of
 `r temperature_range[is_main == FALSE, fits]` with the other one.
 
+## Days with few death records
+
+[]{#sec-flagged-days .tab-anchor}
+
+The model without the strata that hold a day with few death records, as day
+of death or as referent day
+([Days with few death records](#sec-methods-flagged) of the methodology). The
+flagged days are
+`r paste(format(method$flagged_days, "%Y-%m-%d"), collapse = ", ")`.
+
+```{r}
+#| label: flagged-days
+flagged_change <- variant_change(flagged_fits, "working")
+flagged_out <- flagged_change$left_out[outcome == "non_accidental"]
+stopifnot(nrow(flagged_out) == 1, flagged_out$share < 5)       # the text calls it a small share
+```
+
+For non-accidental mortality `r fmt(flagged_out$strata, 0)` strata
+(municipality and day of death) are left out, with
+`r fmt(flagged_out$deaths, 0)` deaths, `r fmt(flagged_out$share, 1)`% of the
+deaths of the model.
+
+```{r}
+#| label: fig-flagged-days
+#| fig-cap: "Odds ratios of non-accidental death by exposure category and lag, with all the strata and without the strata that hold a day with few death records. Working definitions. Bars are 95% confidence intervals."
+#| fig-height: 4.2
+variant_figure(flagged_fits, "working")
+```
+
+```{r}
+#| label: tbl-flagged-days
+#| tbl-cap: "Odds ratios and REOI (95% confidence interval) with all the strata and without the strata that hold a day with few death records, by cause and lag. Working definitions."
+variant_table(flagged_fits, "working")
+```
+
+`r variant_reading(flagged_change)` Whether the missing records can be
+recovered is a question for the source of the data
+([Points to settle](#sec-settle)).
+
+## Before the pandemic
+
+[]{#sec-period .tab-anchor}
+
+The model on the deaths before
+`r format(method$pandemic_start, "%Y-%m-%d")`: the warm-season months of
+March, November and December 2020 are left out
+([Study period](#sec-methods-period) of the methodology).
+
+```{r}
+#| label: period
+period_change <- variant_change(period_fits, "working")
+period_out <- period_change$left_out[outcome == "non_accidental"]
+stopifnot(nrow(period_out) == 1)
+```
+
+For non-accidental mortality `r fmt(period_out$strata, 0)` strata are left
+out, with `r fmt(period_out$deaths, 0)` deaths,
+`r fmt(period_out$share, 1)`% of the deaths of the model.
+
+```{r}
+#| label: fig-period
+#| fig-cap: "Odds ratios of non-accidental death by exposure category and lag, with all the strata and with the deaths before the pandemic. Working definitions. Bars are 95% confidence intervals."
+#| fig-height: 4.2
+variant_figure(period_fits, "working")
+```
+
+```{r}
+#| label: tbl-period
+#| tbl-cap: "Odds ratios and REOI (95% confidence interval) with all the strata and with the deaths before the pandemic, by cause and lag. Working definitions."
+variant_table(period_fits, "working")
+```
+
+`r variant_reading(period_change)`
+
 ## Heatwave and ozone definitions
 
+[]{#sec-definitions .tab-anchor}
+
 The grid of the 15 heatwave definitions and the ozone cut-offs is in
-[deliverable 3](deliverable_3_models.html#sec-grid). The lags 2 and 3 of that
-grid, where part of the cells show a positive REOI, are examined in the
-[lag structure](#sec-lag-structure) below.
+[deliverable 3](deliverable_3_models.html#sec-grid). Every scenario of the
+compound exposure, with its odds ratios and the deaths attributed to it, is
+in [Scenarios of the compound exposure](deliverable_3_models.html#sec-scenarios)
+and, for three models and for every cause of death, in
+[Every scenario in each model](deliverable_3_models.html#sec-scenario-models).
+The lags 2 and 3 of the grid, where part of the cells show a positive REOI,
+are examined in the [lag structure](#sec-lag-structure). The analyses of this
+part are repeated for the scenario of best fit in
+[The exposure and the model chosen in deliverable 3](#sec-chosen).
+
+::::::
 
 # Lag structure: all the lags in one model {#sec-lag-structure}
 
@@ -876,7 +1225,11 @@ enters the models of this section is a proposal, marked `TO CONFIRM` in
 `config/config.yml`.
 :::
 
+:::::: {.panel-tabset .nav-pills}
+
 ## Why
+
+[]{#sec-lags-why .tab-anchor}
 
 The models of deliverable 3 and of the sensitivity analyses take one lag at a
 time: the exposure of the day of death, or of one, two or three days before.
@@ -908,6 +1261,8 @@ ratio is then adjusted for the other lags, and the sum of the coefficients
 gives a cumulative odds ratio over the window.
 
 ## Exposure categories
+
+[]{#sec-lags-categories .tab-anchor}
 
 ```{r}
 #| label: fig-compound
@@ -967,7 +1322,7 @@ ratio is `r pick("e11", "cumulative")` for days with both exposures,
 compares four consecutive days in the category with four consecutive days
 with neither exposure.
 
-### Interaction over the window
+### Interaction over the window {.unnumbered}
 
 ```{r}
 #| label: tbl-compound-interaction
@@ -1001,7 +1356,7 @@ for non-accidental mortality and
 cardiopulmonary mortality. Both intervals include zero: with the working
 definitions there is no additive interaction at any lag or over the window.
 
-### Across the definitions
+### Across the definitions {.unnumbered}
 
 The same model for the 15 heatwave definitions and the three cut-offs of the
 delivered ozone series, fitted twice: as above, and with the temperature of
@@ -1175,6 +1530,8 @@ heatwave definition and lag window fixed in advance.
 
 ## Temperature
 
+[]{#sec-lags-temperature .tab-anchor}
+
 A distributed lag non-linear model (package `dlnm`) of the daily maximum
 temperature, to see the association along the whole temperature scale instead
 of at one threshold.
@@ -1245,6 +1602,8 @@ mortality. As with the categories, the association is in lags 0 and 1.
 
 ## Ozone as a continuous exposure
 
+[]{#sec-lags-ozone .tab-anchor}
+
 Ozone per `r ozone_increment` ppb of the delivered 24-hour mean, with one
 coefficient per lag, alone and in the same model as the temperature
 cross-basis.
@@ -1308,6 +1667,8 @@ without it.
 
 ## What this adds
 
+[]{#sec-lags-adds .tab-anchor}
+
 1. The associations with heatwaves and high ozone are on the day of exposure
    and the day after. Lags 2 and 3 taken alone mix them with the exposure of
    the days before.
@@ -1334,6 +1695,8 @@ ozone; the same models can be run on the rebuilt series by changing
 
 ## Method checks
 
+[]{#sec-method-checks .tab-anchor}
+
 *Script: `tests/test_methods.R`, run here and at the start of every run of
 `Code/run_all.R`.*
 
@@ -1353,6 +1716,581 @@ association that is not there. They also confirm that the cross-basis of
 `dlnm` and a spline built by hand for each lag give the same cumulative odds
 ratios.
 
+::::::
+
+# The exposure and the model chosen in deliverable 3 {#sec-chosen}
+
+*Scripts: `Code/40_sensitivity_analyses.R` (tables
+`Output/Tables/sensitivity_chosen_adjustment_or.csv`,
+`sensitivity_chosen_adjustment_interaction.csv`,
+`sensitivity_chosen_adjustment_burden.csv`,
+`sensitivity_chosen_ozone_series.csv`,
+`sensitivity_chosen_temperature_series.csv`, and the rows of the exposure
+chosen in `sensitivity_flagged_days.csv` and `sensitivity_period.csv`),
+`Code/41_distributed_lag_models.R` (`lags_grid.csv`) and, of deliverable 3,
+`Code/33_exposure_model_choice.R` (`selection_exposures.csv`,
+`selection_fit.csv`). The methods:
+[The exposure and the model chosen](#sec-methods-chosen) of the methodology.*
+
+```{r}
+#| label: setup-chosen
+#| include: false
+heatwave_chosen <- method$heatwave_chosen
+ozone_flag_chosen <- method$ozone_chosen
+cutoff_chosen <- method$cutoff_chosen
+numeric_fits <- function(file) as_numeric_columns(read_table(file), "^(estimate|low|high|or)_")
+chosen_or <- read_table("sensitivity_chosen_adjustment_or.csv")
+chosen_int <- as_numeric_columns(read_table("sensitivity_chosen_adjustment_interaction.csv"),
+                                 "^(estimate|low|high)$")
+chosen_burden <- as_numeric_columns(read_table("sensitivity_chosen_adjustment_burden.csv"),
+                                    "^(expected|excess|attributable)")
+working_burden <- as_numeric_columns(read_table("sensitivity_adjustment_burden.csv"),
+                                     "^(expected|excess|attributable)")
+chosen_series <- numeric_fits("sensitivity_chosen_ozone_series.csv")
+chosen_temperature <- numeric_fits("sensitivity_chosen_temperature_series.csv")
+both_lag_grids <- numeric_fits("lags_grid.csv")
+design_fits <- as_numeric_columns(read_table("selection_fit.csv"), "^(or|reoi)")[
+  heatwave == heatwave_chosen & ozone == ozone_flag_chosen & outcome %in% method$outcomes]
+# Every table of the exposure chosen is of that exposure, with the variants of the working one
+stopifnot(
+  all(chosen_or$heatwave == heatwave_chosen), all(chosen_or$ozone == ozone_flag_chosen),
+  all(chosen_burden$heatwave == heatwave_chosen), all(chosen_burden$ozone == ozone_flag_chosen),
+  all(chosen_series$heatwave == heatwave_chosen),
+  all(sub("^.*_gt_p", "", chosen_series$ozone) == cutoff_chosen),
+  all(chosen_temperature$ozone == ozone_flag_chosen),
+  flagged_fits[definition == "chosen", all(heatwave == heatwave_chosen & ozone == ozone_flag_chosen)],
+  period_fits[definition == "chosen", all(heatwave == heatwave_chosen & ozone == ozone_flag_chosen)],
+  identical(unique(chosen_or$adjustment), unique(adjusted_or$adjustment)),
+  identical(unique(chosen_series$series), unique(series_fits$series)),
+  nrow(design_fits) == length(method$outcomes) * length(method$design_names) * 2
+)
+exposure_names <- c(
+  working = sprintf("Working: %s, ozone above P%s", heatwave_label(heatwave_main), cutoff_main),
+  chosen = sprintf("Chosen: %s, ozone above P%s", heatwave_label(heatwave_chosen), cutoff_chosen)
+)
+chosen_headline <- chosen_or[outcome == "non_accidental" & lag == lag_main]
+working_headline <- adjusted_or[outcome == "non_accidental" & lag == lag_main]
+headline_or <- function(table, adjustment_value, term_value) {
+  table[adjustment == adjustment_value & term == term_value, ci(or, or_low, or_high)]
+}
+includes_one <- function(table, adjustment_value, term_value) {
+  table[adjustment == adjustment_value & term == term_value, or_low <= 1]
+}
+excludes_zero <- function(low, high) low > 0 | high < 0
+none_or <- function(n) if (n == 0) "none" else as.character(n)
+deaths_ci <- function(estimate, low, high) ci(estimate, low, high, 0)
+```
+
+::: {.callout-warning}
+## Preliminary
+
+The exposure and the model of this part were chosen with the data of this
+study ([deliverable 3](deliverable_3_models.html#sec-choice)): they are the
+scenario and the design of best fit, not definitions fixed in advance. Which
+exposure gives the headline results is for the principal investigator to
+decide ([Points to settle](#sec-settle)).
+:::
+
+:::::: {.panel-tabset .nav-pills}
+
+## What is repeated
+
+[]{#sec-chosen-what .tab-anchor}
+
+```{r}
+#| label: chosen-what
+side <- flagged_fits[variant == "all" & lag == lag_main]
+exposure_days <- rbind(
+  cbind(definition = "working", working_burden[adjustment == "none" & lag == lag_main & category != "any",
+                                               .(outcome, category, exposure_days)]),
+  cbind(definition = "chosen", chosen_burden[adjustment == "none" & lag == lag_main & category != "any",
+                                             .(outcome, category, exposure_days)])
+)
+exposure_days <- dcast(exposure_days, definition + outcome ~ category, value.var = "exposure_days")
+setnames(exposure_days, names(category_labels), paste0("days_", names(category_labels)))
+side <- merge(side, exposure_days, by = c("definition", "outcome"))
+side <- side[order(match(definition, names(exposure_names)), match(outcome, method$outcomes))]
+stopifnot(nrow(side) == 2 * length(method$outcomes), !anyNA(side$days_e11))
+side_of <- function(definition_value, column) {
+  side[definition == definition_value & outcome == "non_accidental"][[column]]
+}
+```
+
+[Deliverable 3](deliverable_3_models.html#sec-choice-exposure) marks as the
+scenario of best fit heatwave `r heatwave_label(heatwave_chosen)` with ozone
+above the `r cutoff_chosen`th percentile, and as the model of best fit the
+`r method$design_names[[method$design_chosen]]`
+([the model chosen](deliverable_3_models.html#sec-choice-model)). The working
+definitions of this page are heatwave `r heatwave_label(heatwave_main)` with
+ozone above the `r cutoff_main`th percentile, in the case-crossover design of
+the plan. With the exposure chosen
+`r fmt(side_of("chosen", "days_e11"), 0)` municipality-days have both
+exposures at lag `r lag_main`, against
+`r fmt(side_of("working", "days_e11"), 0)` with the working definitions, and
+`r fmt(side_of("chosen", "days_e10"), 0)` are heatwave days without high
+ozone, against `r fmt(side_of("working", "days_e10"), 0)`.
+
+The tabs of this part repeat, for the exposure chosen, the analyses of
+[Sensitivity analyses](#sec-sensitivity) and of the
+[lag structure](#sec-lag-structure), and then show that exposure in the three
+designs of deliverable 3 ([what is repeated](#sec-methods-chosen) of the
+methodology lists them).
+
+::: {.wide-table}
+
+```{r}
+#| label: tbl-chosen-exposures
+#| tbl-cap: !expr 'sprintf("The working exposure and the exposure chosen in deliverable 3, case-crossover model without covariates, lag %d: municipality-days of the warm seasons in each category, deaths on them, odds ratios and REOI (95%% confidence interval).", lag_main)'
+kable(side[, .(exposure = exposure_names[definition], cause = cause_labels[outcome],
+               days_e10, days_e01, days_e11, deaths_e10, deaths_e01, deaths_e11,
+               e10 = ci(or_e10, or_low_e10, or_high_e10), e01 = ci(or_e01, or_low_e01, or_high_e01),
+               e11 = ci(or_e11, or_low_e11, or_high_e11), reoi = ci(estimate_reoi, low_reoi, high_reoi))],
+      format.args = list(big.mark = ","),
+      col.names = c("Exposure", "Cause", "Days, heatwave only", "Days, high ozone only", "Days, both",
+                    "Deaths, heatwave only", "Deaths, high ozone only", "Deaths, both",
+                    category_labels[["e10"]], category_labels[["e01"]], category_labels[["e11"]], "REOI"))
+```
+
+:::
+
+## Adjustment
+
+[]{#sec-chosen-adjustment .tab-anchor}
+
+The compound model of the exposure chosen with PM2.5, nitrogen dioxide and
+relative humidity as continuous covariates, one at a time and together, and
+with temperature, as in the
+[adjustment](#sec-methods-adjustment) of the working definitions. All the
+variants use the same deaths: the `r fmt(unique(chosen_headline$deaths), 0)`
+non-accidental deaths whose referent days have every covariate.
+
+```{r}
+#| label: fig-chosen-adjustment
+#| fig-cap: !expr 'sprintf("Odds ratios of non-accidental death by exposure category and adjustment, exposure chosen in deliverable 3 (%s, ozone above P%s), lag %d. Bars are 95%% confidence intervals.", heatwave_label(heatwave_chosen), cutoff_chosen, lag_main)'
+#| fig-height: 4
+plot_data <- chosen_headline[term %in% names(category_labels)]
+plot_data[, `:=`(category = category_factor(term),
+                 adjusted_for = factor(adjustment_label(adjustment), levels = rev(adjustment_levels)))]
+ggplot(plot_data, aes(or, adjusted_for, colour = category)) +
+  geom_vline(xintercept = 1, colour = ink$axis) +
+  geom_pointrange(aes(xmin = or_low, xmax = or_high), linewidth = 0.6, size = 0.35) +
+  facet_wrap(~category, nrow = 1) +
+  scale_colour_manual(values = colour_compound[levels(plot_data$category)], guide = "none") +
+  labs(x = "Odds ratio", y = NULL)
+```
+
+```{r}
+#| label: tbl-chosen-adjustment
+#| tbl-cap: !expr 'sprintf("Odds ratios (95%% confidence interval) by adjustment, exposure chosen in deliverable 3, lag %d.", lag_main)'
+table_data <- chosen_or[lag == lag_main & term %in% names(category_labels)]
+table_data[, `:=`(cause = cause_labels[outcome], category = category_factor(term),
+                  adjusted_for = factor(adjustment_label(adjustment), levels = adjustment_levels),
+                  value = ci(or, or_low, or_high))]
+kable(dcast(table_data, cause + adjusted_for ~ category, value.var = "value"),
+      col.names = c("Cause", "Adjusted for", levels(table_data$category)))
+```
+
+```{r}
+#| label: tbl-chosen-adjustment-reoi
+#| tbl-cap: !expr 'sprintf("REOI (95%% confidence interval) by adjustment and cause, exposure chosen in deliverable 3, lag %d.", lag_main)'
+reoi_data <- chosen_int[lag == lag_main & measure == "REOI"]
+reoi_data[, `:=`(cause = factor(cause_labels[outcome], levels = cause_labels[method$outcomes]),
+                 adjusted_for = factor(adjustment_label(adjustment), levels = adjustment_levels),
+                 value = ci(estimate, low, high))]
+kable(dcast(reoi_data, adjusted_for ~ cause, value.var = "value"),
+      col.names = c("Adjusted for", levels(droplevels(reoi_data$cause))))
+```
+
+```{r}
+#| label: tbl-chosen-adjustment-burden
+#| tbl-cap: !expr 'sprintf("Excess deaths (95%% confidence interval) attributed to each category of the exposure chosen with the odds ratios of each adjusted model, non-accidental mortality, lag %d, and their share of the deaths.", lag_main)'
+burden_data <- chosen_burden[outcome == "non_accidental" & lag == lag_main]
+burden_data[, `:=`(adjusted_for = factor(adjustment_label(adjustment), levels = adjustment_levels),
+                   value = deaths_ci(excess, excess_low, excess_high))]
+burden_wide <- dcast(burden_data, adjusted_for ~ category, value.var = "value")
+burden_wide <- merge(burden_wide, burden_data[category == "any", .(adjusted_for, pct = excess_pct_of_deaths)],
+                     by = "adjusted_for")
+kable(burden_wide[, .(adjusted_for, e10, e01, e11, any, pct)], digits = 2,
+      col.names = c("Adjusted for", category_labels[["e10"]], category_labels[["e01"]],
+                    category_labels[["e11"]], "The three together", "% of the deaths"))
+```
+
+```{r}
+#| label: chosen-adjustment-text
+chosen_reoi <- chosen_int[measure == "REOI"]
+any_excess <- function(table, adjustment_value) {
+  table[outcome == "non_accidental" & lag == lag_main & adjustment == adjustment_value & category == "any",
+        deaths_ci(excess, excess_low, excess_high)]
+}
+stopifnot(nrow(chosen_reoi) == length(method$outcomes) * length(method$lags) * uniqueN(chosen_or$adjustment))
+```
+
+With PM2.5, nitrogen dioxide and humidity in the model the odds ratio of the
+days with both exposures goes from `r headline_or(chosen_headline, "none", "e11")`
+to `r headline_or(chosen_headline, all_pollutants, "e11")`, that of the
+heatwave days without high ozone from
+`r headline_or(chosen_headline, "none", "e10")` to
+`r headline_or(chosen_headline, all_pollutants, "e10")` and that of the days
+of high ozone alone from `r headline_or(chosen_headline, "none", "e01")` to
+`r headline_or(chosen_headline, all_pollutants, "e01")`, whose interval
+`r if (includes_one(chosen_headline, all_pollutants, "e01")) "includes one" else "stays above one"`.
+The excess deaths of the three categories together go from
+`r any_excess(chosen_burden, "none")` to
+`r any_excess(chosen_burden, all_pollutants)`. With the working definitions
+the same adjustment takes the odds ratio of the days with both from
+`r headline_or(working_headline, "none", "e11")` to
+`r headline_or(working_headline, all_pollutants, "e11")` and the excess deaths from
+`r any_excess(working_burden, "none")` to
+`r any_excess(working_burden, all_pollutants)`. Across the
+`r nrow(chosen_reoi)` fits of the exposure chosen (two causes, four lags,
+`r uniqueN(chosen_or$adjustment)` adjustments) the interval of the REOI
+excludes zero in
+`r none_or(chosen_reoi[, sum(excludes_zero(low, high))])`.
+
+## Ozone series
+
+[]{#sec-chosen-ozone-series .tab-anchor}
+
+The model of the exposure chosen with each ozone series, each cut at the
+`r cutoff_chosen`th percentile of the municipality in that series.
+
+```{r}
+#| label: fig-chosen-series
+#| fig-cap: !expr 'sprintf("REOI by ozone series and lag, non-accidental mortality, heatwave %s with ozone above P%s. Bars are 95%% confidence intervals.", heatwave_label(heatwave_chosen), cutoff_chosen)'
+#| fig-height: 4.2
+chosen_series_levels <- unique(chosen_series$series_label)
+cs <- chosen_series[outcome == "non_accidental"]
+cs[, series_label := factor(series_label, levels = rev(chosen_series_levels))]
+ggplot(cs, aes(estimate_reoi, series_label)) +
+  geom_vline(xintercept = 0, colour = ink$axis) +
+  geom_pointrange(aes(xmin = low_reoi, xmax = high_reoi), colour = ramp_blue[6],
+                  linewidth = 0.5, size = 0.3) +
+  facet_wrap(~paste("Lag", lag), nrow = 1) +
+  labs(x = "REOI", y = NULL)
+```
+
+```{r}
+#| label: tbl-chosen-series
+#| tbl-cap: !expr 'sprintf("Odds ratios and REOI (95%% confidence interval) by ozone series, non-accidental mortality, exposure chosen in deliverable 3, lag %d.", lag_main)'
+kable(chosen_series[outcome == "non_accidental" & lag == lag_main,
+                    .(series_label, deaths_e11,
+                      e01 = ci(or_e01, or_low_e01, or_high_e01), e10 = ci(or_e10, or_low_e10, or_high_e10),
+                      e11 = ci(or_e11, or_low_e11, or_high_e11),
+                      reoi = ci(estimate_reoi, low_reoi, high_reoi))],
+      format.args = list(big.mark = ","),
+      col.names = c("Ozone series", "Deaths on days with both", category_labels[["e01"]],
+                    category_labels[["e10"]], category_labels[["e11"]], "REOI"))
+```
+
+```{r}
+#| label: chosen-series-range
+chosen_series_range <- chosen_series[, .(lowest = min(estimate_reoi), highest = max(estimate_reoi),
+                                         excluding_zero = sum(excludes_zero(low_reoi, high_reoi)), fits = .N)]
+chosen_series_both <- chosen_series[outcome == "non_accidental" & lag == lag_main, range(or_e11)]
+```
+
+Across the `r chosen_series_range$fits` fits (two causes, eight series, four
+lags) the REOI ranges from `r fmt(chosen_series_range$lowest, 3)` to
+`r fmt(chosen_series_range$highest, 3)` and its interval excludes zero in
+`r none_or(chosen_series_range$excluding_zero)`. For non-accidental mortality
+at lag `r lag_main` the odds ratio of the days with both exposures goes from
+`r fmt(chosen_series_both[1], 3)` to `r fmt(chosen_series_both[2], 3)` across
+the series.
+
+## Temperature series
+
+[]{#sec-chosen-temperature-series .tab-anchor}
+
+The model with the heatwave indicators of each temperature series and the
+ozone flag of the exposure chosen, for every heatwave definition
+([Temperature series](#sec-methods-temperature-series) of the methodology).
+
+```{r}
+#| label: chosen-temperature-series
+chosen_temperature[, series_label := factor(series_label, levels = unique(series_label[order(!is_main)]))]
+chosen_temperature[, definition := heatwave_label(heatwave)]
+chosen_temperature_headline <- chosen_temperature[outcome == "non_accidental" & lag == lag_main]
+chosen_temperature_pairs <- dcast(chosen_temperature, outcome + heatwave + lag ~ fifelse(is_main, "main", "other"),
+                                  value.var = c("estimate_reoi", "low_reoi", "high_reoi"))
+chosen_temperature_pairs[, differs := excludes_zero(low_reoi_main, high_reoi_main) !=
+                           excludes_zero(low_reoi_other, high_reoi_other)]
+stopifnot(nrow(chosen_temperature_headline[heatwave == heatwave_chosen]) == 2,
+          !anyNA(chosen_temperature_pairs$estimate_reoi_other))
+```
+
+```{r}
+#| label: fig-chosen-temperature-series
+#| fig-cap: !expr 'sprintf("REOI by heatwave definition with the heatwave indicators of each temperature series and ozone above P%s, non-accidental mortality, lag %d. Bars are 95%% confidence intervals.", cutoff_chosen, lag_main)'
+#| fig-height: 5.4
+# Values of this figure: tbl-chosen-temperature-series-definitions
+chosen_definition_levels <- heatwave_label(unique(chosen_temperature_headline$heatwave))
+ggplot(chosen_temperature_headline,
+       aes(estimate_reoi, factor(definition, levels = rev(chosen_definition_levels)), colour = series_label)) +
+  geom_vline(xintercept = 0, colour = ink$axis) +
+  geom_pointrange(aes(xmin = low_reoi, xmax = high_reoi), position = position_dodge(width = 0.6),
+                  linewidth = 0.5, size = 0.3) +
+  scale_colour_manual(values = setNames(c(ramp_blue[6], ramp_orange[5]),
+                                        levels(chosen_temperature_headline$series_label)),
+                      guide = guide_legend(reverse = TRUE)) +
+  labs(x = "REOI", y = NULL, colour = "Temperature series") +
+  theme(legend.position = "bottom")
+```
+
+```{r}
+#| label: tbl-chosen-temperature-series
+#| tbl-cap: !expr 'sprintf("Odds ratios and REOI (95%% confidence interval) with the heatwave indicator (%s) of each temperature series and ozone above P%s, non-accidental mortality, lag %d.", heatwave_label(heatwave_chosen), cutoff_chosen, lag_main)'
+kable(chosen_temperature_headline[heatwave == heatwave_chosen][order(!is_main),
+                                  .(series_label, deaths_e10, deaths_e11,
+                                    e01 = ci(or_e01, or_low_e01, or_high_e01),
+                                    e10 = ci(or_e10, or_low_e10, or_high_e10),
+                                    e11 = ci(or_e11, or_low_e11, or_high_e11),
+                                    reoi = ci(estimate_reoi, low_reoi, high_reoi))],
+      format.args = list(big.mark = ","),
+      col.names = c("Temperature series", "Deaths on heatwave days without high ozone",
+                    "Deaths on days with both", category_labels[["e01"]],
+                    category_labels[["e10"]], category_labels[["e11"]], "REOI"))
+```
+
+```{r}
+#| label: tbl-chosen-temperature-series-definitions
+#| tbl-cap: !expr 'sprintf("REOI (95%% confidence interval) by heatwave definition with the indicators of each temperature series and ozone above P%s, non-accidental mortality, lag %d.", cutoff_chosen, lag_main)'
+definitions_table <- dcast(chosen_temperature_headline[, .(definition = factor(definition, levels = chosen_definition_levels),
+                                                           series_label, value = ci(estimate_reoi, low_reoi, high_reoi))],
+                           definition ~ series_label, value.var = "value")
+kable(definitions_table, col.names = c("Heatwave definition", levels(chosen_temperature_headline$series_label)))
+```
+
+In the `r nrow(chosen_temperature_pairs)` pairs of fits (two causes,
+`r uniqueN(chosen_temperature$heatwave)` definitions, four lags) the REOI of
+the two series differs by at most
+`r fmt(chosen_temperature_pairs[, max(abs(estimate_reoi_main - estimate_reoi_other))], 3)`,
+and its interval excludes zero with one series and not with the other in
+`r none_or(sum(chosen_temperature_pairs$differs))`.
+
+## Days with few records and period
+
+[]{#sec-chosen-deaths .tab-anchor}
+
+The two analyses that change the deaths, for the exposure chosen: without the
+strata that hold a day with few death records
+([method](#sec-methods-flagged)) and with the deaths before the pandemic
+([method](#sec-methods-period)).
+
+```{r}
+#| label: fig-chosen-flagged-days
+#| fig-cap: "Odds ratios of non-accidental death by exposure category and lag, with all the strata and without the strata that hold a day with few death records. Exposure chosen in deliverable 3. Bars are 95% confidence intervals."
+#| fig-height: 4.2
+variant_figure(flagged_fits, "chosen")
+```
+
+```{r}
+#| label: tbl-chosen-flagged-days
+#| tbl-cap: "Odds ratios and REOI (95% confidence interval) with all the strata and without the strata that hold a day with few death records, by cause and lag. Exposure chosen in deliverable 3."
+variant_table(flagged_fits, "chosen")
+```
+
+`r variant_reading(variant_change(flagged_fits, "chosen"))`
+
+```{r}
+#| label: fig-chosen-period
+#| fig-cap: "Odds ratios of non-accidental death by exposure category and lag, with all the strata and with the deaths before the pandemic. Exposure chosen in deliverable 3. Bars are 95% confidence intervals."
+#| fig-height: 4.2
+variant_figure(period_fits, "chosen")
+```
+
+```{r}
+#| label: tbl-chosen-period
+#| tbl-cap: "Odds ratios and REOI (95% confidence interval) with all the strata and with the deaths before the pandemic, by cause and lag. Exposure chosen in deliverable 3."
+variant_table(period_fits, "chosen")
+```
+
+`r variant_reading(variant_change(period_fits, "chosen"))`
+
+## All the lags in one model
+
+[]{#sec-chosen-lags .tab-anchor}
+
+The rows of the exposure chosen in the grid of the
+[lag structure](#sec-lag-structure): the four lags of the three categories in
+one model, without and with the temperature of every lag, and the four days
+together.
+
+```{r}
+#| label: chosen-lags
+grid_adjustments <- c(none = "All the lags in one model", temperature = "All the lags and temperature")
+lag_names <- c(paste("Lag", method$lags), "Lags together")
+names(lag_names) <- c(method$lags, "cumulative")
+both_lags <- rbind(
+  cbind(definition = "working", both_lag_grids[heatwave == heatwave_main & ozone == ozone_flag_main]),
+  cbind(definition = "chosen", both_lag_grids[heatwave == heatwave_chosen & ozone == ozone_flag_chosen])
+)
+both_lags[, `:=`(exposure = factor(exposure_names[definition], levels = exposure_names),
+                 model = factor(grid_adjustments[adjustment], levels = grid_adjustments),
+                 lag_label = factor(lag_names[as.character(lag)], levels = lag_names))]
+chosen_lags <- both_lags[definition == "chosen"]
+stopifnot(!anyNA(both_lags$model), !anyNA(both_lags$lag_label), all(both_lags$estimable),
+          nrow(chosen_lags) == length(method$outcomes) * length(grid_adjustments) * length(lag_names))
+chosen_window <- chosen_lags[lag == "cumulative"]
+```
+
+```{r}
+#| label: fig-chosen-lags
+#| fig-cap: "REOI at each lag and over the four days together, from the model with all the lags, non-accidental mortality: the exposure chosen in deliverable 3 and the working definitions, without and with temperature in the model. Bars are 95% confidence intervals."
+#| fig-height: 4.4
+ggplot(both_lags[outcome == "non_accidental"],
+       aes(estimate_reoi, factor(lag_label, levels = rev(lag_names)), colour = exposure)) +
+  geom_vline(xintercept = 0, colour = ink$axis) +
+  geom_pointrange(aes(xmin = low_reoi, xmax = high_reoi), position = position_dodge(width = 0.6),
+                  linewidth = 0.5, size = 0.3) +
+  facet_wrap(~model, nrow = 1) +
+  scale_colour_manual(values = setNames(c(ramp_orange[5], ramp_blue[6]), exposure_names),
+                      guide = guide_legend(reverse = TRUE)) +
+  labs(x = "REOI", y = NULL, colour = NULL) +
+  theme(legend.position = "bottom")
+```
+
+```{r}
+#| label: tbl-chosen-lags
+#| tbl-cap: "Odds ratios and REOI (95% confidence interval) of the exposure chosen in deliverable 3 at each lag and over the four days together, from the model with all the lags, by cause, without and with temperature in the model."
+kable(chosen_lags[order(match(outcome, method$outcomes), model, lag_label),
+                  .(cause = cause_labels[outcome], model, lag_label,
+                    e10 = ci(or_e10, or_low_e10, or_high_e10), e01 = ci(or_e01, or_low_e01, or_high_e01),
+                    e11 = ci(or_e11, or_low_e11, or_high_e11), reoi = ci(estimate_reoi, low_reoi, high_reoi))],
+      col.names = c("Cause", "Model", "Lag", category_labels[["e10"]], category_labels[["e01"]],
+                    category_labels[["e11"]], "REOI"))
+```
+
+Over the four days together the REOI of the exposure chosen is
+`r chosen_window[outcome == "non_accidental" & adjustment == "none", ci(estimate_reoi, low_reoi, high_reoi)]`
+for non-accidental mortality
+(`r chosen_window[outcome == "non_accidental" & adjustment == "temperature", ci(estimate_reoi, low_reoi, high_reoi)]`
+with temperature in the model), and its interval excludes zero in
+`r none_or(chosen_lags[, sum(excludes_zero(low_reoi, high_reoi))])` of the
+`r nrow(chosen_lags)` rows of the table. The grid of every definition is in
+the [lag structure](#sec-lag-structure).
+
+## Design and covariates
+
+[]{#sec-chosen-designs .tab-anchor}
+
+The exposure chosen in the three designs of deliverable 3, each without
+covariates and with humidity and PM2.5 as natural cubic splines
+([each model](deliverable_3_models.html#sec-choice-model) of deliverable 3;
+*script: `Code/33_exposure_model_choice.R`*).
+
+```{r}
+#| label: chosen-designs
+covariate_names <- c(none = "No covariates", hum_pm25 = "Humidity and PM2.5")
+first_capital <- function(x) paste0(toupper(substring(x, 1, 1)), substring(x, 2))
+design_fits[, `:=`(design_label = factor(first_capital(method$design_names[design]),
+                                         levels = first_capital(method$design_names)),
+                   covariates = factor(covariate_names[adjustment], levels = covariate_names))]
+stopifnot(!anyNA(design_fits$design_label), !anyNA(design_fits$covariates))
+deciding_designs <- design_fits[outcome == method$deciding & estimable == TRUE]
+design_range <- function(adjustment_value, column) {
+  range_of <- deciding_designs[adjustment == adjustment_value, range(get(column))]
+  sprintf("%s to %s", fmt(range_of[1], 3), fmt(range_of[2], 3))
+}
+stopifnot(deciding_designs[, .N, by = adjustment][, all(N >= 2)])
+# The odds ratio of the days with both exposures: how far the designs are from one
+# another with the same covariates, and how far the covariates move it on average
+both_by <- deciding_designs[, .(spread = max(or_e11) - min(or_e11), mean = mean(or_e11)), by = adjustment]
+design_spread <- max(both_by$spread)
+covariate_shift <- abs(both_by[adjustment == "none", mean] - both_by[adjustment == "hum_pm25", mean])
+```
+
+```{r}
+#| label: fig-chosen-designs
+#| fig-cap: !expr 'sprintf("Odds ratios of %s death by exposure category, design and covariates, exposure chosen in deliverable 3, lag %d. Bars are 95%% confidence intervals.", tolower(cause_labels[[method$deciding]]), lag_main)'
+#| fig-height: 3.6
+design_long <- rbindlist(lapply(names(category_labels), function(term) {
+  deciding_designs[, .(design_label, covariates, category = category_factor(term),
+                       or = get(paste0("or_", term)), low = get(paste0("or_low_", term)),
+                       high = get(paste0("or_high_", term)))]
+}))
+ggplot(design_long, aes(or, factor(design_label, levels = rev(levels(design_label))), colour = covariates)) +
+  geom_vline(xintercept = 1, colour = ink$axis) +
+  geom_pointrange(aes(xmin = low, xmax = high), position = position_dodge(width = 0.6),
+                  linewidth = 0.5, size = 0.3) +
+  facet_wrap(~category, nrow = 1) +
+  scale_colour_manual(values = setNames(c(ramp_blue[6], ramp_orange[5]), covariate_names),
+                      guide = guide_legend(reverse = TRUE)) +
+  labs(x = "Odds ratio", y = NULL, colour = NULL) +
+  theme(legend.position = "bottom")
+```
+
+```{r}
+#| label: tbl-chosen-designs
+#| tbl-cap: !expr 'sprintf("Odds ratios and REOI (95%% confidence interval) of the exposure chosen in deliverable 3 by design and covariates, lag %d. A design without an estimate for a cause is left blank.", lag_main)'
+written <- function(estimable, estimate, low, high) fifelse(estimable, ci(estimate, low, high), "")
+kable(design_fits[order(match(outcome, method$outcomes), design_label, covariates),
+                  .(cause = cause_labels[outcome], design_label, covariates, deaths,
+                    e10 = written(estimable, or_e10, or_low_e10, or_high_e10),
+                    e01 = written(estimable, or_e01, or_low_e01, or_high_e01),
+                    e11 = written(estimable, or_e11, or_low_e11, or_high_e11),
+                    reoi = written(estimable, reoi, reoi_low, reoi_high))],
+      format.args = list(big.mark = ","),
+      col.names = c("Cause", "Design", "Covariates", "Deaths", category_labels[["e10"]],
+                    category_labels[["e01"]], category_labels[["e11"]], "REOI"))
+```
+
+For `r tolower(cause_labels[[method$deciding]])` mortality the odds ratio of
+the days with both exposures goes from `r design_range("none", "or_e11")`
+across the designs without covariates and from
+`r design_range("hum_pm25", "or_e11")` with humidity and PM2.5; that of high
+ozone alone from `r design_range("none", "or_e01")` and from
+`r design_range("hum_pm25", "or_e01")`. With the same covariates the designs
+differ by at most `r fmt(design_spread, 3)` in the odds ratio of the days
+with both exposures, and the covariates move it by
+`r fmt(covariate_shift, 3)` on average:
+`r if (covariate_shift > design_spread) "the covariates matter more than the design" else "the design matters as much as the covariates"`.
+
+## Reading
+
+[]{#sec-chosen-reading .tab-anchor}
+
+```{r}
+#| label: chosen-reading
+reoi_counts <- function(interactions) {
+  d <- interactions[measure == "REOI"]
+  sprintf("%s of %d", none_or(d[, sum(excludes_zero(low, high))]), nrow(d))
+}
+both_change <- function(table) {
+  d <- table[outcome == "non_accidental" & lag == lag_main & term == "e11"]
+  sprintf("%s to %s", fmt(d[adjustment == "none", or], 3), fmt(d[adjustment == all_pollutants, or], 3))
+}
+deaths_change <- function(fits) {
+  change <- variant_change(fits, "chosen")
+  sprintf("at most %s in the odds ratios and %s in the REOI", fmt(change$or, 3), fmt(change$reoi, 3))
+}
+```
+
+1. **Adjustment.** With PM2.5, nitrogen dioxide and humidity the odds ratio
+   of the days with both exposures goes from `r both_change(chosen_or)` with
+   the exposure chosen and from `r both_change(adjusted_or)` with the working
+   definitions (non-accidental mortality, lag `r lag_main`).
+2. **Additive interaction.** The interval of the REOI excludes zero in
+   `r reoi_counts(chosen_int)` adjusted fits of the exposure chosen and in
+   `r reoi_counts(adjusted_int)` of the working definitions.
+3. **Ozone and temperature series.** The REOI interval excludes zero in
+   `r none_or(chosen_series_range$excluding_zero)` of the
+   `r chosen_series_range$fits` fits by ozone series, and with one
+   temperature series and not with the other in
+   `r none_or(sum(chosen_temperature_pairs$differs))` of the
+   `r nrow(chosen_temperature_pairs)` pairs.
+4. **Deaths.** Without the strata of the days with few records the estimates
+   move by `r deaths_change(flagged_fits)`; with the deaths before the
+   pandemic, by `r deaths_change(period_fits)`.
+5. **Design.** Across the three designs the odds ratio of the days with both
+   exposures goes from `r design_range("none", "or_e11")` without covariates
+   and from `r design_range("hum_pm25", "or_e11")` with humidity and PM2.5.
+
+These are the same analyses as those of the working definitions, on an
+exposure that was chosen by its fit. They describe how stable its results
+are; they do not make the choice a definition fixed in advance.
+
+::::::
+
 # Publication figures {#sec-publication-figures}
 
 *Script: `Code/50_figures_publication.R`. Figures: the files `figure_*` of
@@ -1362,6 +2300,15 @@ ratios.
 PDF and as PNG at `r get_param("figures", "png_dpi")` dpi, in `Output/Figures`. The
 button under each figure saves the PNG file; the PDF files are in
 [`Output/Figures`](https://github.com/AmaruSimonAgueroJimenez/Heatwave-ozone-mortality-Chile/tree/main/Output/Figures) of the repository.
+
+Figures 1 to 7 and S1 to S3 use the working definitions and the model of the
+plan. Figures 8 and 9 show every scenario of the compound exposure with the
+model that deliverable 3 marks as that of best fit (the
+`r method$design_names[[method$design_chosen]]`), and figures S4 and S5 the
+same with the case-crossover model of the plan; the scenarios for each cause
+of death are in
+[deliverable 3](deliverable_3_models.html#sec-scenario-models), each with its
+PNG file.
 
 ```{r}
 #| label: tbl-figures
@@ -1374,9 +2321,13 @@ figure_content <- c(
   figure_5_attributable_deaths = "Excess deaths by year and by municipality",
   figure_6_lag_structure = "Single-lag and distributed-lag estimates",
   figure_7_adjustment = "Multi-pollutant adjustment",
+  figure_8_scenarios_odds_ratios = "Odds ratios in every scenario of the compound exposure, model chosen in deliverable 3",
+  figure_9_scenarios_excess_deaths = "Excess deaths in every scenario of the compound exposure, model chosen in deliverable 3",
   figure_s1_interaction_matrix_cardiopulmonary = "REOI across definitions, cardiopulmonary",
   figure_s2_interaction_matrix_all_lags = "REOI across definitions, all the lags in one model",
-  figure_s3_interaction_matrix_all_lags_temperature = "The same, with temperature in the model"
+  figure_s3_interaction_matrix_all_lags_temperature = "The same, with temperature in the model",
+  figure_s4_scenarios_odds_ratios_plan = "Odds ratios in every scenario, case-crossover model of the plan",
+  figure_s5_scenarios_excess_deaths_plan = "Excess deaths in every scenario, case-crossover model of the plan"
 )
 # Every figure the script wrote is in the list, and every figure of the list was written
 written <- sub("\\.pdf$", "", sort(list.files(dir_figures, pattern = "^figure_.*\\.pdf$")))
@@ -1394,6 +2345,35 @@ kable(data.table(file = sprintf("`%s.pdf` and `.png`", names(figure_content)), c
 knitr::include_graphics(file.path(dir_figures, paste0(names(figure_content), ".png")))
 ```
 
+# Points to settle {#sec-settle}
+
+Decisions that belong to the principal investigator, with what this page
+shows about each.
+
+::: {.wide-table}
+
+| Point | What the page shows | To decide |
+|:----------------|:--------------------------|:------------------|
+| Exposure of the headline results | Every sensitivity analysis for the working definitions ([Sensitivity analyses](#sec-sensitivity)) and for the scenario of best fit of deliverable 3 ([the exposure chosen](#sec-chosen)) | Which of the two gives the headline results and which stays as a sensitivity analysis, or another definition fixed in advance |
+| Model | The exposure chosen in the three designs of deliverable 3, without covariates and with humidity and PM2.5: [design and covariates](#sec-chosen-designs) | Whether the case-crossover design of the plan stays as the main model |
+| Adjustment for other pollutants and humidity | The odds ratios, the interaction and the excess deaths with PM2.5, nitrogen dioxide and humidity, for both exposures: [working definitions](#sec-adjustment), [exposure chosen](#sec-chosen-adjustment) | Whether the covariates stay as a sensitivity analysis, as in the plan, or enter the headline model; linear terms or splines |
+| Temperature in the model | The same models with a spline of the temperature of the day: [adjustment for temperature](#sec-adjustment-temperature) | Whether temperature enters the models, and in which form (`sensitivity: adjust_for_temperature`) |
+| Reference category | Three ozone levels, with the reference worded as in the plan: [reference category](#sec-reference) | One cut-off or two (`sensitivity: low_ozone_cutoff`) |
+| Ozone series | Eight series, at the cut-off of each exposure: [working definitions](#sec-ozone-series), [exposure chosen](#sec-chosen-ozone-series) | The delivered series or the one rebuilt from the hourly records, the 24-hour mean or the MDA8 of the plan, IDW or kriging |
+| Temperature series | The two series, for every heatwave definition: [working cut-off](#sec-temperature-series), [cut-off of the exposure chosen](#sec-chosen-temperature-series) | To confirm the series at one point of each municipality as the main one |
+| Days with few death records | The model without the strata that hold them: [working definitions](#sec-flagged-days), [exposure chosen](#sec-chosen-deaths) | To keep those days, to leave their strata out, or to ask the source of the records for the missing ones |
+| Months of the pandemic | The model on the deaths before the pandemic: [working definitions](#sec-period), [exposure chosen](#sec-chosen-deaths) | Whether the warm-season months of 2020 from March on stay in the analysis (`sensitivity: pandemic_start`) |
+| Primary lag and lag window | All the lags in one model, the grid of definitions over the window and the temperature curve: [lag structure](#sec-lag-structure), [exposure chosen](#sec-chosen-lags) | The primary lag, or the window, fixed before the results are read |
+| Mediation by ozone | Not analysed. The association of ozone is small once temperature is in the model: [what the lag structure adds](#sec-lags-adds) | Whether the secondary aim of the plan is pursued, with which mediator, lag and model |
+| Humidity | The delivered series, interpolated from the monitors ([deliverable 1](deliverable_1_exposure.html#sec-methods-delivered)). No other source has been used | Whether humidity is rebuilt from the hourly records or taken from a reanalysis, as a further sensitivity analysis |
+| Publication figures | Figures 1 to 7 with the working definitions; figures 8 and 9 with every scenario: [publication figures](#sec-publication-figures) | The figures of the article and the definitions they use |
+| Final technical report | Pending | Its contents, once the points above are settled |
+
+: Points to settle in this deliverable. {#tbl-settle}
+
+:::
+
+
 # R scripts {#sec-scripts}
 
 The scripts are in [`Code/`](https://github.com/AmaruSimonAgueroJimenez/Heatwave-ozone-mortality-Chile/tree/main/Code) of the repository.
@@ -1406,9 +2386,9 @@ folded below.
 
 | Script | Purpose |
 |---|---|
-| `Code/40_sensitivity_analyses.R` | Adjustment for PM2.5, NO2, humidity and temperature; three ozone levels; alternative ozone series. |
+| `Code/40_sensitivity_analyses.R` | Adjustment for PM2.5, NO2, humidity and temperature; three ozone levels; alternative ozone and temperature series; the days with few death records; the period before the pandemic; the same for the exposure chosen in deliverable 3. |
 | `Code/41_distributed_lag_models.R` | All the lags in one model: exposure categories (also over the grid of definitions), temperature (dlnm) and ozone. |
-| `Code/50_figures_publication.R` | Publication figures in PDF and PNG, drawn from the result tables. |
+| `Code/50_figures_publication.R` | Publication figures in PDF and PNG, drawn from the result tables: the working definitions, and every scenario of the compound exposure. |
 
 :::
 

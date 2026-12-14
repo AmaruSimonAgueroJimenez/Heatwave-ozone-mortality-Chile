@@ -283,7 +283,7 @@
     - Output/Figures/maps_attributable.html
 
 40_sensitivity_analyses.R:
-  needs: [10_exposure_temperature.R, 11_exposure_air_pollution.R, 13_exposure_merge_qc.R, 21_case_crossover_dataset.R, 30_models_main.R, 31_attributable_burden.R]
+  needs: [10_exposure_temperature.R, 11_exposure_air_pollution.R, 13_exposure_merge_qc.R, 21_case_crossover_dataset.R, 22_mortality_description.R, 30_models_main.R, 31_attributable_burden.R, 33_exposure_model_choice.R]
   writes:
     - Output/Tables/sensitivity_adjustment_or.csv
     - Output/Tables/sensitivity_adjustment_interaction.csv
@@ -292,6 +292,13 @@
     - Output/Tables/sensitivity_reference_interaction.csv
     - Output/Tables/sensitivity_ozone_series.csv
     - Output/Tables/sensitivity_temperature_series.csv
+    - Output/Tables/sensitivity_flagged_days.csv
+    - Output/Tables/sensitivity_period.csv
+    - Output/Tables/sensitivity_chosen_adjustment_or.csv
+    - Output/Tables/sensitivity_chosen_adjustment_interaction.csv
+    - Output/Tables/sensitivity_chosen_adjustment_burden.csv
+    - Output/Tables/sensitivity_chosen_ozone_series.csv
+    - Output/Tables/sensitivity_chosen_temperature_series.csv
 
 41_distributed_lag_models.R:
   needs: [13_exposure_merge_qc.R, 21_case_crossover_dataset.R]
@@ -304,7 +311,7 @@
     - Output/Tables/lags_ozone_or.csv
 
 50_figures_publication.R:
-  needs: [30_models_main.R, 31_attributable_burden.R, 40_sensitivity_analyses.R, 41_distributed_lag_models.R]
+  needs: [30_models_main.R, 31_attributable_burden.R, 33_exposure_model_choice.R, 40_sensitivity_analyses.R, 41_distributed_lag_models.R]
   writes:
     - Output/Figures/figure_1_odds_ratios_by_lag.pdf
     - Output/Figures/figure_1_odds_ratios_by_lag.png
@@ -320,10 +327,18 @@
     - Output/Figures/figure_6_lag_structure.png
     - Output/Figures/figure_7_adjustment.pdf
     - Output/Figures/figure_7_adjustment.png
+    - Output/Figures/figure_8_scenarios_odds_ratios.pdf
+    - Output/Figures/figure_8_scenarios_odds_ratios.png
+    - Output/Figures/figure_9_scenarios_excess_deaths.pdf
+    - Output/Figures/figure_9_scenarios_excess_deaths.png
     - Output/Figures/figure_s1_interaction_matrix_cardiopulmonary.pdf
     - Output/Figures/figure_s1_interaction_matrix_cardiopulmonary.png
     - Output/Figures/figure_s2_interaction_matrix_all_lags.pdf
     - Output/Figures/figure_s2_interaction_matrix_all_lags.png
     - Output/Figures/figure_s3_interaction_matrix_all_lags_temperature.pdf
     - Output/Figures/figure_s3_interaction_matrix_all_lags_temperature.png
+    - Output/Figures/figure_s4_scenarios_odds_ratios_plan.pdf
+    - Output/Figures/figure_s4_scenarios_odds_ratios_plan.png
+    - Output/Figures/figure_s5_scenarios_excess_deaths_plan.pdf
+    - Output/Figures/figure_s5_scenarios_excess_deaths_plan.png
     - Output/Figures/figures_session_info.txt

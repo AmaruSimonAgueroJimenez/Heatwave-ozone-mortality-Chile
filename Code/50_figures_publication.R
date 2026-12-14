@@ -5,7 +5,7 @@
 #   Output/Tables: models_main_or.csv, models_main_interaction.csv, models_grid.csv
 #     (script 30), burden_estimates.csv (script 31), sensitivity_adjustment_or.csv
 #     (script 40), lags_compound_or.csv, lags_grid.csv, lags_temperature_curve.csv
-#     (script 41)
+#     (script 41), selection_fit.csv, selection_burden.csv (script 33)
 #   config/metropolitan_region.geojson and config/urban_sectors.geojson, the
 #     polygons of the map, and config/municipality_abbreviations.csv
 # Outputs, in Output/Figures
@@ -16,9 +16,13 @@
 #   figure_5_attributable_deaths         excess deaths by year and by municipality
 #   figure_6_lag_structure               single-lag and distributed-lag estimates
 #   figure_7_adjustment                  multi-pollutant adjustment
+#   figure_8_scenarios_odds_ratios       odds ratios in every scenario of the compound exposure,
+#   figure_9_scenarios_excess_deaths       and the excess deaths, with the model chosen in script 33
 #   figure_s1_interaction_matrix_cardiopulmonary
 #   figure_s2_interaction_matrix_all_lags   the same matrix from the model with all the lags
 #   figure_s3_interaction_matrix_all_lags_temperature   and with temperature in that model
+#   figure_s4_scenarios_odds_ratios_plan    figures 8 and 9 with the case-crossover model of
+#   figure_s5_scenarios_excess_deaths_plan    the plan
 #
 # Every figure is drawn from a saved table: no model is fitted here, and each
 # number in a figure can be found in the table named in its block.
@@ -283,5 +287,77 @@ figure_7 <- ggplot(adjustment, aes(or, adjusted_for, colour = category)) +
   scale_colour_manual(values = colour_compound[levels(adjustment$category)], guide = "none") +
   labs(x = paste0("Odds ratio (95% CI), lag ", lag_main), y = NULL)
 save_figure(figure_7, "figure_7_adjustment", width_double, 65)
+
+# ---- Figures 8 and 9. Every scenario of the compound exposure -------------------
+# Tables: selection_fit.csv (odds ratios) and selection_burden.csv (excess deaths)
+# of script 33, first outcome of the choice, lag of the choice, without covariates.
+# Figures 8 and 9: the design that the rule of script 33 keeps for the exposure it
+# chooses. Figures S4 and S5: the case-crossover design of the plan. A scenario is
+# drawn when the model has an estimate and every category has enough deaths
+# (scenarios: min_deaths_per_category), as in the report.
+
+selection_outcome <- unlist(get_param("selection", "outcomes"))[1]
+scenario_fits <- as_numeric_columns(read_table("selection_fit.csv"), "^or_")[
+  outcome == selection_outcome & adjustment == "none"]
+scenario_deaths <- as_numeric_columns(read_table("selection_burden.csv"), "^excess")[
+  outcome == selection_outcome & adjustment == "none" & category != "any"]
+design_chosen <- scenario_fits[best == TRUE & chosen == TRUE, design]
+design_labels <- c(case_crossover = "case-crossover", two_stage = "two-stage time series",
+                   case_time_series = "case time series")
+stopifnot(length(design_chosen) == 1, design_chosen %in% names(design_labels),
+          "case_crossover" %in% scenario_fits$design)
+scenario_axes <- function(d) {
+  d[, `:=`(definition = factor(heatwave_label(heatwave), levels = rev(heatwave_label(unique(grid$heatwave)))),
+           cutoff = factor(paste0("Ozone above P", sub(".*_gt_p", "", ozone))))]
+  stopifnot(!anyNA(d$definition))
+  d
+}
+# The scenarios of a design that are drawn, one row per scenario
+scenarios_drawn <- function(design_value) {
+  d <- scenario_fits[design == design_value & estimable == TRUE & enough_deaths == TRUE]
+  stopifnot(nrow(d) > 0, anyDuplicated(d[, .(heatwave, ozone)]) == 0)
+  d
+}
+scenario_or_figure <- function(design_value) {
+  d <- scenarios_drawn(design_value)
+  long <- rbindlist(lapply(names(category_labels), function(term) {
+    d[, .(heatwave, ozone, category = category_factor(term), or = get(paste0("or_", term)),
+          low = get(paste0("or_low_", term)), high = get(paste0("or_high_", term)))]
+  }))
+  ggplot(scenario_axes(long), aes(or, definition, colour = category)) +
+    geom_vline(xintercept = 1, colour = ink$axis, linewidth = 0.3) +
+    geom_pointrange(aes(xmin = low, xmax = high), position = position_dodge(width = 0.7),
+                    linewidth = line_width, size = point_size) +
+    facet_wrap(~cutoff, nrow = 1, drop = FALSE) +
+    scale_colour_manual(values = colour_compound[levels(long$category)]) +
+    scale_x_log10(breaks = c(0.5, 0.7, 0.8, 1, 1.25, 1.5, 2)) +
+    scale_y_discrete(drop = FALSE) +
+    labs(x = paste0("Odds ratio (95% CI, log scale), lag ", lag_main, ", ", design_labels[[design_value]],
+                    " model"),
+         y = "Heatwave definition (threshold, minimum duration)", colour = NULL) +
+    theme(legend.position = "top")
+}
+scenario_deaths_figure <- function(design_value) {
+  d <- merge(scenario_deaths[design == design_value], scenarios_drawn(design_value)[, .(heatwave, ozone)],
+             by = c("heatwave", "ozone"))
+  stopifnot(nrow(d) == nrow(scenarios_drawn(design_value)) * length(category_labels))
+  d[, category := category_factor(category)]
+  ggplot(scenario_axes(d), aes(excess, definition, colour = category)) +
+    geom_vline(xintercept = 0, colour = ink$axis, linewidth = 0.3) +
+    geom_pointrange(aes(xmin = excess_low, xmax = excess_high), position = position_dodge(width = 0.7),
+                    linewidth = line_width, size = point_size) +
+    facet_wrap(~cutoff, nrow = 1, drop = FALSE) +
+    scale_colour_manual(values = colour_compound[levels(d$category)]) +
+    scale_x_continuous(labels = scales::comma) +
+    scale_y_discrete(drop = FALSE) +
+    labs(x = paste0("Excess deaths (95% CI), lag ", lag_main, ", ", design_labels[[design_value]], " model"),
+         y = "Heatwave definition (threshold, minimum duration)", colour = NULL) +
+    theme(legend.position = "top")
+}
+save_figure(scenario_or_figure(design_chosen), "figure_8_scenarios_odds_ratios", width_double, 150)
+save_figure(scenario_deaths_figure(design_chosen), "figure_9_scenarios_excess_deaths", width_double, 150)
+save_figure(scenario_or_figure("case_crossover"), "figure_s4_scenarios_odds_ratios_plan", width_double, 150)
+save_figure(scenario_deaths_figure("case_crossover"), "figure_s5_scenarios_excess_deaths_plan",
+            width_double, 150)
 
 write_session_info(file.path(dir_figures, "figures_session_info.txt"))

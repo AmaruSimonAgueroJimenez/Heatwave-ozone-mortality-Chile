@@ -5826,9 +5826,15 @@ shows about each.
 
 - [Sensitivity analyses](deliverable_4_sensitivity.html#sec-sensitivity):
   adjustment for PM2.5, nitrogen dioxide, humidity and temperature, three
-  ozone levels, alternative ozone series.
+  ozone levels, alternative ozone and temperature series, the days with few
+  death records and the period before the pandemic.
 - [Lag structure](deliverable_4_sensitivity.html#sec-lag-structure): all the
   lags in one model, and the distributed lag non-linear model of temperature.
+- [The exposure and the model chosen](deliverable_4_sensitivity.html#sec-chosen):
+  those analyses for the [exposure of best fit](#sec-choice-exposure), and
+  that exposure in the three designs with and without covariates.
+- [Publication figures](deliverable_4_sensitivity.html#sec-publication-figures):
+  the odds ratios and the excess deaths of every scenario, as PDF and PNG.
 
 Not done: the mediation of the heatwave effect by ozone (secondary aim of the
 plan), and the choice of the primary lag and of the headline definitions,

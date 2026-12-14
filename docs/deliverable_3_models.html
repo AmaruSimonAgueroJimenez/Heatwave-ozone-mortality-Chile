@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Amaru Agüero Jiménez">
-<meta name="dcterms.date" content="2026-12-10">
+<meta name="dcterms.date" content="2026-12-14">
 
 <title>Deliverable 3: main models, additive interaction and mortality burden</title>
 <style>
@@ -422,7 +422,7 @@ text-transform: uppercase; margin-left: 0.6rem; }
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 10, 2026</p>
+      <p class="date">December 14, 2026</p>
     </div>
   </div>
   
@@ -55746,8 +55746,10 @@ Table 74: Points to settle.
 <section id="sec-continued" class="level1" data-number="10">
 <h1 data-number="10"><span class="header-section-number">10</span> Continued in deliverable 4</h1>
 <ul>
-<li><a href="deliverable_4_sensitivity.html#sec-sensitivity">Sensitivity analyses</a>: adjustment for PM2.5, nitrogen dioxide, humidity and temperature, three ozone levels, alternative ozone series.</li>
+<li><a href="deliverable_4_sensitivity.html#sec-sensitivity">Sensitivity analyses</a>: adjustment for PM2.5, nitrogen dioxide, humidity and temperature, three ozone levels, alternative ozone and temperature series, the days with few death records and the period before the pandemic.</li>
 <li><a href="deliverable_4_sensitivity.html#sec-lag-structure">Lag structure</a>: all the lags in one model, and the distributed lag non-linear model of temperature.</li>
+<li><a href="deliverable_4_sensitivity.html#sec-chosen">The exposure and the model chosen</a>: those analyses for the <a href="#sec-choice-exposure">exposure of best fit</a>, and that exposure in the three designs with and without covariates.</li>
+<li><a href="deliverable_4_sensitivity.html#sec-publication-figures">Publication figures</a>: the odds ratios and the excess deaths of every scenario, as PDF and PNG.</li>
 </ul>
 <p>Not done: the mediation of the heatwave effect by ozone (secondary aim of the plan), and the choice of the primary lag and of the headline definitions, which belong to the principal investigator (<a href="#sec-settle">Points to settle</a>).</p>
 </section>
@@ -64880,71 +64882,77 @@ content: attr(data-tab-title); display: block; margin: 1.2rem 0 0.6rem; font-siz
 <span id="cb127-6134"><a href="#cb127-6134" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb127-6135"><a href="#cb127-6135" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Sensitivity analyses</span><span class="co">](deliverable_4_sensitivity.html#sec-sensitivity)</span>:</span>
 <span id="cb127-6136"><a href="#cb127-6136" aria-hidden="true" tabindex="-1"></a>  adjustment for PM2.5, nitrogen dioxide, humidity and temperature, three</span>
-<span id="cb127-6137"><a href="#cb127-6137" aria-hidden="true" tabindex="-1"></a>  ozone levels, alternative ozone series.</span>
-<span id="cb127-6138"><a href="#cb127-6138" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Lag structure</span><span class="co">](deliverable_4_sensitivity.html#sec-lag-structure)</span>: all the</span>
-<span id="cb127-6139"><a href="#cb127-6139" aria-hidden="true" tabindex="-1"></a>  lags in one model, and the distributed lag non-linear model of temperature.</span>
-<span id="cb127-6140"><a href="#cb127-6140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb127-6141"><a href="#cb127-6141" aria-hidden="true" tabindex="-1"></a>Not done: the mediation of the heatwave effect by ozone (secondary aim of the</span>
-<span id="cb127-6142"><a href="#cb127-6142" aria-hidden="true" tabindex="-1"></a>plan), and the choice of the primary lag and of the headline definitions,</span>
-<span id="cb127-6143"><a href="#cb127-6143" aria-hidden="true" tabindex="-1"></a>which belong to the principal investigator (<span class="co">[</span><span class="ot">Points to settle</span><span class="co">](#sec-settle)</span>).</span>
-<span id="cb127-6144"><a href="#cb127-6144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb127-6145"><a href="#cb127-6145" aria-hidden="true" tabindex="-1"></a><span class="fu"># R scripts {#sec-scripts}</span></span>
+<span id="cb127-6137"><a href="#cb127-6137" aria-hidden="true" tabindex="-1"></a>  ozone levels, alternative ozone and temperature series, the days with few</span>
+<span id="cb127-6138"><a href="#cb127-6138" aria-hidden="true" tabindex="-1"></a>  death records and the period before the pandemic.</span>
+<span id="cb127-6139"><a href="#cb127-6139" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Lag structure</span><span class="co">](deliverable_4_sensitivity.html#sec-lag-structure)</span>: all the</span>
+<span id="cb127-6140"><a href="#cb127-6140" aria-hidden="true" tabindex="-1"></a>  lags in one model, and the distributed lag non-linear model of temperature.</span>
+<span id="cb127-6141"><a href="#cb127-6141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">The exposure and the model chosen</span><span class="co">](deliverable_4_sensitivity.html#sec-chosen)</span>:</span>
+<span id="cb127-6142"><a href="#cb127-6142" aria-hidden="true" tabindex="-1"></a>  those analyses for the <span class="co">[</span><span class="ot">exposure of best fit</span><span class="co">](#sec-choice-exposure)</span>, and</span>
+<span id="cb127-6143"><a href="#cb127-6143" aria-hidden="true" tabindex="-1"></a>  that exposure in the three designs with and without covariates.</span>
+<span id="cb127-6144"><a href="#cb127-6144" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Publication figures</span><span class="co">](deliverable_4_sensitivity.html#sec-publication-figures)</span>:</span>
+<span id="cb127-6145"><a href="#cb127-6145" aria-hidden="true" tabindex="-1"></a>  the odds ratios and the excess deaths of every scenario, as PDF and PNG.</span>
 <span id="cb127-6146"><a href="#cb127-6146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb127-6147"><a href="#cb127-6147" aria-hidden="true" tabindex="-1"></a>The scripts are in <span class="co">[</span><span class="ot">`Code/`</span><span class="co">](https://github.com/AmaruSimonAgueroJimenez/Heatwave-ozone-mortality-Chile/tree/main/Code)</span> of the repository.</span>
-<span id="cb127-6148"><a href="#cb127-6148" aria-hidden="true" tabindex="-1"></a><span class="in">`Code/run_all.R`</span> runs them in order and this page reads their outputs; a</span>
-<span id="cb127-6149"><a href="#cb127-6149" aria-hidden="true" tabindex="-1"></a>script that has not been run is run when the page is rendered</span>
-<span id="cb127-6150"><a href="#cb127-6150" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">Workflow and scripts</span><span class="co">](#sec-methods-workflow)</span>). The code of each one is</span>
-<span id="cb127-6151"><a href="#cb127-6151" aria-hidden="true" tabindex="-1"></a>folded below.</span>
+<span id="cb127-6147"><a href="#cb127-6147" aria-hidden="true" tabindex="-1"></a>Not done: the mediation of the heatwave effect by ozone (secondary aim of the</span>
+<span id="cb127-6148"><a href="#cb127-6148" aria-hidden="true" tabindex="-1"></a>plan), and the choice of the primary lag and of the headline definitions,</span>
+<span id="cb127-6149"><a href="#cb127-6149" aria-hidden="true" tabindex="-1"></a>which belong to the principal investigator (<span class="co">[</span><span class="ot">Points to settle</span><span class="co">](#sec-settle)</span>).</span>
+<span id="cb127-6150"><a href="#cb127-6150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb127-6151"><a href="#cb127-6151" aria-hidden="true" tabindex="-1"></a><span class="fu"># R scripts {#sec-scripts}</span></span>
 <span id="cb127-6152"><a href="#cb127-6152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb127-6153"><a href="#cb127-6153" aria-hidden="true" tabindex="-1"></a>::: {.no-download}</span>
-<span id="cb127-6154"><a href="#cb127-6154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb127-6155"><a href="#cb127-6155" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Script <span class="pp">|</span> Purpose <span class="pp">|</span></span>
-<span id="cb127-6156"><a href="#cb127-6156" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb127-6157"><a href="#cb127-6157" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Code/30_models_main.R`</span> <span class="pp">|</span> Conditional logistic regression, compound exposure and additive interaction, by cause, age and sex, and over the grid of definitions. <span class="pp">|</span></span>
-<span id="cb127-6158"><a href="#cb127-6158" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Code/31_attributable_burden.R`</span> <span class="pp">|</span> Excess deaths attributable to heatwave only, high ozone only and both, by municipality, year and age group. <span class="pp">|</span></span>
-<span id="cb127-6159"><a href="#cb127-6159" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Code/32_compound_scenarios.R`</span> <span class="pp">|</span> Every scenario of the compound exposure (heatwave definition and ozone cut-off), for every cause: odds ratios, each exposure at each level of the other, additive interaction, attributable fractions and attributable deaths, with the days with both exposures split into heatwave, ozone and interaction. <span class="pp">|</span></span>
-<span id="cb127-6160"><a href="#cb127-6160" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Code/33_exposure_model_choice.R`</span> <span class="pp">|</span> Every scenario fitted with the models of the two reference studies and with a model of another type: fit of each scenario within each model, the exposure chosen and its stability with one warm season left out, the designs compared with the same covariates, and the exposure of a later day as a negative control. Then the exposure chosen in each model for every cause of death, with the deaths attributable to it, in all and in each municipality, and the deaths attributable to every scenario in each model, for every cause of death. <span class="pp">|</span></span>
-<span id="cb127-6161"><a href="#cb127-6161" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Code/34_result_maps.R`</span> <span class="pp">|</span> The maps of the days of each category of the compound exposure and of the deaths each model attributes to them, by municipality: what each map shows, its values and the files that <span class="in">`docs/_maps.html`</span> paints. <span class="pp">|</span></span>
-<span id="cb127-6162"><a href="#cb127-6162" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Code/19_exposure_maps.R`</span> <span class="pp">|</span> The maps of the heatwaves and of the ozone. Its code is in <span class="co">[</span><span class="ot">deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-scripts)</span>. <span class="pp">|</span></span>
-<span id="cb127-6163"><a href="#cb127-6163" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Code/40_sensitivity_analyses.R`</span> <span class="pp">|</span> The burden with the odds ratios of the adjusted models. Its code is in <span class="co">[</span><span class="ot">deliverable 4</span><span class="co">](deliverable_4_sensitivity.html#sec-scripts)</span>. <span class="pp">|</span></span>
-<span id="cb127-6164"><a href="#cb127-6164" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb127-6165"><a href="#cb127-6165" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb127-6166"><a href="#cb127-6166" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb127-6169"><a href="#cb127-6169" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb127-6170"><a href="#cb127-6170" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb127-6171"><a href="#cb127-6171" aria-hidden="true" tabindex="-1"></a><span class="co">#| file: ../Code/30_models_main.R</span></span>
-<span id="cb127-6172"><a href="#cb127-6172" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: &quot;Code/30_models_main.R&quot;</span></span>
-<span id="cb127-6173"><a href="#cb127-6173" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb127-6174"><a href="#cb127-6174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb127-6177"><a href="#cb127-6177" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb127-6178"><a href="#cb127-6178" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb127-6179"><a href="#cb127-6179" aria-hidden="true" tabindex="-1"></a><span class="co">#| file: ../Code/31_attributable_burden.R</span></span>
-<span id="cb127-6180"><a href="#cb127-6180" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: &quot;Code/31_attributable_burden.R&quot;</span></span>
-<span id="cb127-6181"><a href="#cb127-6181" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb127-6182"><a href="#cb127-6182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb127-6185"><a href="#cb127-6185" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb127-6186"><a href="#cb127-6186" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb127-6187"><a href="#cb127-6187" aria-hidden="true" tabindex="-1"></a><span class="co">#| file: ../Code/32_compound_scenarios.R</span></span>
-<span id="cb127-6188"><a href="#cb127-6188" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: &quot;Code/32_compound_scenarios.R&quot;</span></span>
-<span id="cb127-6189"><a href="#cb127-6189" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb127-6190"><a href="#cb127-6190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb127-6193"><a href="#cb127-6193" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb127-6194"><a href="#cb127-6194" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb127-6195"><a href="#cb127-6195" aria-hidden="true" tabindex="-1"></a><span class="co">#| file: ../Code/33_exposure_model_choice.R</span></span>
-<span id="cb127-6196"><a href="#cb127-6196" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: &quot;Code/33_exposure_model_choice.R&quot;</span></span>
-<span id="cb127-6197"><a href="#cb127-6197" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb127-6198"><a href="#cb127-6198" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb127-6201"><a href="#cb127-6201" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb127-6202"><a href="#cb127-6202" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb127-6203"><a href="#cb127-6203" aria-hidden="true" tabindex="-1"></a><span class="co">#| file: ../Code/34_result_maps.R</span></span>
-<span id="cb127-6204"><a href="#cb127-6204" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: &quot;Code/34_result_maps.R&quot;</span></span>
-<span id="cb127-6205"><a href="#cb127-6205" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb127-6206"><a href="#cb127-6206" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb127-6209"><a href="#cb127-6209" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb127-6210"><a href="#cb127-6210" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: session</span></span>
-<span id="cb127-6211"><a href="#cb127-6211" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: &quot;Session information&quot;</span></span>
-<span id="cb127-6212"><a href="#cb127-6212" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
-<span id="cb127-6213"><a href="#cb127-6213" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb127-6153"><a href="#cb127-6153" aria-hidden="true" tabindex="-1"></a>The scripts are in <span class="co">[</span><span class="ot">`Code/`</span><span class="co">](https://github.com/AmaruSimonAgueroJimenez/Heatwave-ozone-mortality-Chile/tree/main/Code)</span> of the repository.</span>
+<span id="cb127-6154"><a href="#cb127-6154" aria-hidden="true" tabindex="-1"></a><span class="in">`Code/run_all.R`</span> runs them in order and this page reads their outputs; a</span>
+<span id="cb127-6155"><a href="#cb127-6155" aria-hidden="true" tabindex="-1"></a>script that has not been run is run when the page is rendered</span>
+<span id="cb127-6156"><a href="#cb127-6156" aria-hidden="true" tabindex="-1"></a>(<span class="co">[</span><span class="ot">Workflow and scripts</span><span class="co">](#sec-methods-workflow)</span>). The code of each one is</span>
+<span id="cb127-6157"><a href="#cb127-6157" aria-hidden="true" tabindex="-1"></a>folded below.</span>
+<span id="cb127-6158"><a href="#cb127-6158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb127-6159"><a href="#cb127-6159" aria-hidden="true" tabindex="-1"></a>::: {.no-download}</span>
+<span id="cb127-6160"><a href="#cb127-6160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb127-6161"><a href="#cb127-6161" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Script <span class="pp">|</span> Purpose <span class="pp">|</span></span>
+<span id="cb127-6162"><a href="#cb127-6162" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb127-6163"><a href="#cb127-6163" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Code/30_models_main.R`</span> <span class="pp">|</span> Conditional logistic regression, compound exposure and additive interaction, by cause, age and sex, and over the grid of definitions. <span class="pp">|</span></span>
+<span id="cb127-6164"><a href="#cb127-6164" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Code/31_attributable_burden.R`</span> <span class="pp">|</span> Excess deaths attributable to heatwave only, high ozone only and both, by municipality, year and age group. <span class="pp">|</span></span>
+<span id="cb127-6165"><a href="#cb127-6165" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Code/32_compound_scenarios.R`</span> <span class="pp">|</span> Every scenario of the compound exposure (heatwave definition and ozone cut-off), for every cause: odds ratios, each exposure at each level of the other, additive interaction, attributable fractions and attributable deaths, with the days with both exposures split into heatwave, ozone and interaction. <span class="pp">|</span></span>
+<span id="cb127-6166"><a href="#cb127-6166" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Code/33_exposure_model_choice.R`</span> <span class="pp">|</span> Every scenario fitted with the models of the two reference studies and with a model of another type: fit of each scenario within each model, the exposure chosen and its stability with one warm season left out, the designs compared with the same covariates, and the exposure of a later day as a negative control. Then the exposure chosen in each model for every cause of death, with the deaths attributable to it, in all and in each municipality, and the deaths attributable to every scenario in each model, for every cause of death. <span class="pp">|</span></span>
+<span id="cb127-6167"><a href="#cb127-6167" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Code/34_result_maps.R`</span> <span class="pp">|</span> The maps of the days of each category of the compound exposure and of the deaths each model attributes to them, by municipality: what each map shows, its values and the files that <span class="in">`docs/_maps.html`</span> paints. <span class="pp">|</span></span>
+<span id="cb127-6168"><a href="#cb127-6168" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Code/19_exposure_maps.R`</span> <span class="pp">|</span> The maps of the heatwaves and of the ozone. Its code is in <span class="co">[</span><span class="ot">deliverable 1</span><span class="co">](deliverable_1_exposure.html#sec-scripts)</span>. <span class="pp">|</span></span>
+<span id="cb127-6169"><a href="#cb127-6169" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Code/40_sensitivity_analyses.R`</span> <span class="pp">|</span> The burden with the odds ratios of the adjusted models. Its code is in <span class="co">[</span><span class="ot">deliverable 4</span><span class="co">](deliverable_4_sensitivity.html#sec-scripts)</span>. <span class="pp">|</span></span>
+<span id="cb127-6170"><a href="#cb127-6170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb127-6171"><a href="#cb127-6171" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb127-6172"><a href="#cb127-6172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb127-6175"><a href="#cb127-6175" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb127-6176"><a href="#cb127-6176" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb127-6177"><a href="#cb127-6177" aria-hidden="true" tabindex="-1"></a><span class="co">#| file: ../Code/30_models_main.R</span></span>
+<span id="cb127-6178"><a href="#cb127-6178" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: &quot;Code/30_models_main.R&quot;</span></span>
+<span id="cb127-6179"><a href="#cb127-6179" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb127-6180"><a href="#cb127-6180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb127-6183"><a href="#cb127-6183" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb127-6184"><a href="#cb127-6184" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb127-6185"><a href="#cb127-6185" aria-hidden="true" tabindex="-1"></a><span class="co">#| file: ../Code/31_attributable_burden.R</span></span>
+<span id="cb127-6186"><a href="#cb127-6186" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: &quot;Code/31_attributable_burden.R&quot;</span></span>
+<span id="cb127-6187"><a href="#cb127-6187" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb127-6188"><a href="#cb127-6188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb127-6191"><a href="#cb127-6191" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb127-6192"><a href="#cb127-6192" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb127-6193"><a href="#cb127-6193" aria-hidden="true" tabindex="-1"></a><span class="co">#| file: ../Code/32_compound_scenarios.R</span></span>
+<span id="cb127-6194"><a href="#cb127-6194" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: &quot;Code/32_compound_scenarios.R&quot;</span></span>
+<span id="cb127-6195"><a href="#cb127-6195" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb127-6196"><a href="#cb127-6196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb127-6199"><a href="#cb127-6199" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb127-6200"><a href="#cb127-6200" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb127-6201"><a href="#cb127-6201" aria-hidden="true" tabindex="-1"></a><span class="co">#| file: ../Code/33_exposure_model_choice.R</span></span>
+<span id="cb127-6202"><a href="#cb127-6202" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: &quot;Code/33_exposure_model_choice.R&quot;</span></span>
+<span id="cb127-6203"><a href="#cb127-6203" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb127-6204"><a href="#cb127-6204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb127-6207"><a href="#cb127-6207" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb127-6208"><a href="#cb127-6208" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb127-6209"><a href="#cb127-6209" aria-hidden="true" tabindex="-1"></a><span class="co">#| file: ../Code/34_result_maps.R</span></span>
+<span id="cb127-6210"><a href="#cb127-6210" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: &quot;Code/34_result_maps.R&quot;</span></span>
+<span id="cb127-6211"><a href="#cb127-6211" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb127-6212"><a href="#cb127-6212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb127-6215"><a href="#cb127-6215" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb127-6216"><a href="#cb127-6216" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: session</span></span>
+<span id="cb127-6217"><a href="#cb127-6217" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: &quot;Session information&quot;</span></span>
+<span id="cb127-6218"><a href="#cb127-6218" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
+<span id="cb127-6219"><a href="#cb127-6219" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
