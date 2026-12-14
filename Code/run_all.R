@@ -147,8 +147,9 @@ scripts <- c(
   "32_compound_scenarios.R",        # every scenario of the compound exposure: effects and burden
   "33_exposure_model_choice.R",     # which exposure fits best, and which model estimates it best
   "34_result_maps.R",               # maps of the exposure categories and of the attributable deaths
-  "40_sensitivity_analyses.R",      # adjustment, reference category, ozone series
-  "41_distributed_lag_models.R",    # all the lags in one model
+  "40_sensitivity_analyses.R",      # adjustment, reference category, ozone series, by cause
+  "41_distributed_lag_models.R",    # all the lags in one model, by cause
+  "42_age_groups.R",                # vulnerability by age, for every cause of death
   "50_figures_publication.R"        # publication figures from the tables
 )
 # The same list, with what each script needs and writes, is config/pipeline.yml

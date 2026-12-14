@@ -310,6 +310,13 @@
     - Output/Tables/lags_temperature_curve.csv
     - Output/Tables/lags_ozone_or.csv
 
+42_age_groups.R:
+  needs: [13_exposure_merge_qc.R, 21_case_crossover_dataset.R, 30_models_main.R, 31_attributable_burden.R, 33_exposure_model_choice.R]
+  writes:
+    - Output/Tables/age_groups_models.csv
+    - Output/Tables/age_groups_heterogeneity.csv
+    - Output/Tables/age_groups_burden.csv
+
 50_figures_publication.R:
   needs: [30_models_main.R, 31_attributable_burden.R, 33_exposure_model_choice.R, 40_sensitivity_analyses.R, 41_distributed_lag_models.R]
   writes:

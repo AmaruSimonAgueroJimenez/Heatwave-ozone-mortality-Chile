@@ -1,5 +1,6 @@
 # 41_distributed_lag_models.R
-# Lag structure of the associations: all the lags in the same model.
+# Lag structure of the associations: all the lags in the same model, for
+# every cause of death.
 #
 # Inputs
 #   Data/Derived/case_crossover.csv, exposure_lagged.csv   (script 21)
@@ -35,6 +36,17 @@
 #    reference percentile, by lag and cumulative.
 # 3. Ozone. Linear term per increment at every lag, alone and together with
 #    the temperature cross-basis.
+#
+# Every cause of death. The models are fitted for each cause group of
+# distributed_lags: outcomes. The compound model needs deaths in each of the
+# three categories at every lag: a cause without them, or whose fit fails or
+# returns estimates that are not finite, keeps its row in lags_grid.csv marked
+# as not estimable (column estimable), and has no rows in
+# lags_compound_or.csv and lags_compound_interaction.csv. The column
+# smallest_cell of lags_grid.csv is the number of deaths in the category and
+# lag with the fewest: the reports draw the fits where it reaches
+# scenarios: min_deaths_per_category. The first cause of the list must be
+# estimable with the headline definitions.
 
 suppressPackageStartupMessages({
   library(survival)
@@ -47,6 +59,7 @@ conf_level <- get_param("models", "conf_level")
 lags <- unlist(get_param("design", "lags_days"))
 stopifnot(identical(as.integer(lags), 0:max(lags)))   # consecutive lags from 0
 outcomes <- unlist(get_param("distributed_lags", "outcomes"))
+stopifnot(anyDuplicated(outcomes) == 0, all(outcomes %in% names(get_param("mortality", "cause_groups"))))
 ozone_increment <- get_param("distributed_lags", "ozone_increment_ppb")
 heatwave_main <- get_param("models", "heatwave_main")
 ozone_series <- paste0(get_param("air_pollution", "ozone_series_main"), "_",
@@ -114,10 +127,19 @@ fit_compound_lags <- function(outcome, heatwave, ozone_flag, adjust_temperature 
   label <- data.table(outcome = outcome, heatwave = heatwave, ozone = ozone_flag,
                       adjustment = if (adjust_temperature) "temperature" else "none",
                       deaths = case_days[, sum(n_deaths)], smallest_cell = min(deaths_exposed))
-  if (min(deaths_exposed) == 0) return(list(label = cbind(label, estimable = FALSE)))
-  logged <- with_warnings(fit_conditional_logit(d, c(compound_terms, adjust)))
+  not_estimable <- function(why) list(label = cbind(label, estimable = FALSE, fit_warnings = why))
+  if (min(deaths_exposed) == 0) return(not_estimable("not estimable: a category without deaths at some lag"))
+  # With very few deaths in a category the fit can fail, or return estimates
+  # that are not finite: the model is then not estimable
+  logged <- tryCatch(with_warnings(fit_conditional_logit(d, c(compound_terms, adjust))),
+                     error = function(e) conditionMessage(e))
+  if (is.character(logged)) return(not_estimable(paste("not estimable:", logged)))
   fit <- logged$value
   stopifnot(fit$n_deaths == label$deaths)
+  if (!all(is.finite(coef(fit)[compound_terms])) ||
+      !all(is.finite(vcov(fit)[compound_terms, compound_terms]))) {
+    return(not_estimable("not estimable: estimates that are not finite"))
+  }
   covariance <- vcov(fit)[compound_terms, compound_terms]
   by_lag <- odds_ratios(fit, conf_level)[term %in% compound_terms]
   by_lag[, c("category", "lag") := tstrsplit(term, "_lag", fixed = TRUE)]
@@ -150,8 +172,12 @@ fit_compound_lags <- function(outcome, heatwave, ozone_flag, adjust_temperature 
        interaction = interaction)
 }
 
-headline <- lapply(outcomes, fit_compound_lags, heatwave = heatwave_main, ozone_flag = ozone_flag_main)
-stopifnot(all(vapply(headline, function(x) x$label$estimable, logical(1))))
+headline <- run_parallel(outcomes, function(outcome) {
+  fit_compound_lags(outcome, heatwave_main, ozone_flag_main)
+}, "Headline model with all the lags")
+# The first cause is estimable; of the others, those that are have their rows
+stopifnot(headline[[1]]$label$estimable)
+headline <- headline[vapply(headline, function(x) x$label$estimable, logical(1))]
 compound_or <- rbindlist(lapply(headline, function(x) {
   cbind(x$label[, .(outcome, deaths, fit_warnings)], x$or)
 }))
@@ -250,9 +276,9 @@ run_continuous <- function(outcome, model) {
 }
 continuous_jobs <- CJ(outcome = outcomes, model = c("temperature", "ozone", "temperature + ozone"),
                       sorted = FALSE)
-continuous <- lapply(seq_len(nrow(continuous_jobs)), function(i) {
+continuous <- run_parallel(seq_len(nrow(continuous_jobs)), function(i) {
   run_continuous(continuous_jobs$outcome[i], continuous_jobs$model[i])
-})
+}, "Temperature and ozone, all the lags")
 fwrite(rbindlist(lapply(continuous, `[[`, "temperature")),
        file.path(dir_tables, "lags_temperature_or.csv"))
 fwrite(rbindlist(lapply(continuous, `[[`, "curve")),
@@ -260,6 +286,9 @@ fwrite(rbindlist(lapply(continuous, `[[`, "curve")),
 fwrite(rbindlist(lapply(continuous, `[[`, "ozone")),
        file.path(dir_tables, "lags_ozone_or.csv"))
 
-message("Distributed-lag models written for: ", paste(outcomes, collapse = ", "))
+message("Distributed-lag models written for: ", paste(outcomes, collapse = ", "),
+        ". Compound model with the headline definitions: estimable for ", length(headline), " of ",
+        length(outcomes), " causes; fits of the grid that are not estimable: ",
+        sum(!vapply(grid_fits, function(x) all(x$estimable), logical(1))), " of ", length(grid_fits))
 print(compound_or[outcome == outcomes[1], .(category, lag, or = round(or, 3),
                                             or_low = round(or_low, 3), or_high = round(or_high, 3))])

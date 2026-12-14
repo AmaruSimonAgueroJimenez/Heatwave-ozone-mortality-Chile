@@ -175,6 +175,31 @@ check("compound_results keeps the three categories first when a covariate is add
       identical(adjusted$or$term, c("e10", "e01", "e11", "noise")) &&
       max(abs(coef(adjusted$fit)[1:3] - coef(weighted))) < 0.01)
 
+# A cause or a group with few deaths: the model where it can be fitted
+wide <- compound_wide(collapsed, conf_level = 0.95, min_deaths = 20)
+check("compound_wide: one row with the deaths of each category, the odds ratios and the REOI of compound_results",
+      nrow(wide) == 1 && wide$estimable && wide$enough_deaths && wide$deaths == nrow(deaths) &&
+      wide$deaths_e11 == collapsed[case == 1 & e11 == 1, sum(n_deaths)] &&
+      isTRUE(all.equal(c(wide$or_e10, wide$or_e01, wide$or_e11), unname(exp(coef(weighted))))) &&
+      isTRUE(all.equal(c(wide$estimate_reoi, wide$low_reoi, wide$high_reoi),
+                       unname(unlist(direct[measure == "REOI", .(estimate, low, high)])))))
+# The same deaths without those of the days with both exposures: that category has no odds ratio
+no_both <- collapsed[!stratum %in% collapsed[case == 1 & e11 == 1, stratum]]
+empty_row <- compound_wide(no_both, conf_level = 0.95, min_deaths = 20)
+check("compound_wide: a category without deaths is not estimable; the row keeps its columns and its counts",
+      identical(names(empty_row), names(wide)) && !empty_row$estimable && !empty_row$enough_deaths &&
+      empty_row$deaths_e11 == 0 && empty_row$deaths == no_both[case == 1, sum(n_deaths)] &&
+      all(is.na(unlist(empty_row[, compound_wide_columns(), with = FALSE]))) &&
+      grepl("without deaths", empty_row$fit_warnings))
+check("compound_flags: estimable with deaths in every category; enough deaths from the minimum on",
+      identical(unlist(compound_flags(data.table(deaths_e10 = 25, deaths_e01 = 300, deaths_e11 = 19), 20)),
+                c(estimable = TRUE, enough_deaths = FALSE)) &&
+      compound_flags(data.table(deaths_e10 = 20, deaths_e01 = 20, deaths_e11 = 20), 20)$enough_deaths &&
+      !compound_flags(data.table(deaths_e10 = 0, deaths_e01 = 20, deaths_e11 = 20), 20)$estimable)
+check("try_compound: the results of compound_results when the model is estimable, with further terms too",
+      isTRUE(all.equal(try_compound(collapsed, 0.95, 20, adjust = "noise")$result$or, adjusted$or)) &&
+      is.null(try_compound(no_both, 0.95, 20)$result))
+
 # ---- 9. Attributable deaths ---------------------------------------------------
 # Two age groups with their own odds ratios, two municipalities.
 models <- list(
@@ -1091,6 +1116,23 @@ check("compound_day_parts: delta-method intervals of the single parts equal msm:
                        z * se_heatwave)) &&
       isTRUE(all.equal(part_row("ozone")$excess_high - part_row("ozone")$excess, z * se_ozone)))
 
+# The burden of one model on the cells: the days of each category, and the
+# deaths of attributable_deaths(); without a model, the days and the deaths only
+toy_burden <- model_burden(toy_cells, b, V, conf_level = 0.95)
+toy_direct <- attributable_deaths(copy(toy_cells)[, age_group := "all"],
+                                  list(all = list(beta = b, covariance = V)), character(0), 0.95)
+toy_without <- model_burden(toy_cells, NULL, NULL, conf_level = 0.95)
+check("model_burden: the deaths of attributable_deaths with the days of each category, which add up to 'any'",
+      identical(toy_burden$category, c("e10", "e01", "e11", "any")) &&
+      isTRUE(all.equal(toy_burden[, !"exposure_days"], toy_direct)) &&
+      identical(toy_burden$exposure_days, c(3L, 5L, 4L, 12L)) &&
+      isTRUE(all.equal(toy_burden[category == "any", excess], toy_burden[category != "any", sum(excess)])))
+check("model_burden: a model that is not estimable keeps the days and the deaths, without estimates",
+      identical(names(toy_without), names(toy_burden)) &&
+      isTRUE(all.equal(toy_without[, .(category, expected, observed, exposure_days)],
+                       toy_burden[, .(category, expected, observed, exposure_days)])) &&
+      all(is.na(toy_without$excess)) && all(is.na(toy_without$attributable_high)))
+
 # ---- 26. Every figure of a report has its table --------------------------------
 # A figure has its table when a table chunk follows it before the next figure
 # or heading, or when its chunk names the tables with its values in a comment:
@@ -1412,5 +1454,30 @@ check("cohen_kappa: a case by hand, identical flags, opposite flags, constant fl
       isTRUE(all.equal(cohen_kappa(c(1, 0, 1, 0), c(1, 0, 1, 0)), 1)) &&
       isTRUE(all.equal(cohen_kappa(c(1, 0), c(0, 1)), -1)) &&
       is.na(cohen_kappa(c(0, 0, 0), c(0, 0, 0))) && stopped(cohen_kappa(c(1, 0), c(1, NA))))
+
+# ---- 29. Homogeneity of the estimates of groups that do not overlap -----------
+# Three log odds ratios with their standard errors
+group_estimates <- c(0.10, 0.02, 0.21)
+group_errors <- c(0.04, 0.03, 0.09)
+homogeneity <- heterogeneity_q(group_estimates, group_errors)
+by_hand_pooled <- sum(group_estimates / group_errors^2) / sum(1 / group_errors^2)
+by_hand_q <- sum((group_estimates - by_hand_pooled)^2 / group_errors^2)
+fixed_effect <- metafor::rma(yi = group_estimates, sei = group_errors, method = "FE")
+check("heterogeneity_q: the weighted mean, Q and its p-value, by hand and against metafor::rma",
+      isTRUE(all.equal(homogeneity$pooled, by_hand_pooled)) && isTRUE(all.equal(homogeneity$q, by_hand_q)) &&
+      homogeneity$df == 2 && homogeneity$groups == 3 &&
+      isTRUE(all.equal(homogeneity$q, as.numeric(fixed_effect$QE))) &&
+      isTRUE(all.equal(homogeneity$p_value, as.numeric(fixed_effect$QEp))) &&
+      isTRUE(all.equal(homogeneity$pooled, as.numeric(fixed_effect$beta))))
+two_groups <- heterogeneity_q(group_estimates[1:2], group_errors[1:2])
+z_of_difference <- (group_estimates[1] - group_estimates[2]) / sqrt(sum(group_errors[1:2]^2))
+check("heterogeneity_q: with two groups, the square of the z statistic of their difference and its p-value",
+      isTRUE(all.equal(two_groups$q, z_of_difference^2)) &&
+      isTRUE(all.equal(two_groups$p_value, 2 * stats::pnorm(-abs(z_of_difference)))))
+check("heterogeneity_q: equal estimates give Q = 0; one estimate has no test; a missing value stops it",
+      isTRUE(all.equal(heterogeneity_q(c(0.3, 0.3, 0.3), c(0.1, 0.2, 0.05))$q, 0)) &&
+      heterogeneity_q(c(0.3, 0.3, 0.3), c(0.1, 0.2, 0.05))$p_value == 1 &&
+      is.na(heterogeneity_q(0.3, 0.1)$q) && heterogeneity_q(0.3, 0.1)$groups == 1 &&
+      stopped(heterogeneity_q(c(0.3, NA), c(0.1, 0.1))))
 
 cat("\nAll checks passed.\n")

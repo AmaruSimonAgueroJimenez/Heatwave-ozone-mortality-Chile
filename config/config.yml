@@ -424,7 +424,12 @@ temperature_response:
   contrasts: [90, 95, 99]
 
 sensitivity:
-  outcomes: [non_accidental, cardiopulmonary]
+  # Every analysis is fitted for each of these cause groups (mortality:
+  # cause_groups), in the order of the reports: the two outcomes of the burden
+  # first. Until 14 December 2026 only those two were fitted.
+  outcomes: [non_accidental, cardiopulmonary, cardiovascular, ischemic_heart,
+             acute_myocardial_infarction, hypertensive, cerebrovascular, ischemic_stroke,
+             hemorrhagic_stroke, respiratory, copd]
   # Continuous covariates of the multi-pollutant models and the increment
   # their odds ratio refers to: PM2.5 in ug/m3, nitrogen dioxide in ppb,
   # relative humidity in percentage points. Each enters at the same lag as
@@ -450,15 +455,62 @@ sensitivity:
 
 distributed_lags:
   # All the lags of design$lags_days enter the same model, one coefficient per
-  # lag and term (unconstrained lag structure).
-  outcomes: [non_accidental, cardiopulmonary]
+  # lag and term (unconstrained lag structure). Fitted for each of these cause
+  # groups; the first one must have deaths in every category at every lag.
+  outcomes: [non_accidental, cardiopulmonary, cardiovascular, ischemic_heart,
+             acute_myocardial_infarction, hypertensive, cerebrovascular, ischemic_stroke,
+             hemorrhagic_stroke, respiratory, copd]
   ozone_increment_ppb: 10
+
+age_groups:
+  # Vulnerability by age, for every cause of death (Code/42). The compound
+  # model of the plan is fitted on the deaths of each age group, for the
+  # working definitions and for the exposure chosen in deliverable 3.
+  outcomes: [non_accidental, cardiopulmonary, cardiovascular, ischemic_heart,
+             acute_myocardial_infarction, hypertensive, cerebrovascular, ischemic_stroke,
+             hemorrhagic_stroke, respiratory, copd]
+  # Age in completed years, both ends included; a group without `to` has no
+  # upper end. The groups 0-64, 65-84 and 85+ are those of the analysis plan
+  # (mortality: age_breaks). The others are a proposal: children under five,
+  # ten-year bands among the older adults and the thresholds of 65 and of 75
+  # years.                                                          TO CONFIRM
+  groups:
+    - {label: "0-4", from: 0, to: 4}
+    - {label: "5-64", from: 5, to: 64}
+    - {label: "0-64", from: 0, to: 64}
+    - {label: "65-74", from: 65, to: 74}
+    - {label: "75-84", from: 75, to: 84}
+    - {label: "65-84", from: 65, to: 84}
+    - {label: "85+", from: 85}
+    - {label: "65+", from: 65}
+    - {label: "75+", from: 75}
+  # Sets of groups shown together. The groups of a set marked `partition` do
+  # not overlap and cover every age: the heterogeneity test compares them. The
+  # groups of the other sets overlap and are not tested.
+  sets:
+    plan:
+      label: Age groups of the plan
+      groups: ["0-64", "65-84", "85+"]
+      partition: true
+    bands:
+      label: Finer age bands
+      groups: ["0-4", "5-64", "65-74", "75-84", "85+"]
+      partition: true
+    thresholds:
+      label: Older adults, by threshold
+      groups: ["65+", "75+", "85+"]
+      partition: false
 
 figures:
   # Figures written as files (Code/18, the exposure series; Code/50, the
   # publication figures): PDF and PNG of the same drawing.
   png_dpi: 600
   width_double_mm: 180                      # two-column width of most journals
+  # Deliverable 4 repeats its figures for every cause of death, one tab per
+  # cause. Those figures are stored in the page at this resolution, so that
+  # the page stays within the size that GitHub accepts for a file; the other
+  # figures of the reports are stored at png_dpi.                   TO CONFIRM
+  png_dpi_cause_tabs: 300
 
 maps:
   # Maps of Code/19_exposure_maps.R and of the reports: the study

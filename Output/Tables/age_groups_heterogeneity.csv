@@ -1,0 +1,705 @@
+definition,heatwave,ozone,outcome,set,lag,measure,scale,groups_in_set,groups,age_groups_tested,pooled,q,df,p_value
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,plan,0,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0719653952409881,1.11384172116261,2,0.572970606820047
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,plan,0,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0299803266584028,4.77035042990636,2,0.0920728456265321
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,plan,0,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0991809188304424,2.30740571874854,2,0.315466476002393
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,plan,0,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.00102929714957814,3.28751977187314,2,0.193252068864029
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,plan,1,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0493096319332926,4.83987864622038,2,0.0889270131102645
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,plan,1,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0238921477998287,0.117411798197069,2,0.942984060841595
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,plan,1,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0788264278240402,1.37548699773601,2,0.502709153956567
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,plan,1,reoi,REOI,3,3,"0-64, 65-84, 85+",0.00768577533270022,0.807432497640397,2,0.667833592956163
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,plan,2,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.015210861656082,4.32074577462162,2,0.115282125780501
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,plan,2,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.00304933473551152,2.49419676481885,2,0.287337331482978
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,plan,2,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0446741037097522,2.40306185066444,2,0.300733458842531
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,plan,2,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0274501118574574,1.0877808812402,2,0.58048550928945
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,plan,3,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.00142314087375365,2.96482634437252,2,0.227089021725479
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,plan,3,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.00560041376788928,1.41279075453312,2,0.493419587194646
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,plan,3,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0281258768507374,2.89294433543969,2,0.235399274130181
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,plan,3,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0328637175801249,3.06630833640856,2,0.215853753400013
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,plan,0,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0712864035317215,2.99237311734971,2,0.223982678403064
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,plan,0,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0165828502994906,4.086392870969,2,0.129613746050435
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,plan,0,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0655740698628829,2.75503753073037,2,0.252203553544757
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,plan,0,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.0211495382055516,1.16548209198132,2,0.558365760823543
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,plan,1,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0827671431135432,2.67575108786484,2,0.262402539514183
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,plan,1,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0104683408697745,1.22713497677341,2,0.541415924657205
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,plan,1,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0693717109686271,3.71622015247005,2,0.155967117963584
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,plan,1,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.0257797796366595,1.78996559407937,2,0.408614627961616
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,plan,2,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0133684088001512,4.62561477667473,2,0.0989829774741427
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,plan,2,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.00764326032428664,0.977124208899008,2,0.613507920570281
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,plan,2,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.034272245718499,0.787468267334333,2,0.674533368115847
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,plan,2,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0311317594275292,2.28757926102941,2,0.318609319502189
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,plan,3,e10,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0010265940314918,3.92555639679909,2,0.140467631378277
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,plan,3,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.00750205689153478,0.588111442446024,2,0.745234964882669
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,plan,3,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0317783481638684,6.79645494578432,2,0.0334324774439411
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,plan,3,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0409203729866545,0.271663389619699,2,0.872989548796994
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,plan,0,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0624439014009498,3.4463884699549,2,0.178495081104897
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,plan,0,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0254471558412769,1.83751530448988,2,0.399014447990664
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,plan,0,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0570803394174202,1.31481928306594,2,0.518191900245525
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,plan,0,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.0285030463991203,1.60870050084779,2,0.447378516145127
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,plan,1,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.103538608990711,3.63831258406338,2,0.162162511035696
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,plan,1,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.00488090727789716,4.06648089121261,2,0.130910624335343
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,plan,1,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0587893667207553,2.01285817369097,2,0.365521898838068
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,plan,1,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.0534247786780197,1.60266640297335,2,0.448730317221391
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,plan,2,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0160112281919438,2.62630692965692,2,0.268970528509002
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,plan,2,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0120366653222125,0.135273618463777,2,0.934599849981686
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,plan,2,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0468968897686683,0.368818714441423,2,0.831595314593825
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,plan,2,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0460903291869699,1.83117850495569,2,0.40028069019621
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,plan,3,e10,log odds ratio,3,3,"0-64, 65-84, 85+",-0.020104896064706,1.97063372368414,2,0.373320917040248
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,plan,3,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0163141670755771,0.222283344902977,2,0.894811969743309
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,plan,3,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0474968199201443,1.76229575616,2,0.414307064628753
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,plan,3,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0853292494263021,1.69285344483244,2,0.428944936080803
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,plan,0,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0365643257672286,1.11401806848281,2,0.572920088131757
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,plan,0,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0157556723021022,0.79123533461143,2,0.67326405759647
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,plan,0,e11,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0229083511615167,2.06166262612247,2,0.356710299346133
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,plan,0,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.0742008694080399,2.74463975747434,2,0.253518145473074
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,plan,1,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0896848124308361,0.111277122446701,2,0.945880952168054
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,plan,1,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.016072940662298,4.34651170242769,2,0.113806476095719
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,plan,1,e11,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0237942969769954,1.97367739602282,2,0.372753215849593
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,plan,1,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.13180591732856,1.04903646151541,2,0.591840426207982
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,plan,2,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.126689326457135,0.423875626962432,2,0.809015005829092
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,plan,2,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.00422708133709477,7.80162317572786,2,0.0202254900207483
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,plan,2,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0307158007004506,0.247919225505573,2,0.883415518883231
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,plan,2,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.101234859100329,3.07434982340659,2,0.21498760327491
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,plan,3,e10,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0689294888235084,0.315173558560491,2,0.854202683297998
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,plan,3,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.00906093339123628,1.80686644178282,2,0.405176209670626
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,plan,3,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0161295588387744,0.398798503598343,2,0.819222751873755
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,plan,3,reoi,REOI,3,3,"0-64, 65-84, 85+",0.07327081486608,0.852627647897145,2,0.652911410729185
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,plan,0,e10,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0199557620258982,3.70911530724172,2,0.156522164376509
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,plan,0,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.00934316706630317,0.116211416951635,2,0.943550200911269
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,plan,0,e11,log odds ratio,3,3,"0-64, 65-84, 85+",-0.00539219629764011,2.36392480750898,2,0.306676324933574
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,plan,0,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0352976405105498,3.51426314812141,2,0.172539070231548
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,plan,1,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.104885084536551,0.341799754025151,2,0.842905963510043
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,plan,1,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0173477041615253,2.84531943446356,2,0.241071980157708
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,plan,1,e11,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0543081626673188,3.57756884349003,2,0.167163246221452
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,plan,1,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.147061459202992,0.721120763714363,2,0.697285470440146
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,plan,2,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0823653510837265,0.756997845614313,2,0.684888708811895
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,plan,2,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0262349926419174,14.1451612174037,2,0.000848041818854092
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,plan,2,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.00510078411922802,0.490255259451392,2,0.782604648250953
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,plan,2,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.0948950289240973,5.48565641998127,2,0.0643879863914381
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,plan,3,e10,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0868085996906641,2.02056449559983,2,0.364116194072024
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,plan,3,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0182974838437178,2.92966577012879,2,0.23111661128788
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,plan,3,e11,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0181436859686532,1.06646590278851,2,0.586705111150878
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,plan,3,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0448129828897043,1.53072685013348,2,0.465164847685806
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,plan,0,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0686936390937525,0.860799456427938,2,0.65024911984782
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,plan,0,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.00875633546453624,2.60394950373367,2,0.271994141405946
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,plan,0,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.152832256125181,1.70589788947795,2,0.426156365567222
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,plan,0,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0804885587662836,0.129332414200321,2,0.937380302052109
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,plan,1,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0693976955955881,2.09015602583948,2,0.351664383942562
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,plan,1,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0587165618474392,0.190712305095467,2,0.909049116648474
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,plan,1,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.143869239228672,1.98082344440968,2,0.371423736137173
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,plan,1,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0236709236119371,0.0343471876181543,2,0.982973031790391
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,plan,2,e10,log odds ratio,3,3,"0-64, 65-84, 85+",-0.00868305807018002,1.72607056356161,2,0.421879613470734
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,plan,2,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.036442174025703,1.23858971231979,2,0.538323899573078
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,plan,2,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0886948465579027,4.2093597895731,2,0.121884683947918
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,plan,2,reoi,REOI,3,3,"0-64, 65-84, 85+",0.13586106802722,3.30384838346827,2,0.191680723079838
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,plan,3,e10,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0149842413325497,1.61623576233624,2,0.445696130387673
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,plan,3,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0082019960907068,2.2955816647369,2,0.317337046310686
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,plan,3,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0633258080999077,2.50178452159277,2,0.286249273875499
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,plan,3,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0734771914970451,3.59307243587628,2,0.165872440301711
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,plan,0,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0823423659455393,2.94181309075363,2,0.229717141751773
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,plan,0,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0318560244242808,2.09826197066175,2,0.350241982320829
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,plan,0,e11,log odds ratio,3,3,"0-64, 65-84, 85+",-0.000486614177299511,2.93586165186018,2,0.230401733589186
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,plan,0,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.104201109395223,4.35271728090587,2,0.113453905844799
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,plan,1,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.12881409489829,1.41439268448505,2,0.493024533620007
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,plan,1,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0244658608185567,1.81724301413079,2,0.403079483455141
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,plan,1,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.086890618235562,0.983505675167066,2,0.611553500195179
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,plan,1,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.0220998009913742,0.471644394140091,2,0.789921111735406
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,plan,2,e10,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0421995098757683,1.43234454730242,2,0.488618980772127
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,plan,2,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0556061217864054,2.9984664166918,2,0.223301320106637
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,plan,2,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.104636730562342,0.978382166082691,2,0.61312215855306
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,plan,2,reoi,REOI,3,3,"0-64, 65-84, 85+",0.2086548062147,0.585955745738877,2,0.746038648209162
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,plan,3,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0156353411781329,1.10738782907386,2,0.574822538488014
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,plan,3,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0423056672834002,1.85386960196787,2,0.395764951415499
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,plan,3,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0798905544168462,4.82431463276999,2,0.0896217434162496
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,plan,3,reoi,REOI,3,3,"0-64, 65-84, 85+",0.103832043550861,0.0912849666792451,2,0.955383466646686
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,plan,0,e10,log odds ratio,3,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,plan,0,e01,log odds ratio,3,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,plan,0,e11,log odds ratio,3,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,plan,0,reoi,REOI,3,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,plan,1,e10,log odds ratio,3,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,plan,1,e01,log odds ratio,3,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,plan,1,e11,log odds ratio,3,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,plan,1,reoi,REOI,3,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,plan,2,e10,log odds ratio,3,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,plan,2,e01,log odds ratio,3,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,plan,2,e11,log odds ratio,3,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,plan,2,reoi,REOI,3,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,plan,3,e10,log odds ratio,3,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,plan,3,e01,log odds ratio,3,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,plan,3,e11,log odds ratio,3,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,plan,3,reoi,REOI,3,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,plan,0,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.117054150837401,4.8924431182319,2,0.0866202584813698
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,plan,0,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0697851392267029,1.33908718868853,2,0.511942177779658
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,plan,0,e11,log odds ratio,3,3,"0-64, 65-84, 85+",-0.130981213919491,1.27532453779656,2,0.528526533888886
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,plan,0,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.233329706091076,4.61866456370224,2,0.0993275522314101
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,plan,1,e10,log odds ratio,3,2,"0-64, 65-84",0.0647426540308319,0.00561963043292916,1,0.940243200479559
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,plan,1,e01,log odds ratio,3,2,"0-64, 65-84",-0.00353053782942975,0.0138367484626999,1,0.906361063904492
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,plan,1,e11,log odds ratio,3,2,"0-64, 65-84",-0.0318611780924184,0.0374728615675164,1,0.846505477332616
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,plan,1,reoi,REOI,3,2,"0-64, 65-84",-0.0951720532922623,0.0193399476462419,1,0.889396303904576
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,plan,2,e10,log odds ratio,3,2,"0-64, 65-84",-0.111596240434454,0.77136324938065,1,0.379795650359149
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,plan,2,e01,log odds ratio,3,2,"0-64, 65-84",-0.131670835409103,0.117865327728506,1,0.731361345720259
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,plan,2,e11,log odds ratio,3,2,"0-64, 65-84",-0.10949063711633,0.405175730022226,1,0.524428326788008
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,plan,2,reoi,REOI,3,2,"0-64, 65-84",0.139604014020501,1.38035592052449,1,0.240040530433992
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,plan,3,e10,log odds ratio,3,2,"0-64, 65-84",-0.0977155300620081,0.268362869754688,1,0.604432093146267
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,plan,3,e01,log odds ratio,3,2,"0-64, 65-84",-0.0683308675249605,0.85764244339362,1,0.354399279059573
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,plan,3,e11,log odds ratio,3,2,"0-64, 65-84",-0.212688582963819,0.547644688863463,1,0.459281673121195
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,plan,3,reoi,REOI,3,2,"0-64, 65-84",-0.0335540860506661,0.0833636708829087,1,0.772789781879238
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,plan,0,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0951059900391943,0.0681096310662369,2,0.966518522957305
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,plan,0,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.00845338767985479,3.43371658253251,2,0.17962960623982
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,plan,0,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0865638661688887,1.72925342338749,2,0.421208755587435
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,plan,0,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.000389202883565105,0.445397532998374,2,0.800355906997165
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,plan,1,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0260736834657029,0.391012125325209,2,0.822418357504047
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,plan,1,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0263764007111071,1.69454203101925,2,0.428582933673388
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,plan,1,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0955412657091996,2.19631673831245,2,0.333484674182978
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,plan,1,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0455607341679769,0.463382614567469,2,0.793190937783618
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,plan,2,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.00669365406371304,2.81822179524329,2,0.244360448053757
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,plan,2,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.00458943702663485,3.46770416458455,2,0.176602809466979
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,plan,2,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.00277555973513729,1.53137686192064,2,0.465013690933571
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,plan,2,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.0073866102928208,0.415235457493217,2,0.812517579465878
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,plan,3,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0538682418215526,3.94744830695075,2,0.138938463365725
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,plan,3,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0172059011062434,0.476532128972379,2,0.787993006245834
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,plan,3,e11,log odds ratio,3,3,"0-64, 65-84, 85+",-0.00286365141481854,14.1640156536387,2,0.000840084709289275
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,plan,3,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.0754763191987783,0.896530789390429,2,0.638735144616452
+working,hw_p95_2d,o3_idw_gt_p75,copd,plan,0,e10,log odds ratio,3,2,"65-84, 85+",0.0282517967727016,0.0990028742138134,1,0.753029521001344
+working,hw_p95_2d,o3_idw_gt_p75,copd,plan,0,e01,log odds ratio,3,2,"65-84, 85+",-0.00230843996275982,0.343306800444192,1,0.55792666483059
+working,hw_p95_2d,o3_idw_gt_p75,copd,plan,0,e11,log odds ratio,3,2,"65-84, 85+",0.0721544649419098,0.376185268418945,1,0.539651920300928
+working,hw_p95_2d,o3_idw_gt_p75,copd,plan,0,reoi,REOI,3,2,"65-84, 85+",0.0545299337826031,0.705088129738123,1,0.401079272311035
+working,hw_p95_2d,o3_idw_gt_p75,copd,plan,1,e10,log odds ratio,3,2,"65-84, 85+",-0.169592256154074,0.00178685823659105,1,0.966282467175146
+working,hw_p95_2d,o3_idw_gt_p75,copd,plan,1,e01,log odds ratio,3,2,"65-84, 85+",0.0334073946979884,0.074795509107882,1,0.784478364248676
+working,hw_p95_2d,o3_idw_gt_p75,copd,plan,1,e11,log odds ratio,3,2,"65-84, 85+",0.092665631703062,0.00198885285563504,1,0.964428887410211
+working,hw_p95_2d,o3_idw_gt_p75,copd,plan,1,reoi,REOI,3,2,"65-84, 85+",0.220687930035991,0.0275335011127395,1,0.868210292311147
+working,hw_p95_2d,o3_idw_gt_p75,copd,plan,2,e10,log odds ratio,3,2,"65-84, 85+",-0.113656751330405,0.0200417427422739,1,0.887420563535951
+working,hw_p95_2d,o3_idw_gt_p75,copd,plan,2,e01,log odds ratio,3,2,"65-84, 85+",-0.00607229409486715,0.0642553731042999,1,0.799892341677692
+working,hw_p95_2d,o3_idw_gt_p75,copd,plan,2,e11,log odds ratio,3,2,"65-84, 85+",-0.0483432355810359,0.148639948912967,1,0.699838474552236
+working,hw_p95_2d,o3_idw_gt_p75,copd,plan,2,reoi,REOI,3,2,"65-84, 85+",0.0672075508262323,0.0673501065424483,1,0.795234831346615
+working,hw_p95_2d,o3_idw_gt_p75,copd,plan,3,e10,log odds ratio,3,2,"65-84, 85+",0.149165425778649,0.0498986528466109,1,0.823239719223692
+working,hw_p95_2d,o3_idw_gt_p75,copd,plan,3,e01,log odds ratio,3,2,"65-84, 85+",0.0384947183705204,0.000209223043712979,1,0.988459365800576
+working,hw_p95_2d,o3_idw_gt_p75,copd,plan,3,e11,log odds ratio,3,2,"65-84, 85+",-0.049009991182691,1.09250576906844,1,0.295916677642391
+working,hw_p95_2d,o3_idw_gt_p75,copd,plan,3,reoi,REOI,3,2,"65-84, 85+",-0.249957277116629,0.602583798256629,1,0.437593884697107
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,bands,0,e10,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0723610462359207,6.8060543265808,4,0.146499265049137
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,bands,0,e01,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0299847058292233,6.41901105493473,4,0.169965409089662
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,bands,0,e11,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0993673760774834,7.84376133275245,4,0.0974720157965333
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,bands,0,reoi,REOI,5,5,"0-4, 5-64, 65-74, 75-84, 85+",-0.000759897895028033,8.78115111673472,4,0.0668086045224288
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,bands,1,e10,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0493882044038504,6.38727242607309,4,0.172033161010876
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,bands,1,e01,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0239034581470204,3.08109710770501,4,0.544346911693053
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,bands,1,e11,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0788576544495823,3.13976231607029,4,0.534714936957188
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,bands,1,reoi,REOI,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.00744900268906715,1.8399857675763,4,0.765159167951709
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,bands,2,e10,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0153149050983098,5.48622111677426,4,0.240943312132272
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,bands,2,e01,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.00307701592129907,3.74973522605813,4,0.440933597479185
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,bands,2,e11,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0447487278012965,3.99079793826869,4,0.4072526458272
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,bands,2,reoi,REOI,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0276390061466559,1.26099148954334,4,0.867958272792673
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,bands,3,e10,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.00168863495426029,7.24253075795175,4,0.123613338905948
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,bands,3,e01,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",-0.00560639065013063,1.44458012397135,4,0.836410945273576
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,bands,3,e11,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.028182342607533,4.23426205554207,4,0.375229293187884
+working,hw_p95_2d,o3_idw_gt_p75,non_accidental,bands,3,reoi,REOI,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0333753209753931,5.12514014156769,4,0.274696656781345
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,bands,0,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0711954935733511,3.20493697769099,3,0.361094294470377
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,bands,0,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0158804616667097,9.43431341206739,3,0.0240405213127579
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,bands,0,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0654901334318729,3.01032490598186,3,0.390036016651437
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,bands,0,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.0202132598199887,2.95087185156352,3,0.399261958523272
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,bands,1,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0836735974805655,2.64910563389397,3,0.448945656745339
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,bands,1,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0103779831027944,1.241441463895,3,0.743083047777116
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,bands,1,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0698628020826701,3.63989419634034,3,0.303066391244241
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,bands,1,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.0259172421000452,2.083678348455,3,0.555221795482725
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,bands,2,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0136730594206059,5.28372844597962,3,0.152161719048873
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,bands,2,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.00752442644441663,1.73897861946802,3,0.628303007564001
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,bands,2,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0329974613117365,1.05022230547244,3,0.789102120828315
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,bands,2,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0297770094788446,2.41258001295821,3,0.491297153499115
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,bands,3,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.00104925988052217,7.26115856673482,3,0.0640235617737579
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,bands,3,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.00729673378149986,0.619867346202097,3,0.891869515412905
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,bands,3,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0324005000862713,9.00576665006789,3,0.0292143139486563
+working,hw_p95_2d,o3_idw_gt_p75,cardiopulmonary,bands,3,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0413163173943965,6.56407952725181,3,0.0871693344317092
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,bands,0,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0631701107320613,3.32161453285138,3,0.344645616389336
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,bands,0,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0248471962321023,7.3404095391532,3,0.0618039633923589
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,bands,0,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0567310336099167,1.42159079658403,3,0.700481624371692
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,bands,0,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.0293128683615058,2.16598131297737,3,0.538680036191251
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,bands,1,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.10482333414378,3.48024122548435,3,0.323333823952318
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,bands,1,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.00453798374035776,3.93120317652326,3,0.268989412300576
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,bands,1,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0593154780533023,2.06043541607931,3,0.559958321224136
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,bands,1,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.0537504422157887,1.66534808392269,3,0.644664985688548
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,bands,2,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0166386167854156,4.98637336410324,3,0.17279767720529
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,bands,2,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0117384919719781,2.28735640308152,3,0.514947410987412
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,bands,2,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0469187781297631,0.969905702454589,3,0.808533337914548
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,bands,2,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0478990044569008,3.02849801293528,3,0.387252179216113
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,bands,3,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0183227814462426,3.83516732835475,3,0.279821994651117
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,bands,3,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0158319349445679,0.713892983823006,3,0.86993141599984
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,bands,3,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0496507608896461,6.90403396851051,3,0.0750202586472602
+working,hw_p95_2d,o3_idw_gt_p75,cardiovascular,bands,3,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0851887349290171,7.08638030115187,3,0.0691949117758248
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,bands,0,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0389390033353115,4.28442798826653,3,0.232343807368258
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,bands,0,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0161233861235339,4.4038442342917,3,0.221029201979746
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,bands,0,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.023103786340411,2.20749894346458,3,0.530472823999917
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,bands,0,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.0741439542038795,2.98577095506122,3,0.393824221915831
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,bands,1,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0897474911938378,0.260832273238099,3,0.967218290114468
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,bands,1,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.016056326137795,4.38008735377379,3,0.223238869629216
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,bands,1,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0235742331756612,2.42616295344738,3,0.488782979665706
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,bands,1,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.132388563203847,1.0432344576402,3,0.790792078870272
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,bands,2,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.126850291016198,0.458832838254442,3,0.927837965813551
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,bands,2,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.00434181300839485,8.4454761528615,3,0.0376486747268234
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,bands,2,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.030854022021555,0.859780254655091,3,0.835121275696767
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,bands,2,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.101819903578021,3.46410609723937,3,0.325447364955247
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,bands,3,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0672706818538981,1.75148349013827,3,0.625549138467316
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,bands,3,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.00880709498091525,1.81949257176901,3,0.610702348366629
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,bands,3,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0197054436041368,7.35428679315507,3,0.0614230527132018
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_heart,bands,3,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0730021847223933,8.00908485243662,3,0.0458243218338958
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,bands,0,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0116996722523584,12.6106457676369,3,0.0055589305675746
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,bands,0,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.00921238774214443,3.03482020718592,3,0.38628768036424
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,bands,0,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.00596451852162889,2.39119374563641,3,0.495276009395095
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,bands,0,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0453494559290906,5.60658149275023,3,0.132401031749175
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,bands,1,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.104649404154473,0.421174138736092,3,0.93583450363384
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,bands,1,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0174259396811465,2.90999562291148,3,0.405711261166023
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,bands,1,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0539595462257225,4.11778340394052,3,0.249023316215788
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,bands,1,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.148425248929653,0.804559948591973,3,0.848376045780875
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,bands,2,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0835261713848363,1.64533018673164,3,0.649155733289028
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,bands,2,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0265460027543596,15.011918944194,3,0.0018064916826159
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,bands,2,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.00465918859513615,0.715617905365958,3,0.869524456749254
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,bands,2,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.0896896359389201,6.97947952667144,3,0.0725547137873949
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,bands,3,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0839546565776404,3.76131237088025,3,0.288418334548066
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,bands,3,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0181994808286156,2.97072639088467,3,0.396160647182889
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,bands,3,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0142387467008922,6.71437739539162,3,0.0815807651891313
+working,hw_p95_2d,o3_idw_gt_p75,acute_myocardial_infarction,bands,3,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0438798338002942,7.40316361194114,3,0.0600994991374092
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,bands,0,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0712610574534494,2.60803692039297,3,0.456082312739158
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,bands,0,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.00816099224859464,4.57508085731462,3,0.2056902228518
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,bands,0,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.152909690687522,1.86001275450635,3,0.60196336073555
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,bands,0,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0904224337992948,1.49316540051747,3,0.683848648395819
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,bands,1,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0702180183659338,2.79129801515723,3,0.424934422813529
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,bands,1,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0581209022403226,0.36668896443285,3,0.947034457068411
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,bands,1,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.145142812159913,2.12027083216459,3,0.547822734193242
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,bands,1,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.029013183205685,1.13208295646982,3,0.769335315016227
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,bands,2,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.00780486903394142,2.65722249812647,3,0.447545898046156
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,bands,2,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0363504765136481,1.4688491146109,3,0.689478372391311
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,bands,2,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0870218422400695,4.96874445167186,3,0.174100188180094
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,bands,2,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.137625796831031,5.61985794599536,3,0.131642971942523
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,bands,3,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0143602102992404,1.64293070903612,3,0.649695214735643
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,bands,3,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.00856158636764054,2.64075589014125,3,0.45038927040097
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,bands,3,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0638279073794986,2.99509658137816,3,0.392381804978962
+working,hw_p95_2d,o3_idw_gt_p75,hypertensive,bands,3,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0734213296463206,3.61342632429891,3,0.306346320224179
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,bands,0,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.08257577634652,3.36082859754111,3,0.339265772301137
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,bands,0,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0314806923710922,2.19130162127713,3,0.533663712172539
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,bands,0,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.000667708730661288,2.93586710363391,3,0.401619269120002
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,bands,0,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.102888335368218,4.60794218679468,3,0.202861818468468
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,bands,1,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.128275479727544,1.49864700459817,3,0.682582636166949
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,bands,1,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0271734269333574,1.48329724426308,3,0.686130648331461
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,bands,1,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0869171865309257,2.8397670963953,3,0.416995314240538
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,bands,1,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.0204683577489762,1.13443186307703,3,0.768769263001267
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,bands,2,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.043447554313549,2.93525468935023,3,0.401715730167841
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,bands,2,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0551902547191607,5.87961894873581,3,0.117616190689748
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,bands,2,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.104664746047988,1.68735924027732,3,0.63974777323748
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,bands,2,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.215760777197486,1.28854943782723,3,0.731853905267654
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,bands,3,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0160408975688173,1.11051235293347,3,0.774536985100096
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,bands,3,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0422956482559763,2.2639121242419,3,0.519469616502224
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,bands,3,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0832008809169254,5.9518667334282,3,0.113975640997055
+working,hw_p95_2d,o3_idw_gt_p75,cerebrovascular,bands,3,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.104199560875183,0.759310652099164,3,0.859172536853412
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,bands,0,e10,log odds ratio,5,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,bands,0,e01,log odds ratio,5,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,bands,0,e11,log odds ratio,5,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,bands,0,reoi,REOI,5,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,bands,1,e10,log odds ratio,5,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,bands,1,e01,log odds ratio,5,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,bands,1,e11,log odds ratio,5,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,bands,1,reoi,REOI,5,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,bands,2,e10,log odds ratio,5,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,bands,2,e01,log odds ratio,5,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,bands,2,e11,log odds ratio,5,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,bands,2,reoi,REOI,5,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,bands,3,e10,log odds ratio,5,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,bands,3,e01,log odds ratio,5,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,bands,3,e11,log odds ratio,5,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,ischemic_stroke,bands,3,reoi,REOI,5,0,"",,,,
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,bands,0,e10,log odds ratio,5,3,"5-64, 65-74, 85+",0.22323199956113,4.51426630542762,2,0.104650070887456
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,bands,0,e01,log odds ratio,5,3,"5-64, 65-74, 85+",0.0401577706222853,0.541178208249255,2,0.762929916765086
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,bands,0,e11,log odds ratio,5,3,"5-64, 65-74, 85+",-0.204970686564447,1.63065125460225,2,0.442495215376483
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,bands,0,reoi,REOI,5,3,"5-64, 65-74, 85+",-0.352314601017817,5.89003496073894,2,0.05260114032087
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,bands,1,e10,log odds ratio,5,3,"5-64, 65-74, 75-84",0.0645306006347632,0.00647676483831471,2,0.996766855485551
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,bands,1,e01,log odds ratio,5,3,"5-64, 65-74, 75-84",-0.00451079263959369,0.725522003471468,2,0.695752697316939
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,bands,1,e11,log odds ratio,5,3,"5-64, 65-74, 75-84",-0.0333133038430074,0.0454986801023864,2,0.977507475040897
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,bands,1,reoi,REOI,5,3,"5-64, 65-74, 75-84",-0.0928872967136258,0.077382362975699,2,0.962047761434687
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,bands,2,e10,log odds ratio,5,2,"5-64, 65-74",-0.0987550748675339,1.28882269089429,1,0.256265027120914
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,bands,2,e01,log odds ratio,5,2,"5-64, 65-74",-0.110042911201402,0.724170826749171,1,0.39477920087936
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,bands,2,e11,log odds ratio,5,2,"5-64, 65-74",-0.0399096221483391,0.0168652892733063,1,0.896672105417263
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,bands,2,reoi,REOI,5,2,"5-64, 65-74",0.191443016221138,1.35510851460772,1,0.244387020961937
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,bands,3,e10,log odds ratio,5,2,"5-64, 75-84",-0.0286414693937248,1.25160029916726,1,0.263247048800989
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,bands,3,e01,log odds ratio,5,2,"5-64, 75-84",-0.0674329958374208,1.41673445266644,1,0.233941644801715
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,bands,3,e11,log odds ratio,5,2,"5-64, 75-84",-0.333270767449656,0.00858685762513723,1,0.926169465799707
+working,hw_p95_2d,o3_idw_gt_p75,hemorrhagic_stroke,bands,3,reoi,REOI,5,2,"5-64, 75-84",-0.149580966268287,1.76487323378337,1,0.184017831481809
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,bands,0,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0925821462016953,0.329165094626863,3,0.954453151167331
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,bands,0,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.00956975518673876,3.80427670942157,3,0.283389069464367
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,bands,0,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0874798579054306,3.02511289634681,3,0.387769444711459
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,bands,0,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.00394653201144665,1.86346282941342,3,0.601223028596566
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,bands,1,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0262079030253296,1.11534803350876,3,0.773370358852924
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,bands,1,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0269713959983169,1.79151467779493,3,0.616783175672368
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,bands,1,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.096003404665395,2.12801074739556,3,0.546266816701098
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,bands,1,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0474381820105931,1.07519338672568,3,0.783065619584855
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,bands,2,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.00806587119164615,3.67870449641655,3,0.298313565852631
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,bands,2,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.00420838287554248,4.24090852114762,3,0.236597947856559
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,bands,2,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.00135961841356605,2.45479027477166,3,0.483516924710035
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,bands,2,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.0105145184332392,0.759006787376356,3,0.859244798427708
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,bands,3,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0569241487733249,5.55984624631122,3,0.135102645586637
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,bands,3,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0166195843515734,3.46608238568491,3,0.325187838117776
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,bands,3,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.00451434143558022,16.0491247000892,3,0.00110798729920725
+working,hw_p95_2d,o3_idw_gt_p75,respiratory,bands,3,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.0734992884156953,2.34381904650525,3,0.504178353839391
+working,hw_p95_2d,o3_idw_gt_p75,copd,bands,0,e10,log odds ratio,5,3,"65-74, 75-84, 85+",0.0295878289756709,0.435507018373092,2,0.804323675631217
+working,hw_p95_2d,o3_idw_gt_p75,copd,bands,0,e01,log odds ratio,5,3,"65-74, 75-84, 85+",-0.00368428340913202,1.32386210998372,2,0.515854229184618
+working,hw_p95_2d,o3_idw_gt_p75,copd,bands,0,e11,log odds ratio,5,3,"65-74, 75-84, 85+",0.080864484900302,4.70895121981208,2,0.094943280798856
+working,hw_p95_2d,o3_idw_gt_p75,copd,bands,0,reoi,REOI,5,3,"65-74, 75-84, 85+",0.024735598782589,2.47766046061102,2,0.289722928895543
+working,hw_p95_2d,o3_idw_gt_p75,copd,bands,1,e10,log odds ratio,5,3,"65-74, 75-84, 85+",-0.169608991904449,0.0298304241430473,2,0.98519546874482
+working,hw_p95_2d,o3_idw_gt_p75,copd,bands,1,e01,log odds ratio,5,3,"65-74, 75-84, 85+",0.0334646035346691,1.34622532574733,2,0.510118277812165
+working,hw_p95_2d,o3_idw_gt_p75,copd,bands,1,e11,log odds ratio,5,3,"65-74, 75-84, 85+",0.0929428335054743,0.690586123825541,2,0.708012831466232
+working,hw_p95_2d,o3_idw_gt_p75,copd,bands,1,reoi,REOI,5,3,"65-74, 75-84, 85+",0.218842252294489,0.1196050831389,2,0.941950511291827
+working,hw_p95_2d,o3_idw_gt_p75,copd,bands,2,e10,log odds ratio,5,3,"65-74, 75-84, 85+",-0.113809857074473,0.0648287975398405,2,0.968105317290484
+working,hw_p95_2d,o3_idw_gt_p75,copd,bands,2,e01,log odds ratio,5,3,"65-74, 75-84, 85+",-0.00517280976374876,2.86239780865412,2,0.239022185660583
+working,hw_p95_2d,o3_idw_gt_p75,copd,bands,2,e11,log odds ratio,5,3,"65-74, 75-84, 85+",-0.047209518633871,0.475871368258835,2,0.788253386666291
+working,hw_p95_2d,o3_idw_gt_p75,copd,bands,2,reoi,REOI,5,3,"65-74, 75-84, 85+",0.0639336163941044,0.0591223029873033,2,0.970871505583158
+working,hw_p95_2d,o3_idw_gt_p75,copd,bands,3,e10,log odds ratio,5,3,"65-74, 75-84, 85+",0.149227549950983,0.136241500006709,2,0.934147668432643
+working,hw_p95_2d,o3_idw_gt_p75,copd,bands,3,e01,log odds ratio,5,3,"65-74, 75-84, 85+",0.0391865994751181,2.32111618773272,2,0.313311274979363
+working,hw_p95_2d,o3_idw_gt_p75,copd,bands,3,e11,log odds ratio,5,3,"65-74, 75-84, 85+",-0.0487943272688104,1.20134871013111,2,0.548441666946495
+working,hw_p95_2d,o3_idw_gt_p75,copd,bands,3,reoi,REOI,5,3,"65-74, 75-84, 85+",-0.249169373923901,0.876621686693069,2,0.645125218804962
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,plan,0,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0908663996604206,0.205268280778171,2,0.90245708568871
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,plan,0,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0366947278602154,8.43507761122837,2,0.014734865281138
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,plan,0,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.101454616679466,4.08315050599848,2,0.129824044005003
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,plan,0,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.0265969373346004,0.279358772986803,2,0.869637008077903
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,plan,1,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0299530745018764,6.71270241562881,2,0.0348622321947685
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,plan,1,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0165609765286816,4.54095209104653,2,0.103263010486684
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,plan,1,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0765151772810921,3.96532480099752,2,0.137702130613988
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,plan,1,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0371729899531975,3.5918383912043,2,0.16597481888399
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,plan,2,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0240180286288182,9.83771876740058,2,0.00730746110431675
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,plan,2,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.00666445187777203,6.24810807688081,2,0.0439785159381965
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,plan,2,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.037788840872682,3.58933650859802,2,0.166182573557572
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,plan,2,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0157159510990845,6.14704111150584,2,0.0462580139354979
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,plan,3,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0273763152105545,4.58220086216902,2,0.101155086383195
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,plan,3,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.00905414979264534,3.41622573043361,2,0.1812074330048
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,plan,3,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.011812065587375,2.90917857715093,2,0.23349624378523
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,plan,3,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.00222105349920262,3.91799153065781,2,0.140999946881794
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,plan,0,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0748483871268474,1.93860596543816,2,0.379347357638801
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,plan,0,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.036346290671979,6.45412328634475,2,0.0396739037709822
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,plan,0,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0844841732431362,6.24969444469261,2,0.0439436467178293
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,plan,0,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.0233409947831768,0.569941934595819,2,0.752036087642135
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,plan,1,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0292124474785737,4.17452044833774,2,0.124026475487835
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,plan,1,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.00687019758308276,1.61473705439332,2,0.446030239720486
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,plan,1,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0843817677475613,4.62446134460506,2,0.0990400790085303
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,plan,1,reoi,REOI,3,3,"0-64, 65-84, 85+",0.059416181235325,2.84107192082509,2,0.241584502463227
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,plan,2,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0175977710321221,15.0567084479271,2,0.000537622334944
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,plan,2,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.00461453988647156,4.60453186393199,2,0.100031921196535
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,plan,2,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0279923235524366,2.03710582744839,2,0.361117129897795
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,plan,2,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0570318176142161,12.6827038810333,2,0.00176191861677606
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,plan,3,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0287899892981943,2.39340604793995,2,0.302188880808005
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,plan,3,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0178116844138897,5.38297569580556,2,0.067780017954955
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,plan,3,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.00811706416894597,11.194056743497,2,0.00370886873608815
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,plan,3,reoi,REOI,3,3,"0-64, 65-84, 85+",0.000597515589190586,0.781132360719262,2,0.676673646691737
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,plan,0,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0945615824431466,1.21585808865482,2,0.544477290620973
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,plan,0,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0434496719530792,7.65698622935407,2,0.0217423541914424
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,plan,0,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0726598839342429,5.59286428660008,2,0.0610274117192271
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,plan,0,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.0648888413888074,0.436455591288619,2,0.803942286255264
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,plan,1,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.047691378079405,3.54441337201621,2,0.169957531812474
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,plan,1,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.00318177795220574,0.77576212851184,2,0.678493035539446
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,plan,1,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0841205584208923,4.30042895858602,2,0.116459177012714
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,plan,1,reoi,REOI,3,3,"0-64, 65-84, 85+",0.043522793784657,2.19045568604584,2,0.334463393115998
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,plan,2,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0426726727475111,13.4541614893724,2,0.00119802519971902
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,plan,2,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0106962944426243,1.55763325505922,2,0.458948797455014
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,plan,2,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0312664396420887,0.427599921152909,2,0.807509902682633
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,plan,2,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0488447810244323,11.5314008549937,2,0.00313320001558561
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,plan,3,e10,log odds ratio,3,3,"0-64, 65-84, 85+",-0.00284303043693311,1.40720322503749,2,0.494800012837616
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,plan,3,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0302767530569192,0.898695444925579,2,0.638044197816212
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,plan,3,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0101650028287059,1.85791603291032,2,0.394965043109119
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,plan,3,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0467652091987307,0.681355111571271,2,0.7112882220059
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,plan,0,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0722923560900662,2.32336450623226,2,0.312959261108432
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,plan,0,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0278630870444445,0.0749326577551856,2,0.963226850103977
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,plan,0,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0022281638669329,1.84205588319761,2,0.39810959726249
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,plan,0,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.0574550621369785,3.69586403484793,2,0.157562666482206
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,plan,1,e10,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0702197156225322,0.136752566809989,2,0.933908992997366
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,plan,1,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.013349379716052,1.46576815688544,2,0.48052112907256
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,plan,1,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0314358332687248,2.40687363528772,2,0.300160839104582
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,plan,1,reoi,REOI,3,3,"0-64, 65-84, 85+",0.111274551356896,0.204350854182198,2,0.902871149715854
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,plan,2,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0526986685761785,1.70937095018315,2,0.425416974276974
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,plan,2,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0142663825465248,10.4153354031044,2,0.00547442680696406
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,plan,2,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0672998334682977,0.164629740451005,2,0.920981923251124
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,plan,2,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0552969197011755,2.48579869072923,2,0.288546408284845
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,plan,3,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0482369462873506,0.512338222794837,2,0.774011063631195
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,plan,3,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0252083694462659,1.97915647658453,2,0.371733440895029
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,plan,3,e11,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0506880456253252,0.158292997231051,2,0.923904563790782
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,plan,3,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.06715705564348,0.798103831808339,2,0.670955867168728
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,plan,0,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0111490223544712,4.80037052509693,2,0.0907011482069187
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,plan,0,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0229471096807555,0.248623579632299,2,0.883104454978063
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,plan,0,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.00145197158812796,2.57680218623342,2,0.275711267492533
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,plan,0,reoi,REOI,3,3,"0-64, 65-84, 85+",0.0536424984992376,5.07186489532411,2,0.0791878463065989
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,plan,1,e10,log odds ratio,3,3,"0-64, 65-84, 85+",-0.11684669405803,0.308509479194305,2,0.857053667694974
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,plan,1,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.041852553730456,0.9168142003324,2,0.632290018433777
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,plan,1,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0200990061225034,3.81298429343483,2,0.148600742999043
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,plan,1,reoi,REOI,3,3,"0-64, 65-84, 85+",0.165977176154565,0.257966750458178,2,0.878988578407865
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,plan,2,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0677937765650106,1.35248162142026,2,0.508525045657134
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,plan,2,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.018643980868998,13.6739638938524,2,0.00107333790699642
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,plan,2,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0160257173451227,0.139160669367266,2,0.932785195370968
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,plan,2,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.00649098176907809,2.68211916104729,2,0.261568368946288
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,plan,3,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0647426442368848,0.479208841527964,2,0.786939096269898
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,plan,3,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0233340409393908,4.52068579491539,2,0.104314709372828
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,plan,3,e11,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0918828070111249,0.308096094061847,2,0.857230832625652
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,plan,3,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.127729996270854,0.663169641051662,2,0.717785270710506
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,plan,0,e10,log odds ratio,3,2,"65-84, 85+",0.178098913732197,0.140210657556634,1,0.708071679949832
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,plan,0,e01,log odds ratio,3,2,"65-84, 85+",0.0891769159152994,1.536927789563,1,0.21507567742161
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,plan,0,e11,log odds ratio,3,2,"65-84, 85+",0.16671266509522,1.20497486967649,1,0.272329624544026
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,plan,0,reoi,REOI,3,2,"65-84, 85+",-0.113406617355174,0.138073302060047,1,0.710203973347136
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,plan,1,e10,log odds ratio,3,2,"65-84, 85+",0.0603233867094146,1.45000496023275,1,0.228527156598856
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,plan,1,e01,log odds ratio,3,2,"65-84, 85+",0.0113241262414578,1.39396220267957,1,0.237737116473086
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,plan,1,e11,log odds ratio,3,2,"65-84, 85+",0.115424297959986,1.52827929003343,1,0.216370876425602
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,plan,1,reoi,REOI,3,2,"65-84, 85+",0.0555049842652557,0.0974683587733169,1,0.754889117788527
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,plan,2,e10,log odds ratio,3,2,"65-84, 85+",0.048201248562983,6.68871156285813,1,0.00970253031167106
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,plan,2,e01,log odds ratio,3,2,"65-84, 85+",-0.0224368096310666,0.00343419575485419,1,0.953269108472771
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,plan,2,e11,log odds ratio,3,2,"65-84, 85+",0.0336653665266649,0.283616892058574,1,0.594340317776363
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,plan,2,reoi,REOI,3,2,"65-84, 85+",0.145964837448025,6.77216842092201,1,0.0092590270152995
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,plan,3,e10,log odds ratio,3,2,"65-84, 85+",-0.192300637452003,0.717257034061913,1,0.397045128244262
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,plan,3,e01,log odds ratio,3,2,"65-84, 85+",-0.0220447291533366,2.44904002210524,1,0.117596767336727
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,plan,3,e11,log odds ratio,3,2,"65-84, 85+",0.04971082937757,0.0171669470644673,1,0.895757352765567
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,plan,3,reoi,REOI,3,2,"65-84, 85+",0.265066078997868,1.45916244697715,1,0.227063431207555
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,plan,0,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0655568946871646,1.16928472650999,2,0.557305138971509
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,plan,0,e01,log odds ratio,3,3,"0-64, 65-84, 85+",0.0347550717654559,5.23836989687565,2,0.0728622251028854
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,plan,0,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.0422633543065825,3.8850478673444,2,0.143341707869603
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,plan,0,reoi,REOI,3,3,"0-64, 65-84, 85+",-0.0357957111046971,2.09103501471618,2,0.351509863359609
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,plan,1,e10,log odds ratio,3,3,"0-64, 65-84, 85+",0.0675791313825863,0.876095112161282,2,0.645295094422042
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,plan,1,e01,log odds ratio,3,3,"0-64, 65-84, 85+",-0.0171863037506654,0.0700302683014679,2,0.965590802750229
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,plan,1,e11,log odds ratio,3,3,"0-64, 65-84, 85+",0.107863263826228,1.53114051158402,2,0.465068647251936
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,plan,1,reoi,REOI,3,3,"0-64, 65-84, 85+",0.071805156657783,1.31806370353102,2,0.517351965502093
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,plan,2,e10,log odds ratio,3,2,"65-84, 85+",0.145452968778829,5.10638890506795,1,0.023837886335408
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,plan,2,e01,log odds ratio,3,2,"65-84, 85+",-0.0240743522144481,2.25224270446545,1,0.133420912804556
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,plan,2,e11,log odds ratio,3,2,"65-84, 85+",0.0538513794076757,0.0322147448211367,1,0.857557157694563
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,plan,2,reoi,REOI,3,2,"65-84, 85+",0.0116739389104358,5.02251693041528,1,0.0250197756312356
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,plan,3,e10,log odds ratio,3,2,"65-84, 85+",0.104799932651618,1.28339209650322,1,0.257269283793099
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,plan,3,e01,log odds ratio,3,2,"65-84, 85+",-0.0427275391775681,1.72141551189833,1,0.189510939437573
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,plan,3,e11,log odds ratio,3,2,"65-84, 85+",0.07300791564902,0.312824720164146,1,0.575951974907059
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,plan,3,reoi,REOI,3,2,"65-84, 85+",0.0259578009592549,1.09633490886898,1,0.295071847875854
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,plan,0,e10,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,plan,0,e01,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,plan,0,e11,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,plan,0,reoi,REOI,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,plan,1,e10,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,plan,1,e01,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,plan,1,e11,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,plan,1,reoi,REOI,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,plan,2,e10,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,plan,2,e01,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,plan,2,e11,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,plan,2,reoi,REOI,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,plan,3,e10,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,plan,3,e01,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,plan,3,e11,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,plan,3,reoi,REOI,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,plan,0,e10,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,plan,0,e01,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,plan,0,e11,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,plan,0,reoi,REOI,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,plan,1,e10,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,plan,1,e01,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,plan,1,e11,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,plan,1,reoi,REOI,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,plan,2,e10,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,plan,2,e01,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,plan,2,e11,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,plan,2,reoi,REOI,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,plan,3,e10,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,plan,3,e01,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,plan,3,e11,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,plan,3,reoi,REOI,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,plan,0,e10,log odds ratio,3,2,"65-84, 85+",0.0510168005032642,0.103257795622842,1,0.747954633224081
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,plan,0,e01,log odds ratio,3,2,"65-84, 85+",0.0174568056437534,0.343720906540807,1,0.557689278065901
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,plan,0,e11,log odds ratio,3,2,"65-84, 85+",0.124412788118362,0.0287114166833348,1,0.865447074400665
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,plan,0,reoi,REOI,3,2,"65-84, 85+",0.0633795216532426,0.00923405510091473,1,0.923445923732338
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,plan,1,e10,log odds ratio,3,2,"65-84, 85+",0.0294402965348408,0.0891597979209845,1,0.765248028141897
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,plan,1,e01,log odds ratio,3,2,"65-84, 85+",0.0246510087282317,0.21497995973255,1,0.642891851015476
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,plan,1,e11,log odds ratio,3,2,"65-84, 85+",0.0974161489818192,0.69566340105976,1,0.404244702275452
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,plan,1,reoi,REOI,3,2,"65-84, 85+",0.0485361061674245,0.519516536906545,1,0.471047986457733
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,plan,2,e10,log odds ratio,3,2,"65-84, 85+",-0.00859327696740844,1.06831431345967,1,0.301326513078245
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,plan,2,e01,log odds ratio,3,2,"65-84, 85+",0.0297139517249925,0.319548333602747,1,0.571879206400864
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,plan,2,e11,log odds ratio,3,2,"65-84, 85+",0.0501606555460315,0.0206716240713705,1,0.885677119282663
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,plan,2,reoi,REOI,3,2,"65-84, 85+",0.0451318433267793,1.05124097705933,1,0.305221451754259
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,plan,3,e10,log odds ratio,3,2,"65-84, 85+",0.153512305044581,0.740875545233785,1,0.389380554048782
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,plan,3,e01,log odds ratio,3,2,"65-84, 85+",0.0423860862551897,1.58409278402579,1,0.20817214461253
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,plan,3,e11,log odds ratio,3,2,"65-84, 85+",0.0745227881569266,0.00170744047881859,1,0.967039842866948
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,plan,3,reoi,REOI,3,2,"65-84, 85+",-0.114151624989079,1.06930305130359,1,0.301102923063708
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,plan,0,e10,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,plan,0,e01,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,plan,0,e11,log odds ratio,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,plan,0,reoi,REOI,3,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,plan,1,e10,log odds ratio,3,1,85+,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,plan,1,e01,log odds ratio,3,1,85+,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,plan,1,e11,log odds ratio,3,1,85+,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,plan,1,reoi,REOI,3,1,85+,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,plan,2,e10,log odds ratio,3,1,85+,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,plan,2,e01,log odds ratio,3,1,85+,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,plan,2,e11,log odds ratio,3,1,85+,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,plan,2,reoi,REOI,3,1,85+,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,plan,3,e10,log odds ratio,3,1,65-84,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,plan,3,e01,log odds ratio,3,1,65-84,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,plan,3,e11,log odds ratio,3,1,65-84,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,plan,3,reoi,REOI,3,1,65-84,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,bands,0,e10,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0915328241443811,4.40802605268784,4,0.35359293398385
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,bands,0,e01,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0366984466373877,12.9503619046475,4,0.0115208985724996
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,bands,0,e11,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.101484783489001,8.92438115871612,4,0.0630176353827901
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,bands,0,reoi,REOI,5,5,"0-4, 5-64, 65-74, 75-84, 85+",-0.0249497070384119,2.56036501019862,4,0.633860095001844
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,bands,1,e10,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0300260419533066,7.6578022592846,4,0.104948849278115
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,bands,1,e01,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0165484442219338,5.70248880819455,4,0.222495570335379
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,bands,1,e11,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0765891581352046,7.10487614128082,4,0.130448711931607
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,bands,1,reoi,REOI,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0366845060463528,3.70993644440848,4,0.446682373963053
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,bands,2,e10,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0242604086771526,10.9279138434871,4,0.0273862212850026
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,bands,2,e01,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.00666654663352584,6.59475449563744,4,0.15891713858507
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,bands,2,e11,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0378841336393822,6.54390085011169,4,0.162045206843774
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,bands,2,reoi,REOI,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0174889245062396,8.97036896183073,4,0.0618443982581471
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,bands,3,e10,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0280495935668886,7.85101137510991,4,0.0971908468144246
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,bands,3,e01,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",-0.00903549927739465,6.81370369800762,4,0.146066792222824
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,bands,3,e11,log odds ratio,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.0119129840494852,5.84825828824735,4,0.210770652506477
+chosen,hw_p95_2d,o3_idw_gt_p50,non_accidental,bands,3,reoi,REOI,5,5,"0-4, 5-64, 65-74, 75-84, 85+",0.000120204572097698,5.70916451394984,4,0.221946344052228
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,bands,0,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0764173006414844,2.10436797737337,3,0.551029597343668
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,bands,0,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0356629521561093,8.64429538872444,3,0.0344137979884791
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,bands,0,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0839710218070319,6.61985063223429,3,0.0850538530248767
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,bands,0,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.0254970482481672,0.571209216045484,3,0.902990554058426
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,bands,1,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0299691662315801,5.86993858732493,3,0.118112332312216
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,bands,1,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0059537110889314,2.08020657331226,3,0.555927475703389
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,bands,1,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0847185034599731,4.78994432800463,3,0.187840661891089
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,bands,1,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0664911444526183,5.24038758799717,3,0.155017658312755
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,bands,2,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0189655698231177,15.1903600439966,3,0.001660991556408
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,bands,2,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.00438613716703104,4.47538012726955,3,0.214496864758069
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,bands,2,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0270071089658139,2.64596867432086,3,0.44948757606693
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,bands,2,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0542555516910381,12.5320306498549,3,0.00576608718801449
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,bands,3,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0301211600961982,2.73670337415312,3,0.434025932197371
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,bands,3,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0174054772333946,5.46048459280941,3,0.141021272389026
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,bands,3,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.00904641806520959,10.6087178766311,3,0.0140412495280293
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiopulmonary,bands,3,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.000929007021529623,1.35728499825182,3,0.715577185104099
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,bands,0,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0961146338205062,1.12213948419278,3,0.771732390606266
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,bands,0,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0429888228287461,10.5874710000414,3,0.0141791207820446
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,bands,0,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0725008277577255,5.84573339394696,3,0.119361658867952
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,bands,0,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.0671840272924502,0.402007114831253,3,0.939827560482222
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,bands,1,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0517379906715246,5.37033120344001,3,0.146603258647836
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,bands,1,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.00273008823361589,1.1663075899954,3,0.761095958998281
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,bands,1,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.084623708373187,5.28570319303441,3,0.152032784023291
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,bands,1,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0509327577150425,5.43974547034247,3,0.142287252843402
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,bands,2,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0438329489793759,13.4382095306959,3,0.00377871305050097
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,bands,2,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0104445435706451,1.53489284611301,3,0.674240808264831
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,bands,2,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0310651399031805,2.12487334191822,3,0.54689712998692
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,bands,2,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0460358692406985,11.4066934396298,3,0.00971824498643622
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,bands,3,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.000833400779133119,2.32796499825715,3,0.507184735201432
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,bands,3,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0300392410034427,1.18644770691466,3,0.756256512824188
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,bands,3,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0116505580023578,2.51727293901159,3,0.472177562750275
+chosen,hw_p95_2d,o3_idw_gt_p50,cardiovascular,bands,3,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0503161261072638,2.83950016228225,3,0.417038697950868
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,bands,0,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.073698845583119,3.11951935048493,3,0.373562210776955
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,bands,0,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0277921458546172,2.1684140598187,3,0.538196582093646
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,bands,0,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.00240811906948331,2.74588577357413,3,0.43248572340557
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,bands,0,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.0549722229868169,3.6336424631975,3,0.30383827903786
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,bands,1,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0697326749552272,0.226613909775894,3,0.973182684860972
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,bands,1,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.013367284637505,1.72438304085647,3,0.631526562839746
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,bands,1,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0313556740969114,2.57251117872352,3,0.462329084861386
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,bands,1,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.108380943859129,0.17908748316516,3,0.980892522969131
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,bands,2,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0518074713181668,1.71581308203314,3,0.633423926986282
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,bands,2,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0141986861435767,11.9079398722617,3,0.00770526574199253
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,bands,2,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0668165694641833,0.421272630769012,3,0.9358138450804
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,bands,2,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0562882531033106,2.77656653097758,3,0.427372025052004
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,bands,3,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0567714388791377,4.15648190506407,3,0.245055147802968
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,bands,3,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0256526757601667,2.94349916842672,3,0.400418779673651
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,bands,3,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0499691035904417,3.59891363841262,3,0.308158125197657
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_heart,bands,3,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.0102034067912087,8.5630806019229,3,0.0357009886779683
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,bands,0,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0111898399155958,5.25946396512572,3,0.153754445247395
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,bands,0,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0229413830381349,4.27368863225375,3,0.233387029882487
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,bands,0,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.00208181203374289,4.4778439117775,3,0.214275094358425
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,bands,0,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0524260445170193,5.17150387548072,3,0.159661015623879
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,bands,1,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.11711249366446,0.31893514316152,3,0.956428829263576
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,bands,1,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0419264738677839,0.928197039738165,3,0.818618429594907
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,bands,1,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0202967006273717,4.24323687164243,3,0.236368548019211
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,bands,1,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.162609711220301,0.281269870523003,3,0.963511741575453
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,bands,2,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.070999319849333,2.77641241352215,3,0.42739758752596
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,bands,2,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0187526655454101,16.4017238568785,3,0.000937977440239918
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,bands,2,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0151243702430885,0.147343259970344,3,0.985605449784825
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,bands,2,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0179194329986885,4.45042501113502,3,0.216755118807966
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,bands,3,e10,log odds ratio,5,3,"5-64, 75-84, 85+",0.142867069140317,0.212689684406165,2,0.899114541970684
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,bands,3,e01,log odds ratio,5,3,"5-64, 75-84, 85+",-0.0159592918378945,4.86715648442877,2,0.0877223784037317
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,bands,3,e11,log odds ratio,5,3,"5-64, 75-84, 85+",-0.113599320175892,1.5593453798371,2,0.458556076771751
+chosen,hw_p95_2d,o3_idw_gt_p50,acute_myocardial_infarction,bands,3,reoi,REOI,5,3,"5-64, 75-84, 85+",-0.242606693297972,1.33710705586974,2,0.512449285527178
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,bands,0,e10,log odds ratio,5,2,"75-84, 85+",0.138237983260961,0.785973329918532,1,0.375320486058185
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,bands,0,e01,log odds ratio,5,2,"75-84, 85+",0.0787252740628295,0.970349535521125,1,0.324593021225844
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,bands,0,e11,log odds ratio,5,2,"75-84, 85+",0.168376115011968,1.46484505007009,1,0.226160793199278
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,bands,0,reoi,REOI,5,2,"75-84, 85+",-0.0389174387693101,0.0126941526910046,1,0.910293509960365
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,bands,1,e10,log odds ratio,5,2,"75-84, 85+",0.108185091463051,0.717095452540319,1,0.39709830917949
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,bands,1,e01,log odds ratio,5,2,"75-84, 85+",0.0215080071874734,2.92555788726007,1,0.0871870841085537
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,bands,1,e11,log odds ratio,5,2,"75-84, 85+",0.131860634790507,1.03304813463905,1,0.309443822205484
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,bands,1,reoi,REOI,5,2,"75-84, 85+",0.000842842295338788,0.000945489969043138,1,0.975469856332299
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,bands,2,e10,log odds ratio,5,2,"75-84, 85+",0.104173088752751,5.25078684467811,1,0.0219368491062848
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,bands,2,e01,log odds ratio,5,2,"75-84, 85+",-0.0297319880925784,0.122304093159152,1,0.726548826699489
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,bands,2,e11,log odds ratio,5,2,"75-84, 85+",0.0318176144152643,0.30786774788,1,0.578991577302891
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,bands,2,reoi,REOI,5,2,"75-84, 85+",0.100499515712389,6.42379964367892,1,0.0112600991051698
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,bands,3,e10,log odds ratio,5,2,"75-84, 85+",-0.238030951962854,0.323693627796592,1,0.569396319455105
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,bands,3,e01,log odds ratio,5,2,"75-84, 85+",-0.0406636672115004,1.07078009883072,1,0.300769306435925
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,bands,3,e11,log odds ratio,5,2,"75-84, 85+",0.0608687251666656,0.0109261557165735,1,0.916750148274175
+chosen,hw_p95_2d,o3_idw_gt_p50,hypertensive,bands,3,reoi,REOI,5,2,"75-84, 85+",0.322782639986924,0.497473689792563,1,0.480612269146629
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,bands,0,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0659856406366134,1.170450389036,3,0.760099899190748
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,bands,0,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0347220913425096,5.76430840182515,3,0.12365746014372
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,bands,0,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0425804519296501,4.49195431027085,3,0.213009068226406
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,bands,0,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",-0.0361450944713013,2.15528438518376,3,0.540809567762491
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,bands,1,e10,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.0674645191589866,0.960850324304715,3,0.810723798237173
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,bands,1,e01,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",-0.0188774299026736,0.0655886619940385,3,0.995619410529066
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,bands,1,e11,log odds ratio,5,4,"5-64, 65-74, 75-84, 85+",0.107653139806816,3.64084727246394,3,0.302948870643372
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,bands,1,reoi,REOI,5,4,"5-64, 65-74, 75-84, 85+",0.0767712024782731,2.15203337486109,3,0.541457986836594
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,bands,2,e10,log odds ratio,5,3,"65-74, 75-84, 85+",0.145345900996469,5.41710034462249,2,0.0666333435837162
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,bands,2,e01,log odds ratio,5,3,"65-74, 75-84, 85+",-0.0241254009398247,2.39906479957643,2,0.301335083322665
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,bands,2,e11,log odds ratio,5,3,"65-74, 75-84, 85+",0.0540995003238731,1.01406102482544,2,0.602281393144259
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,bands,2,reoi,REOI,5,3,"65-74, 75-84, 85+",0.0115045345925795,5.02130784747252,2,0.0812151133822713
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,bands,3,e10,log odds ratio,5,3,"65-74, 75-84, 85+",0.109890074685395,2.86694173143374,2,0.238479752909915
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,bands,3,e01,log odds ratio,5,3,"65-74, 75-84, 85+",-0.0427442801414918,2.14569902550373,2,0.342032501519614
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,bands,3,e11,log odds ratio,5,3,"65-74, 75-84, 85+",0.0726275928215668,0.320347068223317,2,0.851995925780812
+chosen,hw_p95_2d,o3_idw_gt_p50,cerebrovascular,bands,3,reoi,REOI,5,3,"65-74, 75-84, 85+",0.043269543453238,2.29429861702166,2,0.317540690911251
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,bands,0,e10,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,bands,0,e01,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,bands,0,e11,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,bands,0,reoi,REOI,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,bands,1,e10,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,bands,1,e01,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,bands,1,e11,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,bands,1,reoi,REOI,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,bands,2,e10,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,bands,2,e01,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,bands,2,e11,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,bands,2,reoi,REOI,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,bands,3,e10,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,bands,3,e01,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,bands,3,e11,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,ischemic_stroke,bands,3,reoi,REOI,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,bands,0,e10,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,bands,0,e01,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,bands,0,e11,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,bands,0,reoi,REOI,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,bands,1,e10,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,bands,1,e01,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,bands,1,e11,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,bands,1,reoi,REOI,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,bands,2,e10,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,bands,2,e01,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,bands,2,e11,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,bands,2,reoi,REOI,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,bands,3,e10,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,bands,3,e01,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,bands,3,e11,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,hemorrhagic_stroke,bands,3,reoi,REOI,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,bands,0,e10,log odds ratio,5,3,"65-74, 75-84, 85+",0.0533763984531499,1.10903412726468,2,0.57434956852454
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,bands,0,e01,log odds ratio,5,3,"65-74, 75-84, 85+",0.0174249476150017,0.495430412581349,2,0.780582216530399
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,bands,0,e11,log odds ratio,5,3,"65-74, 75-84, 85+",0.124419039865392,0.263726359109317,2,0.876460904647444
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,bands,0,reoi,REOI,5,3,"65-74, 75-84, 85+",0.0713689468372829,0.675778245452589,2,0.713274369431515
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,bands,1,e10,log odds ratio,5,3,"65-74, 75-84, 85+",0.02863964277806,0.106388770515199,2,0.948195679305676
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,bands,1,e01,log odds ratio,5,3,"65-74, 75-84, 85+",0.0245977571854626,0.892163208392928,2,0.640131532510851
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,bands,1,e11,log odds ratio,5,3,"65-74, 75-84, 85+",0.0972351440812602,1.15033184115334,2,0.562611512235731
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,bands,1,reoi,REOI,5,3,"65-74, 75-84, 85+",0.0487686675535131,0.521913020219755,2,0.770314419776091
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,bands,2,e10,log odds ratio,5,2,"75-84, 85+",-0.0109363258181966,1.47749201905077,1,0.224167331814679
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,bands,2,e01,log odds ratio,5,2,"75-84, 85+",0.0338581001948009,0.197008067064265,1,0.65714676437665
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,bands,2,e11,log odds ratio,5,2,"75-84, 85+",0.0715657541513094,0.162435130819361,1,0.686924375441767
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,bands,2,reoi,REOI,5,2,"75-84, 85+",0.0787648439159071,2.02593051214508,1,0.154634180834624
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,bands,3,e10,log odds ratio,5,3,"65-74, 75-84, 85+",0.155430482840391,1.11775288349581,2,0.57185121118359
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,bands,3,e01,log odds ratio,5,3,"65-74, 75-84, 85+",0.0422844451533972,1.57623210204249,2,0.454700621634403
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,bands,3,e11,log odds ratio,5,3,"65-74, 75-84, 85+",0.0749499002706843,2.11637069551085,2,0.347085077922164
+chosen,hw_p95_2d,o3_idw_gt_p50,respiratory,bands,3,reoi,REOI,5,3,"65-74, 75-84, 85+",-0.105301070342674,1.86127945404764,2,0.394301384419198
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,bands,0,e10,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,bands,0,e01,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,bands,0,e11,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,bands,0,reoi,REOI,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,bands,1,e10,log odds ratio,5,1,85+,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,bands,1,e01,log odds ratio,5,1,85+,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,bands,1,e11,log odds ratio,5,1,85+,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,bands,1,reoi,REOI,5,1,85+,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,bands,2,e10,log odds ratio,5,1,85+,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,bands,2,e01,log odds ratio,5,1,85+,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,bands,2,e11,log odds ratio,5,1,85+,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,bands,2,reoi,REOI,5,1,85+,,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,bands,3,e10,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,bands,3,e01,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,bands,3,e11,log odds ratio,5,0,"",,,,
+chosen,hw_p95_2d,o3_idw_gt_p50,copd,bands,3,reoi,REOI,5,0,"",,,,

@@ -1272,6 +1272,10 @@ kable(tests, digits = c(0, 0, 3, 2, 3),
       col.names = c("Comparison", "Lag", "Ratio of odds ratios", "z", "p"))
 ```
 
+The age groups for each of the other causes of death, with finer age bands
+and for the exposure of best fit too, are in
+[deliverable 4](deliverable_4_sensitivity.html#sec-age).
+
 ## Across the grid of definitions
 
 []{#sec-grid .tab-anchor}
@@ -5827,12 +5831,17 @@ shows about each.
 - [Sensitivity analyses](deliverable_4_sensitivity.html#sec-sensitivity):
   adjustment for PM2.5, nitrogen dioxide, humidity and temperature, three
   ozone levels, alternative ozone and temperature series, the days with few
-  death records and the period before the pandemic.
+  death records and the period before the pandemic, each for every cause of
+  death.
 - [Lag structure](deliverable_4_sensitivity.html#sec-lag-structure): all the
-  lags in one model, and the distributed lag non-linear model of temperature.
+  lags in one model, and the distributed lag non-linear model of temperature,
+  for every cause of death.
 - [The exposure and the model chosen](deliverable_4_sensitivity.html#sec-chosen):
   those analyses for the [exposure of best fit](#sec-choice-exposure), and
   that exposure in the three designs with and without covariates.
+- [Vulnerability by age](deliverable_4_sensitivity.html#sec-age): the age
+  groups of the plan, finer age bands and thresholds for the older adults,
+  for every cause of death.
 - [Publication figures](deliverable_4_sensitivity.html#sec-publication-figures):
   the odds ratios and the excess deaths of every scenario, as PDF and PNG.
 

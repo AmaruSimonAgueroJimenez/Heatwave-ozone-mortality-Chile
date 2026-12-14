@@ -1034,6 +1034,30 @@ additive_interaction <- function(log_or, covariance, conf_level) {
   )
 }
 
+# Cochran's Q test of the homogeneity of independent estimates, such as the
+# log odds ratios of groups of deaths that do not overlap. Each estimate is
+# set against their mean weighted by the inverse of the variance:
+#   pooled = sum(b_i / se_i^2) / sum(1 / se_i^2)
+#   Q      = sum((b_i - pooled)^2 / se_i^2)
+# When the groups share one value, Q follows a chi-squared distribution with
+# (groups - 1) degrees of freedom. With two groups Q is the square of the z
+# statistic of their difference. Returns one row: groups, pooled, q, df and
+# p_value; with fewer than two estimates the test is not defined and the row
+# has missing values.
+heterogeneity_q <- function(estimate, se) {
+  stopifnot(length(estimate) == length(se), !anyNA(estimate), !anyNA(se), all(se > 0))
+  groups <- length(estimate)
+  if (groups < 2) {
+    return(data.table::data.table(groups = groups, pooled = NA_real_, q = NA_real_,
+                                  df = NA_integer_, p_value = NA_real_))
+  }
+  weight <- 1 / se^2
+  pooled <- sum(weight * estimate) / sum(weight)
+  q <- sum(weight * (estimate - pooled)^2)
+  data.table::data.table(groups = groups, pooled = pooled, q = q, df = groups - 1L,
+                         p_value = stats::pchisq(q, groups - 1, lower.tail = FALSE))
+}
+
 # ---- Model datasets ---------------------------------------------------------
 
 # Rows of the case-crossover dataset for an outcome and a subgroup. `subgroup`
@@ -1098,6 +1122,81 @@ compound_results <- function(d, conf_level, adjust = character(0)) {
     low = exp(log_ratio - z * se_ratio), high = exp(log_ratio + z * se_ratio), null_value = 1
   ))
   list(or = or, interaction = interaction, fit = fit)
+}
+
+# Whether the compound model of a dataset can be fitted and read. `counts` is
+# the row of category_deaths().
+#   estimable       every exposed category has deaths on the day of death: a
+#                   category without deaths has no odds ratio
+#   enough_deaths   every exposed category has at least `min_deaths` deaths:
+#                   the reports draw a fit only then (scenarios:
+#                   min_deaths_per_category of config/config.yml)
+compound_flags <- function(counts, min_deaths) {
+  stopifnot(nrow(counts) == 1, all(c("deaths_e10", "deaths_e01", "deaths_e11") %in% names(counts)),
+            min_deaths >= 1)
+  cells <- unlist(counts[, c("deaths_e10", "deaths_e01", "deaths_e11"), with = FALSE])
+  data.table::data.table(estimable = all(cells > 0), enough_deaths = all(cells >= min_deaths))
+}
+
+# The compound model where it can be fitted: compound_results() for a cause
+# or a group of deaths that may be too small for it. A category without
+# deaths has no odds ratio, and with very few deaths the fit can fail or
+# return estimates that are not finite: the answer then says that the model is
+# not estimable, and why, instead of stopping the script. Returns a list:
+#   counts         category_deaths() of the dataset
+#   flags          compound_flags(); estimable is FALSE when the model failed
+#   result         compound_results(), only when the model is estimable
+#   fit_warnings   the warnings of the fit, or why it is not estimable
+try_compound <- function(d, conf_level, min_deaths, adjust = character(0)) {
+  categories <- c("e10", "e01", "e11")
+  counts <- category_deaths(d)
+  flags <- compound_flags(counts, min_deaths)
+  not_estimable <- function(why) {
+    flags$estimable <- FALSE
+    list(counts = counts, flags = flags, fit_warnings = why)
+  }
+  if (!flags$estimable) return(not_estimable("not estimable: a category without deaths"))
+  logged <- tryCatch(with_warnings(compound_results(d, conf_level, adjust = adjust)),
+                     error = function(e) conditionMessage(e))
+  if (is.character(logged)) return(not_estimable(paste("not estimable:", logged)))
+  result <- logged$value
+  category_rows <- result$or[match(categories, result$or$term)]
+  reoi <- result$interaction[result$interaction$measure == "REOI"]
+  finite <- all(is.finite(c(category_rows$log_or, category_rows$se, reoi$estimate, reoi$low, reoi$high)))
+  if (!finite) return(not_estimable("not estimable: estimates that are not finite"))
+  list(counts = counts, flags = flags, result = result,
+       fit_warnings = paste(unique(logged$warnings), collapse = " | "))
+}
+
+# Columns of the estimates in a row of compound_wide(), in their order
+compound_wide_columns <- function() {
+  c(as.vector(t(outer(c("or", "or_low", "or_high"), c("e01", "e10", "e11"), paste, sep = "_"))),
+    as.vector(t(outer(c("estimate", "low", "high"), c("ap", "multiplicative_ratio", "reoi", "s"),
+                      paste, sep = "_"))))
+}
+
+# One row with the results of the compound model of a dataset: the deaths of
+# each category, whether the model is estimable and has enough deaths, the
+# odds ratios and the interaction measures with their intervals, and the
+# warnings of the fit. A model that is not estimable keeps its row, with the
+# same columns and no estimates. `fitted`: the answer of try_compound() for
+# the dataset, when the caller already has it.
+compound_wide <- function(d, conf_level, min_deaths, fitted = try_compound(d, conf_level, min_deaths)) {
+  head <- cbind(fitted$counts, fitted$flags)
+  columns <- compound_wide_columns()
+  if (!fitted$flags$estimable) {
+    empty <- data.table::as.data.table(stats::setNames(rep(list(NA_real_), length(columns)), columns))
+    return(cbind(head, empty, fit_warnings = fitted$fit_warnings))
+  }
+  or <- data.table::dcast(fitted$result$or[, c("term", "or", "or_low", "or_high"), with = FALSE],
+                          . ~ term, value.var = c("or", "or_low", "or_high"))
+  measures <- data.table::copy(fitted$result$interaction)
+  measures[, measure := gsub(" ", "_", tolower(measure))]
+  measures <- data.table::dcast(measures, . ~ measure, value.var = c("estimate", "low", "high"))
+  or <- or[, setdiff(names(or), "."), with = FALSE]
+  measures <- measures[, setdiff(names(measures), "."), with = FALSE]
+  stopifnot(identical(c(names(or), names(measures)), columns))
+  cbind(head, or, measures, fit_warnings = fitted$fit_warnings)
 }
 
 # ---- Continuous exposures and linear combinations ---------------------------
@@ -1534,6 +1633,34 @@ burden_cells <- function(daily) {
   out[, deaths_no_category := no_category]
   data.table::setorder(out, com, year, category)
   out[]
+}
+
+# Burden of one model with one odds ratio per category, for cells that are not
+# split by age: attributable_deaths() with the days of each category.
+#   cells        the table of burden_cells()
+#   beta         log odds ratios named e10, e01 and e11; NULL for a model that
+#                is not estimable
+#   covariance   their covariance matrix
+# Returns one row per category and one for the three together ("any"), with
+# the days in the category (exposure_days). With beta = NULL the days and the
+# deaths expected and observed are kept and the estimates are missing.
+model_burden <- function(cells, beta, covariance, conf_level) {
+  categories <- c("e10", "e01", "e11")
+  cells <- data.table::copy(cells)
+  cells[, age_group := "all"]
+  exposed <- rbind(cells[, .(exposure_days = sum(days)), by = category],
+                   cells[, .(category = "any", exposure_days = sum(days))])
+  if (is.null(beta)) {
+    out <- rbind(cells[, .(expected = sum(expected), observed = sum(observed)), by = category],
+                 cells[, .(category = "any", expected = sum(expected), observed = sum(observed))])
+    out <- out[match(c(categories, "any"), category)]
+    out[, c("excess", "excess_low", "excess_high", "attributable", "attributable_low",
+            "attributable_high") := NA_real_]
+  } else {
+    model <- list(all = list(beta = beta[categories], covariance = covariance[categories, categories]))
+    out <- attributable_deaths(cells, model, character(0), conf_level)
+  }
+  merge(out, exposed, by = "category", sort = FALSE)
 }
 
 # Deaths of the days with both exposures, split by what they are attributed to.

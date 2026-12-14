@@ -53879,6 +53879,10 @@ ok   estimates recover the true odds ratios (within 3 standard errors)
 ok   the REOI interval covers the true value 
 ok   compound_results without adjustment equals the direct calculation 
 ok   compound_results keeps the three categories first when a covariate is added 
+ok   compound_wide: one row with the deaths of each category, the odds ratios and the REOI of compound_results 
+ok   compound_wide: a category without deaths is not estimable; the row keeps its columns and its counts 
+ok   compound_flags: estimable with deaths in every category; enough deaths from the minimum on 
+ok   try_compound: the results of compound_results when the model is estimable, with further terms too 
 ok   attributable_deaths: excess = expected x (OR - 1), summed over cells 
 ok   attributable_deaths: attributable = observed x (OR - 1) / OR 
 ok   attributable_deaths: categories add up to &#39;any&#39;, groups add up to the total 
@@ -54000,6 +54004,8 @@ ok   compound_day_parts: heatwave, ozone and interaction add up to the days with
 ok   compound_day_parts: the interaction part is expected x REOI and observed x AP, intervals included 
 ok   compound_day_parts: the total is the burden of the days with both of attributable_deaths 
 ok   compound_day_parts: delta-method intervals of the single parts equal msm::deltamethod 
+ok   model_burden: the deaths of attributable_deaths with the days of each category, which add up to &#39;any&#39; 
+ok   model_burden: a model that is not estimable keeps the days and the deaths, without estimates 
 ok   figures_without_table: a table after the figure or one named in its chunk counts; a table under another heading does not 
 ok   every figure of the reports has its table 
 ok   fit_conditional_poisson: with the strata of the case-crossover design, the coefficients of the conditional logistic regression 
@@ -54040,6 +54046,9 @@ ok   temperature_indicators: a factor within the tolerance of zero is not a heat
 ok   temperature_indicators stops when the tolerance does not tell zero from the smallest factors 
 ok   the tolerance of the excess heat factor is set, far below the hundredths of a degree of the series 
 ok   cohen_kappa: a case by hand, identical flags, opposite flags, constant flags 
+ok   heterogeneity_q: the weighted mean, Q and its p-value, by hand and against metafor::rma 
+ok   heterogeneity_q: with two groups, the square of the z statistic of their difference and its p-value 
+ok   heterogeneity_q: equal estimates give Q = 0; one estimate has no test; a missing value stops it 
 All checks passed.</code></pre>
 </div>
 </div>
