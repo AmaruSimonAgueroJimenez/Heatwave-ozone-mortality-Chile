@@ -317,6 +317,16 @@
     - Output/Tables/age_groups_heterogeneity.csv
     - Output/Tables/age_groups_burden.csv
 
+43_scenarios_in_each_model.R:
+  needs: [13_exposure_merge_qc.R, 21_case_crossover_dataset.R, 22_mortality_description.R, 32_compound_scenarios.R, 33_exposure_model_choice.R, 40_sensitivity_analyses.R, 42_age_groups.R]
+  writes:
+    - Output/Tables/age_groups_scenarios.csv
+    - Output/Tables/age_groups_scenarios_burden.csv
+    - Output/Tables/age_groups_scenarios_heterogeneity.csv
+    - Output/Tables/sensitivity_scenarios.csv
+    - Output/Tables/lags_scenarios.csv
+    - Output/Tables/lags_scenarios_burden.csv
+
 50_figures_publication.R:
   needs: [30_models_main.R, 31_attributable_burden.R, 33_exposure_model_choice.R, 40_sensitivity_analyses.R, 41_distributed_lag_models.R]
   writes:

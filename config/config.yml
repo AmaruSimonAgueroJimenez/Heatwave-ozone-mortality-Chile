@@ -501,6 +501,17 @@ age_groups:
       groups: ["65+", "75+", "85+"]
       partition: false
 
+scenario_models:
+  # Every scenario of `scenarios` in each of the three models of `selection`
+  # (Code/43), for every cause of death: by age group (age_groups: groups),
+  # without the days with few death records (Code/22), before the pandemic
+  # (sensitivity: pandemic_start) and at each lag (design: lags_days), where
+  # deliverable 3 fits them to the deaths of all ages, on every study day and
+  # at one lag. The cause groups fitted:                             TO CONFIRM
+  outcomes: [non_accidental, cardiopulmonary, cardiovascular, ischemic_heart,
+             acute_myocardial_infarction, hypertensive, cerebrovascular, ischemic_stroke,
+             hemorrhagic_stroke, respiratory, copd]
+
 figures:
   # Figures written as files (Code/18, the exposure series; Code/50, the
   # publication figures): PDF and PNG of the same drawing.
@@ -511,6 +522,14 @@ figures:
   # the page stays within the size that GitHub accepts for a file; the other
   # figures of the reports are stored at png_dpi.                   TO CONFIRM
   png_dpi_cause_tabs: 300
+  # The second page of deliverable 4 (every scenario in each model) has one
+  # large figure for each cause of death and comparison; they are stored in
+  # the page at this resolution, for the same reason.               TO CONFIRM
+  png_dpi_scenario_pages: 200
+  # In those figures the axis of the odds ratios holds every point estimate;
+  # the confidence intervals are drawn as far as these two values and cut
+  # there, so that one wide interval does not flatten the others.   TO CONFIRM
+  scenario_pages_odds_ratio_axis: [0.5, 2.0]
 
 maps:
   # Maps of Code/19_exposure_maps.R and of the reports: the study

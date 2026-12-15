@@ -1316,6 +1316,109 @@ check("akaike_weights: they add up to one, and a difference of 2 in the criterio
       isTRUE(all.equal(sum(weights), 1)) && isTRUE(all.equal(weights[1] / weights[2], exp(1))) &&
       isTRUE(all.equal(weights[1] / weights[3], exp(5))))
 
+# The three models of deliverable 3 for one set of daily deaths: the days of
+# `counts`, in its order, without covariates
+setting <- daily_models_setting(counts[, .(com, date)], NULL, time_df_per_month = 1)
+check("daily_models_setting: the strata of the two conditional designs, the day of the week and the time terms of the days",
+      all(setting$days$stratum_weekday == counts$stratum) &&
+      all(setting$days$stratum_month == counts$month_stratum) &&
+      all(setting$weekday == weekday) && isTRUE(all.equal(setting$time_terms, time_terms)) &&
+      identical(setting$dates, first_days) && length(setting$codes) == 20)
+three_designs <- data.table(design = c("case_crossover", "two_stage", "case_time_series"), adjusted = FALSE)
+every_date <- rep(TRUE, length(setting$dates))
+log_or_of <- function(row) unlist(row[, .(log_or_e10, log_or_e01, log_or_e11)])
+se_of <- function(row) unlist(row[, .(se_e10, se_e01, se_e11)])
+three <- fit_daily_models(setting, counts$n, E, three_designs, every_date, conf_level = 0.95)
+plan_row <- three[design == "case_crossover"]
+check("fit_daily_models: the case-crossover design is the conditional logistic regression of the plan, with the deaths of each category",
+      plan_row$estimable && max(abs(log_or_of(plan_row) - coef(weighted))) < 1e-7 &&
+      max(abs(se_of(plan_row) / sqrt(diag(vcov(weighted))) - 1)) < 1e-6 &&
+      plan_row$deaths == nrow(deaths) && plan_row$deaths_e11 == counts[e11 == 1, sum(n)] &&
+      plan_row$deaths_e00 == counts[e10 + e01 + e11 == 0, sum(n)])
+month_row <- three[design == "case_time_series"]
+check("fit_daily_models: the case time series design is the fit with strata of municipality and month, its standard errors multiplied by the square root of the dispersion",
+      max(abs(log_or_of(month_row) - by_month$coefficients[month_terms])) < 1e-10 &&
+      max(abs(se_of(month_row) - sqrt(by_month$dispersion * diag(by_month$covariance)[month_terms]))) < 1e-10 &&
+      isTRUE(all.equal(month_row$dispersion, by_month$dispersion)))
+# The two stages by hand, on the dates `keep`
+two_stages <- function(n, keep) {
+  fits <- lapply(setting$codes, function(code) {
+    rows <- which(counts$com == code)
+    base <- cbind(time_terms, weekday[rows, ])[keep, , drop = FALSE]
+    base <- base[, colSums(base != 0) > 0, drop = FALSE]
+    rows <- rows[keep]
+    null <- fit_first_stage(n[rows], E[rows, 0], base, start = NULL)
+    fit_first_stage(n[rows], E[rows, ], base, start = null$base_coefficients)
+  })
+  pool_coefficients(lapply(fits, `[[`, "coefficients"), lapply(fits, `[[`, "covariance"))
+}
+by_hand <- two_stages(counts$n, every_date)
+two_row <- three[design == "two_stage"]
+check("fit_daily_models: the two-stage design is fit_first_stage() in each municipality and pool_coefficients() over them",
+      two_row$estimable && two_row$municipalities_estimable == 20 &&
+      max(abs(log_or_of(two_row) - by_hand$coefficients)) < 1e-8 &&
+      max(abs(se_of(two_row) - sqrt(diag(by_hand$covariance)))) < 1e-8 &&
+      isTRUE(all.equal(two_row$heterogeneity_p, by_hand$q_p)))
+described <- describe_categories(coef(weighted), vcov(weighted), conf_level = 0.95)
+direct_interaction <- additive_interaction(coef(weighted), vcov(weighted), conf_level = 0.95)
+check("describe_categories: the odds ratios with their intervals, the covariances and the measures of additive_interaction()",
+      isTRUE(all.equal(described$or_e11, exp(coef(weighted)[["e11"]]))) &&
+      isTRUE(all.equal(described$or_low_e10,
+                       exp(coef(weighted)[["e10"]] - qnorm(0.975) * sqrt(vcov(weighted)["e10", "e10"])))) &&
+      isTRUE(all.equal(described$cov_e10_e11, vcov(weighted)["e10", "e11"])) &&
+      isTRUE(all.equal(c(described$reoi, described$reoi_low, described$reoi_high),
+                       unlist(direct_interaction[measure == "REOI", .(estimate, low, high)]),
+                       check.attributes = FALSE)) &&
+      isTRUE(all.equal(described$ap, direct_interaction[measure == "AP", estimate])))
+# Part of the dates: the first warm season
+first_season <- attr(time_terms, "season") == 1
+rows_kept <- rep(first_season, times = length(setting$codes))
+part <- fit_daily_models(setting, counts$n, E, three_designs, first_season, conf_level = 0.95)
+part_plan <- fit_conditional_poisson(counts$n[rows_kept], E[rows_kept, ], counts$stratum[rows_kept])
+part_two <- two_stages(counts$n, first_season)
+check("fit_daily_models: with part of the dates, every design is fitted to the deaths of those dates, and the time terms of the other seasons are left out",
+      all(part$deaths == sum(counts$n[rows_kept])) &&
+      max(abs(log_or_of(part[design == "case_crossover"]) - part_plan$coefficients)) < 1e-10 &&
+      max(abs(log_or_of(part[design == "two_stage"]) - part_two$coefficients)) < 1e-8 &&
+      max(abs(se_of(part[design == "two_stage"]) - sqrt(diag(part_two$covariance)))) < 1e-8)
+no_both <- counts$n
+no_both[E[, "e11"] == 1] <- 0L
+none <- fit_daily_models(setting, no_both, E, three_designs, every_date, conf_level = 0.95)
+check("fit_daily_models: a category without deaths leaves no model with an estimate, and the rows keep their counts",
+      nrow(none) == 3 && !any(none$estimable) && all(none$deaths_e11 == 0) && all(is.na(none$or_e11)) &&
+      all(none$municipalities_estimable == 0) && all(none$deaths == sum(no_both)))
+one_short <- counts$n
+one_short[counts$com == 1 & E[, "e10"] == 1] <- 0L
+short <- fit_daily_models(setting, one_short, E, three_designs, every_date, conf_level = 0.95)
+check("fit_daily_models: the two-stage design needs deaths in the three categories in every municipality; the conditional designs do not",
+      short[design == "two_stage", !estimable && municipalities_estimable == 19 && is.na(or_e11)] &&
+      short[design != "two_stage", all(estimable) && !anyNA(or_e11)])
+told <- fit_daily_models(setting, counts$n, E, three_designs[design == "two_stage"], every_date, conf_level = 0.95,
+                         null_two_stage = list(`FALSE` = "it could not be fitted"), strict = FALSE)
+check("fit_daily_models: a first stage without exposure that could not be fitted leaves the two-stage model without an estimate, with the reason",
+      !told$estimable && is.na(told$or_e11) &&
+      told$fit_warnings == "model without exposure: it could not be fitted")
+given <- fit_daily_models(setting, counts$n, E, three_designs[design == "two_stage"], every_date, conf_level = 0.95,
+                          null_two_stage = list(`FALSE` = daily_first_stage(setting, counts$n, NULL, FALSE, every_date)))
+check("fit_daily_models: the first stage without exposure can be given, and the fit is the same",
+      isTRUE(all.equal(log_or_of(given), log_or_of(two_row), tolerance = 1e-10)))
+# A covariate that changes from day to day, the same in every run of the tests
+covariate <- cbind(z1 = sin(as.numeric(counts$date) / 5 + counts$com), z2 = cos(as.numeric(counts$date) / 11))
+with_covariates <- daily_models_setting(counts[, .(com, date)], covariate, time_df_per_month = 1)
+adjusted_row <- fit_daily_models(with_covariates, counts$n, E, data.table(design = "case_crossover", adjusted = TRUE),
+                                 every_date, conf_level = 0.95)
+adjusted_direct <- fit_conditional_poisson(counts$n, cbind(E, covariate), counts$stratum)
+check("fit_daily_models: with covariates, the terms of the covariates of the setting enter the model",
+      max(abs(log_or_of(adjusted_row) - adjusted_direct$coefficients[month_terms])) < 1e-10 &&
+      max(abs(se_of(adjusted_row) - sqrt(diag(adjusted_direct$covariance)[month_terms]))) < 1e-10)
+with_gap_exposure <- E
+with_gap_exposure[1, "e10"] <- NA
+check("fit_daily_models stops when the exposure of a day that is kept is not known, and not when that day is left out",
+      inherits(try(fit_daily_models(setting, counts$n, with_gap_exposure, three_designs[1], every_date, 0.95),
+                   silent = TRUE), "try-error") &&
+      fit_daily_models(setting, counts$n, with_gap_exposure, three_designs[1],
+                       setting$dates != setting$dates[1], 0.95)$estimable)
+
 # ---- 28. Temperature series: readers, shared indicators, agreement ------------
 # A file of points as delivered: year, month, day and one column per
 # municipality, headed by its name, in an order that is not that of the codes

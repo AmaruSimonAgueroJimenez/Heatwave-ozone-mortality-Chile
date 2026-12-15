@@ -1489,6 +1489,268 @@ hausman_test <- function(robust, efficient, covariance_robust, covariance_effici
        p_value = if (defined) stats::pchisq(statistic, length(difference), lower.tail = FALSE) else NA_real_)
 }
 
+# The three models of deliverable 3 (script 33) for any set of daily deaths:
+# the functions below fit them to the deaths of a cause, of an age group or of
+# part of the study days (script 43).
+
+# The days of the models of daily counts: one row per municipality and day, by
+# municipality and then by date, every municipality with the same days (the
+# warm seasons of the study). Returns what the three designs need besides the
+# deaths and the exposure of each day:
+#   days              com, date, year, month, weekday, and the strata
+#                     stratum_weekday (municipality, year, month and day of the
+#                     week: the time-stratified case-crossover design) and
+#                     stratum_month (municipality, year and month: the case
+#                     time series design)
+#   codes, dates      the municipalities and the days
+#   rows_of           the rows of each municipality
+#   weekday           indicators of the day of the week, the first as reference;
+#                     weekday_one, those of one municipality
+#   time_terms        season_time_basis() of the days, for the two-stage design
+#   covariate_terms   the terms of the covariates, one row per row of `days`,
+#                     or NULL when no model takes covariates
+daily_models_setting <- function(days, covariate_terms, time_df_per_month) {
+  days <- data.table::copy(days[, .(com, date)])
+  codes <- sort(unique(days$com))
+  dates <- days[com == codes[1], date]
+  stopifnot(inherits(days$date, "Date"), !anyNA(days$com), !anyNA(days$date),
+            !is.unsorted(dates, strictly = TRUE), nrow(days) == length(codes) * length(dates),
+            all(days$com == rep(codes, each = length(dates))),
+            all(days$date == rep(dates, times = length(codes))),
+            is.null(covariate_terms) ||
+              (is.matrix(covariate_terms) && nrow(covariate_terms) == nrow(days) && !anyNA(covariate_terms)))
+  days[, `:=`(year = data.table::year(date), month = data.table::month(date),
+              weekday = data.table::wday(date))]
+  days[, stratum_weekday := .GRP, by = .(com, year, month, weekday)]
+  days[, stratum_month := .GRP, by = .(com, year, month)]
+  weekday_levels <- sort(unique(days$weekday))
+  weekday <- stats::model.matrix(~ factor(days$weekday, levels = weekday_levels))[, -1, drop = FALSE]
+  colnames(weekday) <- paste0("weekday", weekday_levels[-1])
+  rows_of <- split(seq_len(nrow(days)), days$com)
+  weekday_one <- weekday[rows_of[[1]], , drop = FALSE]       # the same in every municipality
+  time_terms <- season_time_basis(dates, time_df_per_month)
+  stopifnot(qr(cbind(time_terms, weekday_one))$rank == ncol(time_terms) + ncol(weekday_one))
+  list(days = days, codes = codes, dates = dates, rows_of = rows_of, weekday = weekday,
+       weekday_one = weekday_one, time_terms = time_terms, covariate_terms = covariate_terms)
+}
+
+# One of the two conditional models of deliverable 3 for the deaths `y` of each
+# day of a setting (fit_conditional_poisson()).
+#   design     "case_crossover": strata of municipality, year, month and day of
+#              the week, the conditional logistic regression of the plan written
+#              for daily counts; "case_time_series": strata of municipality,
+#              year and month, with the day of the week among the terms
+#   E          matrix of the exposure terms, one row per day, or NULL for the
+#              model without them
+#   adjusted   whether the covariate terms of the setting enter
+#   rows       the days used (logical, one per day)
+daily_conditional_fit <- function(setting, design, y, E, adjusted, rows) {
+  n_days <- nrow(setting$days)
+  stopifnot(design %in% c("case_crossover", "case_time_series"), length(y) == n_days,
+            is.null(E) || nrow(E) == n_days, is.logical(rows), length(rows) == n_days, !anyNA(rows),
+            !adjusted || !is.null(setting$covariate_terms))
+  Z <- if (adjusted) setting$covariate_terms
+  if (design == "case_crossover") {
+    X <- cbind(E, Z)
+    stratum <- setting$days$stratum_weekday
+  } else {
+    X <- cbind(E, setting$weekday, Z)
+    stratum <- setting$days$stratum_month
+  }
+  if (is.null(X)) X <- matrix(0, n_days, 0)
+  fit_conditional_poisson(y[rows], X[rows, , drop = FALSE], stratum[rows])
+}
+
+# First stage of the two-stage model of deliverable 3: fit_first_stage() for
+# each municipality of a setting, with the time terms, the day of the week and,
+# when `adjusted`, the covariate terms.
+#   E       matrix of the exposure terms, or NULL for the model without them
+#   keep    the dates used (logical, one per date), the same in every
+#           municipality; the time terms of a season without a date kept are
+#           left out
+#   start   the fits of the model without exposure, whose coefficients start
+#           the iterations, or NULL
+# Returns one fit per municipality, in the order of setting$codes.
+daily_first_stage <- function(setting, y, E, adjusted, keep, start = NULL) {
+  stopifnot(length(y) == nrow(setting$days), is.logical(keep), length(keep) == length(setting$dates),
+            !anyNA(keep), any(keep), !adjusted || !is.null(setting$covariate_terms),
+            is.null(start) || length(start) == length(setting$codes))
+  lapply(seq_along(setting$codes), function(j) {
+    rows <- setting$rows_of[[j]]
+    base <- cbind(setting$time_terms, setting$weekday_one,
+                  if (adjusted) setting$covariate_terms[rows, , drop = FALSE])
+    base <- base[keep, , drop = FALSE]
+    base <- base[, colSums(base != 0) > 0, drop = FALSE]
+    rows <- rows[keep]
+    exposure <- if (is.null(E)) matrix(0L, length(rows), 0) else E[rows, , drop = FALSE]
+    fit_first_stage(y[rows], exposure, base,
+                    start = if (!is.null(start)) start[[j]]$base_coefficients)
+  })
+}
+
+# Second stage: the coefficients `terms` of the municipalities where every term
+# of the first stage is estimable, pooled by pool_coefficients(). The warnings
+# of the meta-analysis are returned in `warnings`.
+pool_municipalities <- function(fits, terms) {
+  estimable <- Filter(function(fit) fit$estimable, fits)
+  logged <- with_warnings(pool_coefficients(
+    lapply(estimable, function(fit) fit$coefficients[terms]),
+    lapply(estimable, function(fit) fit$covariance[terms, terms])
+  ))
+  c(logged$value, list(warnings = paste(unique(logged$warnings), collapse = " | ")))
+}
+
+# The columns that describe a fit of the three exposed categories: for e10, e01
+# and e11 the log odds ratio, its standard error and the odds ratio with its
+# interval, their covariances, and the measures of additive_interaction()
+# (reoi, ap and s, each with _low and _high).
+describe_categories <- function(beta, covariance, conf_level) {
+  categories <- c("e10", "e01", "e11")
+  stopifnot(all(categories %in% names(beta)), all(categories %in% rownames(covariance)),
+            all(categories %in% colnames(covariance)))
+  z <- stats::qnorm(1 - (1 - conf_level) / 2)
+  se <- sqrt(diag(covariance))
+  out <- list()
+  for (term in categories) {
+    out[[paste0("log_or_", term)]] <- beta[[term]]
+    out[[paste0("se_", term)]] <- se[[term]]
+    out[[paste0("or_", term)]] <- exp(beta[[term]])
+    out[[paste0("or_low_", term)]] <- exp(beta[[term]] - z * se[[term]])
+    out[[paste0("or_high_", term)]] <- exp(beta[[term]] + z * se[[term]])
+  }
+  out$cov_e10_e01 <- covariance["e10", "e01"]
+  out$cov_e10_e11 <- covariance["e10", "e11"]
+  out$cov_e01_e11 <- covariance["e01", "e11"]
+  interaction <- additive_interaction(beta[categories], covariance[categories, categories], conf_level)
+  for (k in seq_len(nrow(interaction))) {
+    name <- tolower(interaction$measure[k])
+    out[[name]] <- interaction$estimate[k]
+    out[[paste0(name, "_low")]] <- interaction$low[k]
+    out[[paste0(name, "_high")]] <- interaction$high[k]
+  }
+  out
+}
+
+# One exposure in the models of deliverable 3, for the deaths `y` of each day
+# of a setting.
+#   E        matrix with the columns e10, e01 and e11 (0 or 1), one row per day
+#   models   table with the columns design ("case_crossover", "two_stage" or
+#            "case_time_series") and adjusted (whether the covariates enter):
+#            the models to fit
+#   keep     the dates used (logical, one per date of the setting), the same in
+#            every municipality and in every model
+#   null_two_stage   the first stage without exposure of these deaths and
+#            dates, a list named "FALSE" and "TRUE" by `adjusted`: the fits of
+#            daily_first_stage(), or the message of the error that stopped
+#            them. A set that is missing is fitted here when it is needed.
+#   strict   TRUE: a model that cannot be fitted stops with its error; FALSE:
+#            its row says that it is not estimable, with the message in
+#            fit_warnings (with a handful of deaths in a category the estimate
+#            may not be finite)
+# A conditional model has an estimate when every category has deaths on the
+# dates kept; the two-stage model, which is fitted only then, when every
+# municipality has deaths in the three categories, as its pooled estimate
+# needs. Returns one row per model: the deaths of each category on the dates
+# kept, municipalities_estimable, estimable, the dispersion and, with an
+# estimate, the columns of describe_categories(); for the two-stage model also
+# tau_e10, tau_e01, tau_e11 and heterogeneity_p of the pooling.
+fit_daily_models <- function(setting, y, E, models, keep, conf_level, null_two_stage = list(),
+                             strict = TRUE) {
+  categories <- c("e10", "e01", "e11")
+  n_municipalities <- length(setting$codes)
+  stopifnot(identical(colnames(E), categories), length(y) == nrow(setting$days), nrow(E) == length(y),
+            is.logical(keep), length(keep) == length(setting$dates), !anyNA(keep), any(keep),
+            all(c("design", "adjusted") %in% names(models)), nrow(models) >= 1,
+            all(models$design %in% c("case_crossover", "two_stage", "case_time_series")),
+            is.logical(models$adjusted), !anyNA(models$adjusted),
+            anyDuplicated(data.table::as.data.table(models)[, .(design, adjusted)]) == 0)
+  # The value of a fit, or the message of its error when the fit is allowed to fail
+  attempt <- function(expression) {
+    if (strict) expression else tryCatch(expression, error = function(e) conditionMessage(e))
+  }
+  rows <- rep(keep, times = n_municipalities)
+  if (anyNA(E[rows, ]) || anyNA(y[rows])) {
+    stop("fit_daily_models: the deaths or the exposure of a day that is kept are not known.", call. = FALSE)
+  }
+  by_municipality <- rowsum(E[rows, , drop = FALSE] * y[rows], setting$days$com[rows])
+  in_category <- colSums(by_municipality)
+  label <- list(deaths = sum(y[rows]), deaths_e00 = sum(y[rows]) - sum(in_category),
+                deaths_e10 = in_category[["e10"]], deaths_e01 = in_category[["e01"]],
+                deaths_e11 = in_category[["e11"]],
+                municipalities_estimable = sum(rowSums(by_municipality > 0) == length(categories)))
+  in_all <- all(in_category > 0)
+  in_every_municipality <- label$municipalities_estimable == n_municipalities
+  # An estimate that is not finite is no estimate
+  finite <- function(beta, covariance) all(is.finite(beta)) && all(is.finite(covariance))
+  fitted <- lapply(seq_len(nrow(models)), function(k) {
+    design <- models$design[k]
+    adjusted <- models$adjusted[k]
+    if (design != "two_stage") {
+      row <- c(label, list(design = design, adjusted = adjusted, estimable = in_all))
+      fit <- if (in_all) attempt(daily_conditional_fit(setting, design, y, E, adjusted, rows))
+      if (is.list(fit)) {
+        # Conditional logistic regression has no dispersion; the conditional
+        # quasi-Poisson regression multiplies its covariance by it
+        scale <- if (design == "case_crossover") 1 else fit$dispersion
+        beta <- fit$coefficients[categories]
+        covariance <- scale * fit$covariance[categories, categories]
+        if (!finite(beta, covariance)) {
+          fit <- "the estimate is not finite"
+          if (strict) stop("fit_daily_models: ", fit, " (", design, ").", call. = FALSE)
+        } else {
+          row <- c(row, list(dispersion = fit$dispersion), describe_categories(beta, covariance, conf_level))
+        }
+      }
+      if (is.character(fit)) {
+        row$estimable <- FALSE
+        row$fit_warnings <- fit
+      }
+      return(row)
+    }
+    row <- c(label, list(design = design, adjusted = adjusted, estimable = in_every_municipality))
+    first <- if (in_every_municipality) {
+      null <- null_two_stage[[as.character(adjusted)]]
+      if (is.null(null)) null <- attempt(daily_first_stage(setting, y, NULL, adjusted, keep))
+      if (is.character(null)) {
+        paste("model without exposure:", null)
+      } else {
+        attempt(daily_first_stage(setting, y, E, adjusted, keep, start = null))
+      }
+    }
+    pooled <- if (is.list(first)) attempt(pool_municipalities(first, categories))
+    if (is.list(pooled) && !finite(pooled$coefficients, pooled$covariance)) {
+      pooled <- "the pooled estimate is not finite"
+      if (strict) stop("fit_daily_models: ", pooled, ".", call. = FALSE)
+    }
+    for (failed in Filter(is.character, list(first, pooled))) {
+      row$estimable <- FALSE
+      row$fit_warnings <- failed
+    }
+    if (is.list(first)) {
+      dispersion <- vapply(first, `[[`, numeric(1), "dispersion")
+      row <- c(row, list(dispersion = stats::median(dispersion), dispersion_min = min(dispersion),
+                         dispersion_max = max(dispersion)))
+      stopifnot(sum(vapply(first, `[[`, logical(1), "estimable")) == label$municipalities_estimable)
+    }
+    if (is.list(pooled)) {
+      row <- c(row, describe_categories(pooled$coefficients, pooled$covariance, conf_level),
+               list(tau_e10 = pooled$tau[["e10"]], tau_e01 = pooled$tau[["e01"]],
+                    tau_e11 = pooled$tau[["e11"]], heterogeneity_p = pooled$q_p,
+                    fit_warnings = pooled$warnings))
+    }
+    row
+  })
+  out <- data.table::rbindlist(fitted, fill = TRUE)
+  # The same columns whatever the fits that have an estimate
+  described <- c(paste0(rep(c("log_or_", "se_", "or_", "or_low_", "or_high_"), times = 3),
+                        rep(categories, each = 5)),
+                 "cov_e10_e01", "cov_e10_e11", "cov_e01_e11",
+                 paste0(rep(c("reoi", "ap", "s"), each = 3), c("", "_low", "_high")))
+  for (column in setdiff(c("dispersion", described), names(out))) out[, (column) := NA_real_]
+  if (!"fit_warnings" %in% names(out)) out[, fit_warnings := NA_character_]
+  out[]
+}
+
 # ---- Mortality burden -------------------------------------------------------
 
 # Population projections of INE by municipality, year, sex and single year of

@@ -1,0 +1,1448 @@
+---
+title: "Deliverable 4, continued: every exposure scenario in each model"
+subtitle: "Preliminary · Heatwaves, ozone and mortality in Santiago, 2009-2020"
+author: "Amaru Agüero Jiménez"
+date: today
+---
+
+Second page of the fourth deliverable.
+[Deliverable 4](deliverable_4_sensitivity.html) reads its sensitivity
+analyses, its lag structure and the vulnerability by age for two exposures
+(the working definitions and the exposure of best fit) and with the model of
+the plan. This page reads them the way
+[deliverable 3](deliverable_3_models.html#sec-scenario-models) reads its
+results: for **every scenario** of the compound exposure and in **each of the
+three models**, cause by cause. The results are preliminary: the definitions
+and the models are not confirmed by the principal investigator.
+
+::: {.no-download}
+
+| What changes | Compared | Where |
+|---|---|---|
+| The covariates of the model | Each design without covariates and with them | [Covariates](#sec-covariates) |
+| The days with few death records | Every study day, and without those days | [Days with few death records](#sec-flagged) |
+| The study period | Every study day, and the days before the pandemic | [Before the pandemic](#sec-period) |
+| The lag of the exposure | The day of death and each of the days before it | [Lags](#sec-lags) |
+| The age of the deceased | The age groups of the plan, finer bands and thresholds | [Age groups](#sec-age) |
+
+:::
+
+**How to read this page.** The list on the left goes to the parts of the
+page. Each part has one tab per cause of death, under its title: *All causes*
+gives one line for each cause and model, and each cause has its own tab with
+the same figure and the same table. A link to a section opens its tab. In the
+figures of the tabs of a cause, each row of panels is a model and each column
+an ozone cut-off; the heatwave definitions run down the vertical axis and
+the colours are what the part compares. Each table has an **Excel** button
+above it and each figure a **PNG** button below it, which names its
+resolution. The [Methodology](#sec-methodology), which opens the page,
+describes what is fitted.
+
+# Methodology {#sec-methodology}
+
+*Script: `Code/43_scenarios_in_each_model.R`. Tables:
+`Output/Tables/age_groups_scenarios.csv`, `age_groups_scenarios_burden.csv`,
+`age_groups_scenarios_heterogeneity.csv`, `sensitivity_scenarios.csv`,
+`lags_scenarios.csv` and `lags_scenarios_burden.csv`; and
+`selection_scenario_causes.csv`, of `Code/33_exposure_model_choice.R`.*
+
+```{r}
+#| label: setup-methodology
+#| include: false
+source(here::here("Code", "00_setup.R"))
+source(here::here("Code", "01_functions.R"))
+source(here::here("Code", "02_plot_style.R"))
+library(knitr)
+theme_set(theme_report())
+options(knitr.kable.NA = "")
+# A script this page reads from that has not been run is run now, after the
+# scripts it needs: see run_missing_scripts() in Code/01_functions.R
+run_missing_scripts(c("22_mortality_description.R", "32_compound_scenarios.R",
+  "33_exposure_model_choice.R", "43_scenarios_in_each_model.R"))
+
+read_table <- function(file) fread(file.path(dir_tables, file), encoding = "UTF-8")
+fmt <- function(x, digits = 2) formatC(x, format = "f", digits = digits, big.mark = ",")
+ci <- function(estimate, low, high, digits = 3) {
+  sprintf("%s (%s to %s)", fmt(estimate, digits), fmt(low, digits), fmt(high, digits))
+}
+as_numeric_columns <- function(dt, pattern) {
+  columns <- grep(pattern, names(dt), value = TRUE)
+  dt[, (columns) := lapply(.SD, as.numeric), .SDcols = columns]
+  dt[]
+}
+fits_of <- function(file) as_numeric_columns(read_table(file), "^(or|or_low|or_high|log_or|se)_|^reoi|^dispersion$")
+deaths_of <- function(file) as_numeric_columns(read_table(file), "^(expected|excess|attributable)")
+in_a_row <- function(x) {
+  if (length(x) <= 1) return(paste(x))
+  paste(paste(x[-length(x)], collapse = ", "), "and", x[length(x)])
+}
+lower_first <- function(x) paste0(tolower(substring(x, 1, 1)), substring(x, 2))
+none_or <- function(n) if (n == 0) "none" else fmt(n, 0)
+pct <- function(part, whole, digits = 0) if (whole == 0) "0%" else paste0(fmt(100 * part / whole, digits), "%")
+excludes_zero <- function(low, high) low > 0 | high < 0
+
+min_deaths <- get_param("scenarios", "min_deaths_per_category")
+lag_main <- get_param("models", "lag_main")
+lags <- unlist(get_param("design", "lags_days"))
+heatwave_main <- get_param("models", "heatwave_main")
+cause_order <- unlist(get_param("scenario_models", "outcomes"))
+covariates <- unlist(get_param("selection", "covariates"))
+adjusted_name <- paste(covariates, collapse = "_")
+pandemic_start <- as.Date(get_param("sensitivity", "pandemic_start"))
+conf_level <- get_param("models", "conf_level")
+n_municipalities <- nrow(study_municipalities())
+headline_cause <- cause_order[1]
+stopifnot(all(cause_order %in% names(cause_labels)), lag_main %in% lags)
+
+# ---- The scenarios, the models and the tables ----
+definitions <- read_table("scenario_definitions.csv")
+n_scenarios <- nrow(definitions)
+n_dates <- definitions$municipality_days[1] / n_municipalities
+definition_levels <- heatwave_label(unique(definitions$heatwave))
+cutoff_labels <- setNames(sprintf("Ozone above P%s", unique(definitions$ozone_cutoff)), unique(definitions$ozone))
+working_scenario <- definitions[working == TRUE, .(heatwave, ozone)]
+covariate_words <- c(hum = "relative humidity", pm25 = "PM2.5", no2 = "nitrogen dioxide")
+stopifnot(all(covariates %in% names(covariate_words)), n_dates == round(n_dates),
+          nrow(working_scenario) == 1)
+covariates_text <- in_a_row(unname(covariate_words[covariates]))
+models <- data.table(
+  model = c("ma", "hu", "other"),
+  design = c("case_crossover", "two_stage", "case_time_series"),
+  adjustment = c("none", adjusted_name, "none"),
+  label = c("Case-crossover (the plan)", "Two-stage time series (Hu and others)",
+            "Case time series (chosen in deliverable 3)"),
+  design_label = c("Case-crossover", "Two-stage time series", "Case time series")
+)
+age_fits <- fits_of("age_groups_scenarios.csv")
+sensitivity_fits <- fits_of("sensitivity_scenarios.csv")
+lag_fits <- fits_of("lags_scenarios.csv")
+every_design <- fits_of("selection_scenario_causes.csv")[outcome %in% cause_order]
+age_burden <- deaths_of("age_groups_scenarios_burden.csv")
+lag_burden <- deaths_of("lags_scenarios_burden.csv")
+age_tests <- read_table("age_groups_scenarios_heterogeneity.csv")
+flagged_days <- as.Date(read_table("mortality_deficit_days.csv")$date)
+
+# Age groups and sets, as config/config.yml gives them
+age_rules <- get_param("age_groups")
+age_groups <- rbindlist(lapply(age_rules$groups, function(g) {
+  data.table(age_group = as.character(g$label), from = as.numeric(g$from),
+             to = if (is.null(g$to)) Inf else as.numeric(g$to))
+}))
+age_name <- function(group) {
+  ifelse(group == "all", "All ages",
+         ifelse(grepl("\\+$", group), paste(sub("\\+$", "", group), "years or more"), paste(group, "years")))
+}
+age_order <- c("all", age_groups[order(from, to), age_group])
+set_groups <- lapply(age_rules$sets, function(set) unlist(set$groups))
+set_labels <- vapply(age_rules$sets, function(set) as.character(set$label), character(1))
+partition_sets <- names(Filter(function(set) isTRUE(set$partition), age_rules$sets))
+stopifnot(all(c("plan", "bands", "thresholds") %in% names(set_groups)), "plan" %in% partition_sets,
+          setequal(age_fits$age_group, age_order))
+
+# Every table has every cause, scenario and model, for each thing compared; and
+# its reference (all ages, every study day, the lag of the models) is the fit
+# of deliverable 3 (script 33)
+cells <- length(cause_order) * n_scenarios * nrow(models)
+stopifnot(nrow(age_fits) == cells * length(age_order),
+          nrow(sensitivity_fits) == cells * 3, nrow(lag_fits) == cells * length(lags),
+          setequal(sensitivity_fits$variant, c("complete", "without_flagged_days", "before_pandemic")),
+          setequal(lag_fits$lag, lags), setequal(age_fits$outcome, cause_order),
+          nrow(every_design) == cells * 2)
+keys <- c("outcome", "model", "heatwave", "ozone")
+deliverable_3 <- every_design[!is.na(model) & model != ""]
+same_reference <- function(d) {
+  both <- merge(d, deliverable_3, by = keys, suffixes = c("", "_3"))
+  nrow(both) == cells && all(both$estimable == both$estimable_3) &&
+    all(both$deaths_e11 == both$deaths_e11_3) &&
+    isTRUE(all.equal(both[estimable == TRUE, or_e11], both[estimable == TRUE, or_e11_3], tolerance = 1e-8)) &&
+    isTRUE(all.equal(both[estimable == TRUE, reoi], both[estimable == TRUE, reoi_3], tolerance = 1e-8))
+}
+stopifnot(nrow(deliverable_3) == cells, same_reference(age_fits[age_group == "all"]),
+          same_reference(sensitivity_fits[variant == "complete"]), same_reference(lag_fits[lag == lag_main]))
+
+# ---- One form for the five comparisons ----
+# The fits of a comparison: `variant` is what is compared (the first level is
+# the reference), `row` the model, which is a row of panels in the figures
+standard <- function(d, variant_value, variant_levels, variant_names, row_value, row_levels, row_names) {
+  out <- copy(d)
+  out[, `:=`(variant = factor(variant_names[match(variant_value, variant_levels)], levels = variant_names),
+             row = factor(row_names[match(row_value, row_levels)], levels = row_names),
+             definition = factor(heatwave_label(heatwave), levels = definition_levels),
+             cutoff = factor(cutoff_labels[ozone], levels = unname(cutoff_labels)))]
+  stopifnot(!anyNA(out$variant), !anyNA(out$row), !anyNA(out$definition), !anyNA(out$cutoff))
+  # Drawn and counted: an estimate, and enough deaths in every category
+  out[, shown := estimable == TRUE & enough_deaths == TRUE]
+  out[]
+}
+two_colours <- c(ramp_blue[6], ramp_orange[5])
+green <- unname(colour_part[["Interaction"]])
+covariate_names <- c("Without covariates", sprintf("With %s", covariates_text))
+flagged_names <- c("Every study day", "Without the days with few death records")
+period_name <- sprintf("Before %s %s", month.name[data.table::month(pandemic_start)], data.table::year(pandemic_start))
+period_names <- c("Every study day", period_name)
+lag_names <- sprintf("Lag %d", lags)
+age_names <- age_name(age_order)
+analyses <- list(
+  covariates = list(
+    id = "covariates", what = "the covariates", colours = setNames(two_colours, covariate_names),
+    fits = standard(every_design, every_design$adjustment, c("none", adjusted_name), covariate_names,
+                    every_design$design, models$design, models$design_label)
+  ),
+  flagged = list(
+    id = "flagged", what = "the days with few death records", colours = setNames(two_colours, flagged_names),
+    fits = standard(sensitivity_fits[variant %in% c("complete", "without_flagged_days")],
+                    sensitivity_fits[variant %in% c("complete", "without_flagged_days"), variant],
+                    c("complete", "without_flagged_days"), flagged_names,
+                    sensitivity_fits[variant %in% c("complete", "without_flagged_days"), model], models$model,
+                    models$label)
+  ),
+  period = list(
+    id = "period", what = "the months of the pandemic", colours = setNames(two_colours, period_names),
+    fits = standard(sensitivity_fits[variant %in% c("complete", "before_pandemic")],
+                    sensitivity_fits[variant %in% c("complete", "before_pandemic"), variant],
+                    c("complete", "before_pandemic"), period_names,
+                    sensitivity_fits[variant %in% c("complete", "before_pandemic"), model], models$model,
+                    models$label)
+  ),
+  lags = list(
+    id = "lags", what = "the lag",
+    colours = setNames(c(ramp_blue[7], ramp_blue[4], ramp_orange[4], ramp_orange[6])[seq_along(lags)], lag_names),
+    fits = standard(lag_fits, lag_fits$lag, lags, lag_names, lag_fits$model, models$model, models$label)
+  ),
+  age = list(
+    id = "age", what = "the age group",
+    colours = setNames(c(ink$secondary, green, ramp_blue[3], ramp_blue[3], ramp_blue[5], ramp_orange[4], ramp_blue[5],
+                         ramp_blue[6], ramp_orange[5], ramp_blue[7])[seq_along(age_order)], age_names),
+    fits = standard(age_fits, age_fits$age_group, age_order, age_names, age_fits$model, models$model, models$label)
+  )
+)
+stopifnot(length(lags) <= 4, length(age_order) <= 10,
+          all(vapply(analyses, function(A) identical(names(A$colours), levels(A$fits$variant)), logical(1))))
+reference_of <- function(A) levels(A$fits$variant)[1]
+
+# The colours of the age groups inside each set: the groups of a set are shown together
+plan_names <- age_name(age_order[age_order %in% set_groups$plan])
+band_names <- age_name(age_order[age_order %in% set_groups$bands])
+threshold_names <- age_name(age_order[age_order %in% set_groups$thresholds])
+analyses$age$colours[plan_names] <- ramp_blue[c(3, 5, 7)][seq_along(plan_names)]
+band_palette <- setNames(c(green, ramp_blue[4], ramp_blue[6], ramp_orange[4], ramp_orange[6])[seq_along(band_names)],
+                         band_names)
+stopifnot(length(plan_names) <= 3, length(band_names) <= 5)
+
+# ---- Causes of death ----
+cause_id <- function(cause) gsub("_", "-", cause)
+cause_in_sentence <- function(outcomes) {
+  label <- unname(cause_labels[outcomes])
+  stopifnot(!anyNA(label))
+  ifelse(label == toupper(label), label, tolower(label))
+}
+cause_factor <- function(outcome, reverse = FALSE) {
+  levels <- unname(cause_labels[cause_order])
+  factor(cause_labels[outcome], levels = if (reverse) rev(levels) else levels)
+}
+cause_deaths <- deliverable_3[model == "ma" & heatwave == working_scenario$heatwave &
+                                ozone == working_scenario$ozone, .(outcome, deaths)]
+stopifnot(setequal(cause_deaths$outcome, cause_order))
+
+# ---- Summaries ----
+# One line per cause, model and thing compared: the scenarios drawn, and what they give
+summary_of <- function(A, levels = base::levels(A$fits$variant)) {
+  A$fits[variant %in% levels, {
+    ok <- shown
+    list(estimated = sum(estimable), drawn = sum(ok),
+         or_lowest = if (any(ok)) min(or_e11[ok]) else NA_real_,
+         or_median = if (any(ok)) stats::median(or_e11[ok]) else NA_real_,
+         or_highest = if (any(ok)) max(or_e11[ok]) else NA_real_,
+         above_one = sum(or_low_e11[ok] > 1), below_one = sum(or_high_e11[ok] < 1),
+         reoi_away = sum(excludes_zero(reoi_low[ok], reoi_high[ok])))
+  }, by = .(outcome, row, variant)]
+}
+# The scenarios drawn both for a level and for the reference, side by side
+pairs_of <- function(A, level, against = reference_of(A)) {
+  columns <- c("or_e11", "or_low_e11", "or_high_e11", "reoi", "reoi_low", "reoi_high")
+  by <- c("outcome", "row", "heatwave", "ozone")
+  first <- A$fits[variant == against & shown == TRUE, c(by, columns), with = FALSE]
+  second <- A$fits[variant == level & shown == TRUE, c(by, columns), with = FALSE]
+  out <- merge(first, second, by = by, suffixes = c("_reference", ""))
+  out[, `:=`(difference = or_e11 - or_e11_reference, above_reference = or_low_e11_reference > 1,
+             above = or_low_e11 > 1,
+             reoi_away_reference = excludes_zero(reoi_low_reference, reoi_high_reference),
+             reoi_away = excludes_zero(reoi_low, reoi_high))]
+  out[]
+}
+pairs_by_model <- function(pairs) {
+  pairs[, .(pairs = .N, causes = uniqueN(outcome), lower = sum(difference < 0),
+            median_difference = stats::median(difference), largest = max(abs(difference)),
+            above_reference = sum(above_reference), above = sum(above), differ = sum(above != above_reference),
+            reoi_away_reference = sum(reoi_away_reference), reoi_away = sum(reoi_away)), by = row]
+}
+pair_headers <- function(reference, level) {
+  c("Model", "Fits drawn both ways", "Causes", "Lower odds ratio", "Median difference", "Largest difference",
+    sprintf("Interval above one: %s", lower_first(reference)), sprintf("Interval above one: %s", lower_first(level)),
+    "Above one in one and not in the other", sprintf("REOI excludes zero: %s", lower_first(reference)),
+    sprintf("REOI excludes zero: %s", lower_first(level)))
+}
+largest_of <- function(pairs) {
+  worst <- pairs[which.max(abs(difference))]
+  sprintf("%s (%s mortality, %s, %s, %s)", fmt(abs(worst$difference), 3), cause_in_sentence(worst$outcome),
+          lower_first(sub(" \\(.*$", "", worst$row)), heatwave_label(worst$heatwave),
+          lower_first(cutoff_labels[[worst$ozone]]))
+}
+
+# ---- Figures and tables of a tab ----
+# The figures of this page are stored at figures: png_dpi_scenario_pages
+page_dpi <- get_param("figures", "png_dpi_scenario_pages")
+page_retina <- page_dpi / 96
+# The axis of the odds ratios goes no further than these values, unless a point lies beyond
+axis_within <- unlist(get_param("figures", "scenario_pages_odds_ratio_axis"))
+stopifnot(length(axis_within) == 2, axis_within[1] < 1, axis_within[2] > 1)
+open_block <- function(attributes, colons = 3) {
+  cat("\n\n", strrep(":", colons), " {", attributes, "}\n\n", sep = "")
+}
+close_block <- function(colons = 3) cat("\n\n", strrep(":", colons), "\n\n", sep = "")
+card_figure <- function(name, plot, caption) {
+  if (is.null(plot)) {
+    cat(sprintf("*No fit has at least %d deaths in every category: nothing is drawn.*\n\n", min_deaths))
+    return(invisible(NULL))
+  }
+  open_block(sprintf('data-download-name="%s"', name))
+  print(plot)
+  cat(sprintf("\n\n[%s]{.figure-caption}\n\n", caption))
+  close_block()
+}
+styled_table <- function(data, height = "360px", ...) {
+  html <- kableExtra::kable_styling(kable(data, format = "html", ...),
+                                    bootstrap_options = c("striped", "condensed"), font_size = 12)
+  if (nrow(data) > 12) kableExtra::scroll_box(html, height = height) else html
+}
+# The tables of a tab as raw HTML, so that nothing inside a cell is read as markdown
+card_table <- function(name, data, caption, col.names, digits = 2) {
+  html <- as.character(styled_table(data, caption = caption, col.names = col.names, digits = digits,
+                                    format.args = list(big.mark = ",")))
+  # The type and the spacing that the page gives the tables of its code chunks
+  html <- sub('<table class="table', '<table class="table table-sm small', html, fixed = TRUE)
+  stopifnot(grepl('class="table table-sm small', html, fixed = TRUE))
+  open_block(sprintf('data-download-name="%s" style="margin-bottom: 1.6rem;"', name))
+  cat("```{=html}\n")
+  cat(html)
+  cat("\n```")
+  close_block()
+}
+# The scenarios of a cause in each model, by what is compared: the odds ratio
+# of the days with both exposures. The first level is drawn on top.
+panels <- function(d, at) {
+  rows <- levels(d$row)
+  columns <- unname(cutoff_labels)
+  empty <- CJ(row = factor(rows, levels = rows), cutoff = factor(columns, levels = columns))
+  empty <- empty[!unique(d[, .(row, cutoff)]), on = c("row", "cutoff")]
+  empty[, definition := factor(definition_levels[ceiling(length(definition_levels) / 2)], levels = definition_levels)]
+  list(facet_grid(row ~ cutoff, drop = FALSE, labeller = labeller(row = label_wrap_gen(15))),
+       scale_y_discrete(limits = rev, drop = FALSE),
+       # A model without a scenario to draw says so in its panels
+       if (nrow(empty) > 0) {
+         geom_text(data = empty, aes(x = at, y = definition, label = "No scenario drawn"), inherit.aes = FALSE,
+                   colour = ink$muted, size = 3)
+       },
+       theme(strip.text.y = element_text(angle = 0, hjust = 0), legend.position = "top",
+             panel.spacing.y = grid::unit(10, "pt")))
+}
+# The axis of the odds ratios of a figure: every point estimate and the value
+# one, and the intervals as far as figures: scenario_pages_odds_ratio_axis
+axis_limits <- function(d) {
+  limits <- c(max(min(d$or_low_e11), axis_within[1]), min(max(d$or_high_e11), axis_within[2]))
+  range(c(limits, d$or_e11, 1))
+}
+drawn_fits <- function(A, cause, levels) A$fits[outcome == cause & shown == TRUE & variant %in% levels]
+intervals_cut <- function(A, cause, levels = base::levels(A$fits$variant)) {
+  d <- drawn_fits(A, cause, levels)
+  if (nrow(d) == 0) return(0L)
+  limits <- axis_limits(d)
+  sum(d$or_low_e11 < limits[1] | d$or_high_e11 > limits[2])
+}
+cut_note <- function(n) {
+  if (n == 0) "" else sprintf(" %s that %s beyond the axis %s cut at its edge.", if (n == 1) "The interval" else "The intervals",
+                              if (n == 1) "reaches" else "reach", if (n == 1) "is" else "are")
+}
+scenario_figure <- function(A, cause, levels = base::levels(A$fits$variant), colours = A$colours) {
+  d <- drawn_fits(A, cause, levels)
+  if (nrow(d) == 0) return(NULL)
+  d[, `:=`(variant = factor(variant, levels = levels), on_top = factor(variant, levels = rev(levels)))]
+  ggplot(d, aes(or_e11, definition, colour = variant, group = on_top)) +
+    geom_vline(xintercept = 1, colour = ink$axis) +
+    geom_pointrange(aes(xmin = or_low_e11, xmax = or_high_e11), position = position_dodge(width = 0.78),
+                    linewidth = 0.4, size = 0.14, show.legend = TRUE) +
+    scale_colour_manual(values = colours[levels], drop = FALSE) +
+    scale_x_log10() +
+    coord_cartesian(xlim = axis_limits(d)) +
+    labs(x = "Odds ratio of the days with both exposures (log scale)", y = NULL, colour = NULL) +
+    panels(d, 1)
+}
+# Its table: every scenario and model, one column for each thing compared. A
+# dagger marks an estimate that the figure does not draw.
+dagger <- "†"
+scenario_rows <- function(A, cause, levels = base::levels(A$fits$variant)) {
+  d <- A$fits[outcome == cause & variant %in% levels]
+  d[, cell := fifelse(estimable & !is.na(or_e11),
+                      paste0(ci(or_e11, or_low_e11, or_high_e11), fifelse(enough_deaths, "", paste0(" ", dagger))),
+                      "")]
+  wide <- dcast(d, row + definition + cutoff ~ variant, value.var = "cell")
+  setorder(wide, row, definition, cutoff)
+  wide[, `:=`(row = as.character(row), definition = as.character(definition),
+              cutoff = sub("^Ozone above ", "", as.character(cutoff)))]
+  stopifnot(nrow(wide) == n_scenarios * nlevels(d$row))
+  wide[, c("row", "definition", "cutoff", levels), with = FALSE]
+}
+scenario_headers <- function(levels, first = "Model") c(first, "Heatwave", "Ozone above", levels)
+table_note <- sprintf(paste0("Odds ratio of the days with both exposures (95%% confidence interval). Blank: no ",
+                             "estimate. %s: fewer than %d deaths in a category, not drawn."), dagger, min_deaths)
+# What a cause has to show: the scenarios drawn in each model, for each thing compared
+drawn_sentence <- function(A, cause, levels = base::levels(A$fits$variant)) {
+  counts <- A$fits[outcome == cause & variant %in% levels, .(drawn = sum(shown)), by = .(row, variant)]
+  counts <- counts[order(row, match(variant, levels))]
+  by_row <- counts[, .(text = paste(drawn, collapse = ", ")), by = row]
+  sprintf("Scenarios drawn, of %d (%s): %s.", n_scenarios, paste(lower_first(levels), collapse = "; "),
+          paste(sprintf("%s, %s", sub(" \\(.*$", "", by_row$row), by_row$text), collapse = "; "))
+}
+# Why the two-stage model has no estimate for a cause
+two_stage_note <- function(cause) {
+  d <- deliverable_3[outcome == cause & model == "hu"]
+  if (any(d$estimable)) return("")
+  if (all(d$municipalities_estimable < n_municipalities)) {
+    return(sprintf(paste0(" The two-stage model has no estimate for this cause: no scenario has deaths in the ",
+                          "three categories in each of the %d municipalities."), n_municipalities))
+  }
+  paste0(" The two-stage model has no estimate for this cause: its first stage cannot be fitted to so few ",
+         "deaths in each municipality.")
+}
+card_open <- function(A, cause) {
+  cat(sprintf("\n\n## %s\n\n[]{#sec-%s-%s .tab-anchor}\n\n", cause_labels[[cause]], A$id, cause_id(cause)))
+  cat(sprintf("**%s mortality**: %s deaths in the warm seasons.%s\n\n", cause_labels[[cause]],
+              fmt(cause_deaths[outcome == cause, deaths], 0), two_stage_note(cause)))
+}
+# The tab of a cause for a comparison with one figure and one table
+analysis_card <- function(A, cause, wording, first = "Model") {
+  levels <- base::levels(A$fits$variant)
+  card_open(A, cause)
+  cat(drawn_sentence(A, cause), "\n\n")
+  card_figure(sprintf("fig-%s-%s", A$id, cause_id(cause)), scenario_figure(A, cause),
+              sprintf(paste0("Odds ratio of the days with both exposures for %s mortality, in every scenario ",
+                             "and model, %s. Bars are 95%% confidence intervals. Scenarios with at least %d ",
+                             "deaths in every category.%s"),
+                      cause_in_sentence(cause), wording, min_deaths, cut_note(intervals_cut(A, cause))))
+  card_table(sprintf("tbl-%s-%s", A$id, cause_id(cause)), scenario_rows(A, cause),
+             sprintf("%s mortality, %s. %s", cause_labels[[cause]], wording, table_note),
+             scenario_headers(levels, first))
+}
+# The lines of the tab of all the causes
+summary_figure <- function(A, levels = base::levels(A$fits$variant), colours = A$colours) {
+  d <- summary_of(A, levels)[drawn > 0]
+  d[, `:=`(cause = cause_factor(outcome, reverse = TRUE), variant = factor(variant, levels = levels),
+           on_top = factor(variant, levels = rev(levels)))]
+  ggplot(d, aes(or_median, cause, colour = variant, group = on_top)) +
+    geom_vline(xintercept = 1, colour = ink$axis) +
+    geom_pointrange(aes(xmin = or_lowest, xmax = or_highest), position = position_dodge(width = 0.7),
+                    linewidth = 0.5, size = 0.2) +
+    facet_wrap(~row, nrow = 1, drop = FALSE, labeller = label_wrap_gen(22)) +
+    scale_colour_manual(values = colours[levels], drop = FALSE) +
+    scale_x_log10() + scale_y_discrete(drop = FALSE) +
+    labs(x = "Odds ratio of the days with both exposures over the scenarios drawn (log scale)", y = NULL,
+         colour = NULL)
+}
+summary_rows <- function(A, levels = base::levels(A$fits$variant)) {
+  d <- summary_of(A, levels)
+  setorder(d[, `:=`(order = match(outcome, cause_order))], order, row, variant)
+  d[, .(cause = cause_labels[outcome], model = as.character(row), variant = as.character(variant), estimated,
+        drawn, or_lowest, or_median, or_highest, above_one, below_one, reoi_away)]
+}
+summary_headers <- function(compared) {
+  c("Cause of death", "Model", compared, "Scenarios with an estimate", "Scenarios drawn", "Lowest odds ratio",
+    "Median", "Highest", "Interval above one", "Interval below one", "REOI excludes zero")
+}
+summary_caption <- function(wording) {
+  sprintf(paste0("Odds ratio of the days with both exposures over the scenarios drawn, by cause of death and ",
+                 "model, %s: the point is the median of the scenarios and the bar goes from the lowest to the ",
+                 "highest. The bars are ranges over scenarios, not confidence intervals."), wording)
+}
+
+# ---- Numbers of the methodology ----
+method <- list()
+method$fits <- rbindlist(lapply(names(analyses), function(name) {
+  d <- analyses[[name]]$fits
+  data.table(analysis = name, levels = nlevels(d$variant), fits = nrow(d), estimated = sum(d$estimable),
+             drawn = sum(d$shown))
+}))
+method$left_out <- unique(sensitivity_fits[, .(variant, dates_left_out)])
+method$deaths_left_out <- merge(
+  sensitivity_fits[variant == "complete" & model == "ma" & heatwave == working_scenario$heatwave &
+                     ozone == working_scenario$ozone, .(outcome, deaths)],
+  sensitivity_fits[variant != "complete" & model == "ma" & heatwave == working_scenario$heatwave &
+                     ozone == working_scenario$ozone, .(outcome, variant, deaths_kept = deaths)],
+  by = "outcome")
+method$deaths_left_out[, share := 100 * (deaths - deaths_kept) / deaths]
+left_out_range <- function(which) {
+  d <- method$deaths_left_out[variant == which]
+  sprintf("between %s%% and %s%%", fmt(min(d$share), 1), fmt(max(d$share), 1))
+}
+method$lag_dates <- unique(lag_fits[, .(lag, dates_left_out)])
+method$age_deaths <- age_fits[model == "ma" & heatwave == working_scenario$heatwave &
+                                ozone == working_scenario$ozone, .(outcome, age_group, deaths)]
+stopifnot(method$left_out[variant == "complete", dates_left_out] == 0,
+          all(method$deaths_left_out$share > 0), all(method$deaths_left_out$share < 20),
+          method$lag_dates[lag == lag_main, dates_left_out] == 0)
+```
+
+:::::: {.panel-tabset .nav-pills}
+
+## What is fitted
+
+[]{#sec-methods-what .tab-anchor}
+
+**Aim.** Deliverable 3 fits every scenario of the compound exposure with three
+models, for each cause of death
+([Every scenario in each model](deliverable_3_models.html#sec-scenario-models)),
+to the deaths of all ages, on every study day and with the exposure of the
+day of death. Deliverable 4 asks what happens to the results when something
+changes, but it does so for two exposures and one model. Here each of those
+changes is carried to the `r n_scenarios` scenarios and to the three models,
+for each of the `r length(cause_order)` causes of death.
+
+**Scenarios.** The `r length(definition_levels)` heatwave definitions of
+[deliverable 1](deliverable_1_exposure.html) (the percentiles 90, 95 and 99
+of the daily maximum temperature, 30 °C and the excess heat factor, for 2, 3
+and 4 days) with the `r length(cutoff_labels)` cut-offs of the working ozone
+series (`r in_a_row(sub("^Ozone above ", "", cutoff_labels))`):
+`r n_scenarios` scenarios, those of
+[deliverable 3](deliverable_3_models.html#sec-scenarios). On each day a
+municipality is in one of four categories: neither exposure (the reference),
+heatwave only, high ozone only, or both. The figures of this page show the
+odds ratio of the days with **both** exposures; the tables of
+`Output/Tables` hold the three odds ratios and the interaction measure of
+every fit.
+
+**What is compared.** Each part of the page changes one thing and leaves the
+rest as in deliverable 3.
+
+```{r}
+#| label: tbl-analyses
+#| tbl-cap: "What each part of the page compares, and the fits behind it. A fit is one cause of death, scenario and model for one of the things compared."
+#| code-summary: "Table: what is compared"
+analysis_words <- c(
+  covariates = sprintf("Each design without covariates, and with %s", covariates_text),
+  flagged = sprintf("Every study day, and without the %d days with few death records", length(flagged_days)),
+  period = sprintf("Every study day, and the days before %s", format(pandemic_start, "%d-%m-%Y")),
+  lags = sprintf("The exposure of the day of death and of each of the %d days before it", max(lags)),
+  age = sprintf("All ages and %d age groups", nrow(age_groups))
+)
+analysis_titles <- c(covariates = "Covariates", flagged = "Days with few death records",
+                     period = "Before the pandemic", lags = "Lags", age = "Age groups")
+kable(method$fits[, .(analysis_titles[analysis], analysis_words[analysis], levels, fits, estimated, drawn)],
+      format.args = list(big.mark = ","),
+      col.names = c("Part", "Compared", "Levels", "Fits", "With an estimate",
+                    sprintf("Drawn (at least %d deaths in every category)", min_deaths)))
+```
+
+## The three models
+
+[]{#sec-methods-models .tab-anchor}
+
+The models are those of
+[deliverable 3](deliverable_3_models.html#sec-methods-choice), fitted with the
+same functions (`fit_daily_models()` of `Code/01_functions.R`). For
+municipality $m$ and day $t$ of the warm seasons, $Y_{mt}$ are the deaths and
+$E_{mt} = (E_{10}, E_{01}, E_{11})$ the three exposed categories of the
+scenario, with the reference $E_{00}$. Each model gives the log odds ratios
+$\beta = (\beta_{10}, \beta_{01}, \beta_{11})$.
+
+- **Case-crossover** (Ma and others, 2025; the model of the plan). The deaths
+  of a stratum $s$ (municipality, year, month and day of the week), given
+  their total, follow a multinomial distribution with probabilities
+
+  $$P(\text{day } t \mid \text{stratum } s) = \frac{\exp(\beta' E_{mt})}{\sum_{u \in s} \exp(\beta' E_{mu})}$$
+
+  which is the conditional logistic regression of the time-stratified
+  case-crossover design, written for daily counts (Armstrong and others,
+  2014). No covariates.
+- **Two-stage time series** (Hu and others, 2025). In each municipality, a
+  quasi-Poisson regression
+
+  $$\log E(Y_{mt}) = \beta_m' E_{mt} + \text{season} + ns(\text{day of the season}) + \text{day of the week} + \gamma_m' Z_{mt}$$
+
+  with $Z_{mt}$ natural cubic splines of `r covariates_text`; then
+  $\beta_m \sim N(\beta, S_m + \Psi)$ over the municipalities, by restricted
+  maximum likelihood. It has an estimate only when every municipality has
+  deaths in the three categories.
+- **Case time series** (Gasparrini, 2021; the model chosen in deliverable 3).
+  The conditional model above with strata of municipality, year and month,
+  the day of the week among its terms, and standard errors multiplied by the
+  square root of the dispersion. No covariates.
+
+In [Covariates](#sec-covariates) each of the three designs is fitted without
+covariates and with `r covariates_text`, so that the designs are compared
+like for like; in the other parts each model is fitted as its study
+specifies it.
+
+**Interaction.** With the three odds ratios,
+$REOI = OR_{11} - OR_{10} - OR_{01} + 1$: zero when the two exposures add up,
+positive when the days with both carry more than the sum. Its interval comes
+from the delta method.
+
+## The days and the deaths of each fit
+
+[]{#sec-methods-days .tab-anchor}
+
+The three models of a comparison are fitted to the same days and to the same
+deaths, so that they differ in the model and in nothing else. The study has
+`r fmt(n_dates, 0)` days of warm season in each of the `r n_municipalities`
+municipalities.
+
+- **Days with few death records.** [Deliverable 2](deliverable_2_mortality.html)
+  marks `r length(flagged_days)` days whose death counts are too low to be
+  complete. The case-crossover design compares a day with the other days of
+  the same year, month and day of the week, so the fit without those days
+  leaves out the `r method$left_out[variant == "without_flagged_days", dates_left_out]`
+  days of the strata that hold one of them, as
+  [deliverable 4](deliverable_4_sensitivity.html#sec-flagged-days) does: no
+  day of death and no day of comparison is a marked day. They hold
+  `r left_out_range("without_flagged_days")` of the deaths of a cause.
+- **Before the pandemic.** The days from
+  `r format(pandemic_start, "%d-%m-%Y")` on are left out
+  (`sensitivity: pandemic_start` of `config/config.yml`):
+  `r method$left_out[variant == "before_pandemic", dates_left_out]` days of
+  warm season, with `r left_out_range("before_pandemic")` of the deaths of a
+  cause.
+- **Lags.** At a lag of $k$ days the exposure is that of $k$ days before the
+  day of death. `r if (all(method$lag_dates$dates_left_out == 0)) "The exposure is known for every study day at every lag, so no day is left out." else sprintf("The exposure of the first days is not known at the longer lags: up to %d days are left out, with those of their strata.", max(method$lag_dates$dates_left_out))`
+  Each lag is a model of its own: the lags are not adjusted for one another
+  ([all the lags in one model](deliverable_4_sensitivity.html#sec-lag-structure)
+  are in deliverable 4, for the model of the plan).
+- **Age groups.** The deaths of each age group of `age_groups: groups` of
+  `config/config.yml`, on every study day: the three groups of the plan
+  (`r in_a_row(plan_names)`), finer bands (`r in_a_row(band_names)`) and
+  thresholds (`r in_a_row(threshold_names)`). The groups are a proposal, to
+  be confirmed.
+
+## Tests and excess deaths
+
+[]{#sec-methods-tests .tab-anchor}
+
+**Heterogeneity between age groups.** The age groups of a set that covers
+every age without overlap hold different deaths, so their estimates are
+independent. For each cause, scenario and model, Cochran's Q compares them:
+with $b_g$ the estimate of group $g$ (a log odds ratio, or the REOI) and
+$s_g$ its standard error,
+
+$$\bar{b} = \frac{\sum_g b_g / s_g^2}{\sum_g 1 / s_g^2}, \qquad Q = \sum_{g=1}^{G} \frac{(b_g - \bar{b})^2}{s_g^2} \;\sim\; \chi^2_{G-1}$$
+
+when the groups share one value. Only the groups with at least `r min_deaths`
+deaths in every category enter a test; with fewer than two such groups there
+is no test. The sets tested are
+`r in_a_row(lower_first(set_labels[partition_sets]))`; the thresholds overlap
+and are not tested.
+
+**Excess deaths.** For the age groups and the lags, the deaths attributable
+to each fit, as in [deliverable 3](deliverable_3_models.html#sec-burden):
+
+$$\text{excess}_c = \sum_{m, y} \frac{D^{00}_{my}}{N^{00}_{my}} \, N^{c}_{my} \, (OR_c - 1)$$
+
+with $D^{00}_{my}$ and $N^{00}_{my}$ the deaths and the days without
+exposure of municipality $m$ in year $y$, $N^{c}_{my}$ its days in category
+$c$ and $OR_c$ the odds ratio of the fit: for an age group, the deaths and
+the odds ratios of that group. The interval carries the uncertainty of the
+odds ratios only. No excess is computed for the fits on part of the days,
+whose deaths are not those of the study period.
+
+## What is drawn
+
+[]{#sec-methods-drawn .tab-anchor}
+
+- **Enough deaths.** A fit is drawn, and counted in the text, when each of
+  the three exposed categories has at least `r min_deaths` deaths
+  (`scenarios: min_deaths_per_category`, the rule of deliverable 3). With
+  fewer, the odds ratio exists but says little. The tables keep every
+  estimate and mark with a dagger those that are not drawn.
+- **Figures of a cause.** One row of panels for each model and one column
+  for each ozone cut-off; the heatwave definitions on the vertical axis; one
+  colour for each thing compared, the reference first. The horizontal axis
+  is the odds ratio of the days with both exposures, on a logarithmic
+  scale, with its 95% confidence interval. The axis holds every odds ratio;
+  an interval is shown as far as `r axis_within[1]` and `r axis_within[2]`
+  (`figures: scenario_pages_odds_ratio_axis`) and cut there, which the note
+  under the figure says.
+- **All causes.** For each cause and model, the point is the median of the
+  odds ratios of the scenarios drawn and the bar goes from the lowest to
+  the highest: a range over scenarios, not a confidence interval.
+- **Resolution.** The page has one large figure for each cause and part.
+  They are stored at `r page_dpi` dpi (`figures: png_dpi_scenario_pages`), so
+  that the page stays within the size that GitHub accepts for a file.
+
+## Checks
+
+[]{#sec-methods-checks .tab-anchor}
+
+`Code/43_scenarios_in_each_model.R` stops if any of these fails:
+
+| Check | Against |
+|---|---|
+| The fits with all the days and all ages, in every design and set of covariates, and their excess deaths | `Code/33_exposure_model_choice.R` (deliverable 3): the same numbers |
+| The model of the plan by age group, for the working definitions and the exposure of best fit, and its excess deaths | `Code/42_age_groups.R` (deliverable 4), which fits it with another program |
+| The model of the plan without the days with few records, and before the pandemic | `Code/40_sensitivity_analyses.R` (deliverable 4) |
+| The model of the plan at each lag, in every scenario, and its excess deaths | `Code/32_compound_scenarios.R` (deliverable 3) |
+| The deaths of the age groups of a set without overlap add up to those of all ages, day by day | The deaths themselves |
+| A conditional model with at least `r min_deaths` deaths in every category has an estimate | The fits themselves |
+
+: Checks of the script. Two programs that fit the same model stop their iterations at different points: their estimates may differ by less than one ten-thousandth of a standard error. {#tbl-checks}
+
+This page checks again that the reference of each comparison (all ages,
+every study day, the lag of the models) is the fit that deliverable 3 shows,
+and that every table holds every cause, scenario and model. The functions
+are tested in `tests/test_methods.R`.
+
+## Limits
+
+[]{#sec-methods-limits .tab-anchor}
+
+- **Many comparisons.** The page holds
+  `r fmt(sum(method$fits$drawn), 0)` fits drawn. One interval in twenty
+  excludes its null value by chance, and nothing is corrected for that: a
+  single interval that excludes one, or zero, is not a finding. What can be
+  read is what holds across scenarios and models.
+- **Not independent.** The scenarios share days, the causes share deaths
+  (cardiovascular deaths are non-accidental deaths) and the age groups of
+  different sets overlap: the counts of this page are not counts of
+  independent results.
+- **Few deaths.** The narrower the cause, the age group and the exposure,
+  the fewer the deaths: many scenarios are not drawn for the small causes,
+  and the two-stage model, which needs deaths in the three categories in
+  every municipality, has no estimate for several of them.
+- **One odds ratio per figure.** The figures show the days with both
+  exposures. The days with a heatwave only and with high ozone only, and the
+  REOI of every fit, are in the tables of `Output/Tables` and in the counts
+  of the tabs *All causes*.
+- **The covariates of the two-stage model.** That model is fitted as its
+  study specifies it, with `r covariates_text`. Where it differs from the
+  other two, the difference may come from the covariates and not from the
+  design: [Covariates](#sec-covariates) separates the two.
+- **One lag per model.** The exposure of a day resembles that of the days
+  around it, so the odds ratio at a lag carries part of the neighbouring
+  lags. [All the lags in one model](deliverable_4_sensitivity.html#sec-lag-structure)
+  are in deliverable 4, for the model of the plan.
+- **The REOI is a difference of three odds ratios.** It is positive when the
+  days with both exposures carry more than the sum of the two, and also when
+  one of the single exposures has an odds ratio below one:
+  [Lags](#sec-lags-causes) has a case.
+- **Definitions to confirm.** The age groups, the date of the pandemic and
+  the rule of `r min_deaths` deaths are working choices
+  ([Points to settle](deliverable_4_sensitivity.html#sec-settle) of
+  deliverable 4).
+
+::::::
+
+# Covariates {#sec-covariates}
+
+*Script: `Code/33_exposure_model_choice.R`. Table:
+`Output/Tables/selection_scenario_causes.csv`.*
+
+Each of the three designs without covariates and with
+`r covariates_text`, for every scenario and cause of death, with the deaths
+of all ages on every study day. The model of the plan is the case-crossover
+design without covariates; that of Hu and others, the two-stage design with
+them.
+
+```{r}
+#| label: setup-covariates
+#| include: false
+A <- analyses$covariates
+covariate_pairs <- pairs_of(A, covariate_names[2])
+covariate_models <- pairs_by_model(covariate_pairs)
+stopifnot(nrow(covariate_pairs) > 0)
+# The model of Hu and others against the other two, in the scenarios and causes
+# where the two-stage design is drawn both ways: what the design changes, with
+# no covariates in any model, and what the covariates change in that design
+design_of <- setNames(models$design_label, models$model)
+odds_ratio_of <- function(of_row, of_variant, new_name) {
+  d <- A$fits[row == of_row & variant == of_variant & shown == TRUE, .(outcome, heatwave, ozone, or_e11)]
+  setnames(d, "or_e11", new_name)
+}
+hu_against <- Reduce(function(a, b) merge(a, b, by = c("outcome", "heatwave", "ozone")), list(
+  odds_ratio_of(design_of[["ma"]], covariate_names[1], "plan"),
+  odds_ratio_of(design_of[["other"]], covariate_names[1], "chosen"),
+  odds_ratio_of(design_of[["hu"]], covariate_names[1], "two_stage"),
+  odds_ratio_of(design_of[["hu"]], covariate_names[2], "hu")))
+hu_against[, `:=`(design_plan = two_stage - plan, design_chosen = two_stage - chosen, by_covariates = hu - two_stage,
+                  hu_plan = hu - plan, hu_chosen = hu - chosen)]
+stopifnot(nrow(hu_against) == covariate_models[row == design_of[["hu"]], pairs],
+          # In each design most of the odds ratios are lower with the covariates,
+          # and fewer intervals lie above one
+          all(covariate_models$lower > covariate_models$pairs / 2),
+          all(covariate_models$above < covariate_models$above_reference),
+          # The design and the covariates move the odds ratio in opposite directions
+          stats::median(hu_against$design_plan) > 0, stats::median(hu_against$design_chosen) > 0,
+          stats::median(hu_against$by_covariates) < 0)
+signed <- function(x, digits = 3) sprintf("%s%s", ifelse(x < 0, "-", "+"), fmt(abs(x), digits))
+```
+
+:::::: {.panel-tabset .nav-pills}
+
+## All causes
+
+[]{#sec-covariates-causes .tab-anchor}
+
+Of the `r fmt(nrow(covariate_pairs), 0)` scenarios, causes and designs drawn
+both without and with covariates, the odds ratio of the days with both
+exposures is lower with `r covariates_text` in
+`r fmt(sum(covariate_pairs$difference < 0), 0)`
+(`r pct(sum(covariate_pairs$difference < 0), nrow(covariate_pairs))`). Its
+interval lies above one in `r fmt(sum(covariate_pairs$above_reference), 0)`
+fits without covariates and in `r fmt(sum(covariate_pairs$above), 0)` with
+them. The largest change is `r largest_of(covariate_pairs)`. The interval of
+the REOI excludes zero in
+`r fmt(sum(covariate_pairs$reoi_away_reference), 0)` fits without covariates
+and in `r fmt(sum(covariate_pairs$reoi_away), 0)` with them.
+
+The odds ratio is lower with the covariates in most of the fits of each
+design:
+`r in_a_row(sprintf("%s in the %s", mapply(pct, covariate_models$lower, covariate_models$pairs), lower_first(as.character(covariate_models$row))))`.
+In the `r fmt(nrow(hu_against), 0)` scenarios and causes where the two-stage
+design is drawn both ways
+(`r in_a_row(cause_in_sentence(intersect(cause_order, hu_against$outcome)))`
+mortality), that design without covariates gives an odds ratio
+`r fmt(stats::median(hu_against$design_plan), 3)` higher in the median than
+the case-crossover design and
+`r fmt(stats::median(hu_against$design_chosen), 3)` higher than the case time
+series, and its covariates lower it by
+`r fmt(abs(stats::median(hu_against$by_covariates)), 3)`. The two changes go
+in opposite directions: the model of Hu and others ends
+`r signed(stats::median(hu_against$hu_plan))` from the model of the plan and
+`r signed(stats::median(hu_against$hu_chosen))` from the case time series, in
+the median. The two covariates enter together here;
+[deliverable 4](deliverable_4_sensitivity.html#sec-sensitivity) adjusts for
+each covariate alone, and for nitrogen dioxide and temperature, with two
+exposures and the model of the plan.
+
+```{r}
+#| label: tbl-covariates-models
+#| tbl-cap: "Each design with covariates against the same design without them: the scenarios and causes drawn both ways. Difference: odds ratio of the days with both exposures with covariates minus without."
+#| code-summary: "Table: covariates, by design"
+kable(covariate_models, digits = 3, format.args = list(big.mark = ","),
+      col.names = sub("^Model$", "Design", pair_headers(covariate_names[1], covariate_names[2])))
+```
+
+```{r}
+#| label: fig-covariates-causes
+#| fig-cap: !expr 'summary_caption(sprintf("without covariates and with %s", covariates_text))'
+#| fig-height: 6
+#| fig.retina: !expr page_retina
+#| code-summary: "Figure: covariates, all causes"
+summary_figure(A)
+```
+
+```{r}
+#| label: tbl-covariates-causes
+#| tbl-cap: "Scenarios drawn and odds ratio of the days with both exposures over them, by cause of death, design and set of covariates. Interval above one, below one and REOI excludes zero: number of scenarios drawn."
+#| code-summary: "Table: covariates, all causes"
+styled_table(summary_rows(A), digits = 3, format.args = list(big.mark = ","),
+             col.names = sub("^Model$", "Design", summary_headers("Covariates")))
+```
+
+```{r}
+#| label: covariates-cause-tabs
+#| results: asis
+#| echo: false
+#| fig-height: 8.4
+#| fig.retina: !expr page_retina
+for (cause in cause_order) {
+  analysis_card(A, cause, sprintf("without covariates and with %s in each design", covariates_text), "Design")
+}
+```
+
+::::::
+
+# Days with few death records {#sec-flagged}
+
+*Script: `Code/43_scenarios_in_each_model.R`. Table:
+`Output/Tables/sensitivity_scenarios.csv`.*
+
+Every scenario and model fitted to every study day, and without the days of
+the strata that hold one of the `r length(flagged_days)` days with few death
+records ([The days and the deaths of each fit](#sec-methods-days)).
+[Deliverable 4](deliverable_4_sensitivity.html#sec-flagged-days) has this
+analysis for two exposures and the model of the plan, at every lag.
+
+```{r}
+#| label: setup-flagged
+#| include: false
+A <- analyses$flagged
+flagged_pairs <- pairs_of(A, flagged_names[2])
+flagged_models <- pairs_by_model(flagged_pairs)
+stopifnot(nrow(flagged_pairs) > 0)
+```
+
+:::::: {.panel-tabset .nav-pills}
+
+## All causes
+
+[]{#sec-flagged-causes .tab-anchor}
+
+Of the `r fmt(nrow(flagged_pairs), 0)` scenarios, causes and models drawn
+both ways, the odds ratio of the days with both exposures moves by
+`r fmt(stats::median(abs(flagged_pairs$difference)), 3)` in the median and
+by `r largest_of(flagged_pairs)` at most. Its interval lies above one in
+`r fmt(sum(flagged_pairs$above_reference), 0)` fits with every day and in
+`r fmt(sum(flagged_pairs$above), 0)` without the days with few records; in
+`r none_or(sum(flagged_pairs$above != flagged_pairs$above_reference))` it
+does so in one fit and not in the other. The interval of the REOI excludes
+zero in `r fmt(sum(flagged_pairs$reoi_away_reference), 0)` and
+`r fmt(sum(flagged_pairs$reoi_away), 0)` fits.
+
+```{r}
+#| label: tbl-flagged-models
+#| tbl-cap: "Each model without the days with few death records against the same model with every study day: the scenarios and causes drawn both ways. Difference: odds ratio of the days with both exposures without those days minus with every day."
+#| code-summary: "Table: days with few records, by model"
+kable(flagged_models, digits = 3, format.args = list(big.mark = ","),
+      col.names = pair_headers(flagged_names[1], flagged_names[2]))
+```
+
+```{r}
+#| label: fig-flagged-causes
+#| fig-cap: !expr 'summary_caption("with every study day and without the days with few death records")'
+#| fig-height: 6
+#| fig.retina: !expr page_retina
+#| code-summary: "Figure: days with few records, all causes"
+summary_figure(A)
+```
+
+```{r}
+#| label: tbl-flagged-causes
+#| tbl-cap: "Scenarios drawn and odds ratio of the days with both exposures over them, by cause of death and model, with every study day and without the days with few death records. Interval above one, below one and REOI excludes zero: number of scenarios drawn."
+#| code-summary: "Table: days with few records, all causes"
+styled_table(summary_rows(A), digits = 3, format.args = list(big.mark = ","),
+             col.names = summary_headers("Fitted on"))
+```
+
+```{r}
+#| label: flagged-cause-tabs
+#| results: asis
+#| echo: false
+#| fig-height: 8.4
+#| fig.retina: !expr page_retina
+for (cause in cause_order) {
+  analysis_card(A, cause, "with every study day and without the days with few death records")
+}
+```
+
+::::::
+
+# Before the pandemic {#sec-period}
+
+*Script: `Code/43_scenarios_in_each_model.R`. Table:
+`Output/Tables/sensitivity_scenarios.csv`.*
+
+Every scenario and model fitted to every study day, and to the days before
+`r format(pandemic_start, "%d-%m-%Y")` ([The days and the deaths of each
+fit](#sec-methods-days)).
+[Deliverable 4](deliverable_4_sensitivity.html#sec-period) has this analysis
+for two exposures and the model of the plan, at every lag.
+
+```{r}
+#| label: setup-period
+#| include: false
+A <- analyses$period
+period_pairs <- pairs_of(A, period_names[2])
+period_models <- pairs_by_model(period_pairs)
+stopifnot(nrow(period_pairs) > 0)
+```
+
+:::::: {.panel-tabset .nav-pills}
+
+## All causes
+
+[]{#sec-period-causes .tab-anchor}
+
+Of the `r fmt(nrow(period_pairs), 0)` scenarios, causes and models drawn both
+ways, the odds ratio of the days with both exposures moves by
+`r fmt(stats::median(abs(period_pairs$difference)), 3)` in the median and by
+`r largest_of(period_pairs)` at most. Its interval lies above one in
+`r fmt(sum(period_pairs$above_reference), 0)` fits with every day and in
+`r fmt(sum(period_pairs$above), 0)` with the days before the pandemic; in
+`r none_or(sum(period_pairs$above != period_pairs$above_reference))` it does
+so in one fit and not in the other. The interval of the REOI excludes zero
+in `r fmt(sum(period_pairs$reoi_away_reference), 0)` and
+`r fmt(sum(period_pairs$reoi_away), 0)` fits.
+
+```{r}
+#| label: tbl-period-models
+#| tbl-cap: "Each model before the pandemic against the same model with every study day: the scenarios and causes drawn both ways. Difference: odds ratio of the days with both exposures before the pandemic minus with every day."
+#| code-summary: "Table: before the pandemic, by model"
+kable(period_models, digits = 3, format.args = list(big.mark = ","),
+      col.names = pair_headers(period_names[1], period_names[2]))
+```
+
+```{r}
+#| label: fig-period-causes
+#| fig-cap: !expr 'summary_caption("with every study day and with the days before the pandemic")'
+#| fig-height: 6
+#| fig.retina: !expr page_retina
+#| code-summary: "Figure: before the pandemic, all causes"
+summary_figure(A)
+```
+
+```{r}
+#| label: tbl-period-causes
+#| tbl-cap: "Scenarios drawn and odds ratio of the days with both exposures over them, by cause of death and model, with every study day and with the days before the pandemic. Interval above one, below one and REOI excludes zero: number of scenarios drawn."
+#| code-summary: "Table: before the pandemic, all causes"
+styled_table(summary_rows(A), digits = 3, format.args = list(big.mark = ","),
+             col.names = summary_headers("Fitted on"))
+```
+
+```{r}
+#| label: period-cause-tabs
+#| results: asis
+#| echo: false
+#| fig-height: 8.4
+#| fig.retina: !expr page_retina
+for (cause in cause_order) {
+  analysis_card(A, cause, "with every study day and with the days before the pandemic")
+}
+```
+
+::::::
+
+# Lags {#sec-lags}
+
+*Script: `Code/43_scenarios_in_each_model.R`. Tables:
+`Output/Tables/lags_scenarios.csv` and `lags_scenarios_burden.csv`.*
+
+Every scenario and model with the exposure of the day of death (lag 0) and
+of each of the `r max(lags)` days before it, one lag per model.
+[Deliverable 4](deliverable_4_sensitivity.html#sec-lag-structure) has the lag
+structure of the model of the plan, with all the lags in one model.
+
+```{r}
+#| label: setup-lags
+#| include: false
+A <- analyses$lags
+lag_summary <- summary_of(A)
+# For each cause, model and scenario drawn at every lag: where the odds ratio is highest
+at_every_lag <- A$fits[shown == TRUE, if (.N == length(lags)) .(highest = as.character(variant[which.max(or_e11)]),
+                                                                above = paste(as.character(variant[or_low_e11 > 1]), collapse = ", ")),
+                       by = .(outcome, row, heatwave, ozone)]
+lag_highest <- at_every_lag[, .N, by = highest][match(lag_names, highest)]
+lag_highest[is.na(N), `:=`(highest = lag_names[is.na(lag_highest$N)], N = 0L)]
+lag_above <- A$fits[shown == TRUE, .(drawn = .N, above = sum(or_low_e11 > 1),
+                                    reoi_away = sum(excludes_zero(reoi_low, reoi_high))), by = .(row, variant)]
+lag_above_all <- lag_above[, .(drawn = sum(drawn), above = sum(above), reoi_away = sum(reoi_away)), by = variant]
+stopifnot(nrow(at_every_lag) > 0, sum(lag_highest$N) == nrow(at_every_lag))
+# The interaction at each lag: the side of zero of the intervals that exclude
+# it, and the three odds ratios behind the REOI
+lag_parts <- A$fits[shown == TRUE, .(drawn = .N, reoi_above = sum(reoi_low > 0), reoi_below = sum(reoi_high < 0),
+                                     heat = stats::median(or_e10), ozone = stats::median(or_e01),
+                                     both = stats::median(or_e11), reoi = stats::median(reoi),
+                                     ozone_below = sum(or_high_e01 < 1), ozone_above = sum(or_low_e01 > 1)),
+                    by = variant][order(variant)]
+late <- lag_parts[variant %in% lag_names[lags >= 2]]
+early <- lag_parts[variant %in% lag_names[lags < 2]]
+stopifnot(identical(as.character(lag_parts$variant), lag_names), nrow(late) == 2, nrow(early) == 2,
+          lag_parts$reoi_above + lag_parts$reoi_below == lag_above_all$reoi_away,
+          # At the later lags the REOI excludes zero more often than at the earlier ones, nearly always above it
+          min((late$reoi_above + late$reoi_below) / late$drawn) > max((early$reoi_above + early$reoi_below) / early$drawn),
+          all(late$reoi_above > 10 * late$reoi_below),
+          # there the odds ratio of the days with both exposures is lower than at the earlier lags, not higher,
+          max(late$both) < min(early$both),
+          # and that of the days with high ozone only is below one
+          all(late$ozone < 1), all(early$ozone >= 1), all(late$ozone_below > late$ozone_above),
+          all(late$ozone_above == 0),
+          # The share of the intervals of the days with both exposures above one falls with the lag
+          all(diff(lag_above_all$above / lag_above_all$drawn) < 0))
+```
+
+:::::: {.panel-tabset .nav-pills}
+
+## All causes
+
+[]{#sec-lags-causes .tab-anchor}
+
+Of the `r fmt(nrow(at_every_lag), 0)` scenarios, causes and models drawn at
+every lag, the odds ratio of the days with both exposures is highest at
+`r lower_first(lag_highest$highest[which.max(lag_highest$N)])` in
+`r fmt(max(lag_highest$N), 0)`
+(`r pct(max(lag_highest$N), nrow(at_every_lag))`):
+`r in_a_row(sprintf("%s at %s", fmt(lag_highest$N, 0), lower_first(lag_highest$highest)))`.
+Its interval lies above one in a share of the fits drawn that falls with the
+lag:
+`r in_a_row(sprintf("%s at %s", mapply(pct, lag_above_all$above, lag_above_all$drawn), lower_first(as.character(lag_above_all$variant))))`.
+The interval of the REOI excludes zero in
+`r in_a_row(mapply(pct, lag_above_all$reoi_away, lag_above_all$drawn, MoreArgs = list(digits = 1)))`
+of the fits of each lag.
+
+**The interaction at the later lags.** At
+`r in_a_row(lower_first(as.character(late$variant)))` nearly every interval of
+the REOI that excludes zero lies above it:
+`r in_a_row(sprintf("%s of %s", fmt(late$reoi_above, 0), fmt(late$reoi_above + late$reoi_below, 0)))`.
+The days with both exposures do not carry more deaths there: the median of
+their odds ratio falls from
+`r in_a_row(sprintf("%s at %s", fmt(early$both, 3), lower_first(as.character(early$variant))))`
+to
+`r in_a_row(sprintf("%s at %s", fmt(late$both, 3), lower_first(as.character(late$variant))))`.
+What changes is the odds ratio of the days with high ozone only, which is
+below one at those lags (median
+`r in_a_row(fmt(late$ozone, 3))`; its interval lies below one in
+`r in_a_row(fmt(late$ozone_below, 0))` fits, and above one in none). Since
+$REOI = OR_{11} - OR_{10} - OR_{01} + 1$, an odds ratio of high ozone alone
+below one raises the REOI: at these lags a positive REOI reflects fewer
+deaths after the days with high ozone only, not more deaths after the days
+with both exposures.
+
+```{r}
+#| label: tbl-lags-models
+#| tbl-cap: "Fits drawn at each lag, by model: those whose interval of the odds ratio of the days with both exposures lies above one, and those whose interval of the REOI excludes zero."
+#| code-summary: "Table: lags, by model"
+kable(lag_above[, .(as.character(row), as.character(variant), drawn, above, 100 * above / drawn, reoi_away,
+                    100 * reoi_away / drawn)],
+      digits = 1, format.args = list(big.mark = ","),
+      col.names = c("Model", "Lag", "Fits drawn", "Interval above one", "%", "REOI excludes zero", "%"))
+```
+
+```{r}
+#| label: fig-lags-causes
+#| fig-cap: !expr 'summary_caption("at each lag")'
+#| fig-height: 7
+#| fig.retina: !expr page_retina
+#| code-summary: "Figure: lags, all causes"
+summary_figure(A)
+```
+
+```{r}
+#| label: tbl-lags-causes
+#| tbl-cap: "Scenarios drawn and odds ratio of the days with both exposures over them, by cause of death, model and lag. Interval above one, below one and REOI excludes zero: number of scenarios drawn."
+#| code-summary: "Table: lags, all causes"
+styled_table(summary_rows(A), digits = 3, format.args = list(big.mark = ","),
+             col.names = summary_headers("Lag"))
+```
+
+```{r}
+#| label: lags-cause-tabs
+#| results: asis
+#| echo: false
+#| fig-height: 9.8
+#| fig.retina: !expr page_retina
+for (cause in cause_order) {
+  analysis_card(A, cause, "at each lag (one lag per model)")
+}
+```
+
+::::::
+
+# Age groups {#sec-age}
+
+*Script: `Code/43_scenarios_in_each_model.R`. Tables:
+`Output/Tables/age_groups_scenarios.csv`, `age_groups_scenarios_burden.csv`
+and `age_groups_scenarios_heterogeneity.csv`.*
+
+Every scenario and model fitted to the deaths of each age group.
+[Deliverable 4](deliverable_4_sensitivity.html#sec-age) has the vulnerability
+by age for two exposures and the model of the plan, at every lag. The
+groups: `r in_a_row(sprintf("%s (%s)", lower_first(set_labels[names(set_groups)]), vapply(set_groups, function(g) paste(g, collapse = ", "), character(1))))`.
+
+```{r}
+#| label: setup-age
+#| include: false
+A <- analyses$age
+all_name <- age_name("all")
+plan_table <- c(all_name, plan_names, setdiff(threshold_names, plan_names))
+band_table <- c(all_name, band_names)
+# Excess deaths of the three categories together, for the fits drawn
+age_excess <- merge(age_burden[category == "any"],
+                    A$fits[, .(outcome, age_group, model, heatwave, ozone, variant, row, definition, cutoff)],
+                    by = c("outcome", "age_group", "model", "heatwave", "ozone"))
+stopifnot(nrow(age_excess) == A$fits[shown == TRUE, .N])
+excess_figure <- function(cause, levels = plan_names) {
+  d <- age_excess[outcome == cause & variant %in% levels]
+  if (nrow(d) == 0) return(NULL)
+  d[, `:=`(variant = factor(variant, levels = levels), on_top = factor(variant, levels = rev(levels)))]
+  ggplot(d, aes(excess, definition, colour = variant, group = on_top)) +
+    geom_vline(xintercept = 0, colour = ink$axis) +
+    geom_pointrange(aes(xmin = excess_low, xmax = excess_high), position = position_dodge(width = 0.78),
+                    linewidth = 0.4, size = 0.14, show.legend = TRUE) +
+    scale_colour_manual(values = A$colours[levels], drop = FALSE) +
+    scale_x_continuous(labels = scales::comma) +
+    labs(x = "Excess deaths, the three categories together", y = NULL, colour = NULL) +
+    panels(d, 0)
+}
+excess_rows <- function(cause, levels = c(all_name, plan_names)) {
+  d <- age_excess[outcome == cause & variant %in% levels]
+  d[, cell := sprintf("%s (%s to %s)", fmt(excess, 0), fmt(excess_low, 0), fmt(excess_high, 0))]
+  every <- CJ(row = factor(levels(A$fits$row), levels = levels(A$fits$row)),
+              definition = factor(definition_levels, levels = definition_levels),
+              cutoff = factor(unname(cutoff_labels), levels = unname(cutoff_labels)),
+              variant = factor(levels, levels = levels))
+  d <- merge(every, d[, .(row, definition, cutoff, variant, cell)], by = c("row", "definition", "cutoff", "variant"),
+             all.x = TRUE)
+  d[is.na(cell), cell := ""]
+  wide <- dcast(d, row + definition + cutoff ~ variant, value.var = "cell")
+  setorder(wide, row, definition, cutoff)
+  wide[, `:=`(row = as.character(row), definition = as.character(definition),
+              cutoff = sub("^Ozone above ", "", as.character(cutoff)))]
+  wide[, c("row", "definition", "cutoff", levels), with = FALSE]
+}
+# Heterogeneity between the age groups of each set without overlap
+age_tests[, `:=`(row = factor(models$label[match(model, models$model)], levels = models$label),
+                 set_name = set_labels[set])]
+measure_names <- c(e10 = category_labels[["e10"]], e01 = category_labels[["e01"]], e11 = category_labels[["e11"]],
+                   reoi = "REOI")
+tests_rows <- function(d, by) {
+  d <- d[!is.na(p_value)]
+  if (nrow(d) == 0) return(d[, c(by), with = FALSE])
+  d[, .(tests = .N, below = sum(p_value < 0.05), share = 100 * mean(p_value < 0.05), smallest = min(p_value)),
+    by = by]
+}
+tested <- age_tests[!is.na(p_value)]
+both_tests <- tested[measure == "e11"]
+# Where the odds ratio of the days with both exposures is highest, among the
+# groups of the plan, in the scenarios, causes and models with the three drawn
+plan_cells <- A$fits[variant %in% plan_names & shown == TRUE,
+                     if (.N == length(plan_names)) .(highest = as.character(variant[which.max(or_e11)])),
+                     by = .(outcome, row, heatwave, ozone)]
+plan_highest <- plan_cells[, .N, by = highest][match(plan_names, highest)]
+plan_highest[is.na(N), `:=`(highest = plan_names[is.na(plan_highest$N)], N = 0L)]
+# Share of the excess deaths of the groups of the plan in each group, by scenario and model
+plan_excess <- age_excess[variant %in% plan_names, if (.N == length(plan_names)) .(variant, share = 100 * excess / sum(excess), total = sum(excess)),
+                          by = .(outcome, row, heatwave, ozone)]
+oldest <- plan_names[length(plan_names)]
+headline_share <- plan_excess[outcome == headline_cause & variant == oldest & total > 0]
+stopifnot(nrow(plan_cells) > 0, sum(plan_highest$N) == nrow(plan_cells), nrow(tested) > 0, nrow(headline_share) > 0)
+# The headline cause: where its odds ratio is highest, and the median of the
+# odds ratio over the scenarios drawn, by age group of the plan and model
+headline_cells <- plan_cells[outcome == headline_cause]
+headline_medians <- A$fits[outcome == headline_cause & variant %in% plan_names & shown == TRUE,
+                           .(median = stats::median(or_e11)), by = .(row, variant)][order(row, variant)]
+# The tests of the odds ratio of the days with both exposures between the age
+# groups of the plan, by cause of death
+plan_tests <- both_tests[set == "plan", .(tests = .N, below = sum(p_value < 0.05), share = 100 * mean(p_value < 0.05)),
+                         by = outcome][order(-share)]
+stopifnot(nrow(headline_cells) > 0, nrow(plan_tests) >= 4,
+          # For the headline cause the odds ratio rises with age in each model
+          headline_medians[, .(rises = .N == length(plan_names) && all(diff(median) > 0)), by = row]$rises,
+          # The tests tell the groups apart in three causes far more often than in the others
+          plan_tests$share[3] > 2 * plan_tests$share[4])
+age_card <- function(cause) {
+  card_open(A, cause)
+  cat(drawn_sentence(A, cause, c(all_name, plan_names)), "\n\n")
+  id <- cause_id(cause)
+  words <- cause_in_sentence(cause)
+  card_figure(sprintf("fig-age-%s", id), scenario_figure(A, cause, plan_names),
+              sprintf(paste0("Odds ratio of the days with both exposures for %s mortality, in every scenario and ",
+                             "model, by age group of the plan. Bars are 95%% confidence intervals. Scenarios with ",
+                             "at least %d deaths of the age group in every category.%s"), words, min_deaths,
+                      cut_note(intervals_cut(A, cause, plan_names))))
+  card_table(sprintf("tbl-age-%s", id), scenario_rows(A, cause, plan_table),
+             sprintf("%s mortality, all ages, the age groups of the plan and the thresholds. %s",
+                     cause_labels[[cause]], table_note), scenario_headers(plan_table))
+  cat("**Finer age bands.** ", drawn_sentence(A, cause, band_names), "\n\n")
+  card_figure(sprintf("fig-age-bands-%s", id), scenario_figure(A, cause, band_names, band_palette),
+              sprintf(paste0("Odds ratio of the days with both exposures for %s mortality, in every scenario and ",
+                             "model, by finer age band. Bars are 95%% confidence intervals. Scenarios with at ",
+                             "least %d deaths of the age band in every category.%s"), words, min_deaths,
+                      cut_note(intervals_cut(A, cause, band_names))))
+  card_table(sprintf("tbl-age-bands-%s", id), scenario_rows(A, cause, band_table),
+             sprintf("%s mortality, all ages and the finer age bands. %s", cause_labels[[cause]], table_note),
+             scenario_headers(band_table))
+  cat("**Excess deaths.**\n\n")
+  card_figure(sprintf("fig-age-excess-%s", id), excess_figure(cause),
+              sprintf(paste0("Excess deaths of the three categories together for %s mortality, in every scenario ",
+                             "and model, by age group of the plan, each with its own odds ratios. Bars are 95%% ",
+                             "confidence intervals. Scenarios with at least %d deaths of the age group in every ",
+                             "category."), words, min_deaths))
+  card_table(sprintf("tbl-age-excess-%s", id), excess_rows(cause),
+             sprintf(paste0("%s mortality: excess deaths of the three categories together (95%% confidence ",
+                            "interval), all ages and the age groups of the plan. Blank: not drawn."),
+                     cause_labels[[cause]]), scenario_headers(c(all_name, plan_names)))
+  tests <- tests_rows(age_tests[outcome == cause], c("row", "set_name", "measure"))
+  if (nrow(tests) == 0) {
+    cat(sprintf("*No scenario has two age groups with at least %d deaths in every category: no test.*\n\n",
+                min_deaths))
+  } else {
+    setorder(tests[, measure_order := match(measure, names(measure_names))], row, set_name, measure_order)
+    card_table(sprintf("tbl-age-tests-%s", id),
+               tests[, .(as.character(row), set_name, measure_names[measure], tests, below, smallest)],
+               sprintf(paste0("%s mortality: tests of heterogeneity between age groups (Cochran's Q) over the ",
+                              "scenarios, by model, set of age groups and measure."), cause_labels[[cause]]),
+               c("Model", "Age groups", "Measure", "Scenarios tested", "p below 0.05", "Smallest p"), digits = 3)
+  }
+}
+```
+
+:::::: {.panel-tabset .nav-pills}
+
+## All causes
+
+[]{#sec-age-causes .tab-anchor}
+
+Of the `r fmt(nrow(plan_cells), 0)` scenarios, causes and models with the
+three age groups of the plan drawn, the odds ratio of the days with both
+exposures is highest at
+`r in_a_row(sprintf("%s in %s (%s)", lower_first(plan_highest$highest), fmt(plan_highest$N, 0), mapply(pct, plan_highest$N, nrow(plan_cells))))`.
+For `r cause_in_sentence(headline_cause)` mortality it is highest at
+`r lower_first(oldest)` in `r fmt(sum(headline_cells$highest == oldest), 0)`
+of `r fmt(nrow(headline_cells), 0)`, and its median over the scenarios drawn
+rises with age in each model:
+`r in_a_row(headline_medians[, .(text = sprintf("%s in the %s", in_a_row(fmt(median, 3)), lower_first(sub(" \\(.*$", "", as.character(row[1]))))), by = row]$text)`.
+The group of `r lower_first(oldest)` holds between
+`r fmt(min(headline_share$share), 0)`% and
+`r fmt(max(headline_share$share), 0)`% of the excess deaths of the three
+groups of the plan over the scenarios and models
+(`r fmt(stats::median(headline_share$share), 0)`% in the median).
+
+**Tests.** The test of heterogeneity of that odds ratio between age groups
+has a p-value below 0.05 in `r fmt(sum(both_tests$p_value < 0.05), 0)` of
+`r fmt(nrow(both_tests), 0)` tests
+(`r pct(sum(both_tests$p_value < 0.05), nrow(both_tests), 1)`; chance alone
+gives 5%), and over the four measures in
+`r fmt(sum(tested$p_value < 0.05), 0)` of `r fmt(nrow(tested), 0)`
+(`r pct(sum(tested$p_value < 0.05), nrow(tested), 1)`). They concentrate in
+three causes, which share deaths: between the age groups of the plan, the
+tests with a p-value below 0.05 are
+`r in_a_row(sprintf("%s for %s", mapply(pct, plan_tests$below[1:3], plan_tests$tests[1:3], MoreArgs = list(digits = 1)), cause_in_sentence(plan_tests$outcome[1:3])))`
+mortality, and at most `r fmt(max(plan_tests$share[-(1:3)]), 1)`% for any
+other cause.
+The scenarios share days, so these tests are not independent of one another.
+
+```{r}
+#| label: tbl-age-tests
+#| tbl-cap: "Tests of heterogeneity between age groups (Cochran's Q) over the causes and scenarios, by model, set of age groups and measure. Only the groups with enough deaths enter a test."
+#| code-summary: "Table: heterogeneity between age groups"
+age_test_rows <- tests_rows(age_tests, c("row", "set_name", "measure"))
+setorder(age_test_rows[, measure_order := match(measure, names(measure_names))], row, set_name, measure_order)
+kable(age_test_rows[, .(as.character(row), set_name, measure_names[measure], tests, below, share, smallest)],
+      digits = c(0, 0, 0, 0, 0, 1, 4), format.args = list(big.mark = ","),
+      col.names = c("Model", "Age groups", "Measure", "Tests", "p below 0.05", "%", "Smallest p"))
+```
+
+```{r}
+#| label: fig-age-causes
+#| fig-cap: !expr 'summary_caption("by age group of the plan")'
+#| fig-height: 6.6
+#| fig.retina: !expr page_retina
+#| code-summary: "Figure: age groups, all causes"
+summary_figure(A, plan_names)
+```
+
+```{r}
+#| label: tbl-age-causes
+#| tbl-cap: "Scenarios drawn and odds ratio of the days with both exposures over them, by cause of death, model and age group. Interval above one, below one and REOI excludes zero: number of scenarios drawn."
+#| code-summary: "Table: age groups, all causes"
+styled_table(summary_rows(A), digits = 3, format.args = list(big.mark = ","),
+             col.names = summary_headers("Age group"))
+```
+
+```{r}
+#| label: age-cause-tabs
+#| results: asis
+#| echo: false
+#| fig-height: 10
+#| fig.retina: !expr page_retina
+for (cause in cause_order) age_card(cause)
+```
+
+::::::
+
+# Reading {#sec-reading}
+
+```{r}
+#| label: setup-reading
+#| include: false
+# Share of the fits drawn whose interval of the REOI excludes zero
+reoi_share <- function(A) A$fits[shown == TRUE, mean(excludes_zero(reoi_low, reoi_high))]
+stopifnot(
+  # "About one scenario in five": the three causes named in the age groups
+  all(plan_tests$share[1:3] > 15), all(plan_tests$share[1:3] < 25),
+  # The lags are the comparison where the REOI excludes zero most often
+  names(which.max(vapply(analyses, reoi_share, numeric(1)))) == "lags"
+)
+```
+
+Preliminary: the definitions and the models are not confirmed.
+
+1. **Covariates.** With `r covariates_text` in the model the odds ratio of
+   the days with both exposures is lower in
+   `r pct(sum(covariate_pairs$difference < 0), nrow(covariate_pairs))` of the
+   scenarios, causes and designs, and its interval lies above one in
+   `r fmt(sum(covariate_pairs$above), 0)` fits instead of the
+   `r fmt(sum(covariate_pairs$above_reference), 0)` without them. Both
+   things happen in each of the three designs
+   ([Covariates](#sec-covariates-causes)). The model of Hu and others
+   differs from the model of the plan in its design and in its covariates,
+   and the two pull in opposite directions: in the median, the two-stage
+   design raises the odds ratio by
+   `r fmt(stats::median(hu_against$design_plan), 3)` and its covariates
+   lower it by `r fmt(abs(stats::median(hu_against$by_covariates)), 3)`.
+2. **Days with few death records.** Leaving them out moves the odds ratio by
+   `r fmt(stats::median(abs(flagged_pairs$difference)), 3)` in the median;
+   the interval changes side of one in
+   `r pct(sum(flagged_pairs$above != flagged_pairs$above_reference), nrow(flagged_pairs), 1)`
+   of the fits ([Days with few death records](#sec-flagged-causes)).
+3. **Before the pandemic.** Leaving out the months of the pandemic moves it
+   by `r fmt(stats::median(abs(period_pairs$difference)), 3)` in the median;
+   the interval changes side in
+   `r pct(sum(period_pairs$above != period_pairs$above_reference), nrow(period_pairs), 1)`
+   of the fits ([Before the pandemic](#sec-period-causes)).
+4. **Lags.** The odds ratio is highest at
+   `r lower_first(lag_highest$highest[which.max(lag_highest$N)])` in
+   `r pct(max(lag_highest$N), nrow(at_every_lag))` of the scenarios, causes
+   and models drawn at every lag, and its interval lies above one in
+   `r pct(lag_above_all$above[1], lag_above_all$drawn[1])` of the fits at
+   `r lower_first(lag_names[1])` and in
+   `r pct(lag_above_all$above[length(lags)], lag_above_all$drawn[length(lags)])`
+   at `r lower_first(lag_names[length(lags)])` ([Lags](#sec-lags-causes)).
+5. **Age groups.** Among the groups of the plan the odds ratio is highest at
+   `r lower_first(plan_highest$highest[which.max(plan_highest$N)])` in
+   `r pct(max(plan_highest$N), nrow(plan_cells))` of the scenarios, causes
+   and models, and for `r cause_in_sentence(headline_cause)` mortality it
+   rises with age in the three models. The tests of heterogeneity tell the
+   groups apart in
+   `r pct(sum(both_tests$p_value < 0.05), nrow(both_tests), 1)` of the cases,
+   where chance alone gives 5%; in
+   `r in_a_row(cause_in_sentence(plan_tests$outcome[1:3]))` mortality, in
+   about one scenario in five ([Age groups](#sec-age-causes)).
+6. **Interaction.** The share of the fits drawn whose interval of the REOI
+   excludes zero is
+   `r in_a_row(sprintf("%s in %s", vapply(analyses, function(A) paste0(fmt(100 * reoi_share(A), 1), "%"), character(1)), c("the covariates", "the days with few records", "the period", "the lags", "the age groups")))`.
+   One in twenty does so by chance. The lags stand out because of
+   `r in_a_row(lower_first(as.character(late$variant)))`, where the interval
+   lies above zero in
+   `r in_a_row(mapply(pct, late$reoi_above, late$drawn, MoreArgs = list(digits = 1)))`
+   of the fits: there the odds ratio of the days with high ozone only is
+   below one, and that of the days with both exposures is lower than at the
+   earlier lags, not higher ([Lags](#sec-lags-causes)).
+
+What limits this reading is in [Limits](#sec-methods-limits) of the
+methodology.
+
+# R scripts {#sec-scripts}
+
+The scripts are in [`Code/`](https://github.com/AmaruSimonAgueroJimenez/Heatwave-ozone-mortality-Chile/tree/main/Code) of the repository.
+`Code/run_all.R` runs them in order and this page reads their outputs; a
+script that has not been run is run when the page is rendered
+(`run_missing_scripts()` of `Code/01_functions.R`, with the list of
+`config/pipeline.yml`).
+
+::: {.no-download}
+
+| Script | Purpose |
+|---|---|
+| `Code/43_scenarios_in_each_model.R` | Every scenario in each of the three models of deliverable 3, for every cause of death: by age group, without the days with few death records, before the pandemic and at each lag; heterogeneity between age groups and excess deaths. |
+| `Code/33_exposure_model_choice.R` | Deliverable 3: every scenario in every design and set of covariates, for each cause of death ([Covariates](#sec-covariates)). |
+| `Code/32_compound_scenarios.R` | Deliverable 3: the scenarios of the compound exposure. |
+
+:::
+
+```{r}
+#| eval: false
+#| file: ../Code/43_scenarios_in_each_model.R
+#| code-summary: "Code/43_scenarios_in_each_model.R"
+```
+
+```{r}
+#| label: session
+#| code-summary: "Session information"
+sessionInfo()
+```

@@ -4481,7 +4481,9 @@ for (cause in other_causes) scenario_cause_card("other", cause)
   drawn are those with the most exposed days, and their intervals are wide.
 - **One lag.** Lag `r lag_main`; `Output/Tables/selection_scenario_causes.csv`
   and `selection_scenario_causes_burden.csv` also hold the two sets of
-  covariates of every design.
+  covariates of every design. The other lags, the two sets of covariates and
+  the age groups, for every scenario, model and cause, are in the
+  [second page of deliverable 4](deliverable_4_scenarios.html).
 
 ::::::
 
@@ -5842,6 +5844,11 @@ shows about each.
 - [Vulnerability by age](deliverable_4_sensitivity.html#sec-age): the age
   groups of the plan, finer age bands and thresholds for the older adults,
   for every cause of death.
+- [Every exposure scenario in each model](deliverable_4_scenarios.html), a
+  second page of deliverable 4: the scenarios and the three models of
+  [Every scenario in each model](#sec-scenario-models) by age group, without
+  the days with few death records, before the pandemic, at each lag and with
+  each set of covariates, for every cause of death.
 - [Publication figures](deliverable_4_sensitivity.html#sec-publication-figures):
   the odds ratios and the excess deaths of every scenario, as PDF and PNG.
 

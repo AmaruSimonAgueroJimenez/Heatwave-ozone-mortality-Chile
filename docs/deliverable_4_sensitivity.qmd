@@ -12,7 +12,9 @@ given for those definitions and for the exposure and the model that
 [deliverable 3](deliverable_3_models.html#sec-choice) marks as those of best
 fit, for each of the causes of death of
 [deliverable 2](deliverable_2_mortality.html#sec-methods-causes) and by age
-group.
+group. A [second page](deliverable_4_scenarios.html) reads the sensitivity
+analyses, the lags and the age groups for every scenario of the compound
+exposure and in each of the three models of deliverable 3.
 
 ::: {.no-download}
 
@@ -20,6 +22,7 @@ group.
 |---|---|
 | Sensitivity analyses | [Sensitivity analyses](#sec-sensitivity), [Lag structure: all the lags in one model](#sec-lag-structure) and, for the exposure and the model of best fit, [The exposure and the model chosen in deliverable 3](#sec-chosen); each of them cause by cause |
 | Vulnerable age groups | [Vulnerability by age](#sec-age), cause by cause |
+| The same for every exposure scenario and in each model | [Deliverable 4, continued: every exposure scenario in each model](deliverable_4_scenarios.html), a page of its own |
 | Publication figures, PDF and PNG | [Publication figures](#sec-publication-figures) |
 | Final technical report | Pending. What is left to decide before it is in [Points to settle](#sec-settle) |
 | Documented GitHub repository | [README](https://github.com/AmaruSimonAgueroJimenez/Heatwave-ozone-mortality-Chile#readme) of the repository and [R scripts](#sec-scripts) |
@@ -1197,6 +1200,13 @@ tables. A fit is drawn when every exposed category has at least
 ([every cause of death](#sec-methods-causes) of the methodology); the tables
 keep every fit. `r not_drawn_note("working")`
 
+**Every scenario and model.** The analyses of this part change one element
+of the working definitions and keep the model of the plan. The
+[second page of this deliverable](deliverable_4_scenarios.html) fits the
+covariates, the days with few death records and the period before the
+pandemic for every scenario of the compound exposure and in each of the three
+models of deliverable 3, cause by cause.
+
 :::::: {.panel-tabset .nav-pills}
 
 ## Adjustment for other pollutants and humidity
@@ -2162,6 +2172,11 @@ age groups are in [Vulnerability by age](#sec-age).
 `lags_grid.csv`, `lags_temperature_or.csv`, `lags_temperature_curve.csv` and
 `lags_ozone_or.csv`. For comparison: `models_main_or.csv` and `models_grid.csv`
 of `Code/30_models_main.R`.*
+
+*Every scenario of the compound exposure in each of the three models of
+deliverable 3, at each lag and cause by cause:
+[Lags](deliverable_4_scenarios.html#sec-lags) of the second page of this
+deliverable.*
 
 ```{r}
 #| label: setup-lag-structure
@@ -3850,6 +3865,11 @@ are; they do not make the choice a definition fixed in advance.
 `age_groups_heterogeneity.csv` and `age_groups_burden.csv`. The methods:
 [Vulnerability by age](#sec-methods-age) of the methodology.*
 
+*Every scenario of the compound exposure in each of the three models of
+deliverable 3, by age group and cause by cause:
+[Age groups](deliverable_4_scenarios.html#sec-age) of the second page of this
+deliverable.*
+
 ```{r}
 #| label: setup-age
 #| include: false
@@ -4402,6 +4422,7 @@ shows about each.
 | Primary lag and lag window | All the lags in one model, the grid of definitions over the window and the temperature curve: [lag structure](#sec-lag-structure), [exposure chosen](#sec-chosen-lags) | The primary lag, or the window, fixed before the results are read |
 | Causes of death | Every analysis for each of the causes of the plan, in one tab per cause, with the rule of the fits that are drawn: [every cause of death](#sec-methods-causes) | Which causes the article reports, how the causes with few deaths are shown (`scenarios: min_deaths_per_category`), and whether the comparisons are corrected for their number |
 | Age groups | The age groups of the plan, finer bands and thresholds for the older adults, for every cause and both exposures: [vulnerability by age](#sec-age) | The age groups to report (`age_groups` of `config/config.yml`), and whether the associations by sex are wanted for each cause too |
+| Every scenario in each model | The covariates, the days with few death records, the period, the lags and the age groups for every scenario of the compound exposure and in the three models of deliverable 3, cause by cause: [second page of this deliverable](deliverable_4_scenarios.html) | Which of those comparisons the report keeps, and in which model |
 | Mediation by ozone | Not analysed. The association of ozone is small once temperature is in the model: [what the lag structure adds](#sec-lags-adds) | Whether the secondary aim of the plan is pursued, with which mediator, lag and model |
 | Humidity | The delivered series, interpolated from the monitors ([deliverable 1](deliverable_1_exposure.html#sec-methods-delivered)). No other source has been used | Whether humidity is rebuilt from the hourly records or taken from a reanalysis, as a further sensitivity analysis |
 | Publication figures | Figures 1 to 7 with the working definitions; figures 8 and 9 with every scenario: [publication figures](#sec-publication-figures) | The figures of the article and the definitions they use |
@@ -4427,6 +4448,7 @@ folded below.
 | `Code/40_sensitivity_analyses.R` | For every cause of death: adjustment for PM2.5, NO2, humidity and temperature; three ozone levels; alternative ozone and temperature series; the days with few death records; the period before the pandemic; the same for the exposure chosen in deliverable 3. |
 | `Code/41_distributed_lag_models.R` | For every cause of death, all the lags in one model: exposure categories (also over the grid of definitions), temperature (dlnm) and ozone. |
 | `Code/42_age_groups.R` | For every cause of death, the compound model by age group, the heterogeneity between age groups and the excess deaths of each, for the working definitions and for the exposure chosen in deliverable 3. |
+| `Code/43_scenarios_in_each_model.R` | For every cause of death, every scenario in each of the three models of deliverable 3: by age group, without the days with few death records, before the pandemic and at each lag. Its results and its code are in the [second page of this deliverable](deliverable_4_scenarios.html). |
 | `Code/50_figures_publication.R` | Publication figures in PDF and PNG, drawn from the result tables: the working definitions, and every scenario of the compound exposure. |
 
 :::

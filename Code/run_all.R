@@ -150,6 +150,7 @@ scripts <- c(
   "40_sensitivity_analyses.R",      # adjustment, reference category, ozone series, by cause
   "41_distributed_lag_models.R",    # all the lags in one model, by cause
   "42_age_groups.R",                # vulnerability by age, for every cause of death
+  "43_scenarios_in_each_model.R",   # every scenario in each model: age, sensitivity and lags
   "50_figures_publication.R"        # publication figures from the tables
 )
 # The same list, with what each script needs and writes, is config/pipeline.yml
